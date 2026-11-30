@@ -197,8 +197,10 @@ public static class OtherPlayers
 
     /// <summary>
     /// From a guest, sends <paramref name="body"/> to this mod's copy on the host. Messages on one channel arrive in
-    /// order and none is dropped while the players stay connected. False on the host, when alone, and for a body over
-    /// <see cref="MaxBodyBytes"/>. Toolkit 0.23.0 and newer.
+    /// order and none is dropped while the players stay connected. False on the host, when alone, for a body over
+    /// <see cref="MaxBodyBytes"/>, and while this copy is still joining: <see cref="IsGuest"/> is already true while it
+    /// asks to join, gets the save and loads, but it can only send once it is playing. Try again later; a false here
+    /// doesn't always mean the body is too big. Toolkit 0.23.0 and newer.
     /// </summary>
     public static bool SendToHost(string channel, byte[] body)
     {
@@ -210,7 +212,8 @@ public static class OtherPlayers
     /// <summary>
     /// From the host, sends <paramref name="body"/> to one other player's copy of this mod. <paramref name="character"/>
     /// is the host's id for their character (<see cref="ActingFor"/>, <see cref="Joined"/>). Same order and size rules as
-    /// <see cref="SendToHost"/>. False on a guest, when alone, and when that player isn't connected. Toolkit 0.23.0 and newer.
+    /// <see cref="SendToHost"/>. False on a guest, when alone, when that player isn't connected, and before
+    /// <see cref="Joined"/> has fired for them, while they are still getting the save. Toolkit 0.23.0 and newer.
     /// </summary>
     public static bool SendTo(long character, string channel, byte[] body)
     {
@@ -219,7 +222,10 @@ public static class OtherPlayers
         return link != null && link.SendTo(character, channel, body);
     }
 
-    /// <summary>From the host, sends <paramref name="body"/> to every other player. False on a guest and when alone. Toolkit 0.23.0 and newer.</summary>
+    /// <summary>
+    /// From the host, sends <paramref name="body"/> to every other player who has joined (<see cref="Joined"/> fired for
+    /// them). False on a guest, when alone, and when nobody has joined yet. Toolkit 0.23.0 and newer.
+    /// </summary>
     public static bool SendToEveryone(string channel, byte[] body)
     {
         var link = LinkFor(isGuest: false, channel, body);
