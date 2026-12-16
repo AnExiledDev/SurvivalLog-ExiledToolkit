@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.4
+
+- Made for Survival Log 1.2.24311.
+- Items another mod moves into a shopping bag now stay soaked if they were soaked, and animals stay as they were.
+
 ## 0.32.3
 
 - Small speed up: the toasts and the Mods menu read the time in a cheaper way.

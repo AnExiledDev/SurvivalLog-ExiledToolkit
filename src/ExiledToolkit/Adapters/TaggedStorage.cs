@@ -381,7 +381,7 @@ public sealed class TaggedStorage
 
             var held = HeldCount(game.Items, boxOwnerId, configId);
 
-            game.Items.TryAddItemToBag(boxOwnerId, configId, count, item.StartTime, item.TimeLeft, item.UseTimes, item.TimeScale, null, item.MaxUseTimes, item.InstanceVD, item.InstanceEffectEnd, item.OriginalTimeLeft, item.InstanceBurnValue, item.Polluted, item.IsMapPreset, item.NoPackage, true, item.InstanceWeight);
+            game.Items.TryAddItemToBag(boxOwnerId, configId, count, item.StartTime, item.TimeLeft, item.UseTimes, item.TimeScale, null, item.MaxUseTimes, item.InstanceVD, item.InstanceEffectEnd, item.OriginalTimeLeft, item.InstanceBurnValue, item.Polluted, item.IsMapPreset, item.NoPackage, true, item.InstanceWeight, item.AnimalState, item.Soaked);
 
             var moved = Math.Max(0, HeldCount(game.Items, boxOwnerId, configId) - held);
 
