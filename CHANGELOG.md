@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.5
+
+- Made for Survival Log 1.2.24330.
+- Mod hotkeys no longer fire while you type a pet name.
+
 ## 0.32.4
 
 - Made for Survival Log 1.2.24311.

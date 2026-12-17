@@ -182,6 +182,34 @@ public class TypingTests
         Assert.Equal(new[] { true }, Heard());
     }
 
+    // The pet naming page puts the keyboard in its name box the moment it loads, before the poll has found the page,
+    // so the focus event goes to no one.
+    [Fact]
+    public void A_page_that_focuses_its_box_as_it_opens_is_told_on_the_next_poll()
+    {
+        StartWithPage();
+        Run("var naming = openFrame(); var name = field(naming.contentDocument); name.focus(); document.activeElement = naming;");
+
+        Assert.Empty(Heard());
+
+        Run("tick();");
+
+        Assert.Equal(new[] { true }, Heard());
+
+        Run("name.blur(); runTimers(); tick();");
+
+        Assert.Equal(new[] { false }, Heard());
+    }
+
+    [Fact]
+    public void A_focused_page_with_no_box_in_focus_is_not_typing()
+    {
+        StartWithPage();
+        Run("var other = openFrame(); field(other.contentDocument, 'input', 'range').focus(); document.activeElement = other; tick(); tick();");
+
+        Assert.Empty(Heard());
+    }
+
     [Fact]
     public void A_change_made_before_the_bridge_exists_is_sent_once_it_does()
     {

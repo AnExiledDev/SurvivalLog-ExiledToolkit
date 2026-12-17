@@ -148,6 +148,12 @@
 
       if (field !== null && !hasKeyboard(field)) field = null;
 
+      // A page can put the keyboard in a box as it opens, before the poll has found the page, and that focus event
+      // reached no one. The pet naming page does this. Also catches a box that had focus before this script loaded.
+      if (field === null) field = focusedField(document);
+
+      if (field !== null && !hasKeyboard(field)) field = null;
+
       tell();
     } catch (e) {}
   }
@@ -168,13 +174,6 @@
   };
 
   watch(window);
-
-  try {
-    field = focusedField(document);
-
-    if (field !== null && !hasKeyboard(field)) field = null;
-  } catch (e) {}
-
   poll();
   setInterval(poll, POLL_MS);
 })();

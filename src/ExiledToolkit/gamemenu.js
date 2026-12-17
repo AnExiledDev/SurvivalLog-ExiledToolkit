@@ -58,7 +58,8 @@
     '.slet-measure *{transition:none!important}',
     '.slet-scroll .menu{overflow-y:auto;min-height:0;flex-shrink:1}',
     '.slet-gm .menu-text{white-space:nowrap}',
-    '.menu-item.slet-accent .bar{background:var(--slet-accent)}'
+    // The game hides every item's bar and keeps only its space, so an accent shows the bar again in its colour.
+    '.menu-item.slet-accent .bar{visibility:visible;background:var(--slet-accent)}'
   ].join('');
 
   // The two menu pages. panel is the box that has to fit the screen, its last child is the bottom of what it draws,
