@@ -5,6 +5,7 @@ Required items: none
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
+[img]https://sldb.core-directive.com/media/steam/languages.png?v=1[/img]
 
 [h2]Before you subscribe[/h2]
 [list]
