@@ -294,6 +294,26 @@ public sealed class TranslationTests : IDisposable
         Assert.Equal("""window.W={"Saved {0}":"Сохранено {0}","$code":"ru-RU","$counts":{"{0} traps":{"one":"{0} капкан","few":"{0} капкана"}}};""", words.Script(false));
     }
 
+    /// <summary>Two pages in different languages can ask at once; neither may get the other's words.</summary>
+    [Fact]
+    public void Page_words_asked_from_many_threads_each_get_their_own_language()
+    {
+        var words = new PageWords("window.W", new[] { ("title", new Phrase("Traps", "陷阱")) });
+        var english = """window.W={"title":"Traps"};""";
+        var chinese = """window.W={"title":"陷阱"};""";
+        var wrong = 0;
+
+        Translation.Use("en", null);
+        Parallel.For(0, 20000, i =>
+        {
+            var isChinese = i % 2 == 0;
+
+            if (words.Script(isChinese) != (isChinese ? chinese : english)) Interlocked.Increment(ref wrong);
+        });
+
+        Assert.Equal(0, wrong);
+    }
+
     [Fact]
     public void Named_page_words_are_all_sent_and_follow_the_translation()
     {

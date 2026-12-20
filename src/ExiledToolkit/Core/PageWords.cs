@@ -17,8 +17,7 @@ namespace ExiledToolkit.Web;
 public sealed class PageWords
 {
     private readonly string _target;
-    private (bool IsChinese, int Translation)? _madeFor;
-    private string _script = "";
+    private Made? _made;
 
     /// <param name="target">Where the page keeps its words, such as "window.__slfarmhub.words".</param>
     /// <param name="phrases">Every line the page shows.</param>
@@ -48,13 +47,15 @@ public sealed class PageWords
     /// <summary>
     /// The script that puts the words on the page: an object from each English line to the line in the game's language,
     /// leaving out lines that read the same as their English, plus every count form a translation gives. Made again
-    /// only when the language or the translation changes.
+    /// only when the language or the translation changes. Safe to call from more than one thread: each call gets the
+    /// script for the language it asked for.
     /// </summary>
     public string Script(bool isChinese)
     {
-        var due = (isChinese, Translation.Version);
+        var version = Translation.Version;
+        var made = _made;
 
-        if (_madeFor == due) return _script;
+        if (made != null && made.IsChinese == isChinese && made.Translation == version) return made.Script;
 
         var words = new StringBuilder(_target).Append("={");
         var first = true;
@@ -85,11 +86,14 @@ public sealed class PageWords
             words.Append('}');
         }
 
-        _script = words.Append("};").ToString();
-        _madeFor = due;
+        made = new Made(isChinese, version, words.Append("};").ToString());
+        _made = made;
 
-        return _script;
+        return made.Script;
     }
+
+    /// <summary>Replaced as one object, so another thread never sees the language of one build with the script of another.</summary>
+    private sealed record Made(bool IsChinese, int Translation, string Script);
 
     private static void Add(StringBuilder words, string en, string text, ref bool first)
     {

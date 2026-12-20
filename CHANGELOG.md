@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.1
+
+- Made for Survival Log 1.2.24510.
+- Fixed a rare case where a mod window could get its words in the wrong language.
+
 ## 0.34.0
 
 - Made for Survival Log 1.2.24510.
