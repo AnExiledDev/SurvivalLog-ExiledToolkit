@@ -448,6 +448,14 @@ public sealed class TextsCheckTests
         Assert.Equal(6, problems.Count);
     }
 
+    // The game's Chinese name for XO Cognac is XO. Only English words left in the Chinese are a mistake.
+    [Fact]
+    public void A_chinese_name_in_capitals_passes()
+    {
+        Assert.Empty(TextsCheck.Problems(new[] { ("Drinks.Xo", new Phrase("XO Cognac", "XO")) }));
+        Assert.Contains(TextsCheck.Problems(new[] { ("Drinks.Xo", new Phrase("XO Cognac", "XO Cognac")) }), p => p.Contains("no Chinese"));
+    }
+
     [Fact]
     public void The_toolkits_own_words_pass_the_check() =>
         Assert.Empty(TextsCheck.Problems(typeof(ToolkitTexts)));

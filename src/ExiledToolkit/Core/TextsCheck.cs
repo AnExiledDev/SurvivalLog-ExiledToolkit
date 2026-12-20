@@ -54,7 +54,7 @@ public static class TextsCheck
             if (en.Trim().Length == 0) problems.Add($"{key}: the English is empty");
             if (zh.Trim().Length == 0) problems.Add($"{key}: the Chinese is empty");
             if (HasChinese(en)) problems.Add($"{key}: the English has Chinese in it: {en}");
-            if (zh.Length > 0 && !HasChinese(zh) && Word.IsMatch(Plain(en))) problems.Add($"{key}: the Chinese has no Chinese in it: {zh}");
+            if (zh.Length > 0 && !HasChinese(zh) && Word.IsMatch(Plain(en)) && !IsInCapitals(zh)) problems.Add($"{key}: the Chinese has no Chinese in it: {zh}");
             if (!SameItems(Placeholders(en), Placeholders(zh))) problems.Add($"{key}: the English and the Chinese fill in different slots: {en} / {zh}");
             if (!SameItems(Tags(en), Tags(zh))) problems.Add($"{key}: the English and the Chinese use different tags: {en} / {zh}");
 
@@ -81,6 +81,9 @@ public static class TextsCheck
     /// <summary>Whether two lists hold the same items, in any order.</summary>
     public static bool SameItems(IReadOnlyList<string> a, IReadOnlyList<string> b) =>
         a.Count == b.Count && a.OrderBy(item => item, StringComparer.Ordinal).SequenceEqual(b.OrderBy(item => item, StringComparer.Ordinal), StringComparer.Ordinal);
+
+    // Chinese writes some names in Latin capitals, like XO for XO Cognac, so those count as translated.
+    private static bool IsInCapitals(string text) => text.Any(character => character is >= 'A' and <= 'Z') && !text.Any(character => character is >= 'a' and <= 'z');
 
     private static bool IsChinese(char character) => character is >= '\u4e00' and <= '\u9fff' or >= '\u3400' and <= '\u4dbf';
 
