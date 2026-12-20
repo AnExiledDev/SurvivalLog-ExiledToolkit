@@ -90,6 +90,52 @@ public sealed class TranslationTests : IDisposable
         Assert.Equal("4 Fallen", Traps.Say(true, 4));
     }
 
+    private static readonly Phrase Unpack = new("Unpack {0}", "拆封 {0}");
+    private static readonly Phrase Colored = new("{0} {1}", "{0}{1}");
+    private static readonly Phrase Red = new("Red", "红色");
+    private static readonly Phrase Package = new("Turbine Package", "风机包裹");
+
+    [Fact]
+    public void A_line_made_of_other_lines_fills_in_each_language_on_its_own()
+    {
+        Translation.Use("en", null);
+
+        var line = Unpack.With(Colored.With(Red, Package));
+
+        Assert.Equal("Unpack Red Turbine Package", line.En);
+        Assert.Equal("拆封 红色风机包裹", line.Zh);
+        Assert.Equal("拆封 红色风机包裹", line.Pick(true));
+    }
+
+    [Fact]
+    public void A_translation_translates_each_part_and_keeps_its_own_word_order()
+    {
+        Translation.Use("fr-FR", Texts(("Unpack {0}", "Déballer {0}"), ("{0} {1}", "{1} {0}"), ("Red", "rouge"), ("Turbine Package", "colis d'éolienne")));
+
+        var line = Unpack.With(Colored.With(Red, Package));
+
+        Assert.Equal("Déballer colis d'éolienne rouge", line.Pick(false));
+        Assert.Equal("Unpack Red Turbine Package", line.En);
+    }
+
+    [Fact]
+    public void A_part_the_translation_lacks_falls_back_on_its_own()
+    {
+        Translation.Use("fr-FR", Texts(("Unpack {0}", "Déballer {0}"), ("{0} {1}", "{1} {0}"), ("Turbine Package", "colis d'éolienne")));
+
+        Assert.Equal("Déballer colis d'éolienne Red", Unpack.With(Colored.With(Red, Package)).Pick(false));
+    }
+
+    [Fact]
+    public void A_phrase_given_to_Say_is_picked_too()
+    {
+        Translation.Use("fr-FR", Texts(("Red", "rouge")));
+
+        Assert.Equal("Saved rouge", Saved.Say(false, Red));
+        Assert.Equal("Saved 3", Saved.Say(false, 3));
+        Assert.Equal("4 traps rouge", new Counted(new Phrase("{0} trap {1}", "{0}个陷阱{1}"), new Phrase("{0} traps {1}", "{0}个陷阱{1}")).Say(false, 4, Red));
+    }
+
     [Fact]
     public void A_count_with_no_translation_keeps_the_mods_own_forms()
     {

@@ -6,7 +6,7 @@
 - If you play with a community translation pack, mods built on the Toolkit can now show their text in your language too. Put a translation file for the mods in `BepInEx\config\ExiledToolkit\Translations`. A line the file doesn't translate shows as it did before.
 - New setting for translators, `WriteTranslationFiles` (off by default). It writes a template with every line the mods show, and for each translation file you already have, a copy that marks what is new or changed.
 - Mods menu and pause menu buttons from other mods show in your translation too.
-- For mod makers: `GameText` puts your item names and descriptions in every text table the game uses, the translation pack's included, so pack players see your names and not raw keys. `GameText.Change` adds your sentence to a line the game already has, such as a quest text. `PageWords` and `ExiledText` let a page script keep only its English, and `TextsCheck` checks your Texts classes in your tests.
+- For mod makers: `GameText` puts your item names and descriptions in every text table the game uses, the translation pack's included, so pack players see your names and not raw keys. `GameText.Change` adds your sentence to a line the game already has, such as a quest text. `Phrase.With` fills a phrase's slots with other phrases, so a line like "Unpack {0}" is translated part by part, and `Say` picks a phrase you pass it. `PageWords` and `ExiledText` let a page script keep only its English, and `TextsCheck` checks your Texts classes in your tests.
 
 ## 0.32.5
 

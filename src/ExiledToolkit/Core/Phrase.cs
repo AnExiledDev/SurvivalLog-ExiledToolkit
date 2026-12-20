@@ -17,13 +17,61 @@ public readonly record struct Phrase(string En, string Zh)
     /// </summary>
     public string Pick(bool isChinese) => Translation.Find(En) ?? (isChinese ? Zh : En);
 
-    /// <summary>The picked text with its {0}, {1}, ... filled in, numbers written the same in every culture.</summary>
-    public string Say(bool isChinese, params object[] args) => Format(Pick(isChinese), args);
+    /// <summary>
+    /// The picked text with its {0}, {1}, ... filled in, numbers written the same in every culture. An argument that is a
+    /// <see cref="Phrase"/> or a <see cref="FilledPhrase"/> is picked too.
+    /// </summary>
+    public string Say(bool isChinese, params object[] args) => Format(Pick(isChinese), Picked(args, phrase => phrase.Pick(isChinese)));
+
+    /// <summary>
+    /// This phrase with its slots filled, for a line made of other lines, such as "Unpack {0}" with a package name.
+    /// Each language fills in its own words, so a translation keeps its own word order and translates every part.
+    /// Toolkit 0.33.0 and newer.
+    /// </summary>
+    public FilledPhrase With(params object[] args) => new(this, args);
 
     /// <summary>A line the game wrote itself, which is already in the player's language.</summary>
     public static Phrase FromGame(string line) => new(line, line);
 
     internal static string Format(string text, object[] args) => string.Format(CultureInfo.InvariantCulture, text, args);
+
+    internal static object[] Picked(object[] args, Func<Phrase, string> pick) =>
+        Array.ConvertAll(args, arg => arg switch
+        {
+            Phrase phrase => pick(phrase),
+            FilledPhrase filled => filled.In(pick),
+            _ => arg,
+        });
+}
+
+/// <summary>
+/// A phrase with its slots filled (see <see cref="Phrase.With"/>). A slot can hold a number, a name, another phrase or
+/// another filled phrase. Toolkit 0.33.0 and newer.
+/// </summary>
+public sealed class FilledPhrase
+{
+    private readonly Phrase _phrase;
+    private readonly object[] _args;
+
+    internal FilledPhrase(Phrase phrase, object[] args)
+    {
+        _phrase = phrase;
+        _args = args;
+    }
+
+    /// <summary>The whole line in English.</summary>
+    public string En => In(phrase => phrase.En);
+
+    /// <summary>The whole line in Simplified Chinese.</summary>
+    public string Zh => In(phrase => phrase.Zh);
+
+    /// <summary>The whole line to show, every part picked the way <see cref="Phrase.Pick"/> picks it.</summary>
+    public string Pick(bool isChinese) => In(phrase => phrase.Pick(isChinese));
+
+    /// <summary>The whole line with every part read by <paramref name="pick"/>.</summary>
+    public string In(Func<Phrase, string> pick) => Phrase.Format(pick(_phrase), Phrase.Picked(_args, pick));
+
+    public override string ToString() => En;
 }
 
 /// <summary>
@@ -40,7 +88,7 @@ public readonly record struct Counted(Phrase One, Phrase Many)
         args[0] = count;
         more.CopyTo(args, 1);
 
-        return Phrase.Format(Translation.FindCount(One.En, Many.En, count) ?? (count == 1 ? One : Many).Pick(isChinese), args);
+        return Phrase.Format(Translation.FindCount(One.En, Many.En, count) ?? (count == 1 ? One : Many).Pick(isChinese), Phrase.Picked(args, phrase => phrase.Pick(isChinese)));
     }
 }
 

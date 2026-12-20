@@ -83,6 +83,20 @@ public sealed class GameText
     public void Write(string key, string en, string zh) => Write(key, new Phrase(en, zh));
 
     /// <summary>
+    /// The same for a line made of other lines (<see cref="Phrase.With"/>): the pack's table gets each part translated
+    /// on its own, in the order the translation puts them.
+    /// </summary>
+    public void Write(string key, FilledPhrase text)
+    {
+        _english[key] = text.En;
+        _chinese[key] = text.Zh;
+
+        if (_pack != null && _packOwn?.ContainsKey(key) != true) _pack[key] = text.Pick(!_packFallsBackToEnglish);
+
+        if (_shown != null) _shown[key] = text.Pick(GameLanguage.IsChinese());
+    }
+
+    /// <summary>
     /// Changes a line the game already has, such as a quest text a mod adds a sentence to. <paramref name="change"/>
     /// gets the line from one table and <paramref name="part"/> in that table's language, and returns the new line, or
     /// null to leave it. Where the pack translates the line, the part is the player's translation; where it doesn't,
