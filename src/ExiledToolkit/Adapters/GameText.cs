@@ -10,7 +10,8 @@ namespace ExiledToolkit.Game;
 /// The game's text tables, for a mod that adds its own items, furniture or other rows with names and descriptions. The
 /// game keeps one table for English, one for Chinese and, while the player uses a translation pack, one it built for
 /// that pack. A mod that writes only the first two shows raw keys or the wrong language to pack players. Read them with
-/// <see cref="Of"/>, write each line with <see cref="Write(string, Phrase)"/>, and write again when
+/// <see cref="Of"/>, write each line with <see cref="Write(string, Phrase)"/> (or <see cref="Change"/> for a line the
+/// game already has), and write again when
 /// <see cref="Pointers"/> changes, since the game builds a new pack table when the player picks another pack. Main
 /// thread only. Toolkit 0.33.0 and newer.
 /// </summary>
@@ -73,13 +74,34 @@ public sealed class GameText
         _english[key] = text.En;
         _chinese[key] = text.Zh;
 
-        if (_pack != null && _packOwn?.ContainsKey(key) != true) _pack[key] = Translation.Find(text.En) ?? (_packFallsBackToEnglish ? text.En : text.Zh);
+        if (_pack != null && _packOwn?.ContainsKey(key) != true) _pack[key] = text.Pick(!_packFallsBackToEnglish);
 
         if (_shown != null) _shown[key] = text.Pick(GameLanguage.IsChinese());
     }
 
     /// <summary>The same with the two halves given apart.</summary>
     public void Write(string key, string en, string zh) => Write(key, new Phrase(en, zh));
+
+    /// <summary>
+    /// Changes a line the game already has, such as a quest text a mod adds a sentence to. <paramref name="change"/>
+    /// gets the line from one table and <paramref name="part"/> in that table's language, and returns the new line, or
+    /// null to leave it. Where the pack translates the line, the part is the player's translation; where it doesn't,
+    /// the line shows in the language the pack falls back to, so the part does too. Toolkit 0.33.0 and newer.
+    /// </summary>
+    public void Change(string key, Phrase part, Func<string, string, string?> change)
+    {
+        Apply(_english, key, part.En, change);
+        Apply(_chinese, key, part.Zh, change);
+
+        if (_pack != null) Apply(_pack, key, _packOwn?.ContainsKey(key) == true ? part.Pick(!_packFallsBackToEnglish) : _packFallsBackToEnglish ? part.En : part.Zh, change);
+
+        if (_shown != null) Apply(_shown, key, part.Pick(GameLanguage.IsChinese()), change);
+    }
+
+    private static void Apply(TextTable table, string key, string part, Func<string, string, string?> change)
+    {
+        if (table.ContainsKey(key) && change(table[key], part) is { } line) table[key] = line;
+    }
 
     private static bool IsOneOf(Il2CppObjectBase? shown, TextTable english, TextTable chinese, TextTable? pack) =>
         shown == null || shown.Pointer == english.Pointer || shown.Pointer == chinese.Pointer || shown.Pointer == pack?.Pointer;
