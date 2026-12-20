@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using ExiledToolkit.Core;
+using ExiledToolkit.Kit;
+
+namespace ExiledToolkit.Web;
+
+/// <summary>
+/// The words a page script shows. The script keeps only the English and shows each line with
+/// <c>ExiledText.tr(words, "English", ...)</c> (and <c>ExiledText.count(words, "One", "Many", n)</c> for a count);
+/// the mod keeps the Chinese here, next to the rest of its text, and <see cref="Script"/> sends the page the lines for
+/// the game's language. Set it as <see cref="WebPage.Words"/> and add <see cref="WebPage.Text"/> to the page's Toolkit
+/// scripts. No game types, so a mod's tests can compile it in. Toolkit 0.33.0 and newer.
+/// </summary>
+public sealed class PageWords
+{
+    private readonly string _target;
+    private (bool IsChinese, int Translation)? _madeFor;
+    private string _script = "";
+
+    /// <param name="target">Where the page keeps its words, such as "window.__slfarmhub.words".</param>
+    /// <param name="phrases">Every line the page shows.</param>
+    /// <param name="counts">Every line that changes with a count; the page fills the count in as {0}. A translation's count forms are keyed by the English of Many.</param>
+    public PageWords(string target, IEnumerable<Phrase> phrases, IEnumerable<Counted>? counts = null)
+    {
+        if (string.IsNullOrEmpty(target)) throw new ArgumentException("the page needs a place to keep its words", nameof(target));
+
+        _target = target;
+        Phrases = phrases.ToArray();
+        Counts = counts?.ToArray() ?? Array.Empty<Counted>();
+    }
+
+    public IReadOnlyList<Phrase> Phrases { get; }
+
+    public IReadOnlyList<Counted> Counts { get; }
+
+    /// <summary>
+    /// The script that puts the words on the page: an object from each English line to the line in the game's language,
+    /// leaving out lines that read the same as their English, plus every count form a translation gives. Made again
+    /// only when the language or the translation changes.
+    /// </summary>
+    public string Script(bool isChinese)
+    {
+        var due = (isChinese, Translation.Version);
+
+        if (_madeFor == due) return _script;
+
+        var words = new StringBuilder(_target).Append("={");
+        var first = true;
+
+        foreach (var phrase in Phrases) Add(words, phrase.En, phrase.Pick(isChinese), ref first);
+
+        foreach (var counted in Counts)
+        {
+            Add(words, counted.One.En, counted.One.Pick(isChinese), ref first);
+            Add(words, counted.Many.En, counted.Many.Pick(isChinese), ref first);
+        }
+
+        var forms = Counts.Select(counted => (counted.Many.En, Forms: Translation.CountForms(counted.Many.En))).Where(item => item.Forms != null).ToArray();
+
+        if (forms.Length > 0)
+        {
+            words.Append(first ? "" : ",").Append("\"$code\":").Append(JsText.Literal(Translation.Code)).Append(",\"$counts\":{");
+
+            for (var i = 0; i < forms.Length; i++)
+            {
+                words.Append(i == 0 ? "" : ",").Append(JsText.Literal(forms[i].En)).Append(":{");
+                words.Append(string.Join(",", forms[i].Forms!.Select(form => JsText.Literal(form.Key) + ":" + JsText.Literal(form.Value))));
+                words.Append('}');
+            }
+
+            words.Append('}');
+        }
+
+        _script = words.Append("};").ToString();
+        _madeFor = due;
+
+        return _script;
+    }
+
+    private static void Add(StringBuilder words, string en, string text, ref bool first)
+    {
+        if (string.IsNullOrEmpty(en) || text == en) return;
+
+        words.Append(first ? "" : ",").Append(JsText.Literal(en)).Append(':').Append(JsText.Literal(text));
+        first = false;
+    }
+}

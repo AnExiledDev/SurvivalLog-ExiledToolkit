@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using ExiledToolkit.Kit;
 
 namespace ExiledToolkit.Core;
 
@@ -58,5 +59,6 @@ internal sealed class MenuBoard
             .Select(item => new MenuRow(item.Id, Pick(isChinese, item.ChineseLabel, item.Label), Pick(isChinese, item.ChineseTitle, item.Title), item.Icon, item.Order, isWanted(item.Id), item.Hotkey, item.Stations))
             .ToList();
 
-    private static string Pick(bool isChinese, string chinese, string english) => isChinese && chinese.Length > 0 ? chinese : english;
+    // Through a phrase, so a translation of the English shows too.
+    private static string Pick(bool isChinese, string chinese, string english) => new Phrase(english, chinese.Length > 0 ? chinese : english).Pick(isChinese);
 }

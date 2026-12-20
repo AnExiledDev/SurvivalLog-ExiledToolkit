@@ -1,0 +1,396 @@
+using ExiledToolkit.Core;
+using ExiledToolkit.Kit;
+using ExiledToolkit.Web;
+using Jint;
+using Xunit;
+
+namespace ExiledToolkit.Tests;
+
+// The translation in use is one for the whole game, so these tests run on their own, after the others.
+[CollectionDefinition(nameof(TranslationTests), DisableParallelization = true)]
+public sealed class TranslationCollection
+{
+}
+
+/// <summary>
+/// A player who uses a translation for another language sees the mods' words in it: every phrase finds its line by
+/// its English, a count takes the form the language needs, a line that would crash or mislead is left out, and
+/// anything not translated falls back to the mod's English or Chinese.
+/// </summary>
+[Collection(nameof(TranslationTests))]
+public sealed class TranslationTests : IDisposable
+{
+    private static readonly Phrase Saved = new("Saved {0}", "已保存{0}");
+    private static readonly Counted Traps = new(new Phrase("{0} trap", "{0}个陷阱"), new Phrase("{0} traps", "{0}个陷阱"));
+
+    public void Dispose() => Translation.Use("en", null);
+
+    [Fact]
+    public void Without_a_translation_a_phrase_shows_the_mods_own_English_or_Chinese()
+    {
+        Translation.Use("en", null);
+
+        Assert.Equal("Saved A", Saved.Say(false, "A"));
+        Assert.Equal("已保存A", Saved.Say(true, "A"));
+    }
+
+    [Fact]
+    public void A_translation_shows_in_place_of_both_languages_and_an_untranslated_line_falls_back()
+    {
+        Translation.Use("ko-KR", Texts(("Saved {0}", "{0} 저장됨")));
+
+        Assert.Equal("B 저장됨", Saved.Say(false, "B"));
+        Assert.Equal("B 저장됨", Saved.Say(true, "B"));
+        Assert.Equal("Storage", new Phrase("Storage", "储物").Pick(false));
+        Assert.Equal("ko-KR", Translation.Code);
+    }
+
+    [Fact]
+    public void A_line_left_empty_by_the_translator_falls_back()
+    {
+        Translation.Use("ko-KR", Texts(("Saved {0}", "")));
+
+        Assert.Equal("已保存C", Saved.Say(true, "C"));
+    }
+
+    [Fact]
+    public void Every_change_of_translation_moves_the_version_on()
+    {
+        var before = Translation.Version;
+
+        Translation.Use("ko-KR", null);
+        Translation.Use("ko-KR", null);
+
+        Assert.Equal(before + 2, Translation.Version);
+    }
+
+    [Theory]
+    [InlineData(1, "1 капкан")]
+    [InlineData(3, "3 капкана")]
+    [InlineData(5, "5 капканов")]
+    [InlineData(11, "11 капканов")]
+    [InlineData(21, "21 капкан")]
+    [InlineData(22, "22 капкана")]
+    public void A_count_takes_the_form_its_language_needs(int count, string shown)
+    {
+        Translation.Use("ru-RU", new Dictionary<string, TranslatedText>
+        {
+            ["{0} traps"] = new("", new Dictionary<string, string> { ["one"] = "{0} капкан", ["few"] = "{0} капкана", ["many"] = "{0} капканов" }),
+        });
+
+        Assert.Equal(shown, Traps.Say(false, count));
+    }
+
+    [Fact]
+    public void A_count_without_forms_uses_the_translated_one_and_many()
+    {
+        Translation.Use("de-DE", Texts(("{0} trap", "{0} Falle"), ("{0} traps", "{0} Fallen")));
+
+        Assert.Equal("1 Falle", Traps.Say(false, 1));
+        Assert.Equal("4 Fallen", Traps.Say(true, 4));
+    }
+
+    [Fact]
+    public void A_count_with_no_translation_keeps_the_mods_own_forms()
+    {
+        Translation.Use("en", null);
+
+        Assert.Equal("1 trap", Traps.Say(false, 1));
+        Assert.Equal("2 traps", Traps.Say(false, 2));
+        Assert.Equal("2个陷阱", Traps.Say(true, 2));
+    }
+
+    [Theory]
+    [InlineData("en", 1, "one")]
+    [InlineData("en", 0, "other")]
+    [InlineData("ru", 21, "one")]
+    [InlineData("ru", 12, "many")]
+    [InlineData("uk-UA", 104, "few")]
+    [InlineData("pl", 1, "one")]
+    [InlineData("pl", 22, "few")]
+    [InlineData("pl", 25, "many")]
+    [InlineData("cs", 3, "few")]
+    [InlineData("fr", 0, "one")]
+    [InlineData("pt-BR", 2, "other")]
+    [InlineData("ja", 1, "other")]
+    [InlineData("ko_KR", 1, "other")]
+    public void Count_forms_follow_the_language(string code, long count, string form) =>
+        Assert.Equal(form, Translation.CountForm(code, count));
+
+    [Theory]
+    [InlineData("ko-KR", "ko-KR", 2)]
+    [InlineData("ko", "ko-KR", 1)]
+    [InlineData("ko_KR", "ko-kr", 2)]
+    [InlineData("ja-JP", "ko-KR", 0)]
+    [InlineData("zh-TW", "zh-Hant", 1)]
+    [InlineData("zh-TW", "zh-CN", 0)]
+    [InlineData("zh-CN", "zh-CN", 0)]
+    [InlineData("en-US", "en-US", 0)]
+    public void A_file_fits_the_language_the_game_shows(string file, string shown, int score) =>
+        Assert.Equal(score, TranslationFile.MatchScore(file, shown));
+
+    [Fact]
+    public void A_file_that_is_not_a_translation_is_left_out_whole_with_the_reason()
+    {
+        Assert.Contains("format", Assert.Single(TranslationFile.Parse("a.json", """{ "format": 2, "language": "ko-KR" }""").Issues));
+        Assert.Contains("language code", Assert.Single(TranslationFile.Parse("b.json", """{ "format": 1, "language": "../x" }""").Issues));
+        Assert.Contains("not valid JSON", Assert.Single(TranslationFile.Parse("c.json", "{ nope").Issues));
+    }
+
+    [Fact]
+    public void A_line_that_would_crash_or_mislead_is_left_out_and_the_rest_are_kept()
+    {
+        var file = TranslationFile.Parse("ko.json", """
+            { "format": 1, "language": "ko-KR", "entries": {
+              "a": { "en": "Saved {0}", "text": "저장됨" },
+              "b": { "en": "Saved {0}", "text": "<size=40>{0}</size>" },
+              "c": { "en": "Saved {0}", "text": "<b>{0}</b> 저장됨" },
+              "d": { "text": "no English" },
+              "e": { "en": "{0} traps", "counts": { "one": "{1}" } },
+              "f": { "en": "{0} traps", "counts": { "one": "한 개", "other": "{0}개" } } } }
+            """);
+
+        Assert.Equal(new[] { "c", "f" }, file.Entries.Select(entry => entry.Key));
+        Assert.Equal(4, file.Issues.Count);
+        Assert.Contains(file.Issues, issue => issue.StartsWith("a:") && issue.Contains("slots"));
+        Assert.Contains(file.Issues, issue => issue.StartsWith("b:") && issue.Contains("<size>"));
+    }
+
+    [Fact]
+    public void A_closer_fit_wins_and_two_equal_files_that_disagree_are_reported()
+    {
+        var language = File("a-ko.json", "ko", ("Saved {0}", "ko {0}"));
+        var exact = File("z-ko-kr.json", "ko-KR", ("Saved {0}", "ko-KR {0}"));
+        var first = File("b.json", "ko-KR", ("Storage", "first"));
+        var second = File("c.json", "ko-KR", ("Storage", "second"));
+        var issues = new List<string>();
+
+        var table = TranslationFile.Table(new[] { language, exact, second, first }, "ko-KR", issues);
+
+        Assert.Equal("ko-KR {0}", table["Saved {0}"].Text);
+        Assert.Equal("first", table["Storage"].Text);
+        Assert.Equal("c.json: k0 is left out, b.json already translates \"Storage\"", Assert.Single(issues));
+    }
+
+    [Fact]
+    public void The_template_has_every_line_once_and_room_for_count_forms()
+    {
+        var lines = TranslationFile.Unique(new[]
+        {
+            ("Storage Hub", "StorageHub.Texts.Saved", Saved),
+            ("Farm Hub", "FarmHub.Texts.Saved", Saved),
+            ("Farm Hub", "FarmHub.Texts.Traps.Many", Traps.Many),
+            ("Farm Hub", "FarmHub.Texts.Empty", new Phrase("", "")),
+        });
+
+        var template = TranslationFile.Parse("_template.json", TranslationFile.Template(lines).Replace("\"language\": \"\"", "\"language\": \"xx\""));
+
+        Assert.Equal(new[] { "StorageHub.Texts.Saved", "FarmHub.Texts.Traps.Many" }, template.Entries.Select(entry => entry.Key));
+        Assert.Equal("Storage Hub, Farm Hub", template.Entries[0].Context);
+        Assert.Equal("已保存{0}", template.Entries[0].Zh);
+        Assert.Contains("\"counts\": {}", TranslationFile.Template(lines));
+    }
+
+    [Fact]
+    public void An_update_marks_new_changed_and_removed_lines_and_keeps_the_rest()
+    {
+        var file = TranslationFile.Parse("ko.json", """
+            { "format": 1, "language": "ko-KR", "name": "Korean", "author": "Kim", "entries": {
+              "Mod.Texts.Saved": { "en": "Saved {0}", "text": "{0} 저장됨" },
+              "Mod.Texts.Storage": { "en": "Storage", "text": "창고" },
+              "Mod.Texts.Gone": { "en": "Gone", "text": "없음" } } }
+            """);
+
+        var updated = TranslationFile.Parse("ko.json", TranslationFile.Update(file, new[]
+        {
+            ("Mod", "Mod.Texts.Saved", Saved),
+            ("Mod", "Mod.Texts.Storage", new Phrase("Storage box", "储物箱")),
+            ("Mod", "Mod.Texts.New", new Phrase("New", "新")),
+        }));
+        var json = TranslationFile.Update(file, new[] { ("Mod", "Mod.Texts.Storage", new Phrase("Storage box", "储物箱")) });
+
+        Assert.Equal("Korean", updated.Name);
+        Assert.Equal("{0} 저장됨", updated.Entries.Single(entry => entry.Key == "Mod.Texts.Saved").Text);
+        Assert.Equal("", updated.Entries.Single(entry => entry.Key == "Mod.Texts.Storage").Text);
+        Assert.Contains("\"was_text\": \"창고\"", json);
+        Assert.Contains("\"status\": \"changed\"", json);
+        Assert.Contains("\"status\": \"removed\"", json);
+        Assert.Contains(updated.Entries, entry => entry.Key == "Mod.Texts.New");
+    }
+
+    [Fact]
+    public void Page_words_carry_the_lines_in_the_language_shown_and_are_made_again_when_it_changes()
+    {
+        var words = new PageWords("window.W", new[] { Saved, new Phrase("OK", "OK") }, new[] { Traps });
+
+        Translation.Use("en", null);
+        Assert.Equal("""window.W={"Saved {0}":"已保存{0}","{0} trap":"{0}个陷阱","{0} traps":"{0}个陷阱"};""", words.Script(true));
+        Assert.Equal("window.W={};", words.Script(false));
+
+        Translation.Use("ru-RU", new Dictionary<string, TranslatedText>
+        {
+            ["Saved {0}"] = new("Сохранено {0}"),
+            ["{0} traps"] = new("", new Dictionary<string, string> { ["one"] = "{0} капкан", ["few"] = "{0} капкана" }),
+        });
+
+        Assert.Equal("""window.W={"Saved {0}":"Сохранено {0}","$code":"ru-RU","$counts":{"{0} traps":{"one":"{0} капкан","few":"{0} капкана"}}};""", words.Script(false));
+    }
+
+    [Fact]
+    public void A_page_keeps_only_the_English_and_shows_the_words_it_was_sent()
+    {
+        var page = new Engine();
+
+        page.Execute("var window = this;");
+        page.Execute(Embedded("ExiledToolkit.text.js"));
+        page.Execute("""var W = {"Saved {0}":"已保存{0}","{0} traps":"{0}个陷阱"};""");
+        page.Execute("""var R = {"$code":"ru-RU","$counts":{"{0} traps":{"one":"{0} капкан","few":"{0} капкана","many":"{0} капканов"}}};""");
+
+        Assert.Equal("已保存A", page.Evaluate("ExiledText.tr(W, 'Saved {0}', 'A')").AsString());
+        Assert.Equal("Not sent {0}", page.Evaluate("ExiledText.tr(W, 'Not sent {0}')").AsString());
+        Assert.Equal("Not sent 1", page.Evaluate("ExiledText.tr(undefined, 'Not sent {0}', 1)").AsString());
+        Assert.Equal("3个陷阱", page.Evaluate("ExiledText.count(W, '{0} trap', '{0} traps', 3)").AsString());
+        Assert.Equal("1 trap", page.Evaluate("ExiledText.count(W, '{0} trap', '{0} traps', 1)").AsString());
+        Assert.Equal("5 капканов", page.Evaluate("ExiledText.count(R, '{0} trap', '{0} traps', 5)").AsString());
+        Assert.Equal("22 капкана", page.Evaluate("ExiledText.count(R, '{0} trap', '{0} traps', 22)").AsString());
+        Assert.Equal("21 капкан", page.Evaluate("ExiledText.count(R, '{0} trap', '{0} traps', 21)").AsString());
+        Assert.Equal("11 капканов", page.Evaluate("ExiledText.count(R, '{0} trap', '{0} traps', 11)").AsString());
+    }
+
+    [Fact]
+    public void A_page_gets_its_words_again_when_the_translation_changes()
+    {
+        var runs = new List<string>();
+        var page = new WebPage(typeof(TranslationTests).Assembly, "ExiledToolkit.dock.js", "window.__sltest", "slmod|test|noscript", _ => { }, Record, () => false)
+        {
+            Words = isChinese => "W" + Translation.Version + ";",
+        };
+
+        page.Call("a()");
+        page.Call("b()");
+        Translation.Use("ko-KR", Texts(("Saved {0}", "{0} 저장됨")));
+        page.Call("c()");
+
+        Assert.StartsWith("W", runs[0]);
+        Assert.DoesNotContain("W", runs[1].Substring(0, 1));
+        Assert.StartsWith("W" + Translation.Version + ";", runs[2]);
+
+        bool Record(string script, out Exception? failure)
+        {
+            failure = null;
+            runs.Add(script);
+            return true;
+        }
+    }
+
+    [Fact]
+    public void Menu_rows_show_a_translation_of_their_English()
+    {
+        var board = new MenuBoard();
+
+        board.Put(new MenuItem("a.save", "Save all", "全部保存", "", "", "", 1));
+        board.Put(new MenuItem("a.other", "Other", "", "", "", "", 2));
+        Translation.Use("ko-KR", Texts(("Save all", "모두 저장")));
+
+        var rows = board.Rows(true, _ => true);
+
+        Assert.Equal("모두 저장", rows.Single(row => row.Id == "a.save").Label);
+        Assert.Equal("Other", rows.Single(row => row.Id == "a.other").Label);
+    }
+
+    private static Dictionary<string, TranslatedText> Texts(params (string En, string Text)[] lines) =>
+        lines.ToDictionary(line => line.En, line => new TranslatedText(line.Text));
+
+    private static TranslationFile File(string name, string language, params (string En, string Text)[] lines) =>
+        new(name, language, "", "", lines.Select((line, i) => new TranslationEntry("k" + i, line.En, "", line.Text, null, "")).ToArray(), Array.Empty<string>());
+
+    private static string Embedded(string name)
+    {
+        using var stream = typeof(TranslationTests).Assembly.GetManifestResourceStream(name) ?? throw new InvalidOperationException(name + " is not embedded in the tests");
+        using var reader = new StreamReader(stream);
+
+        return reader.ReadToEnd();
+    }
+}
+
+/// <summary>
+/// Mods write a config description as English lines then Chinese lines. Mod Manager and a translation file must split
+/// it the same way, or the translation can't find the line.
+/// </summary>
+public sealed class BilingualTests
+{
+    [Fact]
+    public void English_lines_and_Chinese_lines_split_apart()
+    {
+        var text = Bilingual.Split("  Shows the clock.\nDefault: on.\r\n显示时钟。\n默认：开启。 ");
+
+        Assert.Equal("Shows the clock.\nDefault: on.", text.En);
+        Assert.Equal("显示时钟。\n默认：开启。", text.Zh);
+    }
+
+    [Fact]
+    public void Text_in_one_language_gives_it_for_both()
+    {
+        Assert.Equal(new Phrase("Only English", "Only English"), Bilingual.Split("Only English"));
+        Assert.Equal(new Phrase("只有中文", "只有中文"), Bilingual.Split("只有中文"));
+        Assert.Equal(new Phrase("", ""), Bilingual.Split(null));
+    }
+}
+
+/// <summary>
+/// One shared check every mod runs over its Texts classes, so a half left out, a missing slot or two meanings for one
+/// English is caught by the tests, before a player sees it.
+/// </summary>
+public sealed class TextsCheckTests
+{
+    private static class GoodTexts
+    {
+        public static readonly Phrase Saved = new("Saved {0}", "已保存{0}");
+        public static readonly Counted Traps = new(new Phrase("{0} trap", "{0}个陷阱"), new Phrase("{0} traps", "{0}个陷阱"));
+        public static readonly IReadOnlyList<(string Id, Phrase Name)> Tabs = new[] { ("farm", new Phrase("Farm", "农场")) };
+        public static readonly IReadOnlyList<Counted> Counts = new[] { new Counted(new Phrase("{0} day", "{0}天"), new Phrase("{0} days", "{0}天")) };
+
+        public static class Menu
+        {
+            public static readonly Phrase Open = new("Open", "打开");
+        }
+    }
+
+    private static class BadTexts
+    {
+        public static readonly Phrase NoChinese = new("Saved", "");
+        public static readonly Phrase EnglishInChinese = new("Close the door", "Close the door");
+        public static readonly Phrase SlotLost = new("Saved {0}", "已保存");
+        public static readonly Phrase TagLost = new("<b>Saved</b>", "已保存");
+        public static readonly Phrase ChineseInEnglish = new("Saved 保存", "已保存");
+        public static readonly Phrase Twice = new("Open", "打开");
+        public static readonly Phrase TwiceOther = new("Open", "开启");
+    }
+
+    [Fact]
+    public void Every_phrase_in_a_texts_class_is_found_under_a_key_a_translator_can_read()
+    {
+        var keys = TextsCheck.Collect(typeof(GoodTexts)).Select(found => found.Key).ToArray();
+
+        Assert.Equal(new[] { "GoodTexts.Saved", "GoodTexts.Traps.One", "GoodTexts.Traps.Many", "GoodTexts.Tabs.farm", "GoodTexts.Counts.{0} days.One", "GoodTexts.Counts.{0} days.Many", "GoodTexts.Menu.Open" }, keys);
+        Assert.Empty(TextsCheck.Problems(typeof(GoodTexts)));
+    }
+
+    [Fact]
+    public void Each_kind_of_mistake_is_named()
+    {
+        var problems = TextsCheck.Problems(typeof(BadTexts));
+
+        Assert.Contains(problems, p => p.StartsWith("BadTexts.NoChinese:") && p.Contains("Chinese is empty"));
+        Assert.Contains(problems, p => p.StartsWith("BadTexts.EnglishInChinese:") && p.Contains("no Chinese"));
+        Assert.Contains(problems, p => p.StartsWith("BadTexts.SlotLost:") && p.Contains("slots"));
+        Assert.Contains(problems, p => p.StartsWith("BadTexts.TagLost:") && p.Contains("tags"));
+        Assert.Contains(problems, p => p.StartsWith("BadTexts.ChineseInEnglish:") && p.Contains("English has Chinese"));
+        Assert.Contains(problems, p => p.StartsWith("BadTexts.TwiceOther:") && p.Contains("BadTexts.Twice"));
+        Assert.Equal(6, problems.Count);
+    }
+
+    [Fact]
+    public void The_toolkits_own_words_pass_the_check() =>
+        Assert.Empty(TextsCheck.Problems(typeof(ToolkitTexts)));
+}

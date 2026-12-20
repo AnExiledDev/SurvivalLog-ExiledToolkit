@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using ExiledToolkit.Core;
+using ExiledToolkit.Kit;
 
 namespace ExiledToolkit.Web;
 
@@ -30,7 +31,7 @@ public sealed class WebPage
     private readonly Func<bool>? _isChinese;
     private string? _script;
     private double _nextCheckAt = double.NaN;
-    private bool? _wordsSentIn;
+    private (bool IsChinese, int Translation)? _wordsSentIn;
     private bool _hasReportedRunFailure;
 
     /// <param name="assembly">The mod's own assembly, which embeds the script: <c>typeof(Plugin).Assembly</c>.</param>
@@ -93,15 +94,21 @@ public sealed class WebPage
     public IReadOnlyList<string> ToolkitScripts { get; init; } = Array.Empty<string>();
 
     /// <summary>
+    /// The tr function pages use to show their words, as window.ExiledText (see <see cref="PageWords"/>). Toolkit
+    /// 0.33.0 and newer.
+    /// </summary>
+    public const string Text = "ExiledToolkit.text.js";
+
+    /// <summary>
     /// The reward editor New Loop Plus' Talents tab and More Rewards' Rewards tab share, as window.ExiledEditor: the
     /// effect list, the effect and icon pickers and the level and text editors. Toolkit 0.24.0 and newer.
     /// </summary>
     public const string Editor = "ExiledToolkit.editor.js";
 
     /// <summary>
-    /// The script that hands the page its words, in Chinese when given true. When set, a <see cref="Call"/> runs it first
-    /// whenever the page lacks the words or holds the other language's, so a change of the game's language shows at the
-    /// next call without resending the words with every call.
+    /// The script that hands the page its words, in Chinese when given true; <see cref="PageWords.Script"/> makes one.
+    /// When set, a <see cref="Call"/> runs it first whenever the page lacks the words or holds another language's, so a
+    /// change of the game's language or translation shows at the next call without resending the words with every call.
     /// </summary>
     public Func<bool, string>? Words { get; init; }
 
@@ -157,11 +164,12 @@ public sealed class WebPage
     public bool Call(string expression)
     {
         var isChinese = Words != null && (_isChinese ?? DefaultIsChinese)();
-        var words = Words == null || _wordsSentIn == isChinese ? "" : Words(isChinese);
+        var due = (isChinese, Translation.Version);
+        var words = Words == null || _wordsSentIn == due ? "" : Words(isChinese);
 
         if (!Run(words + Global + "?" + Global + "." + expression + ":" + NoScriptReply)) return false;
 
-        if (Words != null) _wordsSentIn = isChinese;
+        if (Words != null) _wordsSentIn = due;
 
         return true;
     }

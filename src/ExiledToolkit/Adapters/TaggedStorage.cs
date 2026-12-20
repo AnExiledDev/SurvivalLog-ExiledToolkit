@@ -4,6 +4,8 @@ using System.Linq;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using UnityEngine;
+using ExiledToolkit.Core;
+using ExiledToolkit.Kit;
 
 namespace ExiledToolkit.Game;
 
@@ -481,7 +483,7 @@ public sealed class TaggedStorage
     {
         var key = config._Config_Furniture_Dict is { } table && table.TryGetValue(configId, out var row) ? row?.Name : null;
 
-        return GameNames.Translate(config, key) ?? GameNames.NonEmpty(key) ?? (GameLanguage.IsChinese() ? "储物" : "Storage");
+        return GameNames.Translate(config, key) ?? GameNames.NonEmpty(key) ?? ToolkitTexts.Storage.Pick(GameLanguage.IsChinese());
     }
 
     private void Report(string doing, Exception ex)

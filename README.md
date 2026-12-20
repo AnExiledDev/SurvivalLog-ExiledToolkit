@@ -33,6 +33,7 @@ Right now the Toolkit gives mods ten things:
 - **Typing stays in the box**: while a text box in any mod's window has the keyboard, the game's hotkeys and camera keys are off. Typing "p" in a search box doesn't take a photo, and WASD doesn't move the camera. Click the world, or anywhere outside the box, to give the keys back to the game.
 - **Pause menu that always fits**: buttons that mods add to the pause (Esc) menu and the title screen look like the game's buttons. When there are more than the screen has room for, the menu's buttons, gaps and text shrink just enough to keep Save & Exit on screen, down to half size. Past that, the button list scrolls. A menu that already fits stays at its normal size.
 - **Kept through reloads**: if the game's web interface reloads, the toasts on screen come back with the time they had left.
+- **Translations**: if you play with a community translation pack, mods built on the Toolkit show their text in your language too, once someone has made a translation file for them. See [Translating the mods](#translating-the-mods).
 
 The Toolkit adds nothing to your save and does not edit game files.
 
@@ -45,7 +46,7 @@ The Toolkit adds nothing to your save and does not edit game files.
 
 ## Requirements
 
-- Survival Log 1.2.24330. Built and tested on this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24510. Built and tested on this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Using Mod Manager? Update it to 0.14.1 or newer together with this Toolkit. Older Mod Manager versions lose their Mods screen with Toolkit 0.19.0 and newer.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
@@ -65,11 +66,27 @@ Remove every mod that needs the Toolkit first, because they won't load without i
 
 Settings live in `BepInEx\config\com.dev.survivallog.exiledtoolkit.cfg`, created the first time the game starts with the mod. Change them in game on the Mod Manager's Mods screen, where they take effect right away, or edit the file while the game is closed. Each setting in the cfg file is explained in English and Simplified Chinese. See [CONFIG.md](CONFIG.md) for every setting.
 
+## Translating the mods
+
+The game can show other languages through community translation packs, but those packs only cover the game's text. Mods built on the Toolkit read a second kind of file for their text, in `BepInEx\config\ExiledToolkit\Translations`. The Toolkit reads every file whose `"language"` fits the pack you use, so a `ko-KR` file and a `ko` file both work for a `ko-KR` pack. Where both translate the same line, `ko-KR` wins. With the game in English or Simplified Chinese, the mods show their own text and no file is read.
+
+To make one:
+
+1. Turn on `WriteTranslationFiles` in the Toolkit's settings. It writes `_template.json` to that folder with every line the mods you have installed show.
+2. Copy it to a name of your own, such as `ko-KR.json`, and set `"language"` to your pack's code. Fill in `"name"` and `"author"` too.
+3. For each line, write your translation in `"text"`. Keep every `{0}`, `{1}` and so on, since the mod puts a number or a name there. Leave a line's text empty to show it in English.
+4. A line whose key ends in `.Many` is about a count. If your language has more than one plural form, give each in `"counts"`, keyed `zero`, `one`, `two`, `few`, `many` or `other` as in Unicode's plural rules. The count goes where `{0}` is.
+5. Restart the game. Files are read once, the first time the game shows your pack.
+
+The Toolkit checks every file when it reads it. A line that would break a mod (a missing `{0}`, a text tag the game doesn't allow) is left out, and the reason goes in `_report.txt` in the same folder. The log line `mods shown in ko-KR: ...` says how many lines it found.
+
+When the mods change, start the game with `WriteTranslationFiles` on. Next to each of your files you get `_update_<your file>`: a line with `"status": "new"` needs translating, `"changed"` means the English changed (your old text is in `"was_text"` and the old English in `"was"`), and `"removed"` means no mod uses it any more. Files whose names start with `_` are never read as translations.
+
 ## Troubleshooting
 
-Tested on Survival Log 1.2.24330 with BepInEx `6.0.0-be.788`.
+Tested on Survival Log 1.2.24510 with BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Exiled's Toolkit 0.32.5 started`. A few lines below it, `toasts shown ...` tells you whether toasts are shown, where they appear, how long they stay and how many show at once. That line is written again whenever one of those settings changes. `mod windows drawn at ...%` gives the UI size and `HUD buttons drawn at ...%` gives the button size. Both are written again on every change. A mod with its own UI size writes `<mod> windows drawn at ...%` when it sets it. Once the game's interface is up, `toast script sent to the web UI` means toasts can appear. The same lines are in `BepInEx\exiled-toolkit.log`, which survives restarts.
+Check `BepInEx\LogOutput.log` for `===== Exiled's Toolkit 0.33.0 started`. A few lines below it, `toasts shown ...` tells you whether toasts are shown, where they appear, how long they stay and how many show at once. That line is written again whenever one of those settings changes. `mod windows drawn at ...%` gives the UI size and `HUD buttons drawn at ...%` gives the button size. Both are written again on every change. A mod with its own UI size writes `<mod> windows drawn at ...%` when it sets it. Once the game's interface is up, `toast script sent to the web UI` means toasts can appear. The same lines are in `BepInEx\exiled-toolkit.log`, which survives restarts.
 
 If no toasts appear, check that `Enabled` is `true` in the config, then look in `BepInEx\exiled-toolkit.log` for a line starting with `could not`.
 
@@ -481,11 +498,49 @@ using ExiledToolkit.Game;
 if (GameSingleton.Existing<BattleLogicWorld>()?._GameTimeManager is { } time) TimeScale.Hold(time, 1.5f);
 ```
 
+#### Translations
+
+Toolkit 0.33.0 and newer. A player with a community translation pack sees your text in their language when a translation file has it. Translations find a line by its English, so you get them for free as long as every line goes through a `Phrase`.
+
+```csharp
+using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
+using ExiledToolkit.Web;
+
+// Core/Texts.cs: every line the mod shows, in one place.
+internal static class Texts
+{
+    public static readonly Phrase Saved = new("Saved {0}", "已保存{0}");
+    public static readonly Counted Traps = new(new("{0} trap", "{0}个陷阱"), new("{0} traps", "{0}个陷阱"));
+}
+
+toast.Show(Texts.Saved.Say(GameLanguage.IsChinese(), name));
+
+// Item names and descriptions the mod adds to the game's text tables.
+var text = GameText.Of(config);
+text?.Write("Item_MyMod_Name", Texts.ItemName);
+if (text?.Pointers != _written) { /* the game made new tables: write them all again */ }
+
+// A page script that keeps only its English.
+var words = new PageWords("window.__slfarmhub.words", PageTexts.All, PageTexts.Counts);
+var page = new WebPage(...) { Words = words.Script, ToolkitScripts = new[] { WebPage.Text } };
+```
+
+- Keep every line in `Texts` classes, static classes whose names end in `Texts`, with a `Phrase` or `Counted` per line. Fields, nested classes, lists and dictionaries of them all count. `WriteTranslationFiles` finds them there, by name, in every mod that references the Toolkit.
+- Write a whole sentence as one phrase with `{0}` slots. Never build a sentence out of pieces, since other languages put the pieces in another order.
+- Pick for the player with `Pick(isChinese)` and `Say(...)`. For the English or the Chinese whatever the player uses (a log line, a fixed table), read `.En` or `.Zh`.
+- `TextsCheck.Problems(typeof(Texts))` lists what is wrong: a half left empty, Chinese missing from the Chinese, the halves filling in different slots or tags, one English with two meanings. Add a test that asserts it is empty. `TextsCheck.cs` has no game types, so your test project can compile it in like `Phrase.cs`.
+- `GameText.Of(config)` gives the game's text tables, or null before they load. `Write(key, phrase)` puts a line in the English and Chinese tables and in the one for the translation pack in use. The game builds that last one again when the player picks another pack, so keep `Pointers` and write again when it changes. Writing only to the English and Chinese tables leaves pack players looking at raw keys.
+- `PageWords(target, phrases, counts)` sends a page the words for the game's language, an object from each English line to the line to show. Set its `Script` as `WebPage.Words` and add `WebPage.Text` to `ToolkitScripts`. On the page, `ExiledText.tr(words, "Saved {0}", name)` shows a line and `ExiledText.count(words, "{0} trap", "{0} traps", n)` a count. A line the page lacks shows in English. The words go again when the language or the translation changes.
+- `Bilingual.Split(text)` splits text written as English lines then Chinese lines, the way config descriptions are written, into a `Phrase`. Mod Manager splits them the same way.
+- `GameLanguage.Code()` is `"en"`, `"zh"` or the pack's code. `Translation.Version` goes up whenever the language or the translation changes: key anything you cache from picked text on it.
+- Config descriptions stay English, then `\n`, then Chinese. Mod Manager shows the translation of the English when there is one.
+
 #### Small helpers
 
 All in `ExiledToolkit.Kit`:
 
-- `Phrase(En, Zh)`: `Pick(isChinese)`, `Say(isChinese, args)` (numbers written the same in every culture), `Phrase.FromGame(line)`. `Counted(One, Many).Say(isChinese, count, more)` picks One only for 1, with the count as `{0}`.
+- `Phrase(En, Zh)`: `Pick(isChinese)`, `Say(isChinese, args)` (numbers written the same in every culture), `Phrase.FromGame(line)`. `Counted(One, Many).Say(isChinese, count, more)` picks One only for 1, with the count as `{0}`. From 0.33.0 both show the player's translation when there is one; see [Translations](#translations).
 - `SlicedJob(steps)`: a long job as an `IEnumerable<bool>`. `Advance(isSliceSpent)` runs steps until a step yields false, the slice is spent or the job ends, at least one step per call, and returns `IsDone`.
 - `Clock.Now`: seconds as a `double`, any thread, without the boxing Unity's clocks cost.
 - `ReplySlot`: `Open()` numbers a call to the page, `Offer(call, reply)` (any thread) keeps only the answer to the newest call, `Take()` hands it over once.

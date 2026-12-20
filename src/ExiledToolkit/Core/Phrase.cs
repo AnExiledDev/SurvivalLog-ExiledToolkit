@@ -1,20 +1,35 @@
+using System;
+using System.Collections.Generic;
 using System.Globalization;
 
 namespace ExiledToolkit.Kit;
 
-/// <summary>Words a mod puts on screen, in English and Simplified Chinese. Toolkit 0.19.0 and newer.</summary>
+/// <summary>
+/// Words a mod puts on screen, in English and Simplified Chinese. When the player uses a translation for another
+/// language (see <see cref="Translation"/>), the phrase shows that instead, found by its English. Toolkit 0.19.0 and
+/// newer; translations from 0.33.0.
+/// </summary>
 public readonly record struct Phrase(string En, string Zh)
 {
-    public string Pick(bool isChinese) => isChinese ? Zh : En;
+    /// <summary>
+    /// The text to show: the player's translation when there is one, else the Chinese or the English. For the English
+    /// or the Chinese whatever the game shows, read <see cref="En"/> or <see cref="Zh"/>.
+    /// </summary>
+    public string Pick(bool isChinese) => Translation.Find(En) ?? (isChinese ? Zh : En);
 
     /// <summary>The picked text with its {0}, {1}, ... filled in, numbers written the same in every culture.</summary>
-    public string Say(bool isChinese, params object[] args) => string.Format(CultureInfo.InvariantCulture, Pick(isChinese), args);
+    public string Say(bool isChinese, params object[] args) => Format(Pick(isChinese), args);
 
     /// <summary>A line the game wrote itself, which is already in the player's language.</summary>
     public static Phrase FromGame(string line) => new(line, line);
+
+    internal static string Format(string text, object[] args) => string.Format(CultureInfo.InvariantCulture, text, args);
 }
 
-/// <summary>A phrase about a count: English says "1 trap" and "2 traps", Chinese has one form for both. {0} is the count.</summary>
+/// <summary>
+/// A phrase about a count: English says "1 trap" and "2 traps", Chinese has one form for both. {0} is the count. A
+/// translation can give each count form its language has (Russian has three), keyed by the English of <see cref="Many"/>.
+/// </summary>
 public readonly record struct Counted(Phrase One, Phrase Many)
 {
     /// <summary>The phrase for this count with the count as {0} and <paramref name="more"/> as {1}, {2}, ...</summary>
@@ -25,6 +40,102 @@ public readonly record struct Counted(Phrase One, Phrase Many)
         args[0] = count;
         more.CopyTo(args, 1);
 
-        return (count == 1 ? One : Many).Say(isChinese, args);
+        return Phrase.Format(Translation.FindCount(One.En, Many.En, count) ?? (count == 1 ? One : Many).Pick(isChinese), args);
     }
+}
+
+/// <summary>One translated line: its text, and its count forms when the line is about a count.</summary>
+public sealed record TranslatedText(string Text, IReadOnlyDictionary<string, string>? Counts = null);
+
+/// <summary>
+/// The translation in use, by English text. Empty while the game shows English or Simplified Chinese with no
+/// translation file for it, so a phrase then costs one null check. Toolkit 0.33.0 and newer.
+/// </summary>
+public static class Translation
+{
+    private static IReadOnlyDictionary<string, TranslatedText>? _texts;
+
+    /// <summary>The language code in use: "en", "zh", or a translation's code such as "ko-KR".</summary>
+    public static string Code { get; private set; } = "en";
+
+    /// <summary>Goes up every time the language or its translation changes, for anything that keeps text it made.</summary>
+    public static int Version { get; private set; }
+
+    /// <summary>Switches every phrase to this language. Null or empty texts mean each phrase shows its English or Chinese.</summary>
+    public static void Use(string code, IReadOnlyDictionary<string, TranslatedText>? texts)
+    {
+        _texts = texts is { Count: > 0 } ? texts : null;
+        Code = string.IsNullOrEmpty(code) ? "en" : code;
+        Version++;
+    }
+
+    /// <summary>The translation of this English, or null when there is none.</summary>
+    public static string? Find(string? en)
+    {
+        var texts = _texts;
+
+        return texts != null && en != null && texts.TryGetValue(en, out var line) && line.Text.Length > 0 ? line.Text : null;
+    }
+
+    /// <summary>The translation for this count, or null when there is none.</summary>
+    public static string? FindCount(string one, string many, long count)
+    {
+        var texts = _texts;
+
+        if (texts == null || !texts.TryGetValue(many, out var line)) return count == 1 ? Find(one) : null;
+
+        if (line.Counts is { } counts && (counts.TryGetValue(CountForm(Code, count), out var form) || counts.TryGetValue("other", out form)) && form.Length > 0) return form;
+
+        return count == 1 ? Find(one) : NonEmpty(line.Text);
+    }
+
+    /// <summary>Every count form the translation gives for this line, keyed "one", "few", "many", "other"; null when it gives none.</summary>
+    public static IReadOnlyDictionary<string, string>? CountForms(string many)
+    {
+        var texts = _texts;
+
+        return texts != null && texts.TryGetValue(many, out var line) && line.Counts is { Count: > 0 } counts ? counts : null;
+    }
+
+    /// <summary>
+    /// Which count form a language uses for a whole number, by the Unicode plural rules: "one", "few", "many" or
+    /// "other". A language with no plural, such as Japanese, is "other" for every number, and one not listed here counts
+    /// like English.
+    /// </summary>
+    public static string CountForm(string code, long count)
+    {
+        var n = Math.Abs(count);
+        var ones = n % 10;
+        var tens = n % 100;
+
+        switch (Primary(code))
+        {
+            case "ja": case "ko": case "zh": case "vi": case "th": case "id": case "ms": case "lo": case "my": case "km":
+                return "other";
+            case "ru": case "uk": case "be":
+                if (ones == 1 && tens != 11) return "one";
+                return ones is >= 2 and <= 4 && tens is < 12 or > 14 ? "few" : "many";
+            case "pl":
+                if (n == 1) return "one";
+                return ones is >= 2 and <= 4 && tens is < 12 or > 14 ? "few" : "many";
+            case "cs": case "sk":
+                return n == 1 ? "one" : n is >= 2 and <= 4 ? "few" : "other";
+            case "fr": case "pt": case "hi":
+                return n <= 1 ? "one" : "other";
+            default:
+                return n == 1 ? "one" : "other";
+        }
+    }
+
+    /// <summary>The language part of a code: "pt" for "pt-BR" or "pt_BR", lower case.</summary>
+    public static string Primary(string? code)
+    {
+        if (string.IsNullOrEmpty(code)) return "";
+
+        var cut = code.IndexOfAny(new[] { '-', '_' });
+
+        return (cut < 0 ? code : code.Substring(0, cut)).Trim().ToLowerInvariant();
+    }
+
+    private static string? NonEmpty(string text) => text.Length > 0 ? text : null;
 }

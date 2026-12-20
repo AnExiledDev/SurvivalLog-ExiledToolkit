@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
+using ExiledToolkit.Kit;
 
 namespace ExiledToolkit.Core;
 
@@ -71,7 +72,7 @@ internal sealed class GameMenuBoard
         _items.Values
             .OrderBy(item => item.Order)
             .ThenBy(item => item.Id, StringComparer.Ordinal)
-            .Select(item => new GameMenuRow(item.Id, isChinese && item.ChineseLabel.Length > 0 ? item.ChineseLabel : item.Label, item.Spot, item.Order, item.Accent, isWanted(item.Id)))
+            .Select(item => new GameMenuRow(item.Id, new Phrase(item.Label, item.ChineseLabel.Length > 0 ? item.ChineseLabel : item.Label).Pick(isChinese), item.Spot, item.Order, item.Accent, isWanted(item.Id)))
             .ToList();
 }
 
