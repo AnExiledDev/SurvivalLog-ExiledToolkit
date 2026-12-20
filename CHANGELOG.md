@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.35.0
+
+- Made for Survival Log 1.2.24510.
+- For mod makers: `PageWords.ScriptForBoth()` sends a page its words in English and Chinese at once, for a page with its own language switch, such as a Mod Manager tab.
+
 ## 0.34.1
 
 - Made for Survival Log 1.2.24510.

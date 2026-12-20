@@ -328,6 +328,37 @@ public sealed class TranslationTests : IDisposable
         Assert.Equal("""window.W={"title":"덫","ok":"OK"};""", words.Script(false));
     }
 
+    /// <summary>A Mod Manager tab has its own English and Chinese switch, so it gets both languages and picks one itself.</summary>
+    [Fact]
+    public void Page_words_for_both_languages_carry_each_and_follow_the_translation()
+    {
+        var words = new PageWords("window.W", new[] { Saved, new Phrase("OK", "OK") }, new[] { Traps });
+
+        Translation.Use("en", null);
+        Assert.Equal("""window.W={"en":{},"zh":{"Saved {0}":"已保存{0}","{0} trap":"{0}个陷阱","{0} traps":"{0}个陷阱"}};""", words.ScriptForBoth());
+
+        Translation.Use("ko-KR", Texts(("Saved {0}", "{0} 저장됨")));
+
+        Assert.Equal("""window.W={"en":{"Saved {0}":"{0} 저장됨"},"zh":{"Saved {0}":"{0} 저장됨","{0} trap":"{0}个陷阱","{0} traps":"{0}个陷阱"}};""", words.ScriptForBoth());
+    }
+
+    [Fact]
+    public void A_page_with_its_own_language_switch_shows_the_side_it_picked()
+    {
+        var words = new PageWords("window.W", new[] { Saved }, new[] { Traps });
+        var page = new Engine();
+
+        Translation.Use("en", null);
+        page.Execute("var window = this;");
+        page.Execute(Embedded("ExiledToolkit.text.js"));
+        page.Execute(words.ScriptForBoth());
+
+        Assert.Equal("Saved A", page.Evaluate("ExiledText.tr(window.W.en, 'Saved {0}', 'A')").AsString());
+        Assert.Equal("已保存A", page.Evaluate("ExiledText.tr(window.W.zh, 'Saved {0}', 'A')").AsString());
+        Assert.Equal("2 traps", page.Evaluate("ExiledText.count(window.W.en, '{0} trap', '{0} traps', 2)").AsString());
+        Assert.Equal("2个陷阱", page.Evaluate("ExiledText.count(window.W.zh, '{0} trap', '{0} traps', 2)").AsString());
+    }
+
     [Fact]
     public void Lists_and_sentences_join_the_way_each_language_writes_them()
     {

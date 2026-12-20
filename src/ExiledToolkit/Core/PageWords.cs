@@ -12,12 +12,15 @@ namespace ExiledToolkit.Web;
 /// the mod keeps the Chinese here, next to the rest of its text, and <see cref="Script"/> sends the page the lines for
 /// the game's language. Set it as <see cref="WebPage.Words"/> and add <see cref="WebPage.Text"/> to the page's Toolkit
 /// scripts. A page that reads its words by names of its own (<c>words.title</c>) passes them as named lines instead.
-/// No game types, so a mod's tests can compile it in. Toolkit 0.33.0 and newer; named lines 0.34.0 and newer.
+/// A page with its own English and Chinese switch, such as a Mod Manager tab, takes both with <see cref="ScriptForBoth"/>.
+/// No game types, so a mod's tests can compile it in. Toolkit 0.33.0 and newer; named lines 0.34.0 and newer;
+/// <see cref="ScriptForBoth"/> 0.35.0 and newer.
 /// </summary>
 public sealed class PageWords
 {
     private readonly string _target;
     private Made? _made;
+    private Made? _both;
 
     /// <param name="target">Where the page keeps its words, such as "window.__slfarmhub.words".</param>
     /// <param name="phrases">Every line the page shows.</param>
@@ -57,7 +60,34 @@ public sealed class PageWords
 
         if (made != null && made.IsChinese == isChinese && made.Translation == version) return made.Script;
 
-        var words = new StringBuilder(_target).Append("={");
+        made = new Made(isChinese, version, _target + "=" + Words(isChinese) + ";");
+        _made = made;
+
+        return made.Script;
+    }
+
+    /// <summary>
+    /// The script for a page that lets the player switch between English and Chinese on its own: an object with
+    /// <c>en</c> and <c>zh</c>, each holding the words <see cref="Script"/> would send for that language. The page shows
+    /// a line with <c>ExiledText.tr(words[lang], "English")</c>. With a translation in use, both hold the translation.
+    /// </summary>
+    public string ScriptForBoth()
+    {
+        var version = Translation.Version;
+        var both = _both;
+
+        if (both != null && both.Translation == version) return both.Script;
+
+        both = new Made(false, version, _target + "={\"en\":" + Words(false) + ",\"zh\":" + Words(true) + "};");
+        _both = both;
+
+        return both.Script;
+    }
+
+    /// <summary>The words for one language, as a JavaScript object.</summary>
+    private string Words(bool isChinese)
+    {
+        var words = new StringBuilder("{");
         var first = true;
 
         foreach (var (name, phrase) in Named) Append(words, name, phrase.Pick(isChinese), ref first);
@@ -86,10 +116,7 @@ public sealed class PageWords
             words.Append('}');
         }
 
-        made = new Made(isChinese, version, words.Append("};").ToString());
-        _made = made;
-
-        return made.Script;
+        return words.Append('}').ToString();
     }
 
     /// <summary>Replaced as one object, so another thread never sees the language of one build with the script of another.</summary>
