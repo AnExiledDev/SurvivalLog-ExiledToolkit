@@ -127,6 +127,18 @@ public sealed class TranslationTests : IDisposable
     }
 
     [Fact]
+    public void A_line_with_nothing_filled_in_keeps_its_slots_for_later()
+    {
+        Translation.Use("fr-FR", Texts(("{0}, wind {1}", "{0}, vent {1}")));
+
+        var line = new Phrase("{0}, wind {1}", "{0}风力 {1}").With();
+
+        Assert.Equal("{0}, wind {1}", line.En);
+        Assert.Equal("{0}风力 {1}", line.Zh);
+        Assert.Equal("{0}, vent {1}", line.Pick(false));
+    }
+
+    [Fact]
     public void A_phrase_given_to_Say_is_picked_too()
     {
         Translation.Use("fr-FR", Texts(("Red", "rouge")));

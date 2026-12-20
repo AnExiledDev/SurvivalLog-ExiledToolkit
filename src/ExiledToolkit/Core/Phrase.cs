@@ -46,7 +46,8 @@ public readonly record struct Phrase(string En, string Zh)
 
 /// <summary>
 /// A phrase with its slots filled (see <see cref="Phrase.With"/>). A slot can hold a number, a name, another phrase or
-/// another filled phrase. Toolkit 0.33.0 and newer.
+/// another filled phrase. With nothing to fill in, the text stays as it is, slots and all, for a line the game or the
+/// mod fills in later. Toolkit 0.33.0 and newer.
 /// </summary>
 public sealed class FilledPhrase
 {
@@ -69,7 +70,7 @@ public sealed class FilledPhrase
     public string Pick(bool isChinese) => In(phrase => phrase.Pick(isChinese));
 
     /// <summary>The whole line with every part read by <paramref name="pick"/>.</summary>
-    public string In(Func<Phrase, string> pick) => Phrase.Format(pick(_phrase), Phrase.Picked(_args, pick));
+    public string In(Func<Phrase, string> pick) => _args.Length == 0 ? pick(_phrase) : Phrase.Format(pick(_phrase), Phrase.Picked(_args, pick));
 
     public override string ToString() => En;
 }
