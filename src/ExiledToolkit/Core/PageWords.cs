@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using ExiledToolkit.Core;
 using ExiledToolkit.Kit;
 
 namespace ExiledToolkit.Web;
