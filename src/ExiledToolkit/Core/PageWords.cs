@@ -11,7 +11,8 @@ namespace ExiledToolkit.Web;
 /// <c>ExiledText.tr(words, "English", ...)</c> (and <c>ExiledText.count(words, "One", "Many", n)</c> for a count);
 /// the mod keeps the Chinese here, next to the rest of its text, and <see cref="Script"/> sends the page the lines for
 /// the game's language. Set it as <see cref="WebPage.Words"/> and add <see cref="WebPage.Text"/> to the page's Toolkit
-/// scripts. No game types, so a mod's tests can compile it in. Toolkit 0.33.0 and newer.
+/// scripts. A page that reads its words by names of its own (<c>words.title</c>) passes them as named lines instead.
+/// No game types, so a mod's tests can compile it in. Toolkit 0.33.0 and newer; named lines 0.34.0 and newer.
 /// </summary>
 public sealed class PageWords
 {
@@ -31,7 +32,16 @@ public sealed class PageWords
         Counts = counts?.ToArray() ?? Array.Empty<Counted>();
     }
 
+    /// <param name="target">Where the page keeps its words, such as "window.__slfarmhubWords".</param>
+    /// <param name="named">Every line the page shows, by the name the page reads it by. Each is sent, even one that reads the same as its English, since the page has no English of its own.</param>
+    public PageWords(string target, IEnumerable<(string Name, Phrase Phrase)> named) : this(target, Array.Empty<Phrase>())
+    {
+        Named = named.ToArray();
+    }
+
     public IReadOnlyList<Phrase> Phrases { get; }
+
+    public IReadOnlyList<(string Name, Phrase Phrase)> Named { get; } = Array.Empty<(string, Phrase)>();
 
     public IReadOnlyList<Counted> Counts { get; }
 
@@ -48,6 +58,8 @@ public sealed class PageWords
 
         var words = new StringBuilder(_target).Append("={");
         var first = true;
+
+        foreach (var (name, phrase) in Named) Append(words, name, phrase.Pick(isChinese), ref first);
 
         foreach (var phrase in Phrases) Add(words, phrase.En, phrase.Pick(isChinese), ref first);
 
@@ -83,7 +95,12 @@ public sealed class PageWords
     {
         if (string.IsNullOrEmpty(en) || text == en) return;
 
-        words.Append(first ? "" : ",").Append(JsText.Literal(en)).Append(':').Append(JsText.Literal(text));
+        Append(words, en, text, ref first);
+    }
+
+    private static void Append(StringBuilder words, string key, string text, ref bool first)
+    {
+        words.Append(first ? "" : ",").Append(JsText.Literal(key)).Append(':').Append(JsText.Literal(text));
         first = false;
     }
 }

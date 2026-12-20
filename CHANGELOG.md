@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.0
+
+- Made for Survival Log 1.2.24510.
+- For mod makers: `JoinTexts` joins lists and sentences the way each language writes them, so a translation can change the comma between items or the space between sentences. `PageWords` also takes lines a page reads by names of its own, so those pages follow a translation too.
+
 ## 0.33.0
 
 - Made for Survival Log 1.2.24510.

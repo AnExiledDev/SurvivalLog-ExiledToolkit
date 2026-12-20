@@ -3,6 +3,8 @@ using System.Text;
 
 namespace ExiledToolkit.Core;
 
+// text-rules: the Chinese here is config descriptions and the names Mod Manager shows for each choice.
+
 /// <summary>
 /// How the HUD's tool column is drawn (Interface &gt; HudButtonStyle, HudIconColours, HudButtonExtras): the settings'
 /// choices, their descriptions and Mod Manager tags, and the call that hands them to dock.js.

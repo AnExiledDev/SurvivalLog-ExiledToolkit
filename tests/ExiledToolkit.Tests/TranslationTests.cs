@@ -295,6 +295,41 @@ public sealed class TranslationTests : IDisposable
     }
 
     [Fact]
+    public void Named_page_words_are_all_sent_and_follow_the_translation()
+    {
+        var words = new PageWords("window.W", new[] { ("title", new Phrase("Traps", "陷阱")), ("ok", new Phrase("OK", "OK")) });
+
+        Translation.Use("en", null);
+        Assert.Equal("""window.W={"title":"Traps","ok":"OK"};""", words.Script(false));
+        Assert.Equal("""window.W={"title":"陷阱","ok":"OK"};""", words.Script(true));
+
+        Translation.Use("ko-KR", Texts(("Traps", "덫")));
+
+        Assert.Equal("""window.W={"title":"덫","ok":"OK"};""", words.Script(false));
+    }
+
+    [Fact]
+    public void Lists_and_sentences_join_the_way_each_language_writes_them()
+    {
+        Translation.Use("en", null);
+
+        Assert.Equal("Rope, Nails", JoinTexts.List(false, new[] { "Rope", "Nails" }));
+        Assert.Equal("绳子、钉子", JoinTexts.List(true, new[] { "绳子", "钉子" }));
+        Assert.Equal("Rope, Nails and Glue", JoinTexts.ListWithAnd(false, new[] { "Rope", "Nails", "Glue" }));
+        Assert.Equal("绳子和钉子", JoinTexts.ListWithAnd(true, new[] { "绳子", "钉子" }));
+        Assert.Equal("Rope", JoinTexts.ListWithAnd(false, new[] { "Rope" }));
+        Assert.Equal("Saved. Closed. Done.", JoinTexts.Sentences(false, new[] { "Saved.", "", "Closed.", "Done." }));
+        Assert.Equal("已保存。已关闭。", JoinTexts.Sentences(true, new[] { "已保存。", "已关闭。" }));
+        Assert.Equal("Stove: {0}", JoinTexts.Label(false, "Stove", "{0}"));
+        Assert.Equal("Rope x2; Nails", JoinTexts.Semicolons(false, new[] { "Rope x2", "Nails" }));
+
+        Translation.Use("ja-JP", Texts((", ", "、"), ("{0} {1}", "{0}{1}")));
+
+        Assert.Equal("ロープ、釘", JoinTexts.List(false, new[] { "ロープ", "釘" }));
+        Assert.Equal("保存。閉じた。", JoinTexts.Sentences(false, new[] { "保存。", "閉じた。" }));
+    }
+
+    [Fact]
     public void A_page_keeps_only_the_English_and_shows_the_words_it_was_sent()
     {
         var page = new Engine();
@@ -458,5 +493,5 @@ public sealed class TextsCheckTests
 
     [Fact]
     public void The_toolkits_own_words_pass_the_check() =>
-        Assert.Empty(TextsCheck.Problems(typeof(ToolkitTexts)));
+        Assert.Empty(TextsCheck.Problems(typeof(ToolkitTexts), typeof(JoinTexts)));
 }
