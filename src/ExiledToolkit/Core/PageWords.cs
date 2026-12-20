@@ -135,3 +135,38 @@ public sealed class PageWords
         first = false;
     }
 }
+
+/// <summary>
+/// Which words a page already holds, for a mod that sends its own calls to a page that keeps its words, so they go
+/// once per language and per page load. <see cref="WebPage"/> does this on its own. Toolkit 0.36.0
+/// and newer.
+/// </summary>
+public sealed class WordsDue
+{
+    private readonly Func<bool, string> _words;
+    private (bool IsChinese, int Translation)? _sentIn;
+
+    /// <param name="words">The script that hands the page its words, such as <see cref="PageWords.Script"/>.</param>
+    public WordsDue(Func<bool, string> words)
+    {
+        _words = words ?? throw new ArgumentNullException(nameof(words));
+    }
+
+    /// <summary>
+    /// The words, when the page lacks them or holds another language's or an older translation's; otherwise an empty
+    /// string. Put it in the call ahead of whatever shows them.
+    /// </summary>
+    public string Take(bool isChinese)
+    {
+        var due = (isChinese, Translation.Version);
+
+        if (_sentIn == due) return "";
+
+        _sentIn = due;
+
+        return _words(isChinese);
+    }
+
+    /// <summary>The page lost its words, or never got them: the script is being sent again, or the call that carried them did not leave.</summary>
+    public void Forget() => _sentIn = null;
+}

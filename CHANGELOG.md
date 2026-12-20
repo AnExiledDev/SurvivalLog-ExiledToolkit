@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.36.0
+
+- Made for Survival Log 1.2.24510.
+- For mod makers: `WordsDue` keeps track of which words a page already has, for a mod that sends its own calls to a page, so the words go only when the language or the translation changes.
+
 ## 0.35.0
 
 - Made for Survival Log 1.2.24510.

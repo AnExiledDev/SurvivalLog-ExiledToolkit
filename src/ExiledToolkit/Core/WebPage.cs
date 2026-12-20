@@ -31,7 +31,8 @@ public sealed class WebPage
     private readonly Func<bool>? _isChinese;
     private string? _script;
     private double _nextCheckAt = double.NaN;
-    private (bool IsChinese, int Translation)? _wordsSentIn;
+    private readonly Func<bool, string>? _wordsScript;
+    private readonly WordsDue? _wordsDue;
     private bool _hasReportedRunFailure;
 
     /// <param name="assembly">The mod's own assembly, which embeds the script: <c>typeof(Plugin).Assembly</c>.</param>
@@ -110,7 +111,15 @@ public sealed class WebPage
     /// When set, a <see cref="Call"/> runs it first whenever the page lacks the words or holds another language's, so a
     /// change of the game's language or translation shows at the next call without resending the words with every call.
     /// </summary>
-    public Func<bool, string>? Words { get; init; }
+    public Func<bool, string>? Words
+    {
+        get => _wordsScript;
+        init
+        {
+            _wordsScript = value;
+            _wordsDue = value == null ? null : new WordsDue(value);
+        }
+    }
 
     public string Global { get; }
 
@@ -145,7 +154,7 @@ public sealed class WebPage
     /// <summary>Sends the whole script. A page that needed it back has lost its words too, so they go with the next call.</summary>
     public bool Install()
     {
-        _wordsSentIn = null;
+        _wordsDue?.Forget();
 
         if (!Run(Script())) return false;
 
@@ -155,7 +164,7 @@ public sealed class WebPage
     }
 
     /// <summary>The page said it installed itself afresh, so it holds no words yet.</summary>
-    public void ForgetWords() => _wordsSentIn = null;
+    public void ForgetWords() => _wordsDue?.Forget();
 
     /// <summary>
     /// Calls <c>Global.expression</c> when the script is there, and asks for the script when it is not. The words go
@@ -163,15 +172,13 @@ public sealed class WebPage
     /// </summary>
     public bool Call(string expression)
     {
-        var isChinese = Words != null && (_isChinese ?? DefaultIsChinese)();
-        var due = (isChinese, Translation.Version);
-        var words = Words == null || _wordsSentIn == due ? "" : Words(isChinese);
+        var words = _wordsDue == null ? "" : _wordsDue.Take((_isChinese ?? DefaultIsChinese)());
 
-        if (!Run(words + Global + "?" + Global + "." + expression + ":" + NoScriptReply)) return false;
+        if (Run(words + Global + "?" + Global + "." + expression + ":" + NoScriptReply)) return true;
 
-        if (Words != null) _wordsSentIn = due;
+        _wordsDue?.Forget();
 
-        return true;
+        return false;
     }
 
     /// <summary>Runs any script in the root document. False when the web view is missing or the script failed; a failure is logged once.</summary>

@@ -442,6 +442,27 @@ public sealed class TranslationTests : IDisposable
         Assert.Equal("Other", rows.Single(row => row.Id == "a.other").Label);
     }
 
+    /// <summary>A mod with calls of its own sends the words once per language and page load.</summary>
+    [Fact]
+    public void Words_go_again_only_when_the_page_needs_them()
+    {
+        Translation.Use("en", null);
+
+        var due = new WordsDue(isChinese => isChinese ? "W.zh;" : "W.en;");
+
+        Assert.Equal("W.en;", due.Take(false));
+        Assert.Equal("", due.Take(false));
+        Assert.Equal("W.zh;", due.Take(true));
+        Assert.Equal("", due.Take(true));
+
+        due.Forget();
+        Assert.Equal("W.zh;", due.Take(true));
+
+        Translation.Use("ko-KR", Texts(("Saved {0}", "{0} 저장됨")));
+        Assert.Equal("W.zh;", due.Take(true));
+        Assert.Equal("", due.Take(true));
+    }
+
     private static Dictionary<string, TranslatedText> Texts(params (string En, string Text)[] lines) =>
         lines.ToDictionary(line => line.En, line => new TranslatedText(line.Text));
 
