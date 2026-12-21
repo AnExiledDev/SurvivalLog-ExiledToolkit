@@ -27,12 +27,13 @@ Exiled's Toolkit is the shared part of my Survival Log mods. Install it when ano
 [*][b]A new look for the tool buttons:[/b] four styles, and a size from 50% to 150%.[/*]
 [*][b]Typing stays in the box:[/b] typing in a mod's text box doesn't set off the game's hotkeys.[/*]
 [*][b]A pause menu that always fits:[/b] mods' buttons match the game's and shrink when there are many.[/*]
+[*][b]Mods in your language:[/b] the mods show English or Chinese. For another language, put a translation file for the mods in BepInEx\config\ExiledToolkit\Translations and every mod built on the Toolkit uses it.[/*]
 [/list]
 
 [h2]What it touches[/h2]
 [list]
 [*][b]Internet:[/b] none.[/*]
-[*][b]Files:[/b] only inside the game folder: its settings file in BepInEx\config and its log, BepInEx\exiled-toolkit.log.[/*]
+[*][b]Files:[/b] only inside the game folder: its settings file in BepInEx\config, translation files in BepInEx\config\ExiledToolkit\Translations, and its log, BepInEx\exiled-toolkit.log.[/*]
 [*][b]Programs:[/b] none.[/*]
 [/list]
 
@@ -64,12 +65,13 @@ Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说�
 [*][b]工具按钮的新外观：[/b]四种样式可选，大小可设为 50% 到 150%。[/*]
 [*][b]打字只进文本框：[/b]在模组的文本框里打字不会触发游戏的快捷键。[/*]
 [*][b]暂停菜单总能放下：[/b]模组的按钮与游戏的外观一致，按钮多时会自动缩小。[/*]
+[*][b]用你的语言显示模组：[/b]模组显示英文或中文。想用其他语言，把模组的翻译文件放进 BepInEx\config\ExiledToolkit\Translations，所有基于 Toolkit 的模组都会用它。[/*]
 [/list]
 
 [h2]会用到什么[/h2]
 [list]
 [*][b]网络：[/b]不联网。[/*]
-[*][b]文件：[/b]只在游戏目录内：BepInEx\config 里的配置文件，以及日志 BepInEx\exiled-toolkit.log。[/*]
+[*][b]文件：[/b]只在游戏目录内：BepInEx\config 里的配置文件，BepInEx\config\ExiledToolkit\Translations 里的翻译文件，以及日志 BepInEx\exiled-toolkit.log。[/*]
 [*][b]程序：[/b]不运行任何程序。[/*]
 [/list]
 
