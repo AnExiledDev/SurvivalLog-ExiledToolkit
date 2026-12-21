@@ -10,8 +10,8 @@ namespace ExiledToolkit.Game;
 /// Asks the game which language it is showing, only once the game has made its settings. Anything that goes wrong reads
 /// as English. Asked on every read and every page call, so the settings wrapper is kept while the game keeps the same
 /// settings object. Each call also notices when the game switches language, by the address of the text table it shows,
-/// and then switches <see cref="Translation"/> to match. Main thread only. Toolkit 0.19.0 and newer (Mod Manager used it
-/// before); translations from 0.33.0.
+/// and then switches <see cref="Translation"/> to match, unless the Toolkit's Language setting picks a language. Main
+/// thread only. Toolkit 0.19.0 and newer (Mod Manager used it before); translations from 0.33.0.
 /// </summary>
 public static class GameLanguage
 {
@@ -66,6 +66,21 @@ public static class GameLanguage
     /// </summary>
     public static bool PackFallsBackToEnglish { get; private set; } = true;
 
+    /// <summary>The Toolkit's Language setting, such as Auto or fr-FR (see <see cref="LanguageChoice"/>). Toolkit 0.43.0 and newer.</summary>
+    public static string Choice { get; private set; } = LanguageChoice.Auto;
+
+    /// <summary>
+    /// Takes a new Language setting. The mods switch at the next language question, or right away once they have shown
+    /// a language before, so an open page shows the change.
+    /// </summary>
+    internal static void Choose(string choice)
+    {
+        Choice = choice;
+        _shownTable = new IntPtr(-1);
+
+        if (Translation.Version > 0) Refresh();
+    }
+
     /// <summary>
     /// Switches <see cref="Translation"/> when the game shows a different text table than last time. The check is a
     /// few memory reads, so it runs on every language question instead of on a timer.
@@ -84,7 +99,8 @@ public static class GameLanguage
     {
         try
         {
-            var (code, fallsBackToEnglish) = ReadCode();
+            var (gameCode, fallsBackToEnglish) = ReadCode();
+            var code = LanguageChoice.Code(Choice, gameCode, Settings()?.IsChinese() == true);
 
             PackFallsBackToEnglish = fallsBackToEnglish;
 

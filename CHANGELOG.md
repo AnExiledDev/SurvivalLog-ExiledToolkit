@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.43.0
+
+- Made for Survival Log 1.2.24510.
+- Exiled's Toolkit and Mod Manager now come in Korean, Japanese, Russian and French. They show in that language when the game uses its language pack. These are machine translations, so some lines may read a little off. Other mods still show English in these languages for now.
+- New setting, `Language`, under Translations. `Auto` follows the game's language pack. Pick a language to show the mods in it whatever language the game is in. The game has no French pack, so this is how to get French. `Off` shows the mods in English, or in Chinese while the game is in Chinese. Changes show right away.
+- When a translation someone wrote and a machine translation both have a line, the one someone wrote wins.
+
 ## 0.42.1
 
 - Made for Survival Log 1.2.24510.

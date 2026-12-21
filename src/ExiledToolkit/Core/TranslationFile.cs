@@ -12,8 +12,8 @@ public sealed record TranslationEntry(string Key, string En, string Zh, string T
 
 /// <summary>
 /// A translation file for the mods, laid out like the game's translation packs:
-/// <c>{ "format": 1, "language": "ko-KR", "name": ..., "author": ..., "entries": { key: { "en", "zh", "text", "counts", "context" } } }</c>.
-/// Issues lists every line left out and why.
+/// <c>{ "format": 1, "language": "ko-KR", "name": ..., "author": ..., "machine": true, "entries": { key: { "en", "zh", "text", "counts", "context" } } }</c>.
+/// "machine" is optional and marks a machine translation. Issues lists every line left out and why.
 /// </summary>
 public sealed record TranslationFile(string FileName, string Language, string Name, string Author, IReadOnlyList<TranslationEntry> Entries, IReadOnlyList<string> Issues)
 {
@@ -24,6 +24,12 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 
     /// <summary>True for a translation that comes with the Toolkit. A player's file always wins over one of these.</summary>
     public bool Shipped { get; init; }
+
+    /// <summary>
+    /// True for a machine translation (the file says "machine": true). A file a person wrote wins over one of these, so
+    /// a translator's fix replaces the machine line. Toolkit 0.43.0 and newer.
+    /// </summary>
+    public bool IsMachine { get; init; }
 
     /// <summary>The file name of a translation that comes with the Toolkit, from its resource name; null for any other resource.</summary>
     public static string? ShippedFileName(string resourceName) =>
@@ -60,7 +66,7 @@ public sealed record TranslationFile(string FileName, string Language, string Na
                 }
             }
 
-            return new TranslationFile(fileName, language, Text(root["name"]), Text(root["author"]), entries, issues);
+            return new TranslationFile(fileName, language, Text(root["name"]), Text(root["author"]), entries, issues) { IsMachine = Flag(root["machine"]) };
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or ArgumentException)
         {
@@ -98,16 +104,23 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 
     /// <summary>
     /// The lines for one language from every file that fits it, by English. A player's file wins over one that
-    /// comes with the Toolkit. Then a closer fit wins (ko-KR over ko); among equal fits the file first by name wins, and
-    /// each line it overrules goes into <paramref name="issues"/>.
+    /// comes with the Toolkit, and a file a person wrote wins over a machine translation. Then a closer fit wins (ko-KR
+    /// over ko); among equal fits the file first by name wins, and each line it overrules goes into
+    /// <paramref name="issues"/>.
     /// </summary>
     public static IReadOnlyDictionary<string, TranslatedText> Table(IEnumerable<TranslationFile> files, string code, ICollection<string> issues)
     {
         var table = new Dictionary<string, TranslatedText>(StringComparer.Ordinal);
-        var from = new Dictionary<string, (string File, int Score, bool Shipped)>(StringComparer.Ordinal);
+        var from = new Dictionary<string, (string File, int Score, bool Shipped, bool IsMachine)>(StringComparer.Ordinal);
         var fitting = files.Select(file => (File: file, Score: MatchScore(file.Language, code))).Where(fit => fit.Score > 0);
 
-        foreach (var (file, score) in fitting.OrderBy(fit => fit.File.Shipped).ThenByDescending(fit => fit.Score).ThenBy(fit => fit.File.FileName, StringComparer.OrdinalIgnoreCase))
+        var ordered = fitting
+            .OrderBy(fit => fit.File.Shipped)
+            .ThenBy(fit => fit.File.IsMachine)
+            .ThenByDescending(fit => fit.Score)
+            .ThenBy(fit => fit.File.FileName, StringComparer.OrdinalIgnoreCase);
+
+        foreach (var (file, score) in ordered)
         {
             foreach (var entry in file.Entries)
             {
@@ -115,13 +128,13 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 
                 if (from.TryGetValue(entry.En, out var earlier))
                 {
-                    if (earlier.Score == score && earlier.Shipped == file.Shipped && table[entry.En].Text != entry.Text) issues.Add($"{file.FileName}: {entry.Key} is left out, {earlier.File} already translates \"{entry.En}\"");
+                    if (earlier.Score == score && earlier.Shipped == file.Shipped && earlier.IsMachine == file.IsMachine && table[entry.En].Text != entry.Text) issues.Add($"{file.FileName}: {entry.Key} is left out, {earlier.File} already translates \"{entry.En}\"");
 
                     continue;
                 }
 
                 table[entry.En] = new TranslatedText(entry.Text, entry.Counts);
-                from[entry.En] = (file.FileName, score, file.Shipped);
+                from[entry.En] = (file.FileName, score, file.Shipped, file.IsMachine);
             }
         }
 
@@ -161,7 +174,7 @@ public sealed record TranslationFile(string FileName, string Language, string Na
     /// "counts" for the forms the language needs.
     /// </summary>
     public static string Template(IEnumerable<(string Mod, string Key, Phrase Phrase)> phrases) =>
-        Write("", "", "", phrases.Select(p => (p.Key, Line(p.Phrase, "", IsCount(p.Key) ? NoCounts : null, p.Mod))));
+        Write("", "", "", isMachine: false, phrases.Select(p => (p.Key, Line(p.Phrase, "", IsCount(p.Key) ? NoCounts : null, p.Mod))));
 
     /// <summary>
     /// A file brought up to date with the phrases the mods have now, for its translator. Lines keep their text. Each
@@ -203,7 +216,7 @@ public sealed record TranslationFile(string FileName, string Language, string Na
             lines.Add((entry.Key, Line(new Phrase(entry.En, entry.Zh), entry.Text, entry.Counts, entry.Context, "removed")));
         }
 
-        return Write(file.Language, file.Name, file.Author, lines);
+        return Write(file.Language, file.Name, file.Author, file.IsMachine, lines);
     }
 
     private static readonly IReadOnlyDictionary<string, string> NoCounts = new Dictionary<string, string>();
@@ -290,13 +303,17 @@ public sealed record TranslationFile(string FileName, string Language, string Na
         return line;
     }
 
-    private static string Write(string language, string name, string author, IEnumerable<(string Key, JsonObject Line)> lines)
+    private static string Write(string language, string name, string author, bool isMachine, IEnumerable<(string Key, JsonObject Line)> lines)
     {
         var entries = new JsonObject();
 
         foreach (var (key, line) in lines) entries[key] = line;
 
-        var root = new JsonObject { ["format"] = Format, ["language"] = language, ["name"] = name, ["author"] = author, ["entries"] = entries };
+        var root = new JsonObject { ["format"] = Format, ["language"] = language, ["name"] = name, ["author"] = author };
+
+        if (isMachine) root["machine"] = true;
+
+        root["entries"] = entries;
 
         return root.ToJsonString(Written);
     }
@@ -308,6 +325,8 @@ public sealed record TranslationFile(string FileName, string Language, string Na
         new(fileName, "", "", "", Array.Empty<TranslationEntry>(), new[] { "the whole file is left out: " + reason });
 
     private static string Text(JsonNode? node) => node is JsonValue value && value.TryGetValue<string>(out var text) ? text : "";
+
+    private static bool Flag(JsonNode? node) => node is JsonValue value && value.TryGetValue<bool>(out var flag) && flag;
 
     private static int Number(JsonNode? node) => node is JsonValue value && value.TryGetValue<int>(out var number) ? number : -1;
 }

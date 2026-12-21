@@ -68,7 +68,9 @@ Settings live in `BepInEx\config\com.dev.survivallog.exiledtoolkit.cfg`, created
 
 ## Translating the mods
 
-The game can show other languages through community translation packs, but those packs only cover the game's text. Mods built on the Toolkit read a second kind of file for their text, in `BepInEx\config\ExiledToolkit\Translations`. The Toolkit reads every file whose `"language"` fits the pack you use, so a `ko-KR` file and a `ko` file both work for a `ko-KR` pack. Where both translate the same line, `ko-KR` wins. With the game in English or Simplified Chinese, the mods show their own text and no file is read.
+The game can show other languages through community translation packs, but those packs only cover the game's text. Mods built on the Toolkit read a second kind of file for their text, in `BepInEx\config\ExiledToolkit\Translations`. The Toolkit reads every file whose `"language"` fits the pack you use, so a `ko-KR` file and a `ko` file both work for a `ko-KR` pack. Where both translate the same line, `ko-KR` wins. With the game in English or Simplified Chinese, the mods show their English or Chinese text and no file is read, unless you pick a language in the `Language` setting.
+
+The `Language` setting picks which language the mods show. `Auto` follows the game's language pack. Pick a language code, such as `fr-FR`, to show the mods in it whatever language the game is in. The game has no French pack, so this is how to get French. Item names and other text from the game stay in the game's language. `Off` shows the mods in English, or in Chinese while the game is in Chinese. The list has every language there is a translation for, and changes show right away.
 
 To make one:
 
@@ -79,7 +81,11 @@ To make one:
 5. Restart the game. Files are read once, the first time the game shows your pack.
 6. When you're happy with it, send it to me: message `exiled.dev` on Discord, or post it in the [unofficial modding Discord](https://discord.gg/pDrQtqbZgb). I add it to the Toolkit, so everyone who plays in your language gets it with the next update, and your name goes in the changelog.
 
-Translations that come with the Toolkit: none yet.
+Translations that come with the Toolkit:
+
+- Korean (`ko-KR`), Japanese (`ja-JP`), Russian (`ru-RU`) and French (`fr-FR`), for Exiled's Toolkit and Mod Manager. These are machine translations, so some lines may read a little off. Other mods show English in these languages for now.
+
+A file with `"machine": true` is a machine translation. A translation without that line wins over it, line by line, so a file with only the lines you fixed is enough. If you fix lines in one of these, send me your file and your name goes in the changelog.
 
 The Toolkit reads the translations that come with it too, but your own file always wins. For a line both translate, the mods show yours. With `WriteTranslationFiles` on, each translation that comes with the Toolkit also gets an update copy, `_update_from_toolkit_<file>`, so you can pick up where its translator left off.
 

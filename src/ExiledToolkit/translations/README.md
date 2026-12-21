@@ -1,6 +1,8 @@
 # Translations that come with the Toolkit
 
-Each `.json` file here is a translation of the mods that a player sent in. It is built into the DLL, so everyone who plays in that language gets it. A player's file in `BepInEx\config\ExiledToolkit\Translations` always wins over one from here.
+Each `.json` file here is a translation of the mods. It is built into the DLL, so everyone who plays in that language gets it. A player's file in `BepInEx\config\ExiledToolkit\Translations` always wins over one from here.
+
+A file with `"machine": true` is a machine translation. A file without that line wins over it, line by line. So when a player sends in fixes for some lines of one, add their file next to it under a new name, such as `ko-KR-<translator>.json`, and leave the machine file alone. If they checked the whole file, replace the machine file and drop the `"machine"` line.
 
 To add one:
 

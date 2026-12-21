@@ -632,6 +632,64 @@ public sealed class TranslationTests : IDisposable
         Assert.Empty(issues);
     }
 
+    [Fact]
+    public void A_translation_a_person_wrote_wins_over_a_machine_translation()
+    {
+        // The machine file fits better (ko-KR for a ko-KR game) and comes first by name, and still loses each line a person translated.
+        var machine = File("a.json", "ko-KR", ("Storage", "machine"), ("Saved {0}", "machine {0}")) with { Shipped = true, IsMachine = true };
+        var person = File("z.json", "ko", ("Storage", "person")) with { Shipped = true };
+        var issues = new List<string>();
+
+        var table = TranslationFile.Table(new[] { machine, person }, "ko-KR", issues);
+
+        Assert.Equal("person", table["Storage"].Text);
+        Assert.Equal("machine {0}", table["Saved {0}"].Text);
+        Assert.Empty(issues);
+    }
+
+    [Fact]
+    public void A_file_says_it_is_a_machine_translation_and_its_update_copy_still_does()
+    {
+        var machine = TranslationFile.Parse("ko-KR.json", """
+            { "format": 1, "language": "ko-KR", "name": "Korean", "author": "Exiled", "machine": true, "entries": {
+              "Mod.Texts.Storage": { "en": "Storage", "text": "창고" } } }
+            """);
+        var person = TranslationFile.Parse("ko.json", """{ "format": 1, "language": "ko", "machine": "yes", "entries": {} }""");
+
+        var updated = TranslationFile.Parse("ko-KR.json", TranslationFile.Update(machine, new[] { ("Mod", "Mod.Texts.Storage", new Phrase("Storage", "储物")) }));
+
+        Assert.True(machine.IsMachine);
+        Assert.False(person.IsMachine);
+        Assert.True(updated.IsMachine);
+        Assert.DoesNotContain("machine", TranslationFile.Update(person, Array.Empty<(string, string, Phrase)>()));
+    }
+
+    [Theory]
+    [InlineData("Auto", "ko-KR", false, "ko-KR")]
+    [InlineData("", "en", false, "en")]
+    [InlineData(null, "zh", true, "zh")]
+    [InlineData("auto", "en", false, "en")]
+    [InlineData("fr-FR", "en", false, "fr-FR")]
+    [InlineData("fr-FR", "zh", true, "fr-FR")]
+    [InlineData("Off", "ko-KR", false, "en")]
+    [InlineData("Off", "zh-TW", true, "zh")]
+    public void The_language_setting_follows_the_game_or_picks_a_language(string? choice, string gameCode, bool isGameChinese, string code)
+    {
+        Assert.Equal(code, LanguageChoice.Code(choice, gameCode, isGameChinese));
+    }
+
+    [Fact]
+    public void The_language_list_has_each_translated_language_once_after_Auto_and_Off()
+    {
+        var choices = LanguageChoice.Choices(new[] { "ru-RU", "ko-KR", "", "en", "zh", "zh-CN", "fr-FR", "ko-KR", "zh-TW" });
+
+        Assert.Equal(new[] { "Auto", "Off", "fr-FR", "ko-KR", "ru-RU", "zh-TW" }, choices);
+        Assert.Equal("法语", LanguageChoice.ChineseName("fr-FR"));
+        Assert.Equal("繁体中文", LanguageChoice.ChineseName("zh-TW"));
+        Assert.Equal("自动", LanguageChoice.ChineseName("Auto"));
+        Assert.Null(LanguageChoice.ChineseName("xx-YY"));
+    }
+
     [Theory]
     [InlineData("ExiledToolkit.translations.ko-KR.json", "ko-KR.json")]
     [InlineData("ExiledToolkit.translations.pt-BR.json", "pt-BR.json")]
@@ -658,6 +716,13 @@ public sealed class TranslationTests : IDisposable
             Assert.False(string.IsNullOrWhiteSpace(file.Name), name + " has no name");
             Assert.False(string.IsNullOrWhiteSpace(file.Author), name + " does not say who translated it");
             Assert.NotEmpty(file.Entries);
+
+            foreach (var entry in file.Entries.Where(entry => entry.Counts != null))
+            {
+                var missing = Enumerable.Range(0, 200).Select(n => Translation.CountForm(file.Language, n)).Distinct().Where(form => !entry.Counts!.ContainsKey(form) || entry.Counts[form].Length == 0);
+
+                Assert.True(!missing.Any(), $"{name}: {entry.Key} has no {string.Join(", ", missing)} form");
+            }
         }
     }
 

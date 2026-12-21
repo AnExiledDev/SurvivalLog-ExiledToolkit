@@ -1,12 +1,14 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
 using ExiledToolkit.Adapters;
 using ExiledToolkit.Core;
 using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
 using ExiledToolkit.Web;
 using HarmonyLib;
 
@@ -17,7 +19,7 @@ public sealed class Plugin : BasePlugin
 {
     /// <summary>For <c>[BepInDependency(ExiledToolkit.Plugin.Guid)]</c> in a mod that shows toasts.</summary>
     public const string Guid = "com.dev.survivallog.exiledtoolkit";
-    public const string Version = "0.42.1";
+    public const string Version = "0.43.0";
 
     public override void Load()
     {
@@ -36,6 +38,9 @@ public sealed class Plugin : BasePlugin
         WebPage.DefaultRunner = WebUi.TryRun;
         WebPage.DefaultIsChinese = GameLanguage.IsChinese;
         TranslationFiles.Log = log.Write;
+
+        var language = BindLanguage();
+
         PageInbox.Apply(harmony, log.Write);
         ClickRouting.Apply(harmony, log.Write);
         HotkeyGate.Apply(harmony, log.Write);
@@ -62,6 +67,7 @@ public sealed class Plugin : BasePlugin
         LiveSettings.Watch(uiScale, percent => ApplyUiScale(percent, log.Write));
         LiveSettings.Watch(buttonSize, percent => ApplyButtonSize(percent, log.Write));
         LiveSettings.Watch(() => ApplyLook(look, log.Write), look.Style, look.IconColours, look.Extras);
+        LiveSettings.Watch(language, choice => ApplyLanguage(choice, log.Write));
 
         // The template needs every mod's text, so it waits until every plugin has loaded.
         IL2CPPChainloader.Instance.Finished += () =>
@@ -74,6 +80,24 @@ public sealed class Plugin : BasePlugin
         {
             if (isOn && arePluginsLoaded) TranslationExport.Write(log.Write);
         });
+    }
+
+    /// <summary>The choices are the languages there are translations for, so it binds once the translation files can be read.</summary>
+    private ConfigEntry<string> BindLanguage()
+    {
+        var choices = LanguageChoice.Choices(TranslationFiles.Files().Select(file => file.Language)).ToArray();
+        var chineseNames = choices.Where(choice => LanguageChoice.ChineseName(choice) != null).Select(choice => (object)("ModManager.ChoiceZh=" + choice + "=" + LanguageChoice.ChineseName(choice)));
+
+        return Config.Bind("Translations", "Language", LanguageChoice.Auto, new ConfigDescription(
+            "Which language the mods show. Auto follows the game: when the game uses a translation pack, the mods show that language too if there is a translation for it. Pick a language to show the mods in it whatever the game shows, such as French, which the game has no pack for. Item names and other text from the game stay in the game's language. Off shows the mods in English, or in Chinese while the game shows Chinese. The list has every language there is a translation for: ko-KR is Korean, ja-JP Japanese, ru-RU Russian and fr-FR French. Changes show right away. Default: Auto.\n" +
+            "模组显示的语言。「自动」跟随游戏：游戏使用翻译包时，如果有该语言的翻译，模组也会显示该语言。选择一种语言后，无论游戏显示什么，模组都会显示该语言，比如游戏没有翻译包的法语。物品名称等来自游戏的文字仍是游戏的语言。「关闭」让模组显示英文，游戏显示中文时显示中文。列表中是所有有翻译的语言：ko-KR 为韩语，ja-JP 为日语，ru-RU 为俄语，fr-FR 为法语。改动会立即生效。默认「自动」。",
+            new AcceptableValueList<string>(choices), chineseNames.ToArray()));
+    }
+
+    private static void ApplyLanguage(string choice, Action<string> log)
+    {
+        GameLanguage.Choose(choice);
+        log($"mods language set to {choice}");
     }
 
     private ConfigEntry<bool> BindTranslationFiles() =>
