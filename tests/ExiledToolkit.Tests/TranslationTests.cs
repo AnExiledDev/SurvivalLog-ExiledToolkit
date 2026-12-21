@@ -175,6 +175,68 @@ public sealed class TranslationTests : IDisposable
     public void Count_forms_follow_the_language(string code, long count, string form) =>
         Assert.Equal(form, Translation.CountForm(code, count));
 
+    private static readonly Counted DaysLeft = new(new Phrase("{0} day left in {1}", "{1}还剩{0}天"), new Phrase("{0} days left in {1}", "{1}还剩{0}天"));
+
+    /// <summary>Food for 1.5 days reads "1.5 days" in English; rounded to a whole 1 it reads "1 day".</summary>
+    [Theory]
+    [InlineData(1.0, "1 day left in Cage")]
+    [InlineData(1.04, "1 day left in Cage")]
+    [InlineData(0.96, "1 day left in Cage")]
+    [InlineData(1.5, "1.5 days left in Cage")]
+    [InlineData(2.0, "2 days left in Cage")]
+    [InlineData(0.0, "0 days left in Cage")]
+    [InlineData(-0.01, "0 days left in Cage")]
+    [InlineData(1234.56, "1,234.6 days left in Cage")]
+    public void An_amount_shows_rounded_and_takes_the_line_for_what_is_shown(double amount, string shown)
+    {
+        Translation.Use("en", null);
+
+        Assert.Equal(shown, DaysLeft.SayAmount(false, amount, 1, "Cage"));
+    }
+
+    [Fact]
+    public void An_amount_with_no_decimals_wanted_rounds_to_a_whole_number()
+    {
+        Translation.Use("en", null);
+
+        Assert.Equal("2 days left in Cage", DaysLeft.SayAmount(false, 1.5, 0, "Cage"));
+        Assert.Equal("笼子还剩0.5天", DaysLeft.SayAmount(true, 0.5, 1, new Phrase("Cage", "笼子")));
+    }
+
+    [Theory]
+    [InlineData("ru-RU", 1.5, "1.5 (other)")]
+    [InlineData("ru-RU", 21.0, "21 (one)")]
+    [InlineData("ru-RU", 2.0, "2 (few)")]
+    [InlineData("fr-FR", 1.5, "1.5 jour restant")]
+    [InlineData("fr-FR", 2.5, "2.5 jours restants")]
+    public void An_amount_with_a_decimal_takes_the_form_its_language_uses_for_it(string code, double amount, string shown)
+    {
+        Translation.Use(code, new Dictionary<string, TranslatedText>
+        {
+            ["{0} days left in {1}"] = new("", code.StartsWith("ru", StringComparison.Ordinal)
+                ? new Dictionary<string, string> { ["one"] = "{0} (one)", ["few"] = "{0} (few)", ["many"] = "{0} (many)", ["other"] = "{0} (other)" }
+                : new Dictionary<string, string> { ["one"] = "{0} jour restant", ["other"] = "{0} jours restants" }),
+        });
+
+        Assert.Equal(shown, DaysLeft.SayAmount(false, amount, 1, "Cage"));
+    }
+
+    [Theory]
+    [InlineData("en", 1.5, "other")]
+    [InlineData("en", 1.0, "one")]
+    [InlineData("ru", 1.5, "other")]
+    [InlineData("ru", 21.0, "one")]
+    [InlineData("pl", 0.5, "other")]
+    [InlineData("cs", 1.5, "many")]
+    [InlineData("fr", 1.5, "one")]
+    [InlineData("fr", 2.5, "other")]
+    [InlineData("pt-BR", 0.5, "one")]
+    [InlineData("hi", 0.5, "one")]
+    [InlineData("hi", 1.5, "other")]
+    [InlineData("ja", 1.5, "other")]
+    public void Amount_forms_follow_the_language(string code, double amount, string form) =>
+        Assert.Equal(form, Translation.AmountForm(code, amount));
+
     [Theory]
     [InlineData("ko-KR", "ko-KR", 2)]
     [InlineData("ko", "ko-KR", 1)]
@@ -355,6 +417,30 @@ public sealed class TranslationTests : IDisposable
         Assert.Equal("21 капкан|22 капкана|25 капканов", page.Evaluate("[21, 22, 25].map(function (n) { return ExiledText.countNamed(window.W, 'traps', n); }).join('|')").AsString());
         Assert.Equal("{0} капкан|{0} капкана|{0} капканов", page.Evaluate("[21, 22, 25].map(function (n) { return ExiledText.countNamedLine(window.W, 'traps', n); }).join('|')").AsString());
         Assert.Equal("1,200", page.Evaluate("ExiledText.number(1200)").AsString());
+    }
+
+    /// <summary>A page shows 1.5 days with the many line, and a translation's form for a decimal, the same as C#.</summary>
+    [Fact]
+    public void A_page_count_with_a_decimal_takes_the_same_line_as_in_the_mod()
+    {
+        var words = new PageWords("window.W", Array.Empty<(string, Phrase)>(), new[] { ("days", DaysLeft) });
+        var page = new Engine();
+
+        Translation.Use("en", null);
+        page.Execute("var window = this;");
+        page.Execute(Embedded("ExiledToolkit.text.js"));
+        page.Execute(words.Script(false));
+
+        Assert.Equal("1 day left in Cage|1.5 days left in Cage|1,234.5 days left in Cage", page.Evaluate("[1, 1.5, 1234.5].map(function (n) { return ExiledText.countNamed(window.W, 'days', n, 'Cage'); }).join('|')").AsString());
+
+        Translation.Use("ru-RU", new Dictionary<string, TranslatedText>
+        {
+            ["{0} days left in {1}"] = new("", new Dictionary<string, string> { ["one"] = "{0} (one)", ["few"] = "{0} (few)", ["many"] = "{0} (many)", ["other"] = "{0} (other)" }),
+        });
+        page.Execute(words.Script(false));
+
+        Assert.Equal("1.5 (other)|21 (one)|25 (many)|1.5", page.Evaluate("[ExiledText.countNamed(window.W, 'days', 1.5), ExiledText.countNamed(window.W, 'days', 21), ExiledText.countNamed(window.W, 'days', 25), ExiledText.number(1.5)].join('|')").AsString());
+        Assert.Equal("1.5 (other)", DaysLeft.SayAmount(false, 1.5, 1, "Cage"));
     }
 
     /// <summary>A Mod Manager tab has its own English and Chinese switch, so it gets both languages and picks one itself.</summary>

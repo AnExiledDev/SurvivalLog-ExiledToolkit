@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.39.0
+
+- Made for Survival Log 1.2.24510.
+- For mod makers: a count can have a decimal, such as "1.5 days", and still get the right form in every language.
+
 ## 0.38.0
 
 - Made for Survival Log 1.2.24510.

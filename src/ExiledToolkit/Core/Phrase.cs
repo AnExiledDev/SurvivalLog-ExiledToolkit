@@ -94,6 +94,27 @@ public readonly record struct Counted(Phrase One, Phrase Many)
 
         return Phrase.Format(Translation.FindCount(One.En, Many.En, count) ?? (count == 1 ? One : Many).Pick(isChinese), Phrase.Picked(args, phrase => phrase.Pick(isChinese)));
     }
+
+    /// <summary>
+    /// The phrase for an amount that can have a decimal, such as 1.5 days, rounded to <paramref name="decimals"/>
+    /// places. The amount is {0}, with a comma between thousands and no zeros at the end (2, 1.5, 1,200.5), and
+    /// <paramref name="more"/> is {1}, {2}, ... A whole amount takes the same line as <see cref="Say"/>. One with a
+    /// decimal takes the many line, or the form a translation's language uses for a decimal. Pass a finite number.
+    /// Toolkit 0.39.0 and newer.
+    /// </summary>
+    public string SayAmount(bool isChinese, double amount, int decimals, params object[] more)
+    {
+        var places = Math.Clamp(decimals, 0, 6);
+        var rounded = Math.Round(amount, places, MidpointRounding.AwayFromZero);
+        var args = new object[more.Length + 1];
+
+        if (rounded == 0) rounded = 0; // -0 would show as "-0"
+
+        args[0] = rounded.ToString(places > 0 ? "#,0." + new string('#', places) : "#,0", CultureInfo.InvariantCulture);
+        more.CopyTo(args, 1);
+
+        return Phrase.Format(Translation.FindAmount(One.En, Many.En, rounded) ?? (rounded == 1 ? One : Many).Pick(isChinese), Phrase.Picked(args, phrase => phrase.Pick(isChinese)));
+    }
 }
 
 /// <summary>One translated line: its text, and its count forms when the line is about a count.</summary>
@@ -130,15 +151,23 @@ public static class Translation
     }
 
     /// <summary>The translation for this count, or null when there is none.</summary>
-    public static string? FindCount(string one, string many, long count)
+    public static string? FindCount(string one, string many, long count) => FindForm(one, many, CountForm(Code, count), count == 1);
+
+    /// <summary>
+    /// The translation for an amount that can have a decimal, such as 1.5, or null when there is none. A whole amount
+    /// is found the same way as a count. Toolkit 0.39.0 and newer.
+    /// </summary>
+    public static string? FindAmount(string one, string many, double amount) => FindForm(one, many, AmountForm(Code, amount), amount == 1);
+
+    private static string? FindForm(string one, string many, string form, bool isOne)
     {
         var texts = _texts;
 
-        if (texts == null || !texts.TryGetValue(many, out var line)) return count == 1 ? Find(one) : null;
+        if (texts == null || !texts.TryGetValue(many, out var line)) return isOne ? Find(one) : null;
 
-        if (line.Counts is { } counts && (counts.TryGetValue(CountForm(Code, count), out var form) || counts.TryGetValue("other", out form)) && form.Length > 0) return form;
+        if (line.Counts is { } counts && (counts.TryGetValue(form, out var found) || counts.TryGetValue("other", out found)) && found.Length > 0) return found;
 
-        return count == 1 ? Find(one) : NonEmpty(line.Text);
+        return isOne ? Find(one) : NonEmpty(line.Text);
     }
 
     /// <summary>Every count form the translation gives for this line, keyed "one", "few", "many", "other"; null when it gives none.</summary>
@@ -176,6 +205,30 @@ public static class Translation
                 return n <= 1 ? "one" : "other";
             default:
                 return n == 1 ? "one" : "other";
+        }
+    }
+
+    /// <summary>
+    /// Which count form a language uses for an amount, by the Unicode plural rules. A whole amount is the same as
+    /// <see cref="CountForm"/>. One with a decimal, such as 1.5, is "other" in most languages, "many" in Czech and
+    /// Slovak, and "one" below 2 in French and Portuguese and below 1 in Hindi. Toolkit 0.39.0 and newer.
+    /// </summary>
+    public static string AmountForm(string code, double amount)
+    {
+        var size = Math.Abs(amount);
+
+        if (size < 1e15 && size == Math.Floor(size)) return CountForm(code, (long)size);
+
+        switch (Primary(code))
+        {
+            case "cs": case "sk":
+                return "many";
+            case "fr": case "pt":
+                return size < 2 ? "one" : "other";
+            case "hi":
+                return size < 1 ? "one" : "other";
+            default:
+                return "other";
         }
     }
 
