@@ -814,6 +814,7 @@ public sealed class EditorTests : IDisposable
         _engine.Execute("var T = { st: { lang: 'en' } }, t = window.ExiledEditor.make(T);");
 
         Assert.Equal("1 effect", Str("t.Ln('{0} effect', '{0} effects', 1)"));
+        Assert.Equal("a, b, c", Str("t.listOn(['a', 'b', 'c'])"));
         Assert.Equal("1,200 effects", Str("t.Ln('{0} effect', '{0} effects', 1200)"));
         Assert.Equal("Added Better solar panels", Str("t.Lf('Added {0}', 'Better solar panels')"));
 
@@ -821,7 +822,7 @@ public sealed class EditorTests : IDisposable
 
         Assert.Equal("1,200 个效果", Str("t.Ln('{0} effect', '{0} effects', 1200)"));
         Assert.Equal("已添加 太阳能", Str("t.Lf('Added {0}', '太阳能')"));
-        Assert.Equal("a，b，c", Str("t.listOn(['a', 'b', 'c'])"));
+        Assert.Equal("a、b、c", Str("t.listOn(['a', 'b', 'c'])"));
     }
 
     [Fact]

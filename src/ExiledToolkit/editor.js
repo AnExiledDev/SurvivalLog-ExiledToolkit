@@ -160,7 +160,8 @@
       // A screen line with {0}, {1}, ... filled in, and one for a count, which shows n as {0} unless shown is given.
       const Lf = (en, ...args) => window.ExiledText.tr(screenWords(), en, ...args);
       const Ln = (one, many, n, shown) => window.ExiledText.tr(null, window.ExiledText.countLine(screenWords(), one, many, n), shown === undefined ? window.ExiledText.number(n) : shown);
-      const listOn = list => list.length ? list.reduce((a, b) => Lf('{0}, {1}', a, b)) : '';
+      // A list on screen, "a, b, c" in English and "a、b、c" in Chinese, the same as JoinTexts.List in C#.
+      const listOn = list => list.join(L(', '));
 
       const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 

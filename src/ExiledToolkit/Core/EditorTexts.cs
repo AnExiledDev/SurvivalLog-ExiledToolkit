@@ -729,6 +729,7 @@ internal static class EditorTexts
         new("ALREADY ON THIS REWARD", "已在此奖励上"),
         new("USE THIS INSTEAD", "改用此效果"),
         new("{0}, {1}", "{0}，{1}"),
+        new(", ", "、"),
         new("This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game's card text says what they do.", "此效果尚未命名。数值框是游戏存储的原始数值，游戏卡片上的说明会告诉你它们的作用。"),
         new("By level: {0}", "各级：{0}"),
         new("Level {0}: {1}", "第{0}级：{1}"),

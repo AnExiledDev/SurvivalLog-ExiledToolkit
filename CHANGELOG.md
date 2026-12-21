@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.41.1
+
+- Made for Survival Log 1.2.24510.
+- In Chinese, lists in the reward editor, such as the days in More Rewards' Rewards tab, use the Chinese list comma between items, the way the game writes its lists.
+
 ## 0.41.0
 
 - Made for Survival Log 1.2.24510.
