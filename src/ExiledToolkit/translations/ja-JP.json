@@ -9980,7 +9980,7 @@
     "MoreRewards.RewardsTabTexts.Screen.Type IDs split by commas. Leave a box empty to keep the game's list.": {
       "en": "Type IDs split by commas. Leave a box empty to keep the game's list.",
       "zh": "填ID，用逗号分隔。留空则用游戏原有的。",
-      "text": "タイプIDをカンマで区切ります。空欄のままならゲームのリストを使います。",
+      "text": "IDをカンマ区切りで入力してください。空欄のままならゲームのリストを使います。",
       "context": "More Rewards"
     },
     "MoreRewards.RewardsTabTexts.Screen.Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.": {
@@ -11201,13 +11201,13 @@
     "Exposure.config.Exposure.LootSlowdown": {
       "en": "Exposure added at once by searching, picking up, breaking in, events and throwing Molotovs or Stun Grenades is divided by this, unless that kind has its own setting below. 1 is the game's amount. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
       "zh": "翻找、拾取、撬开、事件以及投掷燃烧瓶或震爆弹一次性增加的暴露值会除以这个数，除非该类在下方有单独设置。1 为正常的量。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
-      "text": "物色、拾う、こじ開け、イベント、火炎瓶やスタングレネードを投げることで一度に増える曝露をこの値で割ります。下にその種類の設定があればそちらを使います。1はゲームの量です。1から100まで、AllowFasterThanGameがオンなら0.25から。",
+      "text": "物色、回収、こじ開け、イベント、火炎瓶やスタングレネードの投てきで一度に増える曝露をこの値で割ります。下にその種類の設定があればそちらを使います。1はゲームの量です。1から100まで、AllowFasterThanGameがオンなら0.25から。",
       "context": "Exposure"
     },
     "Exposure.config.Exposure.SearchSlowdown": {
       "en": "Exposure added by searching and looking over furniture is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
       "zh": "搜索、翻找和查看家具增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
-      "text": "家具の物色や調べることで増える曝露をこの値で割ります。0ならLootSlowdownを使います。1から100まで、AllowFasterThanGameがオンなら0.25から。",
+      "text": "家具を物色したり調べたりして増える曝露をこの値で割ります。0ならLootSlowdownを使います。1から100まで、AllowFasterThanGameがオンなら0.25から。",
       "context": "Exposure"
     },
     "Exposure.config.Exposure.PickupSlowdown": {

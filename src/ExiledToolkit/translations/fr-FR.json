@@ -10034,7 +10034,7 @@
     "MoreRewards.RewardsTabTexts.Screen.Type IDs split by commas. Leave a box empty to keep the game's list.": {
       "en": "Type IDs split by commas. Leave a box empty to keep the game's list.",
       "zh": "填ID，用逗号分隔。留空则用游戏原有的。",
-      "text": "ID de type séparés par des virgules. Laissez une case vide pour garder la liste du jeu.",
+      "text": "Saisissez les ID séparés par des virgules. Laissez une case vide pour garder la liste du jeu.",
       "context": "More Rewards"
     },
     "MoreRewards.RewardsTabTexts.Screen.Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.": {
@@ -11128,7 +11128,7 @@
     "Exposure.Texts.Trip.Title": {
       "en": "Trip summary",
       "zh": "探索总结",
-      "text": "Bilan de l'exploration",
+      "text": "Bilan de la sortie",
       "context": "Exposure"
     },
     "Exposure.Texts.Trip.NoExposure": {

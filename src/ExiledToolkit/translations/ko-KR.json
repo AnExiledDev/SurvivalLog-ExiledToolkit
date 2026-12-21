@@ -9830,13 +9830,13 @@
     "MoreRewards.RewardsTabTexts.Screen.\"Any day\" also puts it in pool {1} at weight {0}. That is a day's biggest pool.": {
       "en": "\"Any day\" also puts it in pool {1} at weight {0}. That is a day's biggest pool.",
       "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这是某一天最大的卡池。",
-      "text": "모든 날을 켜면 이 보상을 가중치 {0}로 풀 {1}에도 넣습니다. 그날의 가장 큰 풀입니다.",
+      "text": "\"모든 날\"을 켜면 이 보상을 가중치 {0}로 풀 {1}에도 넣습니다. 그날의 가장 큰 풀입니다.",
       "context": "More Rewards"
     },
     "MoreRewards.RewardsTabTexts.Screen.\"Any day\" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.": {
       "en": "\"Any day\" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.",
       "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这些是每天最大的卡池。",
-      "text": "모든 날을 켜면 이 보상을 가중치 {0}로 풀 {1}에도 넣습니다. 각 날의 가장 큰 풀들입니다.",
+      "text": "\"모든 날\"을 켜면 이 보상을 가중치 {0}로 풀 {1}에도 넣습니다. 각 날의 가장 큰 풀들입니다.",
       "context": "More Rewards"
     },
     "MoreRewards.RewardsTabTexts.Screen.POOLS (Lv.{0})": {
@@ -9980,7 +9980,7 @@
     "MoreRewards.RewardsTabTexts.Screen.Type IDs split by commas. Leave a box empty to keep the game's list.": {
       "en": "Type IDs split by commas. Leave a box empty to keep the game's list.",
       "zh": "填ID，用逗号分隔。留空则用游戏原有的。",
-      "text": "유형 ID를 쉼표로 구분합니다. 칸을 비워 두면 게임의 목록을 그대로 씁니다.",
+      "text": "ID를 쉼표로 구분해 입력하세요. 칸을 비워 두면 게임의 목록을 그대로 씁니다.",
       "context": "More Rewards"
     },
     "MoreRewards.RewardsTabTexts.Screen.Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.": {
@@ -11045,7 +11045,7 @@
     "Exposure.Texts.Warning.Title": {
       "en": "Exposure at {0}%",
       "zh": "暴露值已达 {0}%",
-      "text": "노출도 {0}%",
+      "text": "노출 {0}%",
       "context": "Exposure"
     },
     "Exposure.Texts.Warning.Paused": {
@@ -11075,7 +11075,7 @@
     "Exposure.Texts.Trip.NoExposure": {
       "en": "No exposure added on this trip.",
       "zh": "这次探索没有增加暴露值。",
-      "text": "이번 탐색에서는 노출도가 오르지 않았습니다.",
+      "text": "이번 탐색에서는 노출이 오르지 않았습니다.",
       "context": "Exposure"
     },
     "Exposure.Texts.Trip.NothingNew": {
@@ -11171,13 +11171,13 @@
     "Exposure.about.Name": {
       "en": "Exposure",
       "zh": "暴露值调整",
-      "text": "노출도 조정",
+      "text": "노출 조정",
       "context": "Exposure"
     },
     "Exposure.about.Description": {
       "en": "Set how fast exposure rises on expeditions. The bar shows real numbers, search buttons show their cost, and you get warnings and a trip summary. It has presets from Default to Hardcore, a setting for each kind of exposure, and danger that grows by day or location.",
       "zh": "设置探索时暴露值上涨的快慢。暴露值条显示具体数字，翻找按钮显示消耗，还有提醒和探索总结。提供从 Default 到 Hardcore 的预设、每类暴露值的单独设置，以及随天数或地点增加的危险度。",
-      "text": "탐색 중 노출도가 오르는 속도를 정합니다. 막대에 실제 숫자가 나오고, 수색 버튼에 비용이 표시되며, 경고와 탐색 요약을 받습니다. Default부터 Hardcore까지의 프리셋, 노출 종류별 설정, 날짜나 장소에 따라 커지는 위험도가 있습니다.",
+      "text": "탐색 중 노출이 오르는 속도를 정합니다. 막대에 실제 숫자가 나오고, 수색 버튼에 비용이 표시되며, 경고와 탐색 요약을 받습니다. Default부터 Hardcore까지의 프리셋, 노출 종류별 설정, 날짜나 장소에 따라 커지는 위험도가 있습니다.",
       "context": "Exposure"
     },
     "Exposure.config.Exposure.Preset": {

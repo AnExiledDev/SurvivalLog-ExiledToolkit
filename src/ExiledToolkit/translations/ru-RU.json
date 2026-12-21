@@ -10100,7 +10100,7 @@
     "MoreRewards.RewardsTabTexts.Screen.To day": {
       "en": "To day",
       "zh": "到第几天",
-      "text": "По день",
+      "text": "До дня",
       "context": "More Rewards"
     },
     "MoreRewards.RewardsTabTexts.Screen.Any day": {
@@ -10142,7 +10142,7 @@
     "MoreRewards.RewardsTabTexts.Screen.Type IDs split by commas. Leave a box empty to keep the game's list.": {
       "en": "Type IDs split by commas. Leave a box empty to keep the game's list.",
       "zh": "填ID，用逗号分隔。留空则用游戏原有的。",
-      "text": "ID типов через запятую. Оставьте поле пустым, чтобы сохранить список игры.",
+      "text": "Введите ID через запятую. Оставьте поле пустым, чтобы сохранить список игры.",
       "context": "More Rewards"
     },
     "MoreRewards.RewardsTabTexts.Screen.Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.": {
