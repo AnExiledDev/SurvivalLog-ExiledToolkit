@@ -1,7 +1,7 @@
 // window.ExiledText: how a mod's page shows its words in the game's language. The mod sends the words with
 // PageWords (an object from each English line to the line to show); the page keeps only the English.
 //   ExiledText.tr(words, "Saved {0}", name)        the line, with {0}, {1}, ... filled in
-//   ExiledText.count(words, "{0} save", "{0} saves", n)   the line for a count, with the count as {0}
+//   ExiledText.count(words, "{0} save", "{0} saves", n)   the line for a count, with the count as {0} (4,433)
 // A line the words lack shows in English, so a page works before its words arrive.
 (function () {
   'use strict';
@@ -9,6 +9,11 @@
 
   function fill(text, args) {
     return String(text).replace(/\{(\d+)\}/g, function (slot, i) { return i < args.length ? String(args[i]) : slot; });
+  }
+
+  // A whole count gets a comma between thousands, the same as Counted.Say in C#.
+  function grouped(n) {
+    return typeof n === 'number' && Math.floor(n) === n ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : String(n);
   }
 
   function line(words, en) {
@@ -45,7 +50,7 @@
     count: function (words, one, many, n) {
       var forms = words && words.$counts && has.call(words.$counts, many) ? words.$counts[many] : null;
       var text = forms ? forms[countForm(words.$code, n)] || forms.other : null;
-      var args = [n].concat(Array.prototype.slice.call(arguments, 4));
+      var args = [grouped(n)].concat(Array.prototype.slice.call(arguments, 4));
 
       return fill(text || line(words, n === 1 ? one : many), args);
     },

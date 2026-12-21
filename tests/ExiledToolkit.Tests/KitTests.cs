@@ -43,6 +43,27 @@ public class KitTests
     }
 
     [Fact]
+    public void A_count_has_a_comma_between_thousands_in_any_culture()
+    {
+        var items = new Counted(new Phrase("{0} item", "{0} 件"), new Phrase("{0} items", "{0} 件"));
+        var culture = CultureInfo.CurrentCulture;
+
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+
+            Assert.Equal("4,433 items", items.Say(false, 4433));
+            Assert.Equal("1,234,567 件", items.Say(true, 1234567));
+            Assert.Equal("-1,200 items", items.Say(false, -1200));
+            Assert.Equal("999 items", items.Say(false, 999));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
+    }
+
+    [Fact]
     public void A_sliced_job_runs_steps_until_the_slice_is_spent_and_always_moves_on()
     {
         var ran = new List<int>();

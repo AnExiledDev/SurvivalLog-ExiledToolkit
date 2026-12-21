@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.36.1
+
+- Made for Survival Log 1.2.24510.
+- Big counts in mods' text get a comma between thousands, such as 4,433 items.
+
 ## 0.36.0
 
 - Made for Survival Log 1.2.24510.

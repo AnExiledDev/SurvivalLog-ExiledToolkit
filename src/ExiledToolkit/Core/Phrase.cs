@@ -81,12 +81,15 @@ public sealed class FilledPhrase
 /// </summary>
 public readonly record struct Counted(Phrase One, Phrase Many)
 {
-    /// <summary>The phrase for this count with the count as {0} and <paramref name="more"/> as {1}, {2}, ...</summary>
+    /// <summary>
+    /// The phrase for this count with the count as {0} and <paramref name="more"/> as {1}, {2}, ... The count has a
+    /// comma between thousands (4,433), the same as a page's ExiledText.count; Toolkit 0.36.1 and newer.
+    /// </summary>
     public string Say(bool isChinese, int count, params object[] more)
     {
         var args = new object[more.Length + 1];
 
-        args[0] = count;
+        args[0] = count.ToString("#,0", CultureInfo.InvariantCulture);
         more.CopyTo(args, 1);
 
         return Phrase.Format(Translation.FindCount(One.En, Many.En, count) ?? (count == 1 ? One : Many).Pick(isChinese), Phrase.Picked(args, phrase => phrase.Pick(isChinese)));

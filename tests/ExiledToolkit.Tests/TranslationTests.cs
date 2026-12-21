@@ -399,6 +399,8 @@ public sealed class TranslationTests : IDisposable
         Assert.Equal("22 капкана", page.Evaluate("ExiledText.count(R, '{0} trap', '{0} traps', 22)").AsString());
         Assert.Equal("21 капкан", page.Evaluate("ExiledText.count(R, '{0} trap', '{0} traps', 21)").AsString());
         Assert.Equal("11 капканов", page.Evaluate("ExiledText.count(R, '{0} trap', '{0} traps', 11)").AsString());
+        Assert.Equal("1,001 капкан", page.Evaluate("ExiledText.count(R, '{0} trap', '{0} traps', 1001)").AsString());
+        Assert.Equal("4,433 traps|1,234,567 traps|-1,200 traps|999 traps|1.5 traps", page.Evaluate("[4433, 1234567, -1200, 999, 1.5].map(function (n) { return ExiledText.count(undefined, '{0} trap', '{0} traps', n); }).join('|')").AsString());
     }
 
     [Fact]
