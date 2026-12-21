@@ -648,6 +648,21 @@ public sealed class TranslationTests : IDisposable
     }
 
     [Fact]
+    public void A_players_file_wins_over_a_shipped_one_even_when_the_players_is_a_machine_translation()
+    {
+        // The player put the file there on purpose, so it still comes first.
+        var shipped = File("a.json", "ko-KR", ("Storage", "person"), ("Saved {0}", "person {0}")) with { Shipped = true };
+        var mine = File("z.json", "ko-KR", ("Storage", "mine")) with { IsMachine = true };
+        var issues = new List<string>();
+
+        var table = TranslationFile.Table(new[] { shipped, mine }, "ko-KR", issues);
+
+        Assert.Equal("mine", table["Storage"].Text);
+        Assert.Equal("person {0}", table["Saved {0}"].Text);
+        Assert.Empty(issues);
+    }
+
+    [Fact]
     public void A_file_says_it_is_a_machine_translation_and_its_update_copy_still_does()
     {
         var machine = TranslationFile.Parse("ko-KR.json", """
@@ -723,6 +738,28 @@ public sealed class TranslationTests : IDisposable
 
                 Assert.True(!missing.Any(), $"{name}: {entry.Key} has no {string.Join(", ", missing)} form");
             }
+        }
+    }
+
+    [Fact]
+    public void Every_Toolkit_line_in_a_shipped_translation_still_has_the_English_the_Toolkit_shows()
+    {
+        // A translation finds its line by the English. If the English changes and the file doesn't, the player sees English again.
+        var textsClasses = typeof(ToolkitTexts).Assembly.GetTypes()
+            .Where(type => type.IsAbstract && type.IsSealed && !type.IsNested && type.Name.EndsWith("Texts", StringComparison.Ordinal) && type.Namespace != typeof(TranslationTests).Namespace)
+            .ToArray();
+        var current = TextsCheck.Collect(textsClasses).Select(found => ("ExiledToolkit." + found.Key, found.Phrase.En)).ToHashSet();
+        var prefixes = textsClasses.Select(type => "ExiledToolkit." + type.Name + ".").ToArray();
+
+        Assert.Contains(("ExiledToolkit.EditorTexts.Labels.What drops", "What drops"), current);
+
+        foreach (var path in Directory.GetFiles(ShippedFolder(), "*.json"))
+        {
+            var name = Path.GetFileName(path);
+            var file = TranslationFile.Parse(name, System.IO.File.ReadAllText(path));
+            var stale = file.Entries.Where(entry => prefixes.Any(entry.Key.StartsWith) && !current.Contains((entry.Key, entry.En))).Select(entry => entry.Key).ToArray();
+
+            Assert.True(stale.Length == 0, name + " has lines whose English the Toolkit no longer shows: " + string.Join(", ", stale));
         }
     }
 

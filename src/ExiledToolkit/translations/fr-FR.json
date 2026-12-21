@@ -8,16 +8,16 @@
     "ExiledToolkit.EditorTexts.ToMaxLevel.One": {
       "en": "To max level: {0} point",
       "zh": "升满共需 {0} 点",
-      "text": "Jusqu'au niveau max : {0} point",
+      "text": "Jusqu'au niveau max : {0} point",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.ToMaxLevel.Many": {
       "en": "To max level: {0} points",
       "zh": "升满共需 {0} 点",
-      "text": "Jusqu'au niveau max : {0} points",
+      "text": "Jusqu'au niveau max : {0} points",
       "counts": {
-        "one": "Jusqu'au niveau max : {0} point",
-        "other": "Jusqu'au niveau max : {0} points"
+        "one": "Jusqu'au niveau max : {0} point",
+        "other": "Jusqu'au niveau max : {0} points"
       },
       "context": "Exiled's Toolkit"
     },
@@ -1402,13 +1402,13 @@
     "ExiledToolkit.EditorTexts.Options.Calm in Crisis: 50% less Morale used": {
       "en": "Calm in Crisis: 50% less Morale used",
       "zh": "临危不乱：心态消耗-50%",
-      "text": "Calme en crise : 50 % de moral utilisé en moins",
+      "text": "Calme en crise : 50 % de moral utilisé en moins",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Options.Steady Focus: 30% less Stamina used": {
       "en": "Steady Focus: 30% less Stamina used",
       "zh": "沉着冷静：精力消耗-30%",
-      "text": "Concentration stable : 30 % d'endurance utilisée en moins",
+      "text": "Concentration stable : 30 % d'endurance utilisée en moins",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Options.Rewards": {
@@ -1864,7 +1864,7 @@
     "ExiledToolkit.EditorTexts.Labels.What drops": {
       "en": "What drops",
       "zh": "空投类别",
-      "text": "Ce qui tombe",
+      "text": "Type de largage",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Labels.Items each day": {
@@ -2938,7 +2938,7 @@
     "ExiledToolkit.EditorTexts.What.The Ration Press keeps more of the food's nutrition (normally 60%).": {
       "en": "The Ration Press keeps more of the food's nutrition (normally 60%).",
       "zh": "使用口粮压制机时保留更多营养（原本为 60%）。",
-      "text": "La presse à rations conserve plus de nutriments (60 % d'habitude).",
+      "text": "La presse à rations conserve plus de nutriments (60 % d'habitude).",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.Exposure builds up slower while exploring.": {
@@ -3676,7 +3676,7 @@
     "ExiledToolkit.EditorTexts.What.While your bag is light, you walk 15% faster and use less Stamina.": {
       "en": "While your bag is light, you walk 15% faster and use less Stamina.",
       "zh": "背包很轻时，移动速度提高15%，精力消耗降低。",
-      "text": "Tant que votre sac est léger, vous marchez 15 % plus vite et utilisez moins d'endurance.",
+      "text": "Tant que votre sac est léger, vous marchez 15 % plus vite et utilisez moins d'endurance.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.While you are sick, Life and Health drop more slowly. The reward card only names Life.": {
@@ -3766,37 +3766,37 @@
     "ExiledToolkit.EditorTexts.What.The Encumbered status: you walk slower.": {
       "en": "The Encumbered status: you walk slower.",
       "zh": "「超重」状态：移动速度降低。",
-      "text": "Le statut Encombré : vous marchez plus lentement.",
+      "text": "Le statut Encombré : vous marchez plus lentement.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Sold Blood status: you lose Life right after the disaster starts. The heavier marks also give Blood Donor Weakness.": {
       "en": "The Sold Blood status: you lose Life right after the disaster starts. The heavier marks also give Blood Donor Weakness.",
       "zh": "「卖血印记」状态：灾后开局立即扣除生命。较重的印记还会附加献血虚弱。",
-      "text": "Le statut Sang vendu : vous perdez de la vie dès le début de la catastrophe. Les niveaux plus lourds donnent aussi Faiblesse du donneur.",
+      "text": "Le statut Sang vendu : vous perdez de la vie dès le début de la catastrophe. Les niveaux plus lourds donnent aussi Faiblesse du donneur.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Blood Donor Weakness status: every stat recovers more slowly.": {
       "en": "The Blood Donor Weakness status: every stat recovers more slowly.",
       "zh": "「献血虚弱」状态：所有属性恢复速度降低。",
-      "text": "Le statut Faiblesse du donneur : toutes les stats remontent plus lentement.",
+      "text": "Le statut Faiblesse du donneur : toutes les stats remontent plus lentement.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Energy Drink rush: Stamina doesn't drop for a while. The numbers stay as the game set them.": {
       "en": "The Energy Drink rush: Stamina doesn't drop for a while. The numbers stay as the game set them.",
       "zh": "「功能饮料-兴奋」状态：一段时间内精力不下降。数值沿用游戏设定。",
-      "text": "L'effet de la boisson énergisante : l'endurance ne baisse pas pendant un moment. Les chiffres restent ceux du jeu.",
+      "text": "L'effet de la boisson énergisante : l'endurance ne baisse pas pendant un moment. Les chiffres restent ceux du jeu.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Energy Drink side effects: Stamina drops twice as fast for a while. The numbers stay as the game set them.": {
       "en": "The Energy Drink side effects: Stamina drops twice as fast for a while. The numbers stay as the game set them.",
       "zh": "「功能饮料-副作用」状态：一段时间内精力双倍下降。数值沿用游戏设定。",
-      "text": "Les effets secondaires de la boisson énergisante : l'endurance baisse deux fois plus vite pendant un moment. Les chiffres restent ceux du jeu.",
+      "text": "Les effets secondaires de la boisson énergisante : l'endurance baisse deux fois plus vite pendant un moment. Les chiffres restent ceux du jeu.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Well-Fed status: you work faster and Morale and Stamina recover faster, but Satiety drops faster.": {
       "en": "The Well-Fed status: you work faster and Morale and Stamina recover faster, but Satiety drops faster.",
       "zh": "「饱足」状态：做事更快，心态和精力恢复更快，但饱腹下降也更快。",
-      "text": "Le statut Bien nourri : vous travaillez plus vite et le moral et l'endurance remontent plus vite, mais la satiété baisse plus vite.",
+      "text": "Le statut Bien nourri : vous travaillez plus vite et le moral et l'endurance remontent plus vite, mais la satiété baisse plus vite.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.Fever Reducing and Anti-Infection give you this status. While you have it, the disease outbreak costs you no stats. The numbers stay as the game set them.": {
@@ -3808,43 +3808,43 @@
     "ExiledToolkit.EditorTexts.What.The Depressed status: you gain less Satiety and Stamina.": {
       "en": "The Depressed status: you gain less Satiety and Stamina.",
       "zh": "「沮丧」状态：饱腹和精力的获得减少。",
-      "text": "Le statut Déprimé : vous gagnez moins de satiété et d'endurance.",
+      "text": "Le statut Déprimé : vous gagnez moins de satiété et d'endurance.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Critical status: lower max Stamina, less Satiety, Morale and Stamina gained, and slower walking.": {
       "en": "The Critical status: lower max Stamina, less Satiety, Morale and Stamina gained, and slower walking.",
       "zh": "「垂危」状态：精力上限降低，饱腹、心态、精力获得减少，移动变慢。",
-      "text": "Le statut Critique : endurance max plus basse, moins de satiété, de moral et d'endurance gagnés, et marche plus lente.",
+      "text": "Le statut Critique : endurance max plus basse, moins de satiété, de moral et d'endurance gagnés, et marche plus lente.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Exhausted status: less Satiety, Morale and Life gained, Life lost every hour, and slower walking.": {
       "en": "The Exhausted status: less Satiety, Morale and Life gained, Life lost every hour, and slower walking.",
       "zh": "「极度疲劳」状态：饱腹、心态、生命获得减少，每小时失去生命，移动变慢。",
-      "text": "Le statut Épuisé : moins de satiété, de moral et de vie gagnés, perte de vie chaque heure, et marche plus lente.",
+      "text": "Le statut Épuisé : moins de satiété, de moral et de vie gagnés, perte de vie chaque heure, et marche plus lente.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Starving status: you lose Life every 2 hours and walk slower.": {
       "en": "The Starving status: you lose Life every 2 hours and walk slower.",
       "zh": "「极度饥饿」状态：每2小时失去生命，移动变慢。",
-      "text": "Le statut Famine : vous perdez de la vie toutes les 2 heures et marchez plus lentement.",
+      "text": "Le statut Famine : vous perdez de la vie toutes les 2 heures et marchez plus lentement.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Fatigued status: you gain less Satiety, Morale and Life.": {
       "en": "The Fatigued status: you gain less Satiety, Morale and Life.",
       "zh": "「疲劳」状态：饱腹、心态、生命的获得减少。",
-      "text": "Le statut Fatigué : vous gagnez moins de satiété, de moral et de vie.",
+      "text": "Le statut Fatigué : vous gagnez moins de satiété, de moral et de vie.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Overweight status: you walk slower and Satiety drops faster, but eating also gives Morale.": {
       "en": "The Overweight status: you walk slower and Satiety drops faster, but eating also gives Morale.",
       "zh": "「肥胖」状态：移动变慢，饱腹下降加快，但进食时额外获得心态。",
-      "text": "Le statut Surpoids : vous marchez plus lentement et la satiété baisse plus vite, mais manger donne aussi du moral.",
+      "text": "Le statut Surpoids : vous marchez plus lentement et la satiété baisse plus vite, mais manger donne aussi du moral.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Weakened status: max Life and max Stamina are lower.": {
       "en": "The Weakened status: max Life and max Stamina are lower.",
       "zh": "「亚健康」状态：生命上限和精力上限降低。",
-      "text": "Le statut Affaibli : la vie max et l'endurance max sont plus basses.",
+      "text": "Le statut Affaibli : la vie max et l'endurance max sont plus basses.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.You gain more Morale.": {
@@ -3862,7 +3862,7 @@
     "ExiledToolkit.EditorTexts.What.The Food Poisoning status: you get one symptom at random, such as Diarrhea, Stomachache, Vomiting, Fever or Poisoned. The numbers stay as the game set them.": {
       "en": "The Food Poisoning status: you get one symptom at random, such as Diarrhea, Stomachache, Vomiting, Fever or Poisoned. The numbers stay as the game set them.",
       "zh": "「过期食品影响」状态：随机获得一种症状，如腹泻、胃痛、呕吐、发热或中毒。数值沿用游戏设定。",
-      "text": "Le statut Intoxication alimentaire : vous avez un symptôme au hasard, comme Diarrhée, Mal de ventre, Vomissements, Fièvre ou Empoisonné. Les chiffres restent ceux du jeu.",
+      "text": "Le statut Intoxication alimentaire : vous avez un symptôme au hasard, comme Diarrhée, Mal de ventre, Vomissements, Fièvre ou Empoisonné. Les chiffres restent ceux du jeu.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.One kind of food gives less Satiety. Which kind is not known yet.": {
@@ -3874,19 +3874,19 @@
     "ExiledToolkit.EditorTexts.What.The Durable status: furniture has more max durability.": {
       "en": "The Durable status: furniture has more max durability.",
       "zh": "「耐久强化」状态：家具耐久上限提高。",
-      "text": "Le statut Durable : les meubles ont plus de durabilité max.",
+      "text": "Le statut Durable : les meubles ont plus de durabilité max.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Vine Transplant status: thorny vines form a shield, and zombies that bite it take damage. Its other two numbers stay as the game set them.": {
       "en": "The Vine Transplant status: thorny vines form a shield, and zombies that bite it take damage. Its other two numbers stay as the game set them.",
       "zh": "「藤蔓移植」状态：带刺的藤蔓形成护盾，啃咬它的丧尸会受到反伤。另外两个数值沿用游戏设定。",
-      "text": "Le statut Greffe de vigne : des vignes épineuses forment un bouclier, et les zombies qui le mordent prennent des dégâts. Ses deux autres chiffres restent ceux du jeu.",
+      "text": "Le statut Greffe de vigne : des vignes épineuses forment un bouclier, et les zombies qui le mordent prennent des dégâts. Ses deux autres chiffres restent ceux du jeu.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Athlete status: higher max Life, and you gain more Health and Stamina.": {
       "en": "The Athlete status: higher max Life, and you gain more Health and Stamina.",
       "zh": "「生命在于运动」状态：生命上限提高，健康和精力获得增加。",
-      "text": "Le statut Athlète : vie max plus haute, et vous gagnez plus de santé et d'endurance.",
+      "text": "Le statut Athlète : vie max plus haute, et vous gagnez plus de santé et d'endurance.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Appetite Loss status, as the game sets it. No numbers.": {
@@ -3898,7 +3898,7 @@
     "ExiledToolkit.EditorTexts.What.The Sweets status: if you sleep while you have it, you lose Health.": {
       "en": "The Sweets status: if you sleep while you have it, you lose Health.",
       "zh": "「甜食」状态：带着它睡觉会失去健康。",
-      "text": "Le statut Sucreries : si vous dormez en l'ayant, vous perdez de la santé.",
+      "text": "Le statut Sucreries : si vous dormez en l'ayant, vous perdez de la santé.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.You lose Morale and Stamina right away. The game has no text for it.": {
@@ -3916,13 +3916,13 @@
     "ExiledToolkit.EditorTexts.What.The Vomiting status: you lose Satiety and Stamina every 3 hours and sometimes stop to throw up.": {
       "en": "The Vomiting status: you lose Satiety and Stamina every 3 hours and sometimes stop to throw up.",
       "zh": "「呕吐」状态：每3小时失去饱腹和精力，并会被打断去呕吐。",
-      "text": "Le statut Vomissements : vous perdez de la satiété et de l'endurance toutes les 3 heures et vous arrêtez parfois pour vomir.",
+      "text": "Le statut Vomissements : vous perdez de la satiété et de l'endurance toutes les 3 heures et vous arrêtez parfois pour vomir.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.The Diarrhea status: you lose Satiety every 3 hours and sometimes have to run to the toilet.": {
       "en": "The Diarrhea status: you lose Satiety every 3 hours and sometimes have to run to the toilet.",
       "zh": "「腹泻」状态：每3小时失去饱腹，并会被打断去上厕所。",
-      "text": "Le statut Diarrhée : vous perdez de la satiété toutes les 3 heures et devez parfois courir aux toilettes.",
+      "text": "Le statut Diarrhée : vous perdez de la satiété toutes les 3 heures et devez parfois courir aux toilettes.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.Adds the Overweight status while Satiety stays high, and takes it off once Satiety stays lower.": {
@@ -3952,7 +3952,7 @@
     "ExiledToolkit.EditorTexts.What.During a cold wave, sets your cold status from how warm your room is: Warm, Comfortable, Slight Chill or Freezing. Heating takes off Freezing and Wind Chill. The numbers stay as the game set them.": {
       "en": "During a cold wave, sets your cold status from how warm your room is: Warm, Comfortable, Slight Chill or Freezing. Heating takes off Freezing and Wind Chill. The numbers stay as the game set them.",
       "zh": "寒潮期间，根据屋内温度切换状态：温暖、舒适、微寒或寒冷。取暖会移除寒冷和风寒。数值沿用游戏设定。",
-      "text": "Pendant une vague de froid, règle votre statut de froid selon la chaleur de la pièce : Au chaud, Confortable, Un peu froid ou Glacial. Le chauffage enlève Glacial et Coup de froid. Les chiffres restent ceux du jeu.",
+      "text": "Pendant une vague de froid, règle votre statut de froid selon la chaleur de la pièce : Au chaud, Confortable, Un peu froid ou Glacial. Le chauffage enlève Glacial et Coup de froid. Les chiffres restent ceux du jeu.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.What.Adds the Hungry status when Satiety falls low, and takes it off once Satiety is back up.": {
@@ -4090,13 +4090,13 @@
     "ExiledToolkit.EditorTexts.Screen.Discounts multiply: two levels of 10% off make 19% off.": {
       "en": "Discounts multiply: two levels of 10% off make 19% off.",
       "zh": "折扣相乘：两级各10%的折扣，合计19%。",
-      "text": "Les remises se multiplient : deux niveaux à 10 % de remise donnent 19 % de remise.",
+      "text": "Les remises se multiplient : deux niveaux à 10 % de remise donnent 19 % de remise.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Screen.Skill levels at the start do not add up: the highest level counts.": {
       "en": "Skill levels at the start do not add up: the highest level counts.",
       "zh": "开局熟练度不叠加，以最高一级为准。",
-      "text": "Les niveaux de compétence au départ ne s'additionnent pas : seul le plus haut compte.",
+      "text": "Les niveaux de compétence au départ ne s'additionnent pas : seul le plus haut compte.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Screen.Double-click or Enter adds &middot; Esc closes": {
@@ -4168,25 +4168,25 @@
     "ExiledToolkit.EditorTexts.Screen.By level: {0}": {
       "en": "By level: {0}",
       "zh": "各级：{0}",
-      "text": "Par niveau : {0}",
+      "text": "Par niveau : {0}",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Screen.Level {0}: {1}": {
       "en": "Level {0}: {1}",
       "zh": "第{0}级：{1}",
-      "text": "Niveau {0} : {1}",
+      "text": "Niveau {0} : {1}",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Screen.Nothing matches \"{0}\".": {
       "en": "Nothing matches \"{0}\".",
       "zh": "没有找到「{0}」。",
-      "text": "Aucun résultat pour « {0} ».",
+      "text": "Aucun résultat pour « {0} ».",
       "context": "Exiled's Toolkit, Mod Manager"
     },
     "ExiledToolkit.EditorTexts.Screen.It gives: {0}": {
       "en": "It gives: {0}",
       "zh": "效果：{0}",
-      "text": "Donne : {0}",
+      "text": "Donne : {0}",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Screen.Finishes {0}": {
@@ -4228,13 +4228,13 @@
     "ExiledToolkit.EditorTexts.Screen.Each level: {0}. In total: {1}": {
       "en": "Each level: {0}. In total: {1}",
       "zh": "每级：{0}。累计：{1}",
-      "text": "Par niveau : {0}. Au total : {1}",
+      "text": "Par niveau : {0}. Au total : {1}",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Screen.Levels: {0}. In total: {1}": {
       "en": "Levels: {0}. In total: {1}",
       "zh": "各级：{0}。累计：{1}",
-      "text": "Niveaux : {0}. Au total : {1}",
+      "text": "Niveaux : {0}. Au total : {1}",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Screen.ADD TO {0}": {
@@ -4252,7 +4252,7 @@
     "ExiledToolkit.EditorTexts.Screen.Added {0}": {
       "en": "Added {0}",
       "zh": "已添加 {0}",
-      "text": "Ajouté : {0}",
+      "text": "Ajouté : {0}",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.ToolkitTexts.Storage": {
@@ -4282,7 +4282,7 @@
     "ExiledToolkit.JoinTexts.Labeled": {
       "en": "{0}: {1}",
       "zh": "{0}：{1}",
-      "text": "{0} : {1}",
+      "text": "{0} : {1}",
       "context": "Exiled's Toolkit, Mod Manager"
     },
     "ExiledToolkit.about.Name": {
@@ -4300,43 +4300,43 @@
     "ExiledToolkit.config.Toasts.Position": {
       "en": "Where toasts appear. Toasts are the short notices mods show for a few seconds. Hud: to the right of the phone and tool buttons, above the action queue. TopRight, TopLeft, BottomRight or BottomLeft: that corner of the screen. Default: Hud.",
       "zh": "通知出现的位置。通知是模组显示几秒钟的简短提示。Hud：手机和工具按钮的右侧、行动队列的上方。TopRight（右上）、TopLeft（左上）、BottomRight（右下）或 BottomLeft（左下）：屏幕的对应角落。默认 Hud。",
-      "text": "Où les notifications apparaissent. Les notifications sont les courts messages que les mods affichent quelques secondes. Hud : à droite des boutons du téléphone et des outils, au-dessus de la file d'actions. TopRight, TopLeft, BottomRight ou BottomLeft : ce coin de l'écran. Par défaut : Hud.",
+      "text": "Où les notifications apparaissent. Les notifications sont les courts messages que les mods affichent quelques secondes. Hud : à droite des boutons du téléphone et des outils, au-dessus de la file d'actions. TopRight, TopLeft, BottomRight ou BottomLeft : ce coin de l'écran. Par défaut : Hud.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Toasts.Seconds": {
       "en": "How many seconds a toast stays on screen, from 1 to 120. A mod can pick a different time for its toasts. While the pointer rests on a toast, its time stops for up to 15 seconds. Default: 7.",
       "zh": "通知在屏幕上停留的秒数，范围 1 到 120。模组可以为自己的通知设定别的时长。鼠标停在通知上时，它的计时会暂停，最多 15 秒。默认 7。",
-      "text": "Combien de secondes une notification reste à l'écran, de 1 à 120. Un mod peut choisir une autre durée pour ses notifications. Tant que le pointeur est sur une notification, son temps s'arrête jusqu'à 15 secondes. Par défaut : 7.",
+      "text": "Combien de secondes une notification reste à l'écran, de 1 à 120. Un mod peut choisir une autre durée pour ses notifications. Tant que le pointeur est sur une notification, son temps s'arrête jusqu'à 15 secondes. Par défaut : 7.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Toasts.MaxVisible": {
       "en": "The most toasts on screen at once, from 1 to 4. Extra toasts wait and show up as earlier ones close. If more than 30 are waiting, the oldest ones are skipped and never show, but mods that keep a toast history still get them. Default: 4.",
       "zh": "屏幕上最多同时显示几条通知，范围 1 到 4。多出的通知会排队，等前面的通知关闭后再出现。排队超过 30 条时，最早排队的通知会被跳过，不再显示，但记录通知历史的模组仍会收到它们。默认 4。",
-      "text": "Le nombre maximum de notifications à l'écran en même temps, de 1 à 4. Les notifications en trop attendent et s'affichent quand les précédentes se ferment. S'il y en a plus de 30 en attente, les plus anciennes sont sautées et ne s'affichent jamais, mais les mods qui gardent un historique des notifications les reçoivent quand même. Par défaut : 4.",
+      "text": "Le nombre maximum de notifications à l'écran en même temps, de 1 à 4. Les notifications en trop attendent et s'affichent quand les précédentes se ferment. S'il y en a plus de 30 en attente, les plus anciennes sont sautées et ne s'affichent jamais, mais les mods qui gardent un historique des notifications les reçoivent quand même. Par défaut : 4.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Toasts.Enabled": {
       "en": "Show toasts on screen. When off, no toasts show, but mods that keep a toast history still get every one. Default: on.",
       "zh": "在屏幕上显示通知。关闭后不再显示通知，但记录通知历史的模组仍会收到每一条。默认开启。",
-      "text": "Afficher les notifications à l'écran. Si c'est désactivé, aucune notification ne s'affiche, mais les mods qui gardent un historique les reçoivent toutes quand même. Par défaut : activé.",
+      "text": "Afficher les notifications à l'écran. Si c'est désactivé, aucune notification ne s'affiche, mais les mods qui gardent un historique les reçoivent toutes quand même. Par défaut : activé.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Interface.UiScale": {
       "en": "How big mod windows, panels and toasts are, in percent, from 75 to 200. Changes show right away in every mod that supports this setting. A window only grows as far as it still fits on the screen, so a big window such as the Mods screen barely gets bigger past about 110. A mod with its own UI size setting uses that setting instead, unless it is set to 0. Default: 100.",
       "zh": "模组的窗口、面板和通知的大小（百分比），范围 75 到 200。改动会立即在所有支持此设置的模组中生效。窗口只会放大到屏幕还放得下为止，所以像「模组」界面这样的大窗口超过 110 左右后几乎不会再变大。有自己界面大小设置的模组会改用那项设置，除非那项设为 0。默认 100。",
-      "text": "La taille des fenêtres, panneaux et notifications des mods, en pourcentage, de 75 à 200. Les changements s'affichent tout de suite dans chaque mod qui gère ce paramètre. Une fenêtre ne grandit que tant qu'elle tient à l'écran, donc une grande fenêtre comme l'écran des mods grandit à peine au-delà de 110 environ. Un mod qui a un paramètre de taille d'interface à lui utilise celui-là, sauf s'il vaut 0. Par défaut : 100.",
+      "text": "La taille des fenêtres, panneaux et notifications des mods, en pourcentage, de 75 à 200. Les changements s'affichent tout de suite dans chaque mod qui gère ce paramètre. Une fenêtre ne grandit que tant qu'elle tient à l'écran, donc une grande fenêtre comme l'écran des mods grandit à peine au-delà de 110 environ. Un mod qui a un paramètre de taille d'interface à lui utilise celui-là, sauf s'il vaut 0. Par défaut : 100.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Interface.HudButtonSize": {
       "en": "How big the tool buttons on the left of the HUD are, in percent, from 50 to 150. This covers the buttons mods add there and the game's phone and bag buttons. 100 is the normal size. Changes show right away. Default: 80.",
       "zh": "HUD 左侧工具按钮的大小（百分比），范围 50 到 150。包括模组加在那里的按钮，以及游戏的手机和背包按钮。100 为正常大小。改动会立即生效。默认 80。",
-      "text": "La taille des boutons d'outils à gauche du HUD, en pourcentage, de 50 à 150. Cela concerne les boutons que les mods y ajoutent et les boutons du téléphone et du sac du jeu. 100 est la taille normale. Les changements s'affichent tout de suite. Par défaut : 80.",
+      "text": "La taille des boutons d'outils à gauche du HUD, en pourcentage, de 50 à 150. Cela concerne les boutons que les mods y ajoutent et les boutons du téléphone et du sac du jeu. 100 est la taille normale. Les changements s'affichent tout de suite. Par défaut : 80.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Interface.HudButtonStyle": {
       "en": "How the tool buttons on the left of the HUD look, including the buttons mods add there and the game's phone and bag buttons. Lamplight: dark brown buttons with each tool's icon in its own colour. FieldKit: olive canvas buttons with stitching that press down like keys. Signal: dark buttons with each tool's icon lit up in its own colour. Classic: the game's normal grey buttons and icons. Changes show right away. Default: Lamplight.",
       "zh": "HUD 左侧工具按钮的样式，包括模组加在那里的按钮，以及游戏的手机和背包按钮。灯火：深棕色按钮，每个工具的图标各有颜色。野外装备：带缝线的橄榄色帆布按钮，按下时像键盘按键一样下沉。信号灯：深色按钮，每个工具的图标以各自的颜色发光。经典：游戏默认的灰色按钮和图标。改动会立即生效。默认「灯火」。",
-      "text": "L'apparence des boutons d'outils à gauche du HUD, y compris les boutons ajoutés par les mods et les boutons du téléphone et du sac du jeu. Lueur de lampe : boutons brun foncé, avec l'icône de chaque outil dans sa couleur. Kit de terrain : boutons en toile olive avec des coutures, qui s'enfoncent comme des touches. Signal : boutons sombres, avec l'icône de chaque outil allumée dans sa couleur. Classique : les boutons et icônes gris normaux du jeu. Les changements s'affichent tout de suite. Par défaut : Lueur de lampe.",
+      "text": "L'apparence des boutons d'outils à gauche du HUD, y compris les boutons ajoutés par les mods et les boutons du téléphone et du sac du jeu. Lueur de lampe : boutons brun foncé, avec l'icône de chaque outil dans sa couleur. Kit de terrain : boutons en toile olive avec des coutures, qui s'enfoncent comme des touches. Signal : boutons sombres, avec l'icône de chaque outil allumée dans sa couleur. Classique : les boutons et icônes gris normaux du jeu. Les changements s'affichent tout de suite. Par défaut : Lueur de lampe.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Interface.HudButtonStyle.Lamplight": {
@@ -4366,7 +4366,7 @@
     "ExiledToolkit.config.Interface.HudIconColours": {
       "en": "The colour of the icons on the tool buttons. PerTool: each tool's icon has its own colour, so you can find a tool by its colour. One: every icon is amber in Lamplight and bone white in FieldKit. Signal always gives each tool its own colour, and Classic always shows the game's normal icons. Changes show right away. Default: PerTool.",
       "zh": "工具按钮上图标的颜色。按工具区分：每个工具的图标各有颜色，可以凭颜色找到工具。统一颜色：「灯火」中所有图标为琥珀色，「野外装备」中为骨白色。「信号灯」始终按工具区分颜色，「经典」始终显示游戏默认的图标。改动会立即生效。默认「按工具区分」。",
-      "text": "La couleur des icônes sur les boutons d'outils. Par outil : chaque outil a une icône de sa couleur, pour retrouver un outil à sa couleur. Unique : toutes les icônes sont ambre avec Lueur de lampe et blanc os avec Kit de terrain. Signal donne toujours à chaque outil sa couleur, et Classique montre toujours les icônes normales du jeu. Les changements s'affichent tout de suite. Par défaut : Par outil.",
+      "text": "La couleur des icônes sur les boutons d'outils. Par outil : chaque outil a une icône de sa couleur, pour retrouver un outil à sa couleur. Unique : toutes les icônes sont ambre avec Lueur de lampe et blanc os avec Kit de terrain. Signal donne toujours à chaque outil sa couleur, et Classique montre toujours les icônes normales du jeu. Les changements s'affichent tout de suite. Par défaut : Par outil.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Interface.HudIconColours.PerTool": {
@@ -4384,19 +4384,19 @@
     "ExiledToolkit.config.Interface.HudButtonExtras": {
       "en": "Gives Lamplight and Signal the extra details of the FieldKit style: buttons that press down like keys, a moving striped bar on a button with something new, stamped number badges and tooltips that look like paper tags. FieldKit always has them and Classic never does. Changes show right away. Default: on.",
       "zh": "为「灯火」和「信号灯」加上「野外装备」样式的细节：按下时像键盘按键一样下沉的按钮、有新内容的按钮底部会动的条纹、盖章样式的数字角标，以及纸签样式的提示。「野外装备」始终带有这些细节，「经典」从不带有。改动会立即生效。默认开启。",
-      "text": "Donne à Lueur de lampe et Signal les détails en plus du style Kit de terrain : des boutons qui s'enfoncent comme des touches, une barre rayée qui bouge sur un bouton qui a du nouveau, des badges de chiffres tamponnés et des infobulles qui ressemblent à des étiquettes en papier. Kit de terrain les a toujours, Classique jamais. Les changements s'affichent tout de suite. Par défaut : activé.",
+      "text": "Donne à Lueur de lampe et Signal les détails en plus du style Kit de terrain : des boutons qui s'enfoncent comme des touches, une barre rayée qui bouge sur un bouton qui a du nouveau, des badges de chiffres tamponnés et des infobulles qui ressemblent à des étiquettes en papier. Kit de terrain les a toujours, Classique jamais. Les changements s'affichent tout de suite. Par défaut : activé.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Translations.WriteTranslationFiles": {
       "en": "For translators. Writes _template.json to BepInEx/config/ExiledToolkit/Translations with every line the mods show, ready to translate. For each translation file already there, and each one that comes with the Toolkit, it also writes a copy starting with _update_ that marks the lines that are new or changed since it was made. Written when you turn this on and each time the game starts while it is on. Default: off.",
       "zh": "供翻译者使用。在 BepInEx/config/ExiledToolkit/Translations 中写出 _template.json，包含模组显示的每一行文字，可直接翻译。对于该文件夹中已有的每个翻译文件和 Toolkit 自带的每个翻译，还会写出一个以 _update_ 开头的副本，标出自该文件制作以来新增或改动的行。开启此项时写出，开启期间每次启动游戏也会写出。默认关闭。",
-      "text": "Pour les traducteurs. Écrit _template.json dans BepInEx/config/ExiledToolkit/Translations avec toutes les lignes que les mods affichent, prêtes à traduire. Pour chaque fichier de traduction déjà présent, et chacun de ceux fournis avec le Toolkit, écrit aussi une copie qui commence par _update_ et marque les lignes nouvelles ou modifiées depuis sa création. Écrit quand vous l'activez, puis à chaque lancement du jeu tant qu'il est activé. Par défaut : désactivé.",
+      "text": "Pour les traducteurs. Écrit _template.json dans BepInEx/config/ExiledToolkit/Translations avec toutes les lignes que les mods affichent, prêtes à traduire. Pour chaque fichier de traduction déjà présent, et chacun de ceux fournis avec le Toolkit, écrit aussi une copie qui commence par _update_ et marque les lignes nouvelles ou modifiées depuis sa création. Écrit quand vous l'activez, puis à chaque lancement du jeu tant qu'il est activé. Par défaut : désactivé.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Translations.Language": {
       "en": "Which language the mods show. Auto follows the game: when the game uses a translation pack, the mods show that language too if there is a translation for it. Pick a language to show the mods in it whatever the game shows, such as French, which the game has no pack for. Item names and other text from the game stay in the game's language. Off shows the mods in English, or in Chinese while the game shows Chinese. The list has every language there is a translation for: ko-KR is Korean, ja-JP Japanese, ru-RU Russian and fr-FR French. Changes show right away. Default: Auto.",
       "zh": "模组显示的语言。「自动」跟随游戏：游戏使用翻译包时，如果有该语言的翻译，模组也会显示该语言。选择一种语言后，无论游戏显示什么，模组都会显示该语言，比如游戏没有翻译包的法语。物品名称等来自游戏的文字仍是游戏的语言。「关闭」让模组显示英文，游戏显示中文时显示中文。列表中是所有有翻译的语言：ko-KR 为韩语，ja-JP 为日语，ru-RU 为俄语，fr-FR 为法语。改动会立即生效。默认「自动」。",
-      "text": "La langue des mods. Auto suit le jeu : quand le jeu utilise un pack de traduction, les mods s'affichent aussi dans cette langue s'il en existe une traduction. Choisissez une langue pour afficher les mods dans celle-ci quoi que montre le jeu, comme le français, pour lequel le jeu n'a pas de pack. Les noms d'objets et les autres textes du jeu restent dans la langue du jeu. Désactivé affiche les mods en anglais, ou en chinois quand le jeu est en chinois. La liste contient toutes les langues qui ont une traduction. Les changements s'affichent tout de suite. Par défaut : Auto.",
+      "text": "La langue des mods. Auto suit le jeu : quand le jeu utilise un pack de traduction, les mods s'affichent aussi dans cette langue s'il en existe une traduction. Choisissez une langue pour afficher les mods dans celle-ci quoi que montre le jeu, comme le français, pour lequel le jeu n'a pas de pack. Les noms d'objets et les autres textes du jeu restent dans la langue du jeu. Désactivé affiche les mods en anglais, ou en chinois quand le jeu est en chinois. La liste contient toutes les langues qui ont une traduction. Les changements s'affichent tout de suite. Par défaut : Auto.",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Translations.Language.Auto": {
@@ -4528,7 +4528,7 @@
     "ModManager.PageTexts.Lines.settingsMatch": {
       "en": "SETTINGS MATCH \"{0}\"",
       "zh": "项设置匹配「{0}」",
-      "text": "PARAMÈTRES CORRESPONDANT À « {0} »",
+      "text": "PARAMÈTRES CORRESPONDANT À « {0} »",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.statusNotLoaded": {
@@ -4594,7 +4594,7 @@
     "ModManager.PageTexts.Lines.mayRestart": {
       "en": "MAY NEED RESTART",
       "zh": "可能需要重启",
-      "text": "REDÉMARRAGE PEUT-ÊTRE NÉCESSAIRE",
+      "text": "REDÉMARRAGE POSSIBLE",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.resetTo": {
@@ -4798,7 +4798,7 @@
     "ModManager.PageTexts.Lines.alsoStops": {
       "en": "These need it and will not start either: {0}.",
       "zh": "以下模组需要它，也不会启动：{0}。",
-      "text": "Ceux-ci en ont besoin et ne se lanceront pas non plus : {0}.",
+      "text": "Ceux-ci en ont besoin et ne se lanceront pas non plus : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.updates": {
@@ -5122,7 +5122,7 @@
     "ModManager.PageTexts.Lines.clashLine": {
       "en": "It went through {0}, which these mods also patch:",
       "zh": "它经过了 {0}，以下模组也修改了这段代码：",
-      "text": "Elle est passée par {0}, que ces mods modifient aussi :",
+      "text": "Elle est passée par {0}, que ces mods modifient aussi :",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.otherErrors": {
@@ -5134,7 +5134,7 @@
     "ModManager.PageTexts.Lines.otherErrorsIntro": {
       "en": "Warnings and errors this session that no mod could be matched to: from BepInEx, the game itself, or a mod that logged without its name. COPY MOD LIST at the bottom puts them in a bug report.",
       "zh": "这次游戏中无法对应到某个模组的警告和错误：来自 BepInEx、游戏本身，或没有写明名字的模组。底部的「复制模组列表」会把它们放进问题反馈。",
-      "text": "Les avertissements et erreurs de cette session qui n'ont pu être reliés à aucun mod : ils viennent de BepInEx, du jeu, ou d'un mod qui n'a pas donné son nom. COPIER LA LISTE DES MODS en bas les met dans un rapport de bug.",
+      "text": "Les avertissements et erreurs de cette session qui n'ont pu être reliés à aucun mod : ils viennent de BepInEx, du jeu, ou d'un mod qui n'a pas donné son nom. COPIER LA LISTE DES MODS en bas les met dans un rapport de bug.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.changelogNote": {
@@ -5446,13 +5446,13 @@
     "ModManager.PageTexts.Lines.needsProblem": {
       "en": "It needs these, which are off, not installed or the wrong version, so it will not start: {0}.",
       "zh": "它需要的以下模组已关闭、未安装或版本不符，所以它不会启动：{0}。",
-      "text": "Il a besoin de ceux-ci, qui sont désactivés, absents ou dans la mauvaise version, donc il ne se lancera pas : {0}.",
+      "text": "Il a besoin de ceux-ci, qui sont désactivés, absents ou dans la mauvaise version, donc il ne se lancera pas : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.clashProblem": {
       "en": "It does not work with these, which are on, so it will not start: {0}.",
       "zh": "它与以下已开启的模组不兼容，所以它不会启动：{0}。",
-      "text": "Il ne fonctionne pas avec ceux-ci, qui sont activés, donc il ne se lancera pas : {0}.",
+      "text": "Il ne fonctionne pas avec ceux-ci, qui sont activés, donc il ne se lancera pas : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.turnOnNeeds": {
@@ -5488,13 +5488,13 @@
     "ModManager.PageTexts.Lines.installFailed": {
       "en": "Could not install the update: {0}.",
       "zh": "无法安装更新：{0}。",
-      "text": "Impossible d'installer la mise à jour : {0}.",
+      "text": "Impossible d'installer la mise à jour : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.installRefused": {
       "en": "The Mod Manager will not install this update: {0}. GET UPDATE still lets you install it by hand.",
       "zh": "模组管理器不会安装此更新：{0}。仍可通过「获取更新」手动安装。",
-      "text": "Le Gestionnaire de mods n'installera pas cette mise à jour : {0}. OBTENIR LA MISE À JOUR permet quand même de l'installer à la main.",
+      "text": "Le Gestionnaire de mods n'installera pas cette mise à jour : {0}. OBTENIR LA MISE À JOUR permet quand même de l'installer à la main.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.installAll": {
@@ -5530,7 +5530,7 @@
     "ModManager.PageTexts.Lines.heldUpdate": {
       "en": "Version {0} is known not to work, so the Mod Manager will not install it:",
       "zh": "版本 {0} 已知无法正常工作，模组管理器不会安装它：",
-      "text": "On sait que la version {0} ne marche pas, donc le Gestionnaire de mods ne l'installera pas :",
+      "text": "On sait que la version {0} ne marche pas, donc le Gestionnaire de mods ne l'installera pas :",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.brokenTitle": {
@@ -5584,7 +5584,7 @@
     "ModManager.PageTexts.Lines.needsApproval": {
       "en": "Version {0} can do things the installed version cannot: it can {1}. Mods can have good reasons for this. Install it only if you trust where it comes from.",
       "zh": "版本 {0} 能做到当前版本做不到的事：它可以{1}。模组这样做可能有正当理由。只有在信任它的来源时才安装。",
-      "text": "La version {0} peut faire des choses que la version installée ne peut pas : elle peut {1}. Les mods peuvent avoir de bonnes raisons pour ça. Installez-la seulement si vous faites confiance à sa source.",
+      "text": "La version {0} peut faire des choses que la version installée ne peut pas : elle peut {1}. Les mods peuvent avoir de bonnes raisons pour ça. Installez-la seulement si vous faites confiance à sa source.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.installAnyway": {
@@ -5656,7 +5656,7 @@
     "ModManager.PageTexts.Lines.rollbackButton": {
       "en": "ROLL BACK TO {0}",
       "zh": "退回到 {0}",
-      "text": "REVENIR À LA {0}",
+      "text": "REVENIR À {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.rolledBack": {
@@ -5668,7 +5668,7 @@
     "ModManager.PageTexts.Lines.rollbackFailed": {
       "en": "Could not roll back: {0}.",
       "zh": "无法退回：{0}。",
-      "text": "Impossible de revenir en arrière : {0}.",
+      "text": "Impossible de revenir en arrière : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.advanced": {
@@ -5992,7 +5992,7 @@
     "ModManager.PageTexts.Lines.usesIn": {
       "en": "a material in {0} of the game's recipes",
       "zh": "游戏中 {0} 个配方的材料",
-      "text": "matériau dans des recettes du jeu : {0}",
+      "text": "matériau dans des recettes du jeu : {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.usesNone": {
@@ -6004,7 +6004,7 @@
     "ModManager.PageTexts.Lines.noMatch": {
       "en": "No item matches \"{0}\".",
       "zh": "没有物品符合「{0}」。",
-      "text": "Aucun objet ne correspond à « {0} ».",
+      "text": "Aucun objet ne correspond à « {0} ».",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.showing": {
@@ -6070,7 +6070,7 @@
     "ModManager.PageTexts.Lines.uninstallTitle": {
       "en": "Uninstall {0}?",
       "zh": "卸载 {0}？",
-      "text": "Désinstaller {0} ?",
+      "text": "Désinstaller {0} ?",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.uninstallBody": {
@@ -6082,19 +6082,19 @@
     "ModManager.PageTexts.Lines.prepOff": {
       "en": "This mod can get your save ready to load without it: turn on its Uninstall Prep setting, save your game, then uninstall.",
       "zh": "这个模组可以让你的存档在没有它时也能读取：先开启它的「Uninstall Prep」设置，保存游戏，然后再卸载。",
-      "text": "Ce mod peut préparer votre sauvegarde pour qu'elle se charge sans lui : activez son réglage « Uninstall Prep », sauvegardez, puis désinstallez.",
+      "text": "Ce mod peut préparer votre sauvegarde pour qu'elle se charge sans lui : activez son réglage « Uninstall Prep », sauvegardez, puis désinstallez.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.prepOn": {
       "en": "Uninstall Prep is on. Save your game before you quit, so the save loads without this mod.",
       "zh": "「Uninstall Prep」已开启。退出前请保存游戏，这样存档在没有这个模组时也能读取。",
-      "text": "« Uninstall Prep » est activé. Sauvegardez avant de quitter, pour que la sauvegarde se charge sans ce mod.",
+      "text": "« Uninstall Prep » est activé. Sauvegardez avant de quitter, pour que la sauvegarde se charge sans ce mod.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.prepNotRunning": {
       "en": "This mod can get saves ready to load without it, but only while it runs. To do that first, turn it on, restart the game and use its Uninstall Prep setting.",
       "zh": "这个模组可以让存档在没有它时也能读取，但只能在它运行时做到。如果要先这样做，请开启它，重启游戏，然后使用它的「Uninstall Prep」设置。",
-      "text": "Ce mod peut préparer les sauvegardes pour qu'elles se chargent sans lui, mais seulement quand il tourne. Pour le faire d'abord, activez-le, redémarrez le jeu et utilisez son réglage « Uninstall Prep ».",
+      "text": "Ce mod peut préparer les sauvegardes pour qu'elles se chargent sans lui, mais seulement quand il tourne. Pour le faire d'abord, activez-le, redémarrez le jeu et utilisez son réglage « Uninstall Prep ».",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.prepTurnOn": {
@@ -6196,7 +6196,7 @@
     "ModManager.PageTexts.Lines.healthAllClear": {
       "en": "Nothing wrong was found: the install check is clean and nothing logged an error no mod could be matched to.",
       "zh": "没有发现问题：安装检查正常，也没有无法对应到模组的错误。",
-      "text": "Aucun problème trouvé : la vérification de l'installation est propre, et aucune erreur sans mod associé n'a été enregistrée.",
+      "text": "Aucun problème trouvé : la vérification de l'installation est propre, et aucune erreur sans mod associé n'a été enregistrée.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.pageBrowse": {
@@ -6220,7 +6220,7 @@
     "ModManager.PageTexts.Lines.browseOff": {
       "en": "BROWSE needs the update checks, which are off. Turn on \"Check for updates\" in the Mod Manager's settings to see the mods.",
       "zh": "浏览需要开启更新检查，而它现在是关闭的。在模组管理器的设置中开启「Check for updates」即可查看模组。",
-      "text": "PARCOURIR a besoin de la recherche de mises à jour, qui est désactivée. Activez « Check for updates » dans les paramètres du Gestionnaire de mods pour voir les mods.",
+      "text": "PARCOURIR a besoin de la recherche de mises à jour, qui est désactivée. Activez « Check for updates » dans les paramètres du Gestionnaire de mods pour voir les mods.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.browseAsking": {
@@ -6352,7 +6352,7 @@
     "ModManager.PageTexts.Lines.bwWikiOnly": {
       "en": "Only the Survival Log Wiki has a download of this mod. Turn on \"Wiki downloads\" in the Mod Manager's settings to install it here.",
       "zh": "只有 Survival Log 维基提供这个模组的下载。在模组管理器的设置中开启「Wiki downloads」，即可在这里安装。",
-      "text": "Seul le wiki de Survival Log propose ce mod en téléchargement. Activez « Wiki downloads » dans les paramètres du Gestionnaire de mods pour l'installer d'ici.",
+      "text": "Seul le wiki de Survival Log propose ce mod en téléchargement. Activez « Wiki downloads » dans les paramètres du Gestionnaire de mods pour l'installer d'ici.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.bwInstalling": {
@@ -6370,13 +6370,13 @@
     "ModManager.PageTexts.Lines.bwFailed": {
       "en": "Could not install it: {0}.",
       "zh": "无法安装：{0}。",
-      "text": "Impossible de l'installer : {0}.",
+      "text": "Impossible de l'installer : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.bwRefused": {
       "en": "The Mod Manager will not install it: {0}.",
       "zh": "模组管理器不会安装它：{0}。",
-      "text": "Le Gestionnaire de mods ne l'installera pas : {0}.",
+      "text": "Le Gestionnaire de mods ne l'installera pas : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.bwApproval": {
@@ -6412,7 +6412,7 @@
     "ModManager.PageTexts.Lines.pfIntro": {
       "en": "A profile is a setup you can go back to: which mods are on and which are off, and every setting you changed. Mods turn on and off from the next start; settings change at once. COPY CODE gives a short code to share, and anyone with the Mod Manager can paste it here to get the same setup, with the mods it needs installed from BROWSE.",
       "zh": "配置方案是一套可以随时换回去的配置：哪些模组开启、哪些关闭，以及你改过的每项设置。模组的开关从下次启动起生效，设置立即生效。「复制代码」会生成一段可分享的短代码，任何使用模组管理器的人都可以把它粘贴到这里，得到同样的配置，所需的模组从「浏览」安装。",
-      "text": "Un profil est une configuration à laquelle vous pouvez revenir : quels mods sont activés ou désactivés, et chaque paramètre que vous avez changé. Les mods s'activent et se désactivent au prochain lancement, les paramètres changent tout de suite. COPIER LE CODE donne un code court à partager, et n'importe qui avec le Gestionnaire de mods peut le coller ici pour avoir la même configuration, avec les mods nécessaires installés depuis PARCOURIR.",
+      "text": "Un profil est une configuration à laquelle vous pouvez revenir : quels mods sont activés ou désactivés, et chaque paramètre que vous avez changé. Les mods s'activent et se désactivent au prochain lancement, les paramètres changent tout de suite. COPIER LE CODE donne un code court à partager, et n'importe qui avec le Gestionnaire de mods peut le coller ici pour avoir la même configuration, avec les mods nécessaires installés depuis PARCOURIR.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.pfName": {
@@ -6466,7 +6466,7 @@
     "ModManager.PageTexts.Lines.pfDeleteAsk": {
       "en": "Delete the profile \"{0}\"?",
       "zh": "删除配置方案「{0}」？",
-      "text": "Supprimer le profil « {0} » ?",
+      "text": "Supprimer le profil « {0} » ?",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.pfPasteTitle": {
@@ -6484,7 +6484,7 @@
     "ModManager.PageTexts.Lines.pfChanges": {
       "en": "What \"{0}\" changes",
       "zh": "「{0}」会改变的内容",
-      "text": "Ce que change « {0} »",
+      "text": "Ce que change « {0} »",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.pfListOnly": {
@@ -6520,7 +6520,7 @@
     "ModManager.PageTexts.Lines.pfMissing": {
       "en": "Not installed: download by hand",
       "zh": "未安装：需要手动下载",
-      "text": "Non installé : à télécharger à la main",
+      "text": "Non installé : à télécharger à la main",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.pfSet": {
@@ -6544,7 +6544,7 @@
     "ModManager.PageTexts.Lines.pfVersionRow": {
       "en": "{0}: you have {1}, the profile has {2}.",
       "zh": "{0}：你的是 {1}，配置方案中是 {2}。",
-      "text": "{0} : vous avez la {1}, le profil a la {2}.",
+      "text": "{0} : vous avez la {1}, le profil a la {2}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.pfStays": {
@@ -6700,13 +6700,13 @@
     "ModManager.PageTexts.Lines.safeOff": {
       "en": "Off: {0}.",
       "zh": "关闭的模组：{0}。",
-      "text": "Désactivés : {0}.",
+      "text": "Désactivés : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.planTitle": {
       "en": "FIND THE PROBLEM MOD: ROUND {0}",
       "zh": "查找问题模组：第 {0} 轮",
-      "text": "TROUVER LE MOD FAUTIF : MANCHE {0}",
+      "text": "TROUVER LE MOD FAUTIF : MANCHE {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.planSetUp": {
@@ -6730,13 +6730,13 @@
     "ModManager.PageTexts.Lines.planOff": {
       "en": "Off in this round: {0}.",
       "zh": "这一轮关闭的模组：{0}。",
-      "text": "Désactivés pendant cette manche : {0}.",
+      "text": "Désactivés pendant cette manche : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.planFailed": {
       "en": "These mods' files couldn't be moved, so they may not be on or off as planned: {0}. The Mod Manager's log says why.",
       "zh": "这些模组的文件无法移动，所以它们可能没有按计划开启或关闭：{0}。模组管理器的日志写明了原因。",
-      "text": "Les fichiers de ces mods n'ont pas pu être déplacés, donc ils ne sont peut-être pas activés ou désactivés comme prévu : {0}. Le journal du Gestionnaire de mods dit pourquoi.",
+      "text": "Les fichiers de ces mods n'ont pas pu être déplacés, donc ils ne sont peut-être pas activés ou désactivés comme prévu : {0}. Le journal du Gestionnaire de mods dit pourquoi.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.foundOne": {
@@ -6748,19 +6748,19 @@
     "ModManager.PageTexts.Lines.foundMany": {
       "en": "The problem comes from one of these mods, which can only be turned off together: {0}. They stay off from the next start.",
       "zh": "问题出在这几个只能一起关闭的模组之一：{0}。从下次启动起它们会保持关闭。",
-      "text": "Le problème vient de l'un de ces mods, qui ne peuvent être désactivés qu'ensemble : {0}. Ils restent désactivés à partir du prochain lancement.",
+      "text": "Le problème vient de l'un de ces mods, qui ne peuvent être désactivés qu'ensemble : {0}. Ils restent désactivés à partir du prochain lancement.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.foundAlsoOffOne": {
       "en": "These mods need it, so they stay off too: {0}.",
       "zh": "这些模组需要它，所以也会保持关闭：{0}。",
-      "text": "Ces mods en ont besoin, donc ils restent désactivés aussi : {0}.",
+      "text": "Ces mods en ont besoin, donc ils restent désactivés aussi : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.foundAlsoOffMany": {
       "en": "These mods need them, so they stay off too: {0}.",
       "zh": "这些模组需要它们，所以也会保持关闭：{0}。",
-      "text": "Ces mods en ont besoin, donc ils restent désactivés aussi : {0}.",
+      "text": "Ces mods en ont besoin, donc ils restent désactivés aussi : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.foundRest": {
@@ -6826,7 +6826,7 @@
     "ModManager.PageTexts.Lines.dataWriters": {
       "en": "Running mods whose code changes this table: {0}.",
       "zh": "代码会改动这个数据表的运行中模组：{0}。",
-      "text": "Mods en cours dont le code change cette table : {0}.",
+      "text": "Mods en cours dont le code change cette table : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.dataNoWriter": {
@@ -6850,13 +6850,13 @@
     "ModManager.PageTexts.Lines.dataWasNow": {
       "en": "{0} {1}: was {2}, now {3}",
       "zh": "{0} {1}：原为 {2}，现为 {3}",
-      "text": "{0} {1} : avant {2}, maintenant {3}",
+      "text": "{0} {1} : avant {2}, maintenant {3}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.dataTextChanged": {
       "en": "{0} {1}: changed",
       "zh": "{0} {1}：已改动",
-      "text": "{0} {1} : modifié",
+      "text": "{0} {1} : modifié",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.dataAgain": {
@@ -6910,7 +6910,7 @@
     "ModManager.PageTexts.Lines.codeChangers": {
       "en": "Running mods whose code can change the game's code outside Harmony: {0}.",
       "zh": "能在 Harmony 之外改动游戏代码的运行中模组：{0}。",
-      "text": "Mods en cours dont le code peut changer le code du jeu en dehors de Harmony : {0}.",
+      "text": "Mods en cours dont le code peut changer le code du jeu en dehors de Harmony : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.codeNoChanger": {
@@ -6946,13 +6946,13 @@
     "ModManager.PageTexts.Lines.hSameGuid": {
       "en": "One mod is in more than one DLL: {0}",
       "zh": "同一个模组出现在多个 DLL 中：{0}",
-      "text": "Un même mod est dans plusieurs DLL : {0}",
+      "text": "Un même mod est dans plusieurs DLL : {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.hSameGuidBody": {
       "en": "BepInEx starts only one of them, and it may not be the newest. Keep one and delete the others:",
       "zh": "BepInEx 只会启动其中一个，而且可能不是最新的。保留一个，删除其他的：",
-      "text": "BepInEx n'en lance qu'une, et ce n'est peut-être pas la plus récente. Gardez-en une et supprimez les autres :",
+      "text": "BepInEx n'en lance qu'une, et ce n'est peut-être pas la plus récente. Gardez-en une et supprimez les autres :",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.hSameDll": {
@@ -6964,7 +6964,7 @@
     "ModManager.PageTexts.Lines.hSameDllBody": {
       "en": "Only one copy is used, and it may be the older one. Keep one and delete the others:",
       "zh": "只会用到其中一份，而且可能是旧的那份。保留一个，删除其他的：",
-      "text": "Une seule copie est utilisée, et c'est peut-être la plus ancienne. Gardez-en une et supprimez les autres :",
+      "text": "Une seule copie est utilisée, et c'est peut-être la plus ancienne. Gardez-en une et supprimez les autres :",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.hNested": {
@@ -6976,7 +6976,7 @@
     "ModManager.PageTexts.Lines.hNestedBody": {
       "en": "This usually means a mod was unpacked one folder too deep. Its DLLs still start, but anything in it meant for BepInEx/config or BepInEx/patchers does nothing there. Move what is inside to the right folders:",
       "zh": "这通常说明模组解压时多了一层文件夹。里面的 DLL 仍会启动，但本该放进 BepInEx/config 或 BepInEx/patchers 的文件放在这里不起作用。请把里面的内容移到正确的文件夹：",
-      "text": "Ça veut souvent dire qu'un mod a été décompressé un dossier trop bas. Ses DLL se lancent quand même, mais ce qui devait aller dans BepInEx/config ou BepInEx/patchers ne sert à rien là. Déplacez ce qu'il contient dans les bons dossiers :",
+      "text": "Ça veut souvent dire qu'un mod a été décompressé un dossier trop bas. Ses DLL se lancent quand même, mais ce qui devait aller dans BepInEx/config ou BepInEx/patchers ne sert à rien là. Déplacez ce qu'il contient dans les bons dossiers :",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.hUnused": {
@@ -6988,7 +6988,7 @@
     "ModManager.PageTexts.Lines.hUnusedBody": {
       "en": "No installed mod goes by these names, so they are most likely left from mods you removed. They do nothing and can be deleted from BepInEx/config:",
       "zh": "没有已安装的模组用到这些名字，所以它们很可能是已移除的模组留下的。它们不起作用，可以从 BepInEx/config 删除：",
-      "text": "Aucun mod installé ne porte ces noms, donc ils restent sans doute de mods que vous avez retirés. Ils ne font rien et peuvent être supprimés de BepInEx/config :",
+      "text": "Aucun mod installé ne porte ces noms, donc ils restent sans doute de mods que vous avez retirés. Ils ne font rien et peuvent être supprimés de BepInEx/config :",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.pendShow": {
@@ -7072,7 +7072,7 @@
     "ModManager.PageTexts.Lines.quitTitle": {
       "en": "Quit the game now?",
       "zh": "现在退出游戏？",
-      "text": "Quitter le jeu maintenant ?",
+      "text": "Quitter le jeu maintenant ?",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.quitBody": {
@@ -7120,7 +7120,7 @@
     "ModManager.PageTexts.Lines.gmIntro": {
       "en": "Mods the game loads itself: Workshop items you subscribe to and folders in the game's Mods folder. This is the same list as the game's Mods screen, and a change made here shows there too.",
       "zh": "由游戏加载的 Mod：你在创意工坊订阅的条目，以及游戏 Mods 文件夹里的文件夹。这和游戏的 Mod 界面是同一份列表，在这里的改动那边也会看到。",
-      "text": "Les mods que le jeu charge lui-même : les objets du Workshop auxquels vous êtes abonné et les dossiers du dossier Mods du jeu. C'est la même liste que l'écran Mods du jeu, et un changement fait ici s'y voit aussi.",
+      "text": "Les mods que le jeu charge lui-même : les objets du Workshop auxquels vous êtes abonné et les dossiers du dossier Mods du jeu. C'est la même liste que l'écran Mods du jeu, et un changement fait ici s'y voit aussi.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.gmFolder": {
@@ -7180,7 +7180,7 @@
     "ModManager.PageTexts.Lines.gmReason": {
       "en": "Reason: {0}",
       "zh": "原因：{0}",
-      "text": "Raison : {0}",
+      "text": "Raison : {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.gmSafeMode": {
@@ -7222,7 +7222,7 @@
     "ModManager.PageTexts.Lines.gmRestartAsk": {
       "en": "Restart the game now?",
       "zh": "现在重启游戏？",
-      "text": "Redémarrer le jeu maintenant ?",
+      "text": "Redémarrer le jeu maintenant ?",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.gmRestartYes": {
@@ -7840,19 +7840,19 @@
     "ModManager.PageTexts.Lines.riskPill.likely": {
       "en": "{0} LIKELY TO CLASH",
       "zh": "{0} 很可能冲突",
-      "text": "CONFLIT PROBABLE : {0}",
+      "text": "CONFLIT PROBABLE : {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.riskPill.may": {
       "en": "{0} MAY CLASH",
       "zh": "{0} 可能冲突",
-      "text": "CONFLIT POSSIBLE : {0}",
+      "text": "CONFLIT POSSIBLE : {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.riskPill.harmless": {
       "en": "{0} PROBABLY HARMLESS",
       "zh": "{0} 大概无害",
-      "text": "SANS DOUTE SANS DANGER : {0}",
+      "text": "SANS DOUTE SANS DANGER : {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Lines.nameWithNote": {
@@ -7982,16 +7982,16 @@
     "ModManager.PageTexts.Counts.fitBody.One": {
       "en": "This game version is missing {0} of the {1} parts of the game code the mod uses. Whatever the mod does with that part won't work until the mod is updated:",
       "zh": "它用到的 {1} 处游戏代码中，有 {0} 处在此游戏版本中已不存在。在模组更新之前，用到它们的功能会失败：",
-      "text": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :",
+      "text": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Counts.fitBody.Many": {
       "en": "This game version is missing {0} of the {1} parts of the game code the mod uses. Whatever the mod does with them won't work until the mod is updated:",
       "zh": "它用到的 {1} 处游戏代码中，有 {0} 处在此游戏版本中已不存在。在模组更新之前，用到它们的功能会失败：",
-      "text": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :",
+      "text": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :",
       "counts": {
-        "one": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :",
-        "other": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :"
+        "one": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :",
+        "other": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :"
       },
       "context": "Mod Manager"
     },
@@ -8062,16 +8062,16 @@
     "ModManager.PageTexts.Counts.emptyConfirm.One": {
       "en": "Delete {0} mod for good? This cannot be undone.",
       "zh": "永久删除 {0} 个模组？此操作无法撤销。",
-      "text": "Supprimer {0} mod pour de bon ? C'est irréversible.",
+      "text": "Supprimer {0} mod pour de bon ? C'est irréversible.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Counts.emptyConfirm.Many": {
       "en": "Delete {0} mods for good? This cannot be undone.",
       "zh": "永久删除 {0} 个模组？此操作无法撤销。",
-      "text": "Supprimer {0} mods pour de bon ? C'est irréversible.",
+      "text": "Supprimer {0} mods pour de bon ? C'est irréversible.",
       "counts": {
-        "one": "Supprimer {0} mod pour de bon ? C'est irréversible.",
-        "other": "Supprimer {0} mods pour de bon ? C'est irréversible."
+        "one": "Supprimer {0} mod pour de bon ? C'est irréversible.",
+        "other": "Supprimer {0} mods pour de bon ? C'est irréversible."
       },
       "context": "Mod Manager"
     },
@@ -8174,7 +8174,7 @@
     "ModManager.PageTexts.Counts.pfOnCount.One": {
       "en": "{0} on",
       "zh": "{0} 个开启",
-      "text": "activés : {0}",
+      "text": "activés : {0}",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Counts.pfSettings.One": {
@@ -8196,16 +8196,16 @@
     "ModManager.PageTexts.Counts.pfWaitRow.One": {
       "en": "{1}: {0} setting. Use the profile again after the next start.",
       "zh": "{1}：{0} 项设置。下次启动后请再使用一次此配置方案。",
-      "text": "{1} : {0} paramètre. Utilisez à nouveau le profil après le prochain lancement.",
+      "text": "{1} : {0} paramètre. Utilisez à nouveau le profil après le prochain lancement.",
       "context": "Mod Manager"
     },
     "ModManager.PageTexts.Counts.pfWaitRow.Many": {
       "en": "{1}: {0} settings. Use the profile again after the next start.",
       "zh": "{1}：{0} 项设置。下次启动后请再使用一次此配置方案。",
-      "text": "{1} : {0} paramètres. Utilisez à nouveau le profil après le prochain lancement.",
+      "text": "{1} : {0} paramètres. Utilisez à nouveau le profil après le prochain lancement.",
       "counts": {
-        "one": "{1} : {0} paramètre. Utilisez à nouveau le profil après le prochain lancement.",
-        "other": "{1} : {0} paramètres. Utilisez à nouveau le profil après le prochain lancement."
+        "one": "{1} : {0} paramètre. Utilisez à nouveau le profil après le prochain lancement.",
+        "other": "{1} : {0} paramètres. Utilisez à nouveau le profil après le prochain lancement."
       },
       "context": "Mod Manager"
     },
@@ -8544,7 +8544,7 @@
     "ModManager.Texts.WentWrong": {
       "en": "Something went wrong: {0}",
       "zh": "出错了：{0}",
-      "text": "Un problème est survenu : {0}",
+      "text": "Un problème est survenu : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.ValueNotSaved": {
@@ -8610,61 +8610,61 @@
     "ModManager.Texts.NotAKey": {
       "en": "Not a key name: {0}",
       "zh": "不是有效的按键名称：{0}",
-      "text": "Pas un nom de touche : {0}",
+      "text": "Pas un nom de touche : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NotAnItemId": {
       "en": "Not an item id: {0}",
       "zh": "不是有效的物品编号：{0}",
-      "text": "Pas un id d'objet : {0}",
+      "text": "Pas un id d'objet : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NotAnItemAndAmount": {
       "en": "Not an item and amount, such as 1203:5: {0}",
       "zh": "不是「物品:数量」格式，例如 1203:5：{0}",
-      "text": "Pas un objet et une quantité, comme 1203:5 : {0}",
+      "text": "Pas un objet et une quantité, comme 1203:5 : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.AmountFromOne": {
       "en": "The amount must be 1 or more: {0}",
       "zh": "数量必须不小于 1：{0}",
-      "text": "La quantité doit être de 1 ou plus : {0}",
+      "text": "La quantité doit être de 1 ou plus : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.ItemTwice": {
       "en": "Item listed twice: {0}",
       "zh": "物品重复：{0}",
-      "text": "Objet indiqué deux fois : {0}",
+      "text": "Objet indiqué deux fois : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NotAnEntryAndValue": {
       "en": "Not an entry and its value, such as 12:{0}: {1}",
       "zh": "不是「编号:值」格式，例如 12:{0}：{1}",
-      "text": "Pas une entrée et sa valeur, comme 12:{0} : {1}",
+      "text": "Pas une entrée et sa valeur, comme 12:{0} : {1}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NotAnEntryId": {
       "en": "Not an entry id: {0}",
       "zh": "不是有效的编号：{0}",
-      "text": "Pas un id d'entrée : {0}",
+      "text": "Pas un id d'entrée : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.ListedTwice": {
       "en": "Listed twice: {0}",
       "zh": "重复：{0}",
-      "text": "Indiqué deux fois : {0}",
+      "text": "Indiqué deux fois : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.MustBeOneOf": {
       "en": "Must be one of {0}: {1}",
       "zh": "只能是 {0} 之一：{1}",
-      "text": "Doit être l'un de {0} : {1}",
+      "text": "Doit être l'un de {0} : {1}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.ValueMustBeNumber": {
       "en": "The value must be a number: {0}",
       "zh": "值必须是数字：{0}",
-      "text": "La valeur doit être un nombre : {0}",
+      "text": "La valeur doit être un nombre : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.AtMostEntries.One": {
@@ -8702,13 +8702,13 @@
     "ModManager.Texts.RecipeClash": {
       "en": "The {0} recipe already uses exactly these materials. Two recipes can't share the same materials, so this list isn't used.",
       "zh": "「{0}」的配方已经用了完全相同的材料。两个配方不能用一样的材料，所以这个清单不会被使用。",
-      "text": "La recette « {0} » utilise déjà exactement ces matériaux. Deux recettes ne peuvent pas avoir les mêmes matériaux, donc cette liste n'est pas utilisée.",
+      "text": "La recette « {0} » utilise déjà exactement ces matériaux. Deux recettes ne peuvent pas avoir les mêmes matériaux, donc cette liste n'est pas utilisée.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.SwitchedBack": {
       "en": "Back as it was: nothing changes at the next start.",
       "zh": "已恢复原样：下次启动时不会有变化。",
-      "text": "Retour à l'état d'avant : rien ne change au prochain lancement.",
+      "text": "Retour à l'état d'avant : rien ne change au prochain lancement.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.SwitchedOn": {
@@ -8732,13 +8732,13 @@
     "ModManager.Texts.MoveTargetTaken": {
       "en": "Nothing was moved: a file is already at {0}. Remove one of the two copies first.",
       "zh": "没有移动任何文件：{0} 已有一个文件。请先删除其中一份。",
-      "text": "Rien n'a été déplacé : un fichier existe déjà à {0}. Retirez d'abord une des deux copies.",
+      "text": "Rien n'a été déplacé : un fichier existe déjà à {0}. Retirez d'abord une des deux copies.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.MoveFailed": {
       "en": "Could not move its DLL, so nothing changed: {0}",
       "zh": "无法移动它的 DLL，所以没有任何变化：{0}",
-      "text": "Impossible de déplacer sa DLL, donc rien n'a changé : {0}",
+      "text": "Impossible de déplacer sa DLL, donc rien n'a changé : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.CannotSwitch": {
@@ -8750,25 +8750,25 @@
     "ModManager.Texts.NeedsOn": {
       "en": "On from the next start: {0}.",
       "zh": "下次启动时开启：{0}。",
-      "text": "Activé au prochain lancement : {0}.",
+      "text": "Activé au prochain lancement : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NeedsFailed": {
       "en": "Could not turn on: {0}.",
       "zh": "无法开启：{0}。",
-      "text": "Impossible d'activer : {0}.",
+      "text": "Impossible d'activer : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NeedsMissing": {
       "en": "Not installed, so install these yourself: {0}.",
       "zh": "未安装，请自行安装：{0}。",
-      "text": "Pas installé, installez-les vous-même : {0}.",
+      "text": "Pas installé, installez-les vous-même : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NeedsWrongVersion": {
       "en": "Wrong version, so install one that fits: {0}.",
       "zh": "版本不符，请安装符合要求的版本：{0}。",
-      "text": "Mauvaise version, installez-en une qui convient : {0}.",
+      "text": "Mauvaise version, installez-en une qui convient : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NeedsAllOn": {
@@ -8780,25 +8780,25 @@
     "ModManager.Texts.UninstalledWithSettings": {
       "en": "Uninstalled from the next start: its DLL is in the trash, and so is its settings file. RESTORE puts it back.",
       "zh": "下次启动时卸载：它的 DLL 已移到回收站，它的设置文件也是。「恢复」可以把它放回去。",
-      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille, et son fichier de paramètres aussi. RESTAURER le remet.",
+      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille, et son fichier de paramètres aussi. RESTAURER le remet.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.UninstalledKeptSettings": {
       "en": "Uninstalled from the next start: its DLL is in the trash. Its settings file is kept. RESTORE puts it back.",
       "zh": "下次启动时卸载：它的 DLL 已移到回收站。它的设置文件会保留。「恢复」可以把它放回去。",
-      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille. Son fichier de paramètres est gardé. RESTAURER le remet.",
+      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille. Son fichier de paramètres est gardé. RESTAURER le remet.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.UninstalledNoSettings": {
       "en": "Uninstalled from the next start: its DLL is in the trash. RESTORE puts it back.",
       "zh": "下次启动时卸载：它的 DLL 已移到回收站。「恢复」可以把它放回去。",
-      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille. RESTAURER le remet.",
+      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille. RESTAURER le remet.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.UninstallPartial": {
       "en": "Uninstalled from the next start: its DLL is in the trash, but its settings file could not be moved, so it stayed in the config folder. RESTORE puts the DLL back.",
       "zh": "下次启动时卸载：它的 DLL 已移到回收站，但它的设置文件无法移动，所以留在了配置文件夹里。「恢复」可以把 DLL 放回去。",
-      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille, mais son fichier de paramètres n'a pas pu être déplacé, donc il est resté dans le dossier config. RESTAURER remet la DLL.",
+      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille, mais son fichier de paramètres n'a pas pu être déplacé, donc il est resté dans le dossier config. RESTAURER remet la DLL.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.CannotUninstall": {
@@ -8810,7 +8810,7 @@
     "ModManager.Texts.UninstallFailed": {
       "en": "Could not move its files to the trash, so nothing changed: {0}",
       "zh": "无法把它的文件移到回收站，所以没有任何变化：{0}",
-      "text": "Impossible de déplacer ses fichiers dans la corbeille, donc rien n'a changé : {0}",
+      "text": "Impossible de déplacer ses fichiers dans la corbeille, donc rien n'a changé : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.RestoredAsBefore": {
@@ -8846,19 +8846,19 @@
     "ModManager.Texts.RestoreTaken": {
       "en": "Nothing was restored: a file is already at {0}. Remove one of the two copies first.",
       "zh": "没有恢复任何文件：{0} 已有一个文件。请先删除其中一份。",
-      "text": "Rien n'a été restauré : un fichier existe déjà à {0}. Retirez d'abord une des deux copies.",
+      "text": "Rien n'a été restauré : un fichier existe déjà à {0}. Retirez d'abord une des deux copies.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.RestoreFailed": {
       "en": "Could not restore it, so nothing changed: {0}",
       "zh": "无法恢复它，所以没有任何变化：{0}",
-      "text": "Impossible de le restaurer, donc rien n'a changé : {0}",
+      "text": "Impossible de le restaurer, donc rien n'a changé : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.RestorePartial": {
       "en": "Only some of its files came back, and the rest are still in the trash. Try RESTORE again once no program has them open: {0}",
       "zh": "只有部分文件放回了，其余的还在回收站里。等没有程序打开它们时再点「恢复」：{0}",
-      "text": "Seule une partie de ses fichiers est revenue, le reste est encore dans la corbeille. Réessayez RESTAURER quand plus aucun programme ne les a ouverts : {0}",
+      "text": "Seule une partie de ses fichiers est revenue, le reste est encore dans la corbeille. Réessayez RESTAURER quand plus aucun programme ne les a ouverts : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.EmptiedDeleted.One": {
@@ -8896,19 +8896,19 @@
     "ModManager.Texts.EmptiedFailed": {
       "en": "Could not delete: {0}.",
       "zh": "无法删除：{0}。",
-      "text": "Impossible de supprimer : {0}.",
+      "text": "Impossible de supprimer : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.BrowseUndoFailed": {
       "en": "Could not take it out: {0}.",
       "zh": "无法移除：{0}。",
-      "text": "Impossible de le retirer : {0}.",
+      "text": "Impossible de le retirer : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.RollbackUndoFailed": {
       "en": "Could not go back to {0}: {1}. The rollback still stands.",
       "zh": "无法回到 {0}：{1}。退回仍然有效。",
-      "text": "Impossible de revenir à {0} : {1}. Le retour en arrière reste en place.",
+      "text": "Impossible de revenir à {0} : {1}. Le retour en arrière reste en place.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.UpdatesTitle": {
@@ -9008,19 +9008,19 @@
     "ModManager.Texts.ProfileSaved": {
       "en": "Saved the profile \"{0}\".",
       "zh": "已保存配置方案「{0}」。",
-      "text": "Profil « {0} » enregistré.",
+      "text": "Profil « {0} » enregistré.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.ProfileReplaced": {
       "en": "Replaced the profile \"{0}\".",
       "zh": "已替换配置方案「{0}」。",
-      "text": "Profil « {0} » remplacé.",
+      "text": "Profil « {0} » remplacé.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.ProfileDeleted": {
       "en": "Deleted the profile \"{0}\".",
       "zh": "已删除配置方案「{0}」。",
-      "text": "Profil « {0} » supprimé.",
+      "text": "Profil « {0} » supprimé.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.ProfilesUnreadable": {
@@ -9050,7 +9050,7 @@
     "ModManager.Texts.ProfileUsed": {
       "en": "Used \"{0}\": {1}.",
       "zh": "已使用「{0}」：{1}。",
-      "text": "« {0} » utilisé : {1}.",
+      "text": "« {0} » utilisé : {1}.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.UsedSwitched.One": {
@@ -9110,7 +9110,7 @@
     "ModManager.Texts.UsedFailed": {
       "en": "Could not change: {0}.",
       "zh": "无法更改：{0}。",
-      "text": "Impossible de changer : {0}.",
+      "text": "Impossible de changer : {0}.",
       "context": "Mod Manager"
     },
     "ModManager.Texts.GameModNoSwitch": {
@@ -9140,7 +9140,7 @@
     "ModManager.Texts.FolderNotOpened": {
       "en": "The folder didn't open: {0}",
       "zh": "文件夹打不开：{0}",
-      "text": "Le dossier ne s'est pas ouvert : {0}",
+      "text": "Le dossier ne s'est pas ouvert : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.NoRestart": {
@@ -9170,7 +9170,7 @@
     "ModManager.Texts.GameNotSavedBecause": {
       "en": "The game didn't save it: {0}",
       "zh": "游戏没有保存：{0}",
-      "text": "Le jeu ne l'a pas enregistré : {0}",
+      "text": "Le jeu ne l'a pas enregistré : {0}",
       "context": "Mod Manager"
     },
     "ModManager.Texts.GameScriptsOff": {
@@ -9212,25 +9212,25 @@
     "ModManager.config.Updates.CheckForUpdates": {
       "en": "Each time the game starts, look for mod updates and for what is known about your mods. GitHub is asked about mods that name a GitHub repository, the Survival Log Wiki (sldb.core-directive.com) for its list of mods and known problems, and Nexus Mods, at most once a day, for the newest version of each of the game's mods there. No account or key is needed, and none of your files, settings or saves are sent. Default: on.",
       "zh": "每次启动游戏时，检查模组更新以及已知的模组信息。会向 GitHub 查询标明了 GitHub 仓库的模组，向 Survival Log 维基（sldb.core-directive.com）获取模组列表和已知问题，并且每天最多一次向 Nexus Mods 查询本游戏各模组的最新版本。不需要账号或密钥，也不会发送你的任何文件、设置或存档。默认开启。",
-      "text": "À chaque lancement du jeu, cherche les mises à jour des mods et ce qu'on sait de vos mods. GitHub est interrogé pour les mods qui indiquent un dépôt GitHub, le Survival Log Wiki (sldb.core-directive.com) pour sa liste de mods et de problèmes connus, et Nexus Mods, au plus une fois par jour, pour la dernière version de chaque mod du jeu. Aucun compte ni clé n'est nécessaire, et aucun de vos fichiers, paramètres ou sauvegardes n'est envoyé. Par défaut : activé.",
+      "text": "À chaque lancement du jeu, cherche les mises à jour des mods et ce qu'on sait de vos mods. GitHub est interrogé pour les mods qui indiquent un dépôt GitHub, le Survival Log Wiki (sldb.core-directive.com) pour sa liste de mods et de problèmes connus, et Nexus Mods, au plus une fois par jour, pour la dernière version de chaque mod du jeu. Aucun compte ni clé n'est nécessaire, et aucun de vos fichiers, paramètres ou sauvegardes n'est envoyé. Par défaut : activé.",
       "context": "Mod Manager"
     },
     "ModManager.config.Updates.WikiDownloads": {
       "en": "Download mods and their updates from the Survival Log Wiki's copies (sldb.core-directive.com) first, instead of only from the author's GitHub releases. Each copy must match the wiki's list. When this is off, the Mod Manager downloads only from GitHub, and a mod that only the wiki has can't be installed from BROWSE. Either way, a download that is the exact file the wiki lists installs without asking first. The wiki's list of mods and known problems is still read while CheckForUpdates is on. Default: off.",
       "zh": "优先从 Survival Log 维基（sldb.core-directive.com）保存的副本下载模组和更新，而不是只从作者的 GitHub 发布下载。每个副本都必须与维基的列表一致。关闭时，模组管理器只从 GitHub 下载，只有维基提供下载的模组无法在「浏览」中安装。无论是否开启，与维基列出的文件完全相同的下载都会直接安装，不会先询问。只要「CheckForUpdates」开启，仍会读取维基的模组列表和已知问题。默认关闭。",
-      "text": "Télécharge d'abord les mods et leurs mises à jour depuis les copies du Survival Log Wiki (sldb.core-directive.com), au lieu de seulement depuis les versions GitHub de l'auteur. Chaque copie doit correspondre à la liste du wiki. Quand c'est désactivé, le Gestionnaire de mods ne télécharge que depuis GitHub, et un mod que seul le wiki a ne peut pas être installé depuis PARCOURIR. Dans les deux cas, un téléchargement qui est exactement le fichier de la liste du wiki s'installe sans demander. La liste des mods et des problèmes connus du wiki est toujours lue tant que CheckForUpdates est activé. Par défaut : désactivé.",
+      "text": "Télécharge d'abord les mods et leurs mises à jour depuis les copies du Survival Log Wiki (sldb.core-directive.com), au lieu de seulement depuis les versions GitHub de l'auteur. Chaque copie doit correspondre à la liste du wiki. Quand c'est désactivé, le Gestionnaire de mods ne télécharge que depuis GitHub, et un mod que seul le wiki a ne peut pas être installé depuis PARCOURIR. Dans les deux cas, un téléchargement qui est exactement le fichier de la liste du wiki s'installe sans demander. La liste des mods et des problèmes connus du wiki est toujours lue tant que CheckForUpdates est activé. Par défaut : désactivé.",
       "context": "Mod Manager"
     },
     "ModManager.config.Updates.ShowToast": {
       "en": "After the update check at the start, show one message saying how many mods have updates. Click it to see them. Default: on.",
       "zh": "启动时检查更新后，显示一条消息，说明有多少个模组有更新。点击即可查看。默认开启。",
-      "text": "Après la vérification des mises à jour au lancement, affiche un message qui dit combien de mods ont une mise à jour. Cliquez dessus pour les voir. Par défaut : activé.",
+      "text": "Après la vérification des mises à jour au lancement, affiche un message qui dit combien de mods ont une mise à jour. Cliquez dessus pour les voir. Par défaut : activé.",
       "context": "Mod Manager"
     },
     "ModManager.config.Workshop.AutoInstall": {
       "en": "Install the BepInEx mods you subscribe to on the Steam Workshop. Once the game has loaded its mods, and each time Steam downloads or updates an item, the Mod Manager copies the item's plugin files into BepInEx/plugins, and they load the next time you start the game. When you unsubscribe from an item, its files come out again. If you already have the same mod from somewhere else, the Workshop copy is skipped. Turning this off stops new copies, and the mods already copied stay installed, even if you unsubscribe from them. Default: on.",
       "zh": "安装你在 Steam 创意工坊订阅的 BepInEx 模组。游戏加载完 Mod 后，以及每次 Steam 下载或更新条目时，模组管理器会把条目的插件文件复制到 BepInEx/plugins，下次启动游戏时加载。取消订阅后，它的文件会被移走。如果你已经从别处安装了同一个模组，就跳过创意工坊的副本。关闭后不再复制，已经复制的模组仍然保留，取消订阅也不会移走。默认开启。",
-      "text": "Installe les mods BepInEx auxquels vous êtes abonné sur le Workshop Steam. Une fois que le jeu a chargé ses mods, et chaque fois que Steam télécharge ou met à jour un objet, le Gestionnaire de mods copie les fichiers de plugin de l'objet dans BepInEx/plugins, et ils se chargent au prochain lancement du jeu. Quand vous vous désabonnez d'un objet, ses fichiers sont retirés. Si vous avez déjà le même mod depuis un autre endroit, la copie du Workshop est ignorée. Le désactiver arrête les nouvelles copies, et les mods déjà copiés restent installés, même si vous vous désabonnez. Par défaut : activé.",
+      "text": "Installe les mods BepInEx auxquels vous êtes abonné sur le Workshop Steam. Une fois que le jeu a chargé ses mods, et chaque fois que Steam télécharge ou met à jour un objet, le Gestionnaire de mods copie les fichiers de plugin de l'objet dans BepInEx/plugins, et ils se chargent au prochain lancement du jeu. Quand vous vous désabonnez d'un objet, ses fichiers sont retirés. Si vous avez déjà le même mod depuis un autre endroit, la copie du Workshop est ignorée. Le désactiver arrête les nouvelles copies, et les mods déjà copiés restent installés, même si vous vous désabonnez. Par défaut : activé.",
       "context": "Mod Manager"
     }
   }

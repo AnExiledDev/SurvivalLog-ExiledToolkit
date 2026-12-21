@@ -1862,7 +1862,7 @@
     "ExiledToolkit.EditorTexts.Labels.What drops": {
       "en": "What drops",
       "zh": "空投类别",
-      "text": "떨어지는 것",
+      "text": "투하 물품 종류",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.EditorTexts.Labels.Items each day": {

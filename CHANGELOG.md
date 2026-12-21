@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.43.1
+
+- Made for Survival Log 1.2.24510.
+- Fixed a few translated lines. The reward editor's airdrop now asks for the kind of supplies in every language, and some French and Russian buttons and badges are shorter or read better.
+- French lines no longer wrap just before punctuation like a colon or a percent sign.
+
 ## 0.43.0
 
 - Made for Survival Log 1.2.24510.
