@@ -11,10 +11,11 @@ namespace ExiledToolkit.Web;
 /// <c>ExiledText.tr(words, "English", ...)</c> (and <c>ExiledText.count(words, "One", "Many", n)</c> for a count);
 /// the mod keeps the Chinese here, next to the rest of its text, and <see cref="Script"/> sends the page the lines for
 /// the game's language. Set it as <see cref="WebPage.Words"/> and add <see cref="WebPage.Text"/> to the page's Toolkit
-/// scripts. A page that reads its words by names of its own (<c>words.title</c>) passes them as named lines instead.
+/// scripts. A page that reads its words by names of its own (<c>words.title</c>) passes them as named lines instead,
+/// and reads a named count with <c>ExiledText.countNamed(words, "name", n)</c>.
 /// A page with its own English and Chinese switch, such as a Mod Manager tab, takes both with <see cref="ScriptForBoth"/>.
 /// No game types, so a mod's tests can compile it in. Toolkit 0.33.0 and newer; named lines 0.34.0 and newer;
-/// <see cref="ScriptForBoth"/> 0.35.0 and newer.
+/// <see cref="ScriptForBoth"/> 0.35.0 and newer; named counts 0.37.0 and newer.
 /// </summary>
 public sealed class PageWords
 {
@@ -41,11 +42,23 @@ public sealed class PageWords
         Named = named.ToArray();
     }
 
+    /// <param name="target">Where the page keeps its words, such as "window.__slfarmhubWords".</param>
+    /// <param name="named">Every line the page shows, by the name the page reads it by.</param>
+    /// <param name="counts">Every line that changes with a count, by name. The page shows one with
+    /// <c>ExiledText.countNamed(words, "name", n)</c>, which fills the count in as {0}. The one form goes as "name.one"
+    /// and the many form as "name"; a translation's count forms are keyed by the English of Many.</param>
+    public PageWords(string target, IEnumerable<(string Name, Phrase Phrase)> named, IEnumerable<(string Name, Counted Counted)> counts) : this(target, named)
+    {
+        NamedCounts = counts.ToArray();
+    }
+
     public IReadOnlyList<Phrase> Phrases { get; }
 
     public IReadOnlyList<(string Name, Phrase Phrase)> Named { get; } = Array.Empty<(string, Phrase)>();
 
     public IReadOnlyList<Counted> Counts { get; }
+
+    public IReadOnlyList<(string Name, Counted Counted)> NamedCounts { get; } = Array.Empty<(string, Counted)>();
 
     /// <summary>
     /// The script that puts the words on the page: an object from each English line to the line in the game's language,
@@ -92,6 +105,12 @@ public sealed class PageWords
 
         foreach (var (name, phrase) in Named) Append(words, name, phrase.Pick(isChinese), ref first);
 
+        foreach (var (name, counted) in NamedCounts)
+        {
+            Append(words, name + ".one", counted.One.Pick(isChinese), ref first);
+            Append(words, name, counted.Many.Pick(isChinese), ref first);
+        }
+
         foreach (var phrase in Phrases) Add(words, phrase.En, phrase.Pick(isChinese), ref first);
 
         foreach (var counted in Counts)
@@ -100,7 +119,10 @@ public sealed class PageWords
             Add(words, counted.Many.En, counted.Many.Pick(isChinese), ref first);
         }
 
-        var forms = Counts.Select(counted => (counted.Many.En, Forms: Translation.CountForms(counted.Many.En))).Where(item => item.Forms != null).ToArray();
+        var forms = Counts.Select(counted => (Key: counted.Many.En, Forms: Translation.CountForms(counted.Many.En)))
+            .Concat(NamedCounts.Select(item => (Key: item.Name, Forms: Translation.CountForms(item.Counted.Many.En))))
+            .Where(item => item.Forms != null)
+            .ToArray();
 
         if (forms.Length > 0)
         {
@@ -108,7 +130,7 @@ public sealed class PageWords
 
             for (var i = 0; i < forms.Length; i++)
             {
-                words.Append(i == 0 ? "" : ",").Append(JsText.Literal(forms[i].En)).Append(":{");
+                words.Append(i == 0 ? "" : ",").Append(JsText.Literal(forms[i].Key)).Append(":{");
                 words.Append(string.Join(",", forms[i].Forms!.Select(form => JsText.Literal(form.Key) + ":" + JsText.Literal(form.Value))));
                 words.Append('}');
             }

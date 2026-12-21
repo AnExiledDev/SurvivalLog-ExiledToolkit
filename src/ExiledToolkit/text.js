@@ -2,6 +2,7 @@
 // PageWords (an object from each English line to the line to show); the page keeps only the English.
 //   ExiledText.tr(words, "Saved {0}", name)        the line, with {0}, {1}, ... filled in
 //   ExiledText.count(words, "{0} save", "{0} saves", n)   the line for a count, with the count as {0} (4,433)
+//   ExiledText.countNamed(words, "saves", n)       the same for a page that reads its words by name
 // A line the words lack shows in English, so a page works before its words arrive.
 (function () {
   'use strict';
@@ -43,16 +44,22 @@
     }
   }
 
+  function count(words, one, many, n) {
+    var forms = words && words.$counts && has.call(words.$counts, many) ? words.$counts[many] : null;
+    var text = forms ? forms[countForm(words.$code, n)] || forms.other : null;
+    var args = [grouped(n)].concat(Array.prototype.slice.call(arguments, 4));
+
+    return fill(text || line(words, n === 1 ? one : many), args);
+  }
+
   window.ExiledText = {
     tr: function (words, en) {
       return fill(line(words, en), Array.prototype.slice.call(arguments, 2));
     },
-    count: function (words, one, many, n) {
-      var forms = words && words.$counts && has.call(words.$counts, many) ? words.$counts[many] : null;
-      var text = forms ? forms[countForm(words.$code, n)] || forms.other : null;
-      var args = [grouped(n)].concat(Array.prototype.slice.call(arguments, 4));
-
-      return fill(text || line(words, n === 1 ? one : many), args);
+    count: count,
+    // PageWords sends a named count's one form as "name.one" and its many form as "name".
+    countNamed: function (words, name) {
+      return count.apply(null, [words, name + '.one', name].concat(Array.prototype.slice.call(arguments, 2)));
     },
   };
 })();

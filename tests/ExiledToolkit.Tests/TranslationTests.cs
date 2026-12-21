@@ -328,6 +328,32 @@ public sealed class TranslationTests : IDisposable
         Assert.Equal("""window.W={"title":"덫","ok":"OK"};""", words.Script(false));
     }
 
+    /// <summary>A page that reads its words by name shows "1 save" and "2 saves", and a translation's forms for each count.</summary>
+    [Fact]
+    public void Named_counts_send_both_forms_and_a_translation_keys_its_forms_by_name()
+    {
+        var words = new PageWords("window.W", new[] { ("title", new Phrase("Traps", "陷阱")) }, new[] { ("traps", Traps) });
+        var page = new Engine();
+
+        Translation.Use("en", null);
+        Assert.Equal("""window.W={"title":"Traps","traps.one":"{0} trap","traps":"{0} traps"};""", words.Script(false));
+        Assert.Equal("""window.W={"title":"陷阱","traps.one":"{0}个陷阱","traps":"{0}个陷阱"};""", words.Script(true));
+
+        page.Execute("var window = this;");
+        page.Execute(Embedded("ExiledToolkit.text.js"));
+        page.Execute(words.Script(false));
+        Assert.Equal("1 trap|2 traps|1,200 traps", page.Evaluate("[1, 2, 1200].map(function (n) { return ExiledText.countNamed(window.W, 'traps', n); }).join('|')").AsString());
+        Assert.Equal("3 traps, Red", page.Evaluate("ExiledText.countNamed({ 'traps': '{0} traps, {1}' }, 'traps', 3, 'Red')").AsString());
+
+        Translation.Use("ru-RU", new Dictionary<string, TranslatedText>
+        {
+            ["{0} traps"] = new("", new Dictionary<string, string> { ["one"] = "{0} капкан", ["few"] = "{0} капкана", ["many"] = "{0} капканов" }),
+        });
+        page.Execute(words.Script(false));
+
+        Assert.Equal("21 капкан|22 капкана|25 капканов", page.Evaluate("[21, 22, 25].map(function (n) { return ExiledText.countNamed(window.W, 'traps', n); }).join('|')").AsString());
+    }
+
     /// <summary>A Mod Manager tab has its own English and Chinese switch, so it gets both languages and picks one itself.</summary>
     [Fact]
     public void Page_words_for_both_languages_carry_each_and_follow_the_translation()

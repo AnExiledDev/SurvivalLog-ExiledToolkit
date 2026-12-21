@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.37.0
+
+- Made for Survival Log 1.2.24510.
+- For mod makers: a page that reads its words by name can now show counts, such as "1 save" and "2 saves", in any language.
+
 ## 0.36.1
 
 - Made for Survival Log 1.2.24510.
