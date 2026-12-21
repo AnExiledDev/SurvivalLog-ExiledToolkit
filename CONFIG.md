@@ -33,6 +33,6 @@ With `Hud`, toasts hide while the pointer is on the tool buttons or the speed bu
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `WriteTranslationFiles` | `false` | For translators. Writes `_template.json` to `BepInEx\config\ExiledToolkit\Translations` with every line the mods show, ready to translate. For each translation file already there, it also writes a copy starting with `_update_` that marks the lines that are new or changed since it was made. Written when you turn this on, and each time the game starts while it is on. |
+| `WriteTranslationFiles` | `false` | For translators. Writes `_template.json` to `BepInEx\config\ExiledToolkit\Translations` with every line the mods show, ready to translate. For each translation file already there, and each one that comes with the Toolkit, it also writes a copy starting with `_update_` that marks the lines that are new or changed since it was made. Written when you turn this on, and each time the game starts while it is on. |
 
 A value outside a setting's range is moved to the nearest end of it.

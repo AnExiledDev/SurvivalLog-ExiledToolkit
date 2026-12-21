@@ -19,6 +19,18 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 {
     public const int Format = 1;
 
+    /// <summary>Where the translations that come with the Toolkit sit in its DLL, one resource per file.</summary>
+    public const string ShippedPrefix = "ExiledToolkit.translations.";
+
+    /// <summary>True for a translation that comes with the Toolkit. A player's file always wins over one of these.</summary>
+    public bool Shipped { get; init; }
+
+    /// <summary>The file name of a translation that comes with the Toolkit, from its resource name; null for any other resource.</summary>
+    public static string? ShippedFileName(string resourceName) =>
+        resourceName.StartsWith(ShippedPrefix, StringComparison.Ordinal) && resourceName.EndsWith(".json", StringComparison.OrdinalIgnoreCase) && resourceName.Length > ShippedPrefix.Length + ".json".Length
+            ? resourceName.Substring(ShippedPrefix.Length)
+            : null;
+
     /// <summary>The tags a translation may use besides the ones its English has, the same ones the game allows.</summary>
     private static readonly string[] AllowedTags = { "b", "/b", "br", "color", "/color" };
 
@@ -84,16 +96,17 @@ public sealed record TranslationFile(string FileName, string Language, string Na
     }
 
     /// <summary>
-    /// The lines for one language from every file that fits it, by English. A closer fit wins (ko-KR over ko); among
-    /// equal fits the file first by name wins, and each line it overrules goes into <paramref name="issues"/>.
+    /// The lines for one language from every file that fits it, by English. A player's file wins over one that
+    /// comes with the Toolkit. Then a closer fit wins (ko-KR over ko); among equal fits the file first by name wins, and
+    /// each line it overrules goes into <paramref name="issues"/>.
     /// </summary>
     public static IReadOnlyDictionary<string, TranslatedText> Table(IEnumerable<TranslationFile> files, string code, ICollection<string> issues)
     {
         var table = new Dictionary<string, TranslatedText>(StringComparer.Ordinal);
-        var from = new Dictionary<string, (string File, int Score)>(StringComparer.Ordinal);
+        var from = new Dictionary<string, (string File, int Score, bool Shipped)>(StringComparer.Ordinal);
         var fitting = files.Select(file => (File: file, Score: MatchScore(file.Language, code))).Where(fit => fit.Score > 0);
 
-        foreach (var (file, score) in fitting.OrderByDescending(fit => fit.Score).ThenBy(fit => fit.File.FileName, StringComparer.OrdinalIgnoreCase))
+        foreach (var (file, score) in fitting.OrderBy(fit => fit.File.Shipped).ThenByDescending(fit => fit.Score).ThenBy(fit => fit.File.FileName, StringComparer.OrdinalIgnoreCase))
         {
             foreach (var entry in file.Entries)
             {
@@ -101,13 +114,13 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 
                 if (from.TryGetValue(entry.En, out var earlier))
                 {
-                    if (earlier.Score == score && table[entry.En].Text != entry.Text) issues.Add($"{file.FileName}: {entry.Key} is left out, {earlier.File} already translates \"{entry.En}\"");
+                    if (earlier.Score == score && earlier.Shipped == file.Shipped && table[entry.En].Text != entry.Text) issues.Add($"{file.FileName}: {entry.Key} is left out, {earlier.File} already translates \"{entry.En}\"");
 
                     continue;
                 }
 
                 table[entry.En] = new TranslatedText(entry.Text, entry.Counts);
-                from[entry.En] = (file.FileName, score);
+                from[entry.En] = (file.FileName, score, file.Shipped);
             }
         }
 

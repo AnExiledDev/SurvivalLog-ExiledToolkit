@@ -77,6 +77,11 @@ To make one:
 3. For each line, write your translation in `"text"`. Keep every `{0}`, `{1}` and so on, since the mod puts a number or a name there. Leave a line's text empty to show it in English.
 4. A line whose key ends in `.Many` is about a count. If your language has more than one plural form, give each in `"counts"`, keyed `zero`, `one`, `two`, `few`, `many` or `other` as in Unicode's plural rules. The count goes where `{0}` is. Some counts have a decimal, such as 1.5 days. Unicode's rules give the form for those too (in most languages it is `other`).
 5. Restart the game. Files are read once, the first time the game shows your pack.
+6. When you're happy with it, send it to me: message `exiled.dev` on Discord, or post it in the [unofficial modding Discord](https://discord.gg/pDrQtqbZgb). I add it to the Toolkit, so everyone who plays in your language gets it with the next update, and your name goes in the changelog.
+
+Translations that come with the Toolkit: none yet.
+
+The Toolkit reads the translations that come with it too, but your own file always wins. For a line both translate, the mods show yours. With `WriteTranslationFiles` on, each translation that comes with the Toolkit also gets an update copy, `_update_from_toolkit_<file>`, so you can pick up where its translator left off.
 
 The Toolkit checks every file when it reads it. A line that would break a mod (a missing `{0}`, a text tag the game doesn't allow) is left out, and the reason goes in `_report.txt` in the same folder. The log line `mods shown in ko-KR: ...` says how many lines it found.
 

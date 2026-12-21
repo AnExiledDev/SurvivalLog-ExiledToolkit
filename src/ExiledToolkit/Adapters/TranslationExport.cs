@@ -13,14 +13,17 @@ namespace ExiledToolkit.Adapters;
 
 /// <summary>
 /// Writes the files a translator works from into the Translations folder: _template.json with every line the mods
-/// show, and an _update_ copy of each translation file there with its new, changed and removed lines marked. The lines
-/// come from every loaded plugin: the Texts classes of mods built on the Toolkit, every config description written in
+/// show, and an _update_ copy of each translation file there, and of each one that comes with the Toolkit, with its
+/// new, changed and removed lines marked. The lines come from every loaded plugin: the Texts classes of mods built on the Toolkit, every config description written in
 /// English and Chinese, and Mod Manager's name, description and hotkey labels.
 /// </summary>
 internal static class TranslationExport
 {
     public const string TemplateName = "_template.json";
     public const string UpdatePrefix = "_update_";
+
+    /// <summary>Starts the update of a translation that comes with the Toolkit, so it never takes the name of a player's file.</summary>
+    public const string ShippedUpdatePrefix = UpdatePrefix + "from_toolkit_";
 
     private const string MetadataPrefix = "ModManager.";
 
@@ -36,7 +39,9 @@ internal static class TranslationExport
 
             foreach (var file in TranslationFiles.Files().Where(file => file.Language.Length > 0))
             {
-                File.WriteAllText(Path.Combine(folder, UpdatePrefix + file.FileName), TranslationFile.Update(file, phrases), new UTF8Encoding(false));
+                var name = (file.Shipped ? ShippedUpdatePrefix : UpdatePrefix) + file.FileName;
+
+                File.WriteAllText(Path.Combine(folder, name), TranslationFile.Update(file, phrases), new UTF8Encoding(false));
             }
 
             log($"translation template written: {phrases.Count} lines, in {folder}");

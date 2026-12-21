@@ -17,7 +17,7 @@ public sealed class Plugin : BasePlugin
 {
     /// <summary>For <c>[BepInDependency(ExiledToolkit.Plugin.Guid)]</c> in a mod that shows toasts.</summary>
     public const string Guid = "com.dev.survivallog.exiledtoolkit";
-    public const string Version = "0.41.2";
+    public const string Version = "0.42.0";
 
     public override void Load()
     {
@@ -78,8 +78,8 @@ public sealed class Plugin : BasePlugin
 
     private ConfigEntry<bool> BindTranslationFiles() =>
         Config.Bind("Translations", "WriteTranslationFiles", false,
-            "For translators. Writes " + TranslationExport.TemplateName + " to BepInEx/config/ExiledToolkit/Translations with every line the mods show, ready to translate. For each translation file already there, it also writes a copy starting with " + TranslationExport.UpdatePrefix + " that marks the lines that are new or changed since it was made. Written when you turn this on and each time the game starts while it is on. Default: off.\n" +
-            "供翻译者使用。在 BepInEx/config/ExiledToolkit/Translations 中写出 " + TranslationExport.TemplateName + "，包含模组显示的每一行文字，可直接翻译。对于该文件夹中已有的每个翻译文件，还会写出一个以 " + TranslationExport.UpdatePrefix + " 开头的副本，标出自该文件制作以来新增或改动的行。开启此项时写出，开启期间每次启动游戏也会写出。默认关闭。");
+            "For translators. Writes " + TranslationExport.TemplateName + " to BepInEx/config/ExiledToolkit/Translations with every line the mods show, ready to translate. For each translation file already there, and each one that comes with the Toolkit, it also writes a copy starting with " + TranslationExport.UpdatePrefix + " that marks the lines that are new or changed since it was made. Written when you turn this on and each time the game starts while it is on. Default: off.\n" +
+            "供翻译者使用。在 BepInEx/config/ExiledToolkit/Translations 中写出 " + TranslationExport.TemplateName + "，包含模组显示的每一行文字，可直接翻译。对于该文件夹中已有的每个翻译文件和 Toolkit 自带的每个翻译，还会写出一个以 " + TranslationExport.UpdatePrefix + " 开头的副本，标出自该文件制作以来新增或改动的行。开启此项时写出，开启期间每次启动游戏也会写出。默认关闭。");
 
     private static void ApplyLook(LookEntries look, Action<string> log)
     {

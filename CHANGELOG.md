@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.42.0
+
+- Made for Survival Log 1.2.24510.
+- The Toolkit can now carry translations of the mods that players send in. None come with it yet. If you make your own translation file, it always wins over one that comes with the Toolkit.
+- With `WriteTranslationFiles` on, each translation that comes with the Toolkit also gets an update copy, `_update_from_toolkit_<file>`, so a translator can pick it up and carry on.
+- The translation report in the Translations folder now says who made each file.
+
 ## 0.41.2
 
 - Made for Survival Log 1.2.24510.

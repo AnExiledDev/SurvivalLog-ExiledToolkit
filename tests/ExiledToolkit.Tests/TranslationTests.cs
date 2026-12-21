@@ -583,6 +583,68 @@ public sealed class TranslationTests : IDisposable
     private static Dictionary<string, TranslatedText> Texts(params (string En, string Text)[] lines) =>
         lines.ToDictionary(line => line.En, line => new TranslatedText(line.Text));
 
+    [Fact]
+    public void A_players_file_wins_over_one_that_comes_with_the_Toolkit()
+    {
+        // The shipped file fits better (ko-KR for a ko-KR game) and comes first by name, and still loses each line the player translated.
+        var shipped = File("a.json", "ko-KR", ("Storage", "shipped"), ("Saved {0}", "shipped {0}")) with { Shipped = true };
+        var mine = File("z.json", "ko", ("Storage", "mine"));
+        var issues = new List<string>();
+
+        var table = TranslationFile.Table(new[] { shipped, mine }, "ko-KR", issues);
+
+        Assert.Equal("mine", table["Storage"].Text);
+        Assert.Equal("shipped {0}", table["Saved {0}"].Text);
+
+        // Same language: the player's file still wins, and the shipped line it replaces is not reported as a problem.
+        var sameFit = TranslationFile.Table(new[] { shipped, mine with { Language = "ko-KR" } }, "ko-KR", issues);
+
+        Assert.Equal("mine", sameFit["Storage"].Text);
+        Assert.Equal("shipped {0}", sameFit["Saved {0}"].Text);
+        Assert.Empty(issues);
+    }
+
+    [Theory]
+    [InlineData("ExiledToolkit.translations.ko-KR.json", "ko-KR.json")]
+    [InlineData("ExiledToolkit.translations.pt-BR.json", "pt-BR.json")]
+    [InlineData("ExiledToolkit.toasts.js", null)]
+    [InlineData("ExiledToolkit.translations.README.md", null)]
+    [InlineData("ExiledToolkit.translations..json", null)]
+    public void Only_json_files_in_the_translations_folder_are_read_from_the_DLL(string resource, string? fileName)
+    {
+        Assert.Equal(fileName, TranslationFile.ShippedFileName(resource));
+    }
+
+    [Fact]
+    public void Every_translation_that_comes_with_the_Toolkit_reads_clean_and_credits_its_translator()
+    {
+        var folder = ShippedFolder();
+
+        foreach (var path in Directory.GetFiles(folder, "*.json"))
+        {
+            var name = Path.GetFileName(path);
+            var file = TranslationFile.Parse(name, System.IO.File.ReadAllText(path));
+
+            Assert.True(file.Issues.Count == 0, name + ": " + string.Join("; ", file.Issues));
+            Assert.True(TranslationFile.MatchScore(file.Language, file.Language) > 0, name + " is for English or Simplified Chinese, which the mods carry themselves");
+            Assert.False(string.IsNullOrWhiteSpace(file.Name), name + " has no name");
+            Assert.False(string.IsNullOrWhiteSpace(file.Author), name + " does not say who translated it");
+            Assert.NotEmpty(file.Entries);
+        }
+    }
+
+    private static string ShippedFolder()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
+        {
+            var folder = Path.Combine(dir.FullName, "src", "ExiledToolkit", "translations");
+
+            if (Directory.Exists(folder)) return folder;
+        }
+
+        throw new DirectoryNotFoundException("src/ExiledToolkit/translations was not found above " + AppContext.BaseDirectory);
+    }
+
     private static TranslationFile File(string name, string language, params (string En, string Text)[] lines) =>
         new(name, language, "", "", lines.Select((line, i) => new TranslationEntry("k" + i, line.En, "", line.Text, null, "")).ToArray(), Array.Empty<string>());
 
