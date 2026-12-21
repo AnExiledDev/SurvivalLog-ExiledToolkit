@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.38.0
+
+- Made for Survival Log 1.2.24510.
+- For mod makers: a page can now style the number in a count, such as making it bold, and still get "1 seed" and "2 seeds" right in every language.
+
 ## 0.37.0
 
 - Made for Survival Log 1.2.24510.

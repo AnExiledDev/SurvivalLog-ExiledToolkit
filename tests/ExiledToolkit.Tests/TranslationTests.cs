@@ -344,6 +344,7 @@ public sealed class TranslationTests : IDisposable
         page.Execute(words.Script(false));
         Assert.Equal("1 trap|2 traps|1,200 traps", page.Evaluate("[1, 2, 1200].map(function (n) { return ExiledText.countNamed(window.W, 'traps', n); }).join('|')").AsString());
         Assert.Equal("3 traps, Red", page.Evaluate("ExiledText.countNamed({ 'traps': '{0} traps, {1}' }, 'traps', 3, 'Red')").AsString());
+        Assert.Equal("{0} trap|{0} traps", page.Evaluate("[1, 2].map(function (n) { return ExiledText.countNamedLine(window.W, 'traps', n); }).join('|')").AsString());
 
         Translation.Use("ru-RU", new Dictionary<string, TranslatedText>
         {
@@ -352,6 +353,8 @@ public sealed class TranslationTests : IDisposable
         page.Execute(words.Script(false));
 
         Assert.Equal("21 капкан|22 капкана|25 капканов", page.Evaluate("[21, 22, 25].map(function (n) { return ExiledText.countNamed(window.W, 'traps', n); }).join('|')").AsString());
+        Assert.Equal("{0} капкан|{0} капкана|{0} капканов", page.Evaluate("[21, 22, 25].map(function (n) { return ExiledText.countNamedLine(window.W, 'traps', n); }).join('|')").AsString());
+        Assert.Equal("1,200", page.Evaluate("ExiledText.number(1200)").AsString());
     }
 
     /// <summary>A Mod Manager tab has its own English and Chinese switch, so it gets both languages and picks one itself.</summary>
