@@ -277,6 +277,34 @@ public sealed class TranslationTests : IDisposable
     }
 
     [Fact]
+    public void A_file_with_a_line_written_twice_is_reported_and_does_not_throw()
+    {
+        var file = TranslationFile.Parse("ko.json", """
+            { "format": 1, "language": "ko-KR", "entries": {
+              "a": { "en": "Saved", "text": "저장됨" },
+              "a": { "en": "Saved", "text": "저장" } } }
+            """);
+
+        Assert.Empty(file.Entries);
+        Assert.Contains("not valid JSON", Assert.Single(file.Issues));
+    }
+
+    [Fact]
+    public void A_line_with_a_stray_brace_is_left_out_so_showing_it_cannot_crash()
+    {
+        var file = TranslationFile.Parse("ko.json", """
+            { "format": 1, "language": "ko-KR", "entries": {
+              "a": { "en": "Unpack {0}", "text": "{0} 풀기 }" },
+              "b": { "en": "{0} traps", "counts": { "one": "{0}개 {", "other": "{0}개" } },
+              "c": { "en": "Unpack {0}", "text": "{0} 풀기" } } }
+            """);
+
+        Assert.Equal(new[] { "c" }, file.Entries.Select(entry => entry.Key));
+        Assert.All(file.Issues, issue => Assert.Contains("isn't part of a slot", issue));
+        Assert.Equal(2, file.Issues.Count);
+    }
+
+    [Fact]
     public void A_closer_fit_wins_and_two_equal_files_that_disagree_are_reported()
     {
         var language = File("a-ko.json", "ko", ("Saved {0}", "ko {0}"));

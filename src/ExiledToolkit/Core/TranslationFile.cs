@@ -62,8 +62,9 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 
             return new TranslationFile(fileName, language, Text(root["name"]), Text(root["author"]), entries, issues);
         }
-        catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or ArgumentException)
         {
+            // A key written twice throws ArgumentException when the entries are read.
             return Failed(fileName, "it is not valid JSON: " + e.Message);
         }
     }
@@ -245,11 +246,28 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 
         if (isCountForm && !given.Any(slot => slot.StartsWith("{0", StringComparison.Ordinal))) wanted = wanted.Where(slot => !slot.StartsWith("{0", StringComparison.Ordinal)).ToArray();
         if (!TextsCheck.SameItems(wanted, given)) return $"its slots {string.Join(" ", given)} don't match the English {string.Join(" ", wanted)}";
+        if (Formats(en) && !Formats(text)) return "it has a { or } that isn't part of a slot";
 
         var allowed = new HashSet<string>(TextsCheck.Tags(en).Concat(AllowedTags));
         var tag = TextsCheck.Tags(text).FirstOrDefault(name => !allowed.Contains(name));
 
         return tag == null ? null : $"it uses the tag <{tag}>";
+    }
+
+    private static readonly object[] SlotFillers = Enumerable.Repeat((object)0, 10).ToArray();
+
+    /// <summary>Whether string.Format takes the text, as the mods do when they show it.</summary>
+    private static bool Formats(string text)
+    {
+        try
+        {
+            string.Format(System.Globalization.CultureInfo.InvariantCulture, text, SlotFillers);
+            return true;
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
     }
 
     private static IReadOnlyDictionary<string, string>? Counts(JsonNode? node)

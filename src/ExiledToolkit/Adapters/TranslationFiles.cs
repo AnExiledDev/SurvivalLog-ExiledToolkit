@@ -86,8 +86,9 @@ internal static class TranslationFiles
             {
                 files.Add(TranslationFile.Parse(Path.GetFileName(path), File.ReadAllText(path, Encoding.UTF8)));
             }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            catch (Exception e)
             {
+                // One bad file must not stop the others from loading.
                 Log?.Invoke($"could not read the translation file {Path.GetFileName(path)}: {e.Message}");
             }
         }

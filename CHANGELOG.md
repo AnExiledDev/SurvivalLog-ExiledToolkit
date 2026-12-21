@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.42.1
+
+- Made for Survival Log 1.2.24510.
+- A translation file with the same line written twice no longer stops every other translation file from loading. The bad file is left out, and the report says why.
+- A translated line with a stray { or } is left out, so it can't break the mod that shows it.
+
 ## 0.42.0
 
 - Made for Survival Log 1.2.24510.
