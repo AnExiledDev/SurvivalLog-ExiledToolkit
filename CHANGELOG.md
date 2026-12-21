@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.44.0
+
+- Made for Survival Log 1.2.24510.
+- More Rewards, Stacking and Exposure now come in Korean, Japanese, Russian and French too. These are machine translations, so some lines may read a little off. My other mods still show English in these languages for now.
+- In Russian, the reward editor's exposure effects now use the same word as Exposure.
+
 ## 0.43.1
 
 - Made for Survival Log 1.2.24510.

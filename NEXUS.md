@@ -39,7 +39,7 @@ Mod authors: see [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#f
 
 The Toolkit adds nothing to your save and does not edit game files.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations of the Toolkit and Mod Manager. My other mods still show English in these languages for now. If the game has no pack for your language, like French, pick it in the Language setting. For other languages, see Translate the mods below.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations of the Toolkit, Mod Manager, More Rewards, Stacking and Exposure. My other mods still show English in these languages for now. If the game has no pack for your language, like French, pick it in the Language setting. For other languages, see Translate the mods below.
 
 [size=5]Known issues[/size]
 [list]
@@ -121,7 +121,7 @@ Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说�
 
 Toolkit 不会往存档里写入任何内容，也不会修改游戏文件。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是 Toolkit 和 Mod Manager 的机器翻译。我的其他模组在这些语言下暂时仍显示英文。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。其他语言见下方「翻译模组」。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是 Toolkit、Mod Manager、More Rewards、Stacking 和 Exposure 的机器翻译。我的其他模组在这些语言下暂时仍显示英文。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。其他语言见下方「翻译模组」。
 
 [size=5]已知问题[/size]
 [list]

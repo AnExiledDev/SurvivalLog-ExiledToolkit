@@ -1361,7 +1361,7 @@
       "en": "Food",
       "zh": "食物",
       "text": "Nourriture",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Options.No tilling in flowerpots": {
       "en": "No tilling in flowerpots",
@@ -1415,7 +1415,7 @@
       "en": "Rewards",
       "zh": "奖励",
       "text": "Récompenses",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Options.Materials": {
       "en": "Materials",
@@ -1481,7 +1481,7 @@
       "en": "Other",
       "zh": "其他",
       "text": "Autre",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, Exposure"
     },
     "ExiledToolkit.EditorTexts.Options.Before the disaster": {
       "en": "Before the disaster",
@@ -1505,13 +1505,13 @@
       "en": "Skills",
       "zh": "熟练度",
       "text": "Compétences",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Options.Speed": {
       "en": "Speed",
       "zh": "速度",
       "text": "Vitesse",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Options.Exploring": {
       "en": "Exploring",
@@ -1529,7 +1529,7 @@
       "en": "Farming",
       "zh": "种植",
       "text": "Agriculture",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Options.Traps and defense": {
       "en": "Traps and defense",
@@ -1583,13 +1583,13 @@
       "en": "Crafting",
       "zh": "制造",
       "text": "Fabrication",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Options.Cooking": {
       "en": "Cooking",
       "zh": "烹饪",
       "text": "Cuisine",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Options.Searching and using things": {
       "en": "Searching and using things",
@@ -2087,7 +2087,7 @@
       "en": "Recipes",
       "zh": "配方",
       "text": "Recettes",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit, Mod Manager, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Labels.More weight": {
       "en": "More weight",
@@ -4157,7 +4157,7 @@
       "en": ", ",
       "zh": "、",
       "text": ", ",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit, Mod Manager, More Rewards"
     },
     "ExiledToolkit.EditorTexts.Screen.This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game's card text says what they do.": {
       "en": "This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game's card text says what they do.",
@@ -4259,7 +4259,7 @@
       "en": "Storage",
       "zh": "储物",
       "text": "Rangement",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, More Rewards"
     },
     "ExiledToolkit.JoinTexts.ListSemicolon": {
       "en": "; ",
@@ -4277,13 +4277,13 @@
       "en": "{0} {1}",
       "zh": "{0}{1}",
       "text": "{0} {1}",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit, Mod Manager, More Rewards"
     },
     "ExiledToolkit.JoinTexts.Labeled": {
       "en": "{0}: {1}",
       "zh": "{0}：{1}",
       "text": "{0} : {1}",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit, Mod Manager, Exposure"
     },
     "ExiledToolkit.about.Name": {
       "en": "Exiled's Toolkit",
@@ -4415,25 +4415,25 @@
       "en": "fr-FR",
       "zh": "法语",
       "text": "Français",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Translations.Language.ja-JP": {
       "en": "ja-JP",
       "zh": "日语",
       "text": "Japonais",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Translations.Language.ko-KR": {
       "en": "ko-KR",
       "zh": "韩语",
       "text": "Coréen",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.config.Translations.Language.ru-RU": {
       "en": "ru-RU",
       "zh": "俄语",
       "text": "Russe",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit"
     },
     "ModManager.PageTexts.Lines.loaded": {
       "en": "LOADED",
@@ -4445,7 +4445,7 @@
       "en": "SETTINGS",
       "zh": "项设置",
       "text": "PARAMÈTRES",
-      "context": "Mod Manager"
+      "context": "Mod Manager, More Rewards"
     },
     "ModManager.PageTexts.Lines.toggle": {
       "en": "toggle",
@@ -4469,7 +4469,7 @@
       "en": "All",
       "zh": "全部",
       "text": "Tous",
-      "context": "Mod Manager"
+      "context": "Mod Manager, More Rewards"
     },
     "ModManager.PageTexts.Lines.changed": {
       "en": "Changed",
@@ -4679,7 +4679,7 @@
       "en": "OFF",
       "zh": "已关闭",
       "text": "DÉSACTIVÉ",
-      "context": "Mod Manager"
+      "context": "Mod Manager, More Rewards"
     },
     "ModManager.PageTexts.Lines.statusRequired": {
       "en": "REQUIRED",
@@ -5693,7 +5693,7 @@
       "en": "Remove",
       "zh": "移除",
       "text": "Retirer",
-      "context": "Mod Manager"
+      "context": "Mod Manager, More Rewards"
     },
     "ModManager.PageTexts.Lines.addItem": {
       "en": "ADD ITEM",
@@ -6239,7 +6239,7 @@
       "en": "ALL",
       "zh": "全部",
       "text": "TOUS",
-      "context": "Mod Manager"
+      "context": "Mod Manager, More Rewards"
     },
     "ModManager.PageTexts.Lines.bwInstallable": {
       "en": "ONE-CLICK INSTALL",
@@ -9232,6 +9232,2092 @@
       "zh": "安装你在 Steam 创意工坊订阅的 BepInEx 模组。游戏加载完 Mod 后，以及每次 Steam 下载或更新条目时，模组管理器会把条目的插件文件复制到 BepInEx/plugins，下次启动游戏时加载。取消订阅后，它的文件会被移走。如果你已经从别处安装了同一个模组，就跳过创意工坊的副本。关闭后不再复制，已经复制的模组仍然保留，取消订阅也不会移走。默认开启。",
       "text": "Installe les mods BepInEx auxquels vous êtes abonné sur le Workshop Steam. Une fois que le jeu a chargé ses mods, et chaque fois que Steam télécharge ou met à jour un objet, le Gestionnaire de mods copie les fichiers de plugin de l'objet dans BepInEx/plugins, et ils se chargent au prochain lancement du jeu. Quand vous vous désabonnez d'un objet, ses fichiers sont retirés. Si vous avez déjà le même mod depuis un autre endroit, la copie du Workshop est ignorée. Le désactiver arrête les nouvelles copies, et les mods déjà copiés restent installés, même si vous vous désabonnez. Par défaut : activé.",
       "context": "Mod Manager"
+    },
+    "MoreRewards.RewardsTabTexts.Levels.One": {
+      "en": "{0} level",
+      "zh": "{0}级",
+      "text": "{0} niveau",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Levels.Many": {
+      "en": "{0} levels",
+      "zh": "{0}级",
+      "text": "{0} niveaux",
+      "counts": {
+        "one": "{0} niveau",
+        "other": "{0} niveaux"
+      },
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.ReadsAt.One": {
+      "en": "HOW IT READS AT {0} LEVEL",
+      "zh": "显示效果：{0}级",
+      "text": "APERÇU AU NIVEAU {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.ReadsAt.Many": {
+      "en": "HOW IT READS AT {0} LEVELS",
+      "zh": "显示效果：{0}级",
+      "text": "APERÇU AU NIVEAU {0}",
+      "counts": {
+        "one": "APERÇU AU NIVEAU {0}",
+        "other": "APERÇU AU NIVEAU {0}"
+      },
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Rewards.One": {
+      "en": "{0} reward",
+      "zh": "{0}个奖励",
+      "text": "{0} récompense",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Rewards.Many": {
+      "en": "{0} rewards",
+      "zh": "{0}个奖励",
+      "text": "{0} récompenses",
+      "counts": {
+        "one": "{0} récompense",
+        "other": "{0} récompenses"
+      },
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Better wind turbines": {
+      "en": "Better wind turbines",
+      "zh": "风力增效",
+      "text": "Meilleures éoliennes",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Higher interest": {
+      "en": "Higher interest",
+      "zh": "更高回息",
+      "text": "Intérêts plus élevés",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Names.More cards to pick from": {
+      "en": "More cards to pick from",
+      "zh": "更多可选卡片",
+      "text": "Plus de cartes au choix",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Names.More locks": {
+      "en": "More locks",
+      "zh": "更多锁定",
+      "text": "Plus de verrous",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Free refreshes": {
+      "en": "Free refreshes",
+      "zh": "免费刷新",
+      "text": "Actualisations gratuites",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Free bans": {
+      "en": "Free bans",
+      "zh": "免费禁用",
+      "text": "Bannissements gratuits",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Lottery": {
+      "en": "Lottery",
+      "zh": "彩票",
+      "text": "Loterie",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Supply crate": {
+      "en": "Supply crate",
+      "zh": "补给箱",
+      "text": "Caisse de ravitaillement",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.What.Wind turbines make more power. Needs Wind Power.": {
+      "en": "Wind turbines make more power. Needs Wind Power.",
+      "zh": "风力发电机产电更多。需要Wind Power模组。",
+      "text": "Les éoliennes produisent plus d'électricité. Demande Wind Power.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.What.Your survival points earn more interest each day, and the most a day can pay goes up.": {
+      "en": "Your survival points earn more interest each day, and the most a day can pay goes up.",
+      "zh": "每天生存点的回息更多，单日回息上限也提高。",
+      "text": "Vos points de survie rapportent plus d'intérêts chaque jour, et le maximum par jour augmente.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.What.The end of the day and each refresh show more cards, up to 20.": {
+      "en": "The end of the day and each refresh show more cards, up to 20.",
+      "zh": "每天结束时和每次刷新显示更多卡片，最多 20 张。",
+      "text": "La fin de journée et chaque actualisation montrent plus de cartes, jusqu'à 20.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.What.You can lock more cards on the rewards screen. One card is always left unlocked.": {
+      "en": "You can lock more cards on the rewards screen. One card is always left unlocked.",
+      "zh": "生存规划界面可以锁定更多卡片。总会留一张不锁定。",
+      "text": "Vous pouvez verrouiller plus de cartes sur l'écran des récompenses. Une carte reste toujours déverrouillée.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.What.The first refreshes each day cost nothing.": {
+      "en": "The first refreshes each day cost nothing.",
+      "zh": "每天前几次刷新不花生存点。",
+      "text": "Les premières actualisations de chaque jour sont gratuites.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.What.Ban cards for free, even with the ban button turned off in the settings. Each one is used up.": {
+      "en": "Ban cards for free, even with the ban button turned off in the settings. Each one is used up.",
+      "zh": "可以免费禁用卡片，即使设置里关闭了禁用按钮。每次用掉一个。",
+      "text": "Bannissez des cartes gratuitement, même si le bouton de bannissement est désactivé dans les réglages. Chacun est consommé.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.What.Pays out a random number of survival points when bought.": {
+      "en": "Pays out a random number of survival points when bought.",
+      "zh": "购买时随机获得生存点。",
+      "text": "Rapporte un nombre aléatoire de points de survie à l'achat.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.What.Puts a set list of items in your bag when bought. Change the items in MoreRewards.Rewards.json.": {
+      "en": "Puts a set list of items in your bag when bought. Change the items in MoreRewards.Rewards.json.",
+      "zh": "购买时把固定的物品放进背包。物品在 MoreRewards.Rewards.json 中修改。",
+      "text": "Met une liste fixe d'objets dans votre sac à l'achat. Modifiez les objets dans MoreRewards.Rewards.json.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.More interest": {
+      "en": "More interest",
+      "zh": "回息增加",
+      "text": "Plus d'intérêts",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Higher limit": {
+      "en": "Higher limit",
+      "zh": "上限增加",
+      "text": "Limite plus haute",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.More cards": {
+      "en": "More cards",
+      "zh": "卡片增加",
+      "text": "Plus de cartes",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Free a day": {
+      "en": "Free a day",
+      "zh": "每天免费",
+      "text": "Gratuites par jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Least": {
+      "en": "Least",
+      "zh": "最少",
+      "text": "Minimum",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Most": {
+      "en": "Most",
+      "zh": "最多",
+      "text": "Maximum",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Units.points": {
+      "en": "points",
+      "zh": "点",
+      "text": "points",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Day {0}": {
+      "en": "Day {0}",
+      "zh": "第{0}天",
+      "text": "Jour {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Every day": {
+      "en": "Every day",
+      "zh": "每天",
+      "text": "Chaque jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.{0} days in {1}-{2}": {
+      "en": "{0} days in {1}-{2}",
+      "zh": "第{1}-{2}天中的{0}天",
+      "text": "Jours {1}-{2} ({0} jours)",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Days {0}": {
+      "en": "Days {0}",
+      "zh": "第{0}天",
+      "text": "Jours {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game sent no day table.": {
+      "en": "The game sent no day table.",
+      "zh": "游戏没有发来每日抽取表。",
+      "text": "Le jeu n'a envoyé aucune table des jours.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DAYS": {
+      "en": "DAYS",
+      "zh": "天数",
+      "text": "JOURS",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.After the last day, the game keeps using the last one.": {
+      "en": "After the last day, the game keeps using the last one.",
+      "zh": "最后一天之后，游戏一直用最后一天的设置。",
+      "text": "Après le dernier jour, le jeu continue d'utiliser le dernier.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.BIGGEST": {
+      "en": "BIGGEST",
+      "zh": "最大",
+      "text": "LE PLUS GRAND",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.empty": {
+      "en": "empty",
+      "zh": "空",
+      "text": "vide",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Draw earlier": {
+      "en": "Draw earlier",
+      "zh": "提前抽取",
+      "text": "Tirer plus tôt",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Draw later": {
+      "en": "Draw later",
+      "zh": "推后抽取",
+      "text": "Tirer plus tard",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Pool {0}": {
+      "en": "Pool {0}",
+      "zh": "卡池 {0}",
+      "text": "Pool {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.drawn": {
+      "en": "drawn",
+      "zh": "个",
+      "text": "tirés",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ADD A POOL": {
+      "en": "ADD A POOL",
+      "zh": "添加卡池",
+      "text": "AJOUTER UN POOL",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.BACK TO THE GAME'S": {
+      "en": "BACK TO THE GAME'S",
+      "zh": "恢复游戏原设",
+      "text": "REVENIR À CELUI DU JEU",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No pools, so this day offers nothing.": {
+      "en": "No pools, so this day offers nothing.",
+      "zh": "没有卡池，这一天什么都不会出现。",
+      "text": "Aucun pool, donc ce jour ne propose rien.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.TEST DRAW": {
+      "en": "TEST DRAW",
+      "zh": "试抽",
+      "text": "TIRAGE D'ESSAI",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.": {
+      "en": "Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.",
+      "zh": "使用本页的卡池和权重，包括没保存的修改，也看开始和最后一天。它不知道你拥有什么、你的角色和条件，所以游戏可能会跳过其中一些。",
+      "text": "Utilise les pools et les poids de cet onglet, modifications non enregistrées comprises, ainsi que les premier et dernier jours. Il ne sait pas ce que vous possédez, ni votre personnage, ni vos besoins, donc le jeu peut en sauter certaines.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DRAW": {
+      "en": "DRAW",
+      "zh": "抽取",
+      "text": "TIRER",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.": {
+      "en": "At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.",
+      "zh": "这一天结束时，游戏按顺序从每个卡池抽出设定数量的奖励，不会重复。它只留前 3 个，所以下面的卡池只在上面的抽不够时才会出现。",
+      "text": "À la fin de ce jour, le jeu parcourt cette liste dans l'ordre et tire ce nombre de récompenses dans chaque pool, jamais deux fois la même. Il garde les 3 premières, donc un pool plus bas ne sert que si ceux du dessus n'ont pas suffi.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You get {0} cards a day (OptionCount), so More Rewards draws the other {1} from these pools. A pool that draws 2 gives twice as many of them as a pool that draws 1. More cards means every reward comes up more often.": {
+      "en": "You get {0} cards a day (OptionCount), so More Rewards draws the other {1} from these pools. A pool that draws 2 gives twice as many of them as a pool that draws 1. More cards means every reward comes up more often.",
+      "zh": "你每天有 {0} 张卡（OptionCount），所以更多奖励会从这些卡池再抽 {1} 张。抽 2 张的卡池给的是抽 1 张的两倍。卡越多，每个奖励出现得越常。",
+      "text": "Vous avez {0} cartes par jour (OptionCount), donc « Plus de récompenses » tire les {1} autres dans ces pools. Un pool qui en tire 2 en donne deux fois plus qu'un pool qui en tire 1. Plus il y a de cartes, plus chaque récompense sort souvent.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered rewards take the first cards.": {
+      "en": "Always offered rewards take the first cards.",
+      "zh": "必定出现的奖励占前几张卡。",
+      "text": "Les récompenses toujours proposées prennent les premières cartes.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Click a pool to see what is in it.": {
+      "en": "Click a pool to see what is in it.",
+      "zh": "点卡池可以看里面有什么。",
+      "text": "Cliquez sur un pool pour voir ce qu'il contient.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing is in this pool.": {
+      "en": "Nothing is in this pool.",
+      "zh": "这个卡池是空的。",
+      "text": "Ce pool est vide.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.weight {0}": {
+      "en": "weight {0}",
+      "zh": "权重 {0}",
+      "text": "poids {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing came up: these pools are empty.": {
+      "en": "Nothing came up: these pools are empty.",
+      "zh": "什么都没抽到：这些卡池是空的。",
+      "text": "Rien n'est sorti : ces pools sont vides.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered": {
+      "en": "Always offered",
+      "zh": "必定出现",
+      "text": "Toujours proposée",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.not shown": {
+      "en": "not shown",
+      "zh": "不显示",
+      "text": "non affichée",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The rewards file could not be read, so this tab will not save over it.": {
+      "en": "The rewards file could not be read, so this tab will not save over it.",
+      "zh": "无法读取奖励文件，本页不会覆盖它。",
+      "text": "Le fichier des récompenses n'a pas pu être lu, donc cet onglet ne l'écrasera pas.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Choose what it gives first: {0}": {
+      "en": "Choose what it gives first: {0}",
+      "zh": "请先选择效果：{0}",
+      "text": "Choisissez d'abord ce qu'elle donne : {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Put every level in a pool first, or it is never offered: {0}": {
+      "en": "Put every level in a pool first, or it is never offered: {0}",
+      "zh": "请先把每一级放进卡池，否则永远不会出现：{0}",
+      "text": "Mettez d'abord chaque niveau dans un pool, sinon il n'est jamais proposé : {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Reading the rewards...": {
+      "en": "Reading the rewards...",
+      "zh": "正在读取奖励...",
+      "text": "Lecture des récompenses...",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.END-OF-DAY REWARDS": {
+      "en": "END-OF-DAY REWARDS",
+      "zh": "每日奖励",
+      "text": "RÉCOMPENSES DE FIN DE JOURNÉE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.": {
+      "en": "What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.",
+      "zh": "每个奖励的消耗、等级、效果和所在卡池。保存后立即生效。",
+      "text": "Le coût de chaque récompense, ses niveaux, ce qu'elle donne et les pools d'où elle sort. L'enregistrement s'applique tout de suite.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DISCARD": {
+      "en": "DISCARD",
+      "zh": "放弃",
+      "text": "ANNULER",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.SAVE": {
+      "en": "SAVE",
+      "zh": "保存",
+      "text": "ENREGISTRER",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.CHANGED {0}": {
+      "en": "CHANGED {0}",
+      "zh": "已修改 {0}",
+      "text": "MODIFIÉES {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ALL REWARDS {0}": {
+      "en": "ALL REWARDS {0}",
+      "zh": "全部奖励 {0}",
+      "text": "TOUTES LES RÉCOMPENSES {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DAY DRAW {0}": {
+      "en": "DAY DRAW {0}",
+      "zh": "每日抽取 {0}",
+      "text": "TIRAGE DU JOUR {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NEW REWARD": {
+      "en": "NEW REWARD",
+      "zh": "新建奖励",
+      "text": "NOUVELLE RÉCOMPENSE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.": {
+      "en": "The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.",
+      "zh": "无法读取奖励文件，本页不会覆盖它。请修复或删除 MoreRewards.Rewards.json，然后重启游戏。",
+      "text": "Le fichier des récompenses n'a pas pu être lu, donc cet onglet ne l'écrasera pas. Corrigez ou supprimez MoreRewards.Rewards.json, puis relancez le jeu.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You have not changed any rewards yet.": {
+      "en": "You have not changed any rewards yet.",
+      "zh": "还没有改过任何奖励。",
+      "text": "Vous n'avez encore modifié aucune récompense.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.SHOW ALL REWARDS": {
+      "en": "SHOW ALL REWARDS",
+      "zh": "查看全部奖励",
+      "text": "AFFICHER TOUTES LES RÉCOMPENSES",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ALL REWARDS": {
+      "en": "ALL REWARDS",
+      "zh": "全部奖励",
+      "text": "TOUTES LES RÉCOMPENSES",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.CHANGED": {
+      "en": "CHANGED",
+      "zh": "已修改",
+      "text": "MODIFIÉES",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.MORE REWARDS": {
+      "en": "MORE REWARDS",
+      "zh": "更多奖励",
+      "text": "PLUS DE RÉCOMPENSES",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NEW": {
+      "en": "NEW",
+      "zh": "新",
+      "text": "NOUVELLE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Switch your changes on or off": {
+      "en": "Switch your changes on or off",
+      "zh": "开关你的修改",
+      "text": "Activer ou désactiver vos modifications",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Switch this reward on or off": {
+      "en": "Switch this reward on or off",
+      "zh": "开关此奖励",
+      "text": "Activer ou désactiver cette récompense",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This reward uses parts of the file the tab cannot edit. Change it in MoreRewards.Rewards.json.": {
+      "en": "This reward uses parts of the file the tab cannot edit. Change it in MoreRewards.Rewards.json.",
+      "zh": "此奖励使用了本页无法编辑的文件内容。请在 MoreRewards.Rewards.json 中修改。",
+      "text": "Cette récompense utilise des parties du fichier que l'onglet ne peut pas modifier. Changez-la dans MoreRewards.Rewards.json.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards adds this reward while ExtraRewards is on. Change it here and your version replaces it.": {
+      "en": "More Rewards adds this reward while ExtraRewards is on. Change it here and your version replaces it.",
+      "zh": "开启ExtraRewards时，更多奖励会加入此奖励。在这里修改后，你的版本会替换它。",
+      "text": "« Plus de récompenses » ajoute cette récompense tant que ExtraRewards est activé. Modifiez-la ici et votre version la remplace.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards adds this reward while Wind Power is installed. Change it here and your version replaces it.": {
+      "en": "More Rewards adds this reward while Wind Power is installed. Change it here and your version replaces it.",
+      "zh": "安装Wind Power时，更多奖励会加入此奖励。在这里修改后，你的版本会替换它。",
+      "text": "« Plus de récompenses » ajoute cette récompense tant que Wind Power est installé. Modifiez-la ici et votre version la remplace.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This is one of the game's rewards, and it hasn't been changed.": {
+      "en": "This is one of the game's rewards, and it hasn't been changed.",
+      "zh": "这是游戏中的奖励，没有改动过。",
+      "text": "C'est une récompense du jeu, et elle n'a pas été modifiée.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Your version of a reward More Rewards adds. Reset puts back the mod's.": {
+      "en": "Your version of a reward More Rewards adds. Reset puts back the mod's.",
+      "zh": "你修改过的更多奖励自带奖励。重置可恢复模组的版本。",
+      "text": "Votre version d'une récompense ajoutée par « Plus de récompenses ». Réinitialiser remet celle du mod.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A reward of your own. Pick its icon, name, effects and pools. The description is made from the numbers.": {
+      "en": "A reward of your own. Pick its icon, name, effects and pools. The description is made from the numbers.",
+      "zh": "你自己的奖励。选图标、名称、效果和卡池。描述会根据数字生成。",
+      "text": "Une récompense à vous. Choisissez son icône, son nom, ses effets et ses pools. La description est faite à partir des chiffres.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A new reward, copied from {0}": {
+      "en": "A new reward, copied from {0}",
+      "zh": "一个新奖励，复制自{0}",
+      "text": "Une nouvelle récompense, copiée de {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can change what it gives, its cost, levels and text here.": {
+      "en": "You can change what it gives, its cost, levels and text here.",
+      "zh": "这里可以改效果、消耗、等级和文字。",
+      "text": "Vous pouvez changer ici ce qu'elle donne, son coût, ses niveaux et son texte.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can change this reward's cost, levels and text here, but not what it gives.": {
+      "en": "You can change this reward's cost, levels and text here, but not what it gives.",
+      "zh": "这里可以修改此奖励的消耗、等级和文字，但不能修改它的效果。",
+      "text": "Vous pouvez changer ici le coût, les niveaux et le texte de cette récompense, mais pas ce qu'elle donne.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.": {
+      "en": "The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.",
+      "zh": "此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。",
+      "text": "C'est le code du jeu qui gère cette récompense, donc il n'y a pas d'effet à montrer. Tout effet ajouté s'applique en plus.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.LOOK": {
+      "en": "LOOK",
+      "zh": "外观",
+      "text": "APPARENCE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Icon and name": {
+      "en": "Icon and name",
+      "zh": "图标和名称",
+      "text": "Icône et nom",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.CHANGE": {
+      "en": "CHANGE",
+      "zh": "更换",
+      "text": "CHANGER",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Name": {
+      "en": "Name",
+      "zh": "名称",
+      "text": "Nom",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.GAME": {
+      "en": "GAME",
+      "zh": "游戏",
+      "text": "JEU",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.WHAT IT GIVES": {
+      "en": "WHAT IT GIVES",
+      "zh": "效果",
+      "text": "CE QU'ELLE DONNE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Effects from the game and More Rewards": {
+      "en": "Effects from the game and More Rewards",
+      "zh": "来自游戏和更多奖励的效果",
+      "text": "Effets du jeu et de « Plus de récompenses »",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing yet. A reward needs at least one effect.": {
+      "en": "Nothing yet. A reward needs at least one effect.",
+      "zh": "还没有效果。奖励至少需要一个效果。",
+      "text": "Rien pour l'instant. Une récompense a besoin d'au moins un effet.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.CHOOSE WHAT IT GIVES": {
+      "en": "CHOOSE WHAT IT GIVES",
+      "zh": "选择效果",
+      "text": "CHOISIR CE QU'ELLE DONNE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ADD ANOTHER EFFECT": {
+      "en": "ADD ANOTHER EFFECT",
+      "zh": "再添加一个效果",
+      "text": "AJOUTER UN AUTRE EFFET",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.this level": {
+      "en": "this level",
+      "zh": "本级",
+      "text": "ce niveau",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.In the game each level is a reward of its own, with its own name, text and cost. A level only comes up once the player owns the one below it.": {
+      "en": "In the game each level is a reward of its own, with its own name, text and cost. A level only comes up once the player owns the one below it.",
+      "zh": "游戏里每一级都是单独的奖励，有自己的名称、描述和消耗。玩家拥有前一级后，才会出现下一级。",
+      "text": "Dans le jeu, chaque niveau est une récompense à part, avec son propre nom, son texte et son coût. Un niveau ne sort qu'une fois que le joueur possède celui du dessous.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game's levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.": {
+      "en": "The game's levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.",
+      "zh": "游戏在 Lv.{0} 以上的等级已关闭，不会再出现。点「+ 等级」可以加回来。",
+      "text": "Les niveaux du jeu au-dessus de Lv.{0} sont désactivés, donc jamais proposés. + NIVEAU les remet.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.not in the day draw": {
+      "en": "not in the day draw",
+      "zh": "不在每日抽取中",
+      "text": "hors du tirage du jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.weight": {
+      "en": "weight",
+      "zh": "权重",
+      "text": "poids",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ADD TO A POOL": {
+      "en": "ADD TO A POOL",
+      "zh": "加入卡池",
+      "text": "AJOUTER À UN POOL",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.USE THESE POOLS FOR EVERY LEVEL": {
+      "en": "USE THESE POOLS FOR EVERY LEVEL",
+      "zh": "所有等级使用这些卡池",
+      "text": "UTILISER CES POOLS POUR CHAQUE NIVEAU",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Not in any pool, so the game never offers this level.": {
+      "en": "Not in any pool, so the game never offers this level.",
+      "zh": "不在任何卡池中，游戏永远不会提供这一级。",
+      "text": "Dans aucun pool, donc le jeu ne propose jamais ce niveau.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.\"Any day\" also puts it in pool {1} at weight {0}. That is a day's biggest pool.": {
+      "en": "\"Any day\" also puts it in pool {1} at weight {0}. That is a day's biggest pool.",
+      "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这是某一天最大的卡池。",
+      "text": "« N'importe quel jour » la met aussi dans le pool {1} avec un poids de {0}. C'est le plus grand pool du jour.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.\"Any day\" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.": {
+      "en": "\"Any day\" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.",
+      "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这些是每天最大的卡池。",
+      "text": "« N'importe quel jour » la met aussi dans les pools {1} avec un poids de {0}. Ce sont les plus grands pools de chaque jour.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.POOLS (Lv.{0})": {
+      "en": "POOLS (Lv.{0})",
+      "zh": "卡池 (Lv.{0})",
+      "text": "POOLS (Lv.{0})",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Where the game draws it from. A higher weight comes up more often.": {
+      "en": "Where the game draws it from. A higher weight comes up more often.",
+      "zh": "游戏从哪些卡池抽取它。权重越高越常出现。",
+      "text": "Là où le jeu la tire. Plus le poids est haut, plus elle sort souvent.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can't remove the game's pools, only change their weight.": {
+      "en": "You can't remove the game's pools, only change their weight.",
+      "zh": "游戏原有的卡池不能移除，只能改权重。",
+      "text": "Vous ne pouvez pas retirer les pools du jeu, seulement changer leur poids.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.none": {
+      "en": "none",
+      "zh": "无",
+      "text": "aucun",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Offered from day {0}": {
+      "en": "Offered from day {0}",
+      "zh": "第{0}天起出现",
+      "text": "Proposée dès le jour {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Offered from the first day": {
+      "en": "Offered from the first day",
+      "zh": "从第一天起出现",
+      "text": "Proposée dès le premier jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No last day": {
+      "en": "No last day",
+      "zh": "没有最后一天",
+      "text": "Pas de dernier jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Before its first day, so it is never offered": {
+      "en": "Before its first day, so it is never offered",
+      "zh": "早于开始的那天，所以永远不会出现",
+      "text": "Avant son premier jour, donc jamais proposée",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Not offered after day {0}": {
+      "en": "Not offered after day {0}",
+      "zh": "第{0}天之后不再出现",
+      "text": "Plus proposée après le jour {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.In the biggest pool of every day at this weight": {
+      "en": "In the biggest pool of every day at this weight",
+      "zh": "以这个权重加入每天最大的卡池",
+      "text": "Dans le plus grand pool de chaque jour avec ce poids",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Off. Give it a weight to add it to the biggest pool of every day.": {
+      "en": "Off. Give it a weight to add it to the biggest pool of every day.",
+      "zh": "关闭。给它一个权重，就会加入每天最大的卡池。",
+      "text": "Désactivé. Donnez-lui un poids pour l'ajouter au plus grand pool de chaque jour.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Also needs": {
+      "en": "Also needs",
+      "zh": "还需要",
+      "text": "Demande aussi",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Set by the game": {
+      "en": "Set by the game",
+      "zh": "游戏设定",
+      "text": "Fixé par le jeu",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.WHEN IT IS OFFERED": {
+      "en": "WHEN IT IS OFFERED",
+      "zh": "出现条件",
+      "text": "QUAND ELLE EST PROPOSÉE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.When the game can offer it, and to whom.": {
+      "en": "When the game can offer it, and to whom.",
+      "zh": "游戏什么时候、给谁提供它。",
+      "text": "Quand le jeu peut la proposer, et à qui.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.From day": {
+      "en": "From day",
+      "zh": "从第几天",
+      "text": "Dès le jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.To day": {
+      "en": "To day",
+      "zh": "到第几天",
+      "text": "Jusqu'au jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Any day": {
+      "en": "Any day",
+      "zh": "任何一天",
+      "text": "N'importe quel jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Runs": {
+      "en": "Runs",
+      "zh": "模式",
+      "text": "Parties",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Characters": {
+      "en": "Characters",
+      "zh": "角色",
+      "text": "Personnages",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.None picked, so every character gets it": {
+      "en": "None picked, so every character gets it",
+      "zh": "未选，所有角色都能拿到",
+      "text": "Aucun choisi, donc tous les personnages l'ont",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Rewards you need first": {
+      "en": "Rewards you need first",
+      "zh": "需要先拥有的奖励",
+      "text": "Récompenses à avoir d'abord",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Furniture you can build": {
+      "en": "Furniture you can build",
+      "zh": "可以建造的家具",
+      "text": "Meubles à construire",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Type IDs split by commas. Leave a box empty to keep the game's list.": {
+      "en": "Type IDs split by commas. Leave a box empty to keep the game's list.",
+      "zh": "填ID，用逗号分隔。留空则用游戏原有的。",
+      "text": "ID de type séparés par des virgules. Laissez une case vide pour garder la liste du jeu.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.": {
+      "en": "Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.",
+      "zh": "它的卡排在最前，并且总会留一张卡给当天的抽取。每天 {0} 张卡时，最多 {1} 个奖励可以必定出现。超出时，文件里靠前的先占卡。",
+      "text": "Sa carte passe en premier, et une carte reste toujours pour le tirage du jour. Avec {0} cartes par jour, {1} récompenses au plus peuvent être toujours proposées. Au-delà, les premières du fichier prennent les cartes.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.It can be bought again, so it takes a card every day.": {
+      "en": "It can be bought again, so it takes a card every day.",
+      "zh": "它可以再次购买，所以每天都占一张卡。",
+      "text": "Elle peut être rachetée, donc elle prend une carte chaque jour.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered: it takes a card every day it can be offered, until you buy it": {
+      "en": "Always offered: it takes a card every day it can be offered, until you buy it",
+      "zh": "必定出现：在能出现的每一天都占一张卡，直到你买下",
+      "text": "Toujours proposée : elle prend une carte chaque jour où elle peut sortir, jusqu'à ce que vous l'achetiez",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Any run": {
+      "en": "Any run",
+      "zh": "任何模式",
+      "text": "Toute partie",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Endless Mode only": {
+      "en": "Endless Mode only",
+      "zh": "仅无尽模式",
+      "text": "Mode sans fin uniquement",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.As the game has it ({0})": {
+      "en": "As the game has it ({0})",
+      "zh": "游戏原设（{0}）",
+      "text": "Comme dans le jeu ({0})",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game sent no characters.": {
+      "en": "The game sent no characters.",
+      "zh": "游戏没有发来角色。",
+      "text": "Le jeu n'a envoyé aucun personnage.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Stacks up to": {
+      "en": "Stacks up to",
+      "zh": "最多叠加",
+      "text": "Se cumule jusqu'à",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.times": {
+      "en": "times",
+      "zh": "次",
+      "text": "fois",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Each time it is bought, its effect stacks once more, up to this many.": {
+      "en": "Each time it is bought, its effect stacks once more, up to this many.",
+      "zh": "每买一次，效果多叠加一层，最多到这个数。",
+      "text": "Chaque achat cumule son effet une fois de plus, jusqu'à ce nombre.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Can be offered and bought again after you own it": {
+      "en": "Can be offered and bought again after you own it",
+      "zh": "拥有后还会出现，可以再次购买",
+      "text": "Peut être proposée et rachetée quand vous l'avez déjà",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.TEXT THE PLAYER SEES": {
+      "en": "TEXT THE PLAYER SEES",
+      "zh": "玩家看到的文字",
+      "text": "TEXTE QUE VOIT LE JOUEUR",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Description (Lv.{0})": {
+      "en": "Description (Lv.{0})",
+      "zh": "描述 (Lv.{0})",
+      "text": "Description (Lv.{0})",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Description": {
+      "en": "Description",
+      "zh": "描述",
+      "text": "Description",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Write the description from the numbers above": {
+      "en": "Write the description from the numbers above",
+      "zh": "根据上面的数字自动生成描述",
+      "text": "Écrire la description à partir des chiffres ci-dessus",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Level name (Lv.{0})": {
+      "en": "Level name (Lv.{0})",
+      "zh": "等级名称 (Lv.{0})",
+      "text": "Nom du niveau (Lv.{0})",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Untick the box to write your own text.": {
+      "en": "Untick the box to write your own text.",
+      "zh": "取消勾选即可自己写文字。",
+      "text": "Décochez la case pour écrire votre propre texte.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Empty boxes use the game's text, shown in grey.": {
+      "en": "Empty boxes use the game's text, shown in grey.",
+      "zh": "留空则使用游戏原文（灰色显示）。",
+      "text": "Les cases vides utilisent le texte du jeu, affiché en gris.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DELETE THIS REWARD": {
+      "en": "DELETE THIS REWARD",
+      "zh": "删除此奖励",
+      "text": "SUPPRIMER CETTE RÉCOMPENSE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.RESET THIS REWARD": {
+      "en": "RESET THIS REWARD",
+      "zh": "重置此奖励",
+      "text": "RÉINITIALISER CETTE RÉCOMPENSE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Unsaved changes": {
+      "en": "Unsaved changes",
+      "zh": "有未保存的修改",
+      "text": "Modifications non enregistrées",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.they apply when you save": {
+      "en": "they apply when you save",
+      "zh": "保存后立即生效",
+      "text": "elles s'appliquent quand vous enregistrez",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.saved": {
+      "en": "saved",
+      "zh": "已保存",
+      "text": "enregistré",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Replacing {0}": {
+      "en": "Replacing {0}",
+      "zh": "替换 {0}",
+      "text": "Remplace {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Search by name, what it does, or a reward that uses it...": {
+      "en": "Search by name, what it does, or a reward that uses it...",
+      "zh": "按名称、效果或使用它的奖励搜索...",
+      "text": "Rechercher par nom, par effet ou par récompense qui l'utilise...",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "Fermer",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game only applies this in Endless mode.": {
+      "en": "The game only applies this in Endless mode.",
+      "zh": "游戏只在无尽模式中生效。",
+      "text": "Le jeu n'applique ceci qu'en mode sans fin.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards runs this effect itself.": {
+      "en": "More Rewards runs this effect itself.",
+      "zh": "由更多奖励自身实现。",
+      "text": "« Plus de récompenses » gère cet effet lui-même.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This effect has no numbers, so a reward with only this effect is the same at every level.": {
+      "en": "This effect has no numbers, so a reward with only this effect is the same at every level.",
+      "zh": "此效果没有数值，所以只有此效果的奖励每级都一样。",
+      "text": "Cet effet n'a pas de chiffres, donc une récompense avec seulement cet effet est la même à tous les niveaux.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NUMBERS IT TAKES": {
+      "en": "NUMBERS IT TAKES",
+      "zh": "数值",
+      "text": "CHIFFRES QU'IL PREND",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.REWARDS THAT USE IT": {
+      "en": "REWARDS THAT USE IT",
+      "zh": "使用它的奖励",
+      "text": "RÉCOMPENSES QUI L'UTILISENT",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NOTES": {
+      "en": "NOTES",
+      "zh": "提示",
+      "text": "NOTES",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Search by pool number or a reward in it": {
+      "en": "Search by pool number or a reward in it",
+      "zh": "按卡池编号或其中的奖励搜索",
+      "text": "Rechercher par numéro de pool ou par récompense qu'il contient",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Up and Down to move, Enter to add, Esc to close": {
+      "en": "Up and Down to move, Enter to add, Esc to close",
+      "zh": "上下键移动，回车添加，Esc 关闭",
+      "text": "Haut et Bas pour se déplacer, Enter pour ajouter, Esc pour fermer",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No pool matches.": {
+      "en": "No pool matches.",
+      "zh": "没有匹配的卡池。",
+      "text": "Aucun pool ne correspond.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.POOLS WITH REWARDS": {
+      "en": "POOLS WITH REWARDS",
+      "zh": "有奖励的卡池",
+      "text": "POOLS AVEC DES RÉCOMPENSES",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.IN THE DAY DRAW": {
+      "en": "IN THE DAY DRAW",
+      "zh": "在每日抽取中",
+      "text": "DANS LE TIRAGE DU JOUR",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.EMPTY POOLS": {
+      "en": "EMPTY POOLS",
+      "zh": "空卡池",
+      "text": "POOLS VIDES",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.These have no rewards in them yet.": {
+      "en": "These have no rewards in them yet.",
+      "zh": "这些卡池里还没有奖励。",
+      "text": "Ils ne contiennent encore aucune récompense.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NOT IN THE DAY DRAW": {
+      "en": "NOT IN THE DAY DRAW",
+      "zh": "不在每日抽取中",
+      "text": "HORS DU TIRAGE DU JOUR",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A reward that is only in these never shows up.": {
+      "en": "A reward that is only in these never shows up.",
+      "zh": "只在这些卡池里的奖励永远不会出现。",
+      "text": "Une récompense qui n'est que dans ceux-ci ne sort jamais.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.{0} and {1} more": {
+      "en": "{0} and {1} more",
+      "zh": "{0}，另有{1}个",
+      "text": "{0} et {1} de plus",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Empty": {
+      "en": "Empty",
+      "zh": "空",
+      "text": "Vide",
+      "context": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.There is no free reward number left.": {
+      "en": "There is no free reward number left.",
+      "zh": "没有可用的奖励编号了。",
+      "text": "Il ne reste aucun numéro de récompense libre.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.SwitchedOff": {
+      "en": "Switched off in the game",
+      "zh": "游戏中已关闭",
+      "text": "Désactivée dans le jeu",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.Banned": {
+      "en": "Banned this run",
+      "zh": "本局已禁用",
+      "text": "Bannie pour cette partie",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.Owned": {
+      "en": "You own it",
+      "zh": "已拥有",
+      "text": "Vous l'avez déjà",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.ModeBlocked": {
+      "en": "Not in this game mode",
+      "zh": "当前模式不可用",
+      "text": "Pas dans ce mode de jeu",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.OnlyFor": {
+      "en": "For {0} only",
+      "zh": "仅限 {0}",
+      "text": "Pour {0} uniquement",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.FromDay": {
+      "en": "From day {0}",
+      "zh": "第 {0} 天起",
+      "text": "À partir du jour {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.Needs": {
+      "en": "Needs {0} first",
+      "zh": "需要先获得 {0}",
+      "text": "Demande d'abord {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.NotYet": {
+      "en": "Not available yet",
+      "zh": "暂不可用",
+      "text": "Pas encore disponible",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Why.NoBuysLeft": {
+      "en": "No shop purchases left today",
+      "zh": "今日购买次数已用完",
+      "text": "Plus d'achats en boutique aujourd'hui",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.LocksFull": {
+      "en": "All {0} locks are in use",
+      "zh": "{0} 个锁定已全部使用",
+      "text": "Les {0} verrous sont tous utilisés",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.BanCost.One": {
+      "en": "Banning costs {0} survival point",
+      "zh": "禁用需要 {0} 生存点",
+      "text": "Bannir coûte {0} point de survie",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.BanCost.Many": {
+      "en": "Banning costs {0} survival points",
+      "zh": "禁用需要 {0} 生存点",
+      "text": "Bannir coûte {0} points de survie",
+      "counts": {
+        "one": "Bannir coûte {0} point de survie",
+        "other": "Bannir coûte {0} points de survie"
+      },
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.Banned": {
+      "en": "Banned: {0}",
+      "zh": "已禁用：{0}",
+      "text": "Bannie : {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.BannedFree": {
+      "en": "Banned: {0} (free ban, {1} left)",
+      "zh": "已禁用：{0}（免费禁用，剩余 {1} 次）",
+      "text": "Bannie : {0} (bannissement gratuit, il en reste {1})",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.Unbanned": {
+      "en": "Ban removed: {0}",
+      "zh": "已解除禁用：{0}",
+      "text": "Bannissement retiré : {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.UnbannedRefund.One": {
+      "en": "Ban removed: {1} (+{0} survival point)",
+      "zh": "已解除禁用：{1}（+{0} 生存点）",
+      "text": "Bannissement retiré : {1} (+{0} point de survie)",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.UnbannedRefund.Many": {
+      "en": "Ban removed: {1} (+{0} survival points)",
+      "zh": "已解除禁用：{1}（+{0} 生存点）",
+      "text": "Bannissement retiré : {1} (+{0} points de survie)",
+      "counts": {
+        "one": "Bannissement retiré : {1} (+{0} point de survie)",
+        "other": "Bannissement retiré : {1} (+{0} points de survie)"
+      },
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.TooPoor": {
+      "en": "Not enough survival points ({0} needed)",
+      "zh": "生存点不足（需要 {0}）",
+      "text": "Pas assez de points de survie ({0} nécessaires)",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.Lottery.One": {
+      "en": "Lottery ticket: {0} survival point",
+      "zh": "彩票：{0} 生存点",
+      "text": "Ticket de loterie : {0} point de survie",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.Lottery.Many": {
+      "en": "Lottery ticket: {0} survival points",
+      "zh": "彩票：{0} 生存点",
+      "text": "Ticket de loterie : {0} points de survie",
+      "counts": {
+        "one": "Ticket de loterie : {0} point de survie",
+        "other": "Ticket de loterie : {0} points de survie"
+      },
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.Crate": {
+      "en": "Supply crate: {0}",
+      "zh": "补给箱：{0}",
+      "text": "Caisse de ravitaillement : {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Toast.CrateFull": {
+      "en": "Supply crate: {0} (your bag was full, so some are on the ground)",
+      "zh": "补给箱：{0}（背包已满，部分物品掉在地上）",
+      "text": "Caisse de ravitaillement : {0} (votre sac était plein, une partie est au sol)",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Tab.Saved": {
+      "en": "Saved. The changes apply now.",
+      "zh": "已保存，修改立即生效。",
+      "text": "Enregistré. Les modifications s'appliquent maintenant.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Tab.NotSaved": {
+      "en": "Not saved: {0}",
+      "zh": "未保存：{0}",
+      "text": "Non enregistré : {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.PERMANENT": {
+      "en": "PERMANENT",
+      "zh": "永久",
+      "text": "PERMANENT",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.ONE-TIME": {
+      "en": "ONE-TIME",
+      "zh": "一次性",
+      "text": "UNIQUE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Ban": {
+      "en": "Ban",
+      "zh": "禁用",
+      "text": "Bannir",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Lock: keep it through refreshes and into tomorrow ({0}/{1})": {
+      "en": "Lock: keep it through refreshes and into tomorrow ({0}/{1})",
+      "zh": "锁定：刷新和第二天都会保留它（{0}/{1}）",
+      "text": "Verrouiller : la garder lors des actualisations et jusqu'à demain ({0}/{1})",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Locked: kept through refreshes and into tomorrow. Click again to unlock.": {
+      "en": "Locked: kept through refreshes and into tomorrow. Click again to unlock.",
+      "zh": "已锁定：刷新和第二天都会保留。再点一次解除锁定。",
+      "text": "Verrouillée : gardée lors des actualisations et jusqu'à demain. Cliquez à nouveau pour la déverrouiller.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.All locks are in use. Unlock a card first.": {
+      "en": "All locks are in use. Unlock a card first.",
+      "zh": "锁定已用完，先解除一张的锁定。",
+      "text": "Tous les verrous sont utilisés. Déverrouillez d'abord une carte.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Interest tomorrow: +{0}": {
+      "en": "Interest tomorrow: +{0}",
+      "zh": "明日利息：+{0}",
+      "text": "Intérêts demain : +{0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Cash when you leave: ${0}": {
+      "en": "Cash when you leave: ${0}",
+      "zh": "离开时换成现金：${0}",
+      "text": "Argent en partant : ${0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.SHOP": {
+      "en": "SHOP",
+      "zh": "商 店",
+      "text": "BOUTIQUE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Prices now: card price {0}": {
+      "en": "Prices now: card price {0}",
+      "zh": "当前价格：卡片价格 {0}",
+      "text": "Prix actuels : prix de la carte {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, resets every day": {
+      "en": "Each purchase adds {0}, resets every day",
+      "zh": "每次购买再涨 {0}，每天重置",
+      "text": "Chaque achat ajoute {0}, remis à zéro chaque jour",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, resets every 7 days": {
+      "en": "Each purchase adds {0}, resets every 7 days",
+      "zh": "每次购买再涨 {0}，每 7 天重置",
+      "text": "Chaque achat ajoute {0}, remis à zéro tous les 7 jours",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, never resets": {
+      "en": "Each purchase adds {0}, never resets",
+      "zh": "每次购买再涨 {0}，不重置",
+      "text": "Chaque achat ajoute {0}, jamais remis à zéro",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.purchases left today: {0}": {
+      "en": "purchases left today: {0}",
+      "zh": "今日还可购买 {0}",
+      "text": "achats restants aujourd'hui : {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Search rewards by name or what they do": {
+      "en": "Search rewards by name or what they do",
+      "zh": "搜索奖励名称或描述",
+      "text": "Rechercher des récompenses par nom ou par effet",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Only what I can buy": {
+      "en": "Only what I can buy",
+      "zh": "只看可购买",
+      "text": "Seulement ce que je peux acheter",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Survival points: {0}": {
+      "en": "Survival points: {0}",
+      "zh": "拥有生存点：{0}",
+      "text": "Points de survie : {0}",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.You can buy any reward the game could offer you here, even ones that would not show up today.": {
+      "en": "You can buy any reward the game could offer you here, even ones that would not show up today.",
+      "zh": "游戏可能给你的任何奖励都能在这里买到，今天不会出现的也可以。",
+      "text": "Vous pouvez acheter ici toute récompense que le jeu pourrait vous proposer, même celles qui ne sortiraient pas aujourd'hui.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.BUY": {
+      "en": "BUY",
+      "zh": "购买",
+      "text": "ACHETER",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Needs another reward first: double price": {
+      "en": "Needs another reward first: double price",
+      "zh": "还没获得前置奖励：双倍价格",
+      "text": "Demande d'abord une autre récompense : prix double",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.No reward matches.": {
+      "en": "No reward matches.",
+      "zh": "没有匹配的奖励。",
+      "text": "Aucune récompense ne correspond.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.BANS": {
+      "en": "BANS",
+      "zh": "禁用列表",
+      "text": "BANNISSEMENTS",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.": {
+      "en": "Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.",
+      "zh": "解除禁用后，这些奖励可以再次出现，并退还禁用花费的 {0}%。",
+      "text": "Retirer un bannissement permet à ses récompenses d'être de nouveau proposées et rend {0} % de son coût.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.Nothing is banned this run.": {
+      "en": "Nothing is banned this run.",
+      "zh": "本局没有禁用任何奖励。",
+      "text": "Rien n'est banni pour cette partie.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.REMOVE": {
+      "en": "REMOVE",
+      "zh": "解除",
+      "text": "RETIRER",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.": {
+      "en": "More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.",
+      "zh": "更多奖励的设置。修改会保存并立即生效，标明需要重启的除外。",
+      "text": "Réglages de « Plus de récompenses ». Les modifications sont enregistrées et s'appliquent tout de suite, sauf celles qui demandent un redémarrage.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.takes effect after a restart": {
+      "en": "takes effect after a restart",
+      "zh": "重启游戏后生效",
+      "text": "s'applique après un redémarrage",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lines.ON": {
+      "en": "ON",
+      "zh": "开",
+      "text": "ACTIVÉ",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Sections.General": {
+      "en": "General",
+      "zh": "通用",
+      "text": "Général",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Sections.Interest": {
+      "en": "Interest",
+      "zh": "利息",
+      "text": "Intérêts",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Sections.Locks": {
+      "en": "Locks",
+      "zh": "锁定",
+      "text": "Verrous",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Sections.Cards": {
+      "en": "Cards",
+      "zh": "卡片",
+      "text": "Cartes",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Sections.Shop": {
+      "en": "Shop",
+      "zh": "商店",
+      "text": "Boutique",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Categories.body": {
+      "en": "Body",
+      "zh": "身体",
+      "text": "Corps",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Categories.traps": {
+      "en": "Traps",
+      "zh": "陷阱",
+      "text": "Pièges",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Categories.trade": {
+      "en": "Trade",
+      "zh": "交易",
+      "text": "Commerce",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Categories.power": {
+      "en": "Power",
+      "zh": "电力",
+      "text": "Énergie",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Categories.airdrops": {
+      "en": "Airdrops",
+      "zh": "空投",
+      "text": "Largages",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Categories.defense": {
+      "en": "Defense",
+      "zh": "防御",
+      "text": "Défense",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lives.perm": {
+      "en": "Permanent",
+      "zh": "永久",
+      "text": "Permanente",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lives.once": {
+      "en": "One-time",
+      "zh": "一次性",
+      "text": "Unique",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Lives.timed": {
+      "en": "Temporary",
+      "zh": "限时",
+      "text": "Temporaire",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} DAYS.One": {
+      "en": "{0} DAY",
+      "zh": "持续{0}天",
+      "text": "{0} JOUR",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} DAYS.Many": {
+      "en": "{0} DAYS",
+      "zh": "持续{0}天",
+      "text": "{0} JOURS",
+      "counts": {
+        "one": "{0} JOUR",
+        "other": "{0} JOURS"
+      },
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} HOURS.One": {
+      "en": "{0} HOUR",
+      "zh": "持续{0}小时",
+      "text": "{0} HEURE",
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} HOURS.Many": {
+      "en": "{0} HOURS",
+      "zh": "持续{0}小时",
+      "text": "{0} HEURES",
+      "counts": {
+        "one": "{0} HEURE",
+        "other": "{0} HEURES"
+      },
+      "context": "More Rewards"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} MIN.One": {
+      "en": "{0} MIN",
+      "zh": "持续{0}分钟",
+      "text": "{0} MIN",
+      "context": "More Rewards"
+    },
+    "MoreRewards.about.Name": {
+      "en": "More Rewards",
+      "zh": "更多奖励",
+      "text": "Plus de récompenses",
+      "context": "More Rewards"
+    },
+    "MoreRewards.about.Description": {
+      "en": "Choose from up to 20 rewards at the end of each day instead of 3, lock more than one, ban cards you do not want, and set your own interest on survival points. An optional shop lets you buy any reward you can get.",
+      "zh": "每天结束时可选的规划卡从 3 张增加到最多 20 张，可锁定多张，可禁用不想要的卡，还能自定生存点回息。可选的商店能购买任何可获得的生存规划。",
+      "text": "Choisissez parmi jusqu'à 20 récompenses en fin de journée au lieu de 3, verrouillez-en plusieurs, bannissez les cartes dont vous ne voulez pas et fixez vos propres intérêts sur les points de survie. Une boutique optionnelle permet d'acheter n'importe quelle récompense accessible.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.config.Interface.UiScale": {
+      "en": "How big More Rewards's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "More Rewards 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Taille des fenêtres, panneaux et messages de « Plus de récompenses », en pourcentage, de 75 à 200. Mettez 0 pour utiliser à la place le réglage UiScale d'Exiled's Toolkit.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.config.General.Enabled": {
+      "en": "Turn the mod on or off. false leaves the end-of-day rewards, the refresh cost and the interest on survival points as the game has them, and takes the mod's buttons off the rewards screen. Applies at once.",
+      "zh": "开启或关闭本模组。设为 false 时，每天结束时的生存规划、刷新花费和生存点回息都保持游戏原样，生存规划界面上也不再显示本模组的按钮。立即生效。",
+      "text": "Active ou désactive le mod. false laisse les récompenses de fin de journée, le coût d'actualisation et les intérêts sur les points de survie comme dans le jeu, et retire les boutons du mod de l'écran des récompenses. S'applique tout de suite.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.config.Rewards.OptionCount": {
+      "en": "How many rewards you can choose from at the end of a day and after each refresh. 3 is the game's number, and you can set any number from 3 to 20.",
+      "zh": "每天结束时和每次刷新后可供选择的生存规划数量。3 是游戏原本的数量，可设为 3 到 20 之间的任意数。",
+      "text": "Nombre de récompenses au choix en fin de journée et après chaque actualisation. Le jeu en met 3, et vous pouvez choisir n'importe quel nombre de 3 à 20.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.config.Rewards.RefreshCost": {
+      "en": "How many survival points a refresh costs. -1 is automatic: with 3 rewards a refresh costs what the game charges, and it costs 1 more at 4, 6, 8 rewards and so on (4 or 5 rewards cost 3, 6 or 7 cost 4, 10 cost 6). 0 makes every refresh free, and any number from 1 to 99 is the cost of every refresh.",
+      "zh": "每次刷新花费的生存点。-1 为自动：3 个生存规划时与游戏原价相同，数量到 4、6、8 个等时各加 1 点（4 或 5 个花 3 点，6 或 7 个花 4 点，10 个花 6 点）。0 表示刷新免费，1 到 99 则是每次刷新的固定花费。",
+      "text": "Combien de points de survie coûte une actualisation. -1 est automatique : avec 3 récompenses, une actualisation coûte le prix du jeu, puis 1 de plus à 4, 6, 8 récompenses et ainsi de suite (4 ou 5 récompenses coûtent 3, 6 ou 7 coûtent 4, 10 coûtent 6). 0 rend chaque actualisation gratuite, et tout nombre de 1 à 99 fixe le coût de chaque actualisation.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.config.Interest.InterestRate": {
+      "en": "The interest rate, in percent, on the survival points you hold when a day ends. 0 keeps the game's rate of 5%, and any number from 1 to 100 sets a new rate. The interest still stops at MaxInterest.",
+      "zh": "每天结算时持有生存点的回息比例（百分比）。设为 0 保持游戏原本的 5%，设为 1 到 100 则以该数作为新的比例。回息仍受 MaxInterest 上限限制。",
+      "text": "Le taux d'intérêt, en pourcentage, sur les points de survie que vous avez à la fin d'une journée. 0 garde le taux du jeu de 5 %, et tout nombre de 1 à 100 fixe un nouveau taux. Les intérêts s'arrêtent toujours à MaxInterest.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.config.Interest.MaxInterest": {
+      "en": "The most interest your survival points can earn when a day ends. 0 keeps the game's limit of 10, and any number from 1 to 100 sets a new limit. The interest is the points you hold times InterestRate, rounded down, and at least 1 while you hold any points.",
+      "zh": "每天结算时生存点回息的上限。设为 0 保持游戏原本的上限 10，设为 1 到 100 则以该数作为新的上限。回息为持有生存点乘以 InterestRate 的比例，向下取整，只要持有生存点就至少 1 点。",
+      "text": "Le maximum d'intérêts que vos points de survie peuvent rapporter à la fin d'une journée. 0 garde la limite du jeu de 10, et tout nombre de 1 à 100 fixe une nouvelle limite. Les intérêts valent vos points multipliés par InterestRate, arrondis vers le bas, et au moins 1 tant que vous avez des points.",
+      "context": "More Rewards"
+    },
+    "MoreRewards.config.Rewards.ExtraRewards": {
+      "en": "Adds 38 new rewards to the end-of-day cards: higher levels of the game's rewards, airdrops, more cards, more locks, free refreshes, free bans, more interest, supply crates with glass in them and lottery tickets. It also lets 9 rewards the game never offers show up on the cards: the drone part blueprints. You can change or turn off each one in the Rewards tab. Applies at once.",
+      "zh": "在每天结束时的生存规划中加入 38 个新奖励：游戏奖励的更高等级、物资空投、更多卡片、更多锁定、免费刷新、免费禁用、更高回息、含玻璃的补给箱和彩票。另外让游戏从不提供的 9 个奖励也能出现：无人机零件图纸。可以在奖励页逐个修改或关闭。立即生效。",
+      "text": "Ajoute 38 nouvelles récompenses aux cartes de fin de journée : des niveaux plus élevés des récompenses du jeu, des largages, plus de cartes, plus de verrous, des actualisations gratuites, des bannissements gratuits, plus d'intérêts, des caisses de ravitaillement avec du verre et des tickets de loterie. Il permet aussi à 9 récompenses que le jeu ne propose jamais d'apparaître sur les cartes : les plans de pièces de drone. Vous pouvez modifier ou désactiver chacune dans l'onglet Récompenses. S'applique tout de suite.",
+      "context": "More Rewards"
+    },
+    "Stacking.Texts.Source": {
+      "en": "Stacking",
+      "zh": "堆叠增强",
+      "text": "Empilement",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.PickerTitle": {
+      "en": "Split stack",
+      "zh": "拆分堆叠",
+      "text": "Diviser la pile",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.PickerHint": {
+      "en": "How many to move: 1 to {0}",
+      "zh": "移动数量：1 至 {0}",
+      "text": "Combien déplacer : de 1 à {0}",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.PickerHalf": {
+      "en": "Half",
+      "zh": "一半",
+      "text": "Moitié",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.PickerMax": {
+      "en": "Max",
+      "zh": "最多",
+      "text": "Max",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.PickerCancel": {
+      "en": "Cancel",
+      "zh": "取消",
+      "text": "Annuler",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.PickerSplit": {
+      "en": "Split",
+      "zh": "拆分",
+      "text": "Diviser",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.NoRoom": {
+      "en": "No room to split the stack there",
+      "zh": "那里没有空位拆分堆叠",
+      "text": "Pas de place pour diviser la pile ici",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.StackFull": {
+      "en": "That stack is already full",
+      "zh": "那一堆已经满了",
+      "text": "Cette pile est déjà pleine",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.TooHeavy": {
+      "en": "That would be too heavy for the container",
+      "zh": "放进去会超出这个容器的负重",
+      "text": "Ce serait trop lourd pour ce conteneur",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.OtherCondition": {
+      "en": "Those don't stack because their freshness or condition is different",
+      "zh": "新鲜程度或状态不同，这两堆不能叠在一起",
+      "text": "Ils ne s'empilent pas, leur fraîcheur ou leur état est différent",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.OwnRules": {
+      "en": "Stacks can't be split into or out of this container. Split them in your bag first",
+      "zh": "这个容器不能拆入或拆出堆叠，请先在背包里拆分",
+      "text": "Impossible de diviser une pile vers ce conteneur ou depuis celui-ci. Divisez-la d'abord dans votre sac",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.Unreadable": {
+      "en": "Couldn't read this container's slots, so nothing was split. See BepInEx/stacking.log",
+      "zh": "无法读取这个容器的格子，没有拆分任何物品。详见 BepInEx/stacking.log",
+      "text": "Impossible de lire les cases de ce conteneur, rien n'a été divisé. Voir BepInEx/stacking.log",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.ElsewhereInBag": {
+      "en": "That spot was taken, so the new stack went somewhere else in the container",
+      "zh": "那个位置已被占用，拆出的新一堆放到了容器里的其他位置",
+      "text": "Cette case était prise, la nouvelle pile est allée ailleurs dans le conteneur",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.OnTheGround": {
+      "en": "No room in the container, so the new stack was dropped on the ground",
+      "zh": "容器里没有空位，拆出的新一堆掉在了地上",
+      "text": "Pas de place dans le conteneur, la nouvelle pile est tombée par terre",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.TakeOutOnly": {
+      "en": "Items can only be taken out of this box",
+      "zh": "这个箱子里的物品只能取出",
+      "text": "On peut seulement retirer des objets de cette boîte",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.NotForThisBasket": {
+      "en": "That can't go in this basket",
+      "zh": "这件物品不能放进这个篮子",
+      "text": "Ça ne peut pas aller dans ce panier",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.NoNewStacks": {
+      "en": "Splitting onto a free spot doesn't work until you restart the game. See BepInEx/stacking.log",
+      "zh": "重启游戏之前无法拆分到空位。详见 BepInEx/stacking.log",
+      "text": "Diviser vers une case libre ne marche pas avant de relancer le jeu. Voir BepInEx/stacking.log",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.NoPicker": {
+      "en": "The panel that asks how many couldn't open, so Ctrl+Shift can't split. See BepInEx/stacking.log",
+      "zh": "询问数量的面板没能打开，所以 Ctrl+Shift 无法拆分。详见 BepInEx/stacking.log",
+      "text": "Le panneau qui demande combien n'a pas pu s'ouvrir, donc Ctrl+Shift ne peut pas diviser. Voir BepInEx/stacking.log",
+      "context": "Stacking"
+    },
+    "Stacking.Texts.Failed": {
+      "en": "The split failed and nothing moved. See BepInEx/stacking.log",
+      "zh": "拆分失败，没有移动任何物品。详见 BepInEx/stacking.log",
+      "text": "La division a échoué et rien n'a bougé. Voir BepInEx/stacking.log",
+      "context": "Stacking"
+    },
+    "Stacking.about.Description": {
+      "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking and crafting count every item in a stack, a stack never goes whole into a cooking or crafting station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
+      "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪和制作按堆叠里的每一件计数，整堆物品不会放进烹饪或制作家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",
+      "text": "Augmente la taille des piles pour chaque catégorie d'objets, sans que la nourriture fraîche se mélange à l'ancienne. La cuisine et la fabrication comptent chaque objet d'une pile, une pile n'entre jamais entière dans un poste de cuisine ou de fabrication, et vous pouvez diviser les piles avec Shift, Ctrl ou un panneau qui demande combien.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Global": {
+      "en": "One stack size for Food, Meds, Household, Materials, Seeds, Fertilizer, Fuel, Plants, Throwables and Renovation Materials at once. A category you set to a number above 0 uses its own number instead. Tools, books, furniture and other one-off items only change through their own setting. Default 0, which changes nothing, highest 999.",
+      "zh": "一次设置食物、药物、日用品、材料、种子、肥料、燃料、花卉、投掷物和装修材料的堆叠数量。单独设为大于 0 的类别使用它自己的数值。工具、书籍、家具等一次性物品只按它们自己的设置。默认 0，不做任何改变，最高 999。",
+      "text": "Une seule taille de pile à la fois pour la Nourriture, les Soins, les Objets du quotidien, les Matériaux, les Graines, l'Engrais, le Carburant, les Plantes, les Objets à lancer et les Matériaux de rénovation. Une catégorie réglée sur un nombre au-dessus de 0 utilise son propre nombre. Les outils, livres, meubles et autres objets uniques ne changent que par leur propre réglage. Par défaut 0, qui ne change rien, maximum 999.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Food": {
+      "en": "Stack size for Food, such as Cookies, Bread and Canned Luncheon Meat. Only food with the same freshness shares a stack. Game limit 1, default 0, suggested 20, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "食物的堆叠数量，如饼干、面包、午餐肉罐头。只有剩余保质期相同的食物才会堆叠在一起。游戏上限 1，默认 0，建议 20，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour la Nourriture, comme les biscuits, le pain et le pâté de viande en conserve. Seule la nourriture de même fraîcheur partage une pile. Limite du jeu 1, par défaut 0, conseillé 20, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Drug": {
+      "en": "Stack size for Meds, such as Vitamins, Bandage and Adhesive Bandage. Vitamins and some other meds spoil like food, so only meds with the same freshness share a stack. Game limit 1, default 0, suggested 10, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "药物的堆叠数量，如维生素、急救绷带、创可贴。维生素、治疗药等药物和食物一样有保质期，只有剩余保质期相同的才会堆叠在一起。游戏上限 1，默认 0，建议 10，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Soins, comme les vitamines, le bandage et le pansement. Les vitamines et quelques autres soins se périment comme la nourriture, donc seuls les soins de même fraîcheur partagent une pile. Limite du jeu 1, par défaut 0, conseillé 10, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Books": {
+      "en": "Stack size for Books, such as Woodworking Basics and Gardening Manual. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "书籍的堆叠数量，如木工入门、园艺手册。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Livres, comme Bases de la menuiserie et Manuel de jardinage. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.ElectricalAppliances": {
+      "en": "Stack size for Electronics, such as the Game Console. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "电器的堆叠数量，如游戏机。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour l'Électronique, comme la console de jeu. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.DailyNecessities": {
+      "en": "Stack size for Household items, such as Cigarettes, Paper Crane and Paper Airplane. Game limit 1, default 0, suggested 10, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "日用品的堆叠数量，如卷烟、千纸鹤、纸飞机。游戏上限 1，默认 0，建议 10，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Objets du quotidien, comme les cigarettes, la grue en papier et l'avion en papier. Limite du jeu 1, par défaut 0, conseillé 10, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Tool": {
+      "en": "Stack size for Tools, such as Lockpick, Crowbar and Pliers. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "工具的堆叠数量，如开锁器、撬棍、工具钳。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Outils, comme le crochet, le pied-de-biche et la pince. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Pet": {
+      "en": "Stack size for Pets, such as Pet Food, Dog Food and Cat Litter. Game limit 1 to 10, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "宠物的堆叠数量，如宠物粮、狗粮、猫砂。游戏上限 1 至 10，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Animaux de compagnie, comme la nourriture pour animaux, les croquettes pour chien et la litière pour chat. Limite du jeu de 1 à 10, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Pack": {
+      "en": "Stack size for Packaging, such as the Random Materials Pack (x8). Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "包裹的堆叠数量，如随机材料包X8。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Emballages, comme le Pack de matériaux aléatoires (x8). Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Material": {
+      "en": "Stack size for Materials, such as Wood Chips, Scrap Metal and Wire. Game limit 1, default 0, suggested 99, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "材料的堆叠数量，如木片、铁皮、铁丝。游戏上限 1，默认 0，建议 99，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Matériaux, comme les copeaux de bois, la ferraille et le fil de fer. Limite du jeu 1, par défaut 0, conseillé 99, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Seed": {
+      "en": "Stack size for Seeds, such as Carrot Seeds, Potato Seeds and Tomato Seeds. Seeds of one kind usually share a stack. Game limit 1, default 0, suggested 99, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "种子的堆叠数量，如胡萝卜种子、土豆种子、西红柿种子。同一种种子通常会堆叠在一起。游戏上限 1，默认 0，建议 99，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Graines, comme les graines de carotte, de pomme de terre et de tomate. Les graines d'une même sorte partagent en général une pile. Limite du jeu 1, par défaut 0, conseillé 99, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Fertilizer": {
+      "en": "Stack size for Fertilizer, such as Basic Fertilizer and Compound Fertilizer. Game limit 1, default 0, suggested 20, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "肥料的堆叠数量，如基础肥料、复合肥料。游戏上限 1，默认 0，建议 20，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour l'Engrais, comme l'engrais de base et l'engrais composé. Limite du jeu 1, par défaut 0, conseillé 20, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Trap": {
+      "en": "Stack size for Traps, such as Simple Mousetrap and Iron Animal Trap. Traps can be used again and again, so they keep the game's limit. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "陷阱的堆叠数量，如简易捕鼠夹、铁制捕兽夹。陷阱可以反复使用，所以保持游戏上限。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Pièges, comme la tapette à souris simple et le piège à animaux en fer. Les pièges servent encore et encore, donc ils gardent la limite du jeu. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Fuel": {
+      "en": "Stack size for Fuel, such as Gas Canister, Diesel and Common Alcohol. Game limit 1, default 0, suggested 20, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "燃料的堆叠数量，如卡式气瓶、柴油、普通酒精。游戏上限 1，默认 0，建议 20，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour le Carburant, comme la cartouche de gaz, le diesel et l'alcool ordinaire. Limite du jeu 1, par défaut 0, conseillé 20, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.BagFurniture": {
+      "en": "Stack size for Furniture Packages, such as Old Guitar Package and Shredder Package. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "家具包裹的堆叠数量，如老吉他包裹、粉碎机包裹。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Meubles emballés, comme la vieille guitare emballée et le broyeur emballé. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Flower": {
+      "en": "Stack size for Plants, such as Daisy, Pansy and Rose. Game limit 1, default 0, suggested 10, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "花卉的堆叠数量，如雏菊、三色堇、蔷薇。游戏上限 1，默认 0，建议 10，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Plantes, comme la marguerite, la pensée et la rose. Limite du jeu 1, par défaut 0, conseillé 10, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Throwable": {
+      "en": "Stack size for Throwables, such as Molotov Cocktail and Rotten Meat Strip. Rotten meat spoils like food, so only pieces with the same freshness share a stack. Game limit 1, default 0, suggested 10, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "投掷物的堆叠数量，如燃烧瓶、腐肉条。腐肉和食物一样有保质期，只有剩余保质期相同的才会堆叠在一起。游戏上限 1，默认 0，建议 10，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Objets à lancer, comme le cocktail Molotov et la lanière de viande pourrie. La viande pourrie se périme comme la nourriture, donc seuls les morceaux de même fraîcheur partagent une pile. Limite du jeu 1, par défaut 0, conseillé 10, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.RobotModule": {
+      "en": "Stack size for Robot Modules, such as Compact Battery Pack and Harvest Module. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "机器人模块的堆叠数量，如轻便电池组、收获模块。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Modules de robot, comme la batterie compacte et le module de récolte. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.StoryItem": {
+      "en": "Stack size for Story Items, such as Mysterious Envelope and Note. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "剧情道具的堆叠数量，如神秘信封、纸条。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Objets d'histoire, comme l'enveloppe mystérieuse et le mot. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Collectible": {
+      "en": "Stack size for Collectibles, such as Gold Bar, Diamond Ring and Artistic Sculpture. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "收藏品的堆叠数量，如金条、钻石戒指、艺术雕塑。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Objets de collection, comme le lingot d'or, la bague en diamant et la sculpture artistique. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Record": {
+      "en": "Stack size for Records, such as \"The Long Night\" and \"The Way Home\". Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "唱片的堆叠数量，如唱片《长夜》、唱片《归途》。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Disques, comme « La longue nuit » et « Le chemin du retour ». Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Renovation": {
+      "en": "Stack size for Renovation Materials, such as wallpaper and flooring. Dyes can be used again and again, so they keep the game's limit. Game limit 1 to 10, default 0, suggested 30, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "装修材料的堆叠数量，如墙纸、地板。染料可以反复使用，所以保持游戏上限。游戏上限 1 至 10，默认 0，建议 30，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Matériaux de rénovation, comme le papier peint et le revêtement de sol. Les teintures servent encore et encore, donc elles gardent la limite du jeu. Limite du jeu de 1 à 10, par défaut 0, conseillé 30, maximum 999. 0 utilise le réglage Global, ou la limite du jeu tant que Global vaut 0. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.TaskItem": {
+      "en": "Stack size for Quest Items, such as Garage Key and Cold Storage Key. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "任务道具的堆叠数量，如车库钥匙、冷库钥匙。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Objets de quête, comme la clé du garage et la clé de la chambre froide. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.StackLimits.Feed": {
+      "en": "Stack size for Feed, such as Poultry Feed, Rabbit Grass Cake and Fish Feed. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "饲料的堆叠数量，如禽粮、兔草饼、鱼饲料。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Taille de pile pour les Aliments d'élevage, comme l'aliment pour volaille, le gâteau d'herbe pour lapin et la nourriture pour poissons. Limite du jeu 1, par défaut 0, maximum 999. 0 garde la limite du jeu. Les plats des recettes et les objets à plusieurs utilisations gardent toujours la limite du jeu.",
+      "context": "Stacking"
+    },
+    "Stacking.config.Uninstall.UninstallPrep": {
+      "en": "On: every stack limit goes back to the game's limit while this is on, whatever the settings above say. Use it before you remove the mod: turn it on, save, then load that save. The game splits every stack over its limit into new stacks where there is room and drops the rest on the ground. Put those away, save, quit, then delete Stacking.dll. Default off.",
+      "zh": "开启：开启期间所有堆叠上限恢复为游戏上限，不管上面的设置是多少。移除模组前使用：开启后存档，再读取这个存档。游戏会把超过上限的堆叠拆成新的堆叠放到空位里，放不下的掉在地上。把这些收好后存档，退出游戏，再删除 Stacking.dll。默认关闭。",
+      "text": "Activé : tant que c'est activé, chaque limite de pile revient à celle du jeu, quels que soient les réglages au-dessus. Utilisez-le avant de retirer le mod : activez-le, sauvegardez, puis chargez cette sauvegarde. Le jeu divise chaque pile au-dessus de sa limite en nouvelles piles là où il y a de la place et jette le reste par terre. Rangez tout ça, sauvegardez, quittez, puis supprimez Stacking.dll. Désactivé par défaut.",
+      "context": "Stacking"
+    },
+    "Stacking.config.Interface.UiScale": {
+      "en": "How big Stacking's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Stacking 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Taille des fenêtres, panneaux et messages d'Empilement, en pourcentage, de 75 à 200. Mettez 0 pour utiliser le réglage UiScale d'Exiled's Toolkit.",
+      "context": "Stacking"
+    },
+    "Stacking.config.Cooking.CountWholeStacks": {
+      "en": "On: a cooking bench counts every item in a stack as an ingredient, the same as loose items, and uses up every item the dishes needed when the cooking finishes. Off: a whole stack counts as one ingredient, as it does without the mod. Takes effect at the next game start, so a cook already started finishes the same way it began.",
+      "zh": "开启：烹饪家具把堆叠里的每一件都算作食材，和散放的物品一样，烹饪完成时扣除菜品用掉的数量。关闭：一整堆只算一份食材，和没装模组时一样。下次启动游戏时生效，这样已经开始的烹饪会按开始时的方式完成。",
+      "text": "Activé : un poste de cuisine compte chaque objet d'une pile comme un ingrédient, comme les objets en vrac, et consomme à la fin de la cuisson tout ce que les plats demandaient. Désactivé : une pile entière compte pour un seul ingrédient, comme sans le mod. Prend effet au prochain lancement du jeu, donc une cuisson déjà commencée se termine comme elle a commencé.",
+      "context": "Stacking"
+    },
+    "Stacking.config.Splitting.Enabled": {
+      "en": "Hold Shift while you drop a stack to move half, Ctrl to move one, or Ctrl+Shift to choose how many. A right-click with the same keys splits the stack onto the nearest free spot in the same bag or storage. Off: drags and right-clicks work as they do without the mod. Takes effect at the next game start, because drags and right-clicks only work exactly as they do without the mod when the game starts with splitting off.",
+      "zh": "拖拽放下堆叠时按住 Shift 移动一半，按住 Ctrl 移动 1 件，按住 Ctrl+Shift 选择移动数量。按住同样的键右键点击，会把堆叠拆分到同一背包或储物空间里最近的空位。关闭：拖拽和右键和没装模组时一样。下次启动游戏时生效，因为只有在拆分关闭的状态下启动游戏，拖拽和右键才会和没装模组时完全一样。",
+      "text": "Maintenez Shift en déposant une pile pour en déplacer la moitié, Ctrl pour en déplacer un, ou Ctrl+Shift pour choisir combien. Un clic droit avec les mêmes touches divise la pile vers la case libre la plus proche dans le même sac ou rangement. Désactivé : le glisser-déposer et le clic droit marchent comme sans le mod. Prend effet au prochain lancement du jeu, car le glisser-déposer et le clic droit ne marchent exactement comme sans le mod que si le jeu démarre avec la division désactivée.",
+      "context": "Stacking"
+    },
+    "Stacking.config.Organize.MergeStacks": {
+      "en": "On: Auto Organize in your bag or a storage first joins stacks of the same item up to the stack limit, then sorts. Off: Auto Organize only sorts, as it does without the mod.",
+      "zh": "开启：在背包或储物空间点击「一键整理」时，先把同种物品的堆叠合并到堆叠上限，再排序。关闭：「一键整理」只排序，和没装模组时一样。",
+      "text": "Activé : le Tri auto de votre sac ou d'un rangement regroupe d'abord les piles du même objet jusqu'à la limite, puis trie. Désactivé : le Tri auto ne fait que trier, comme sans le mod.",
+      "context": "Stacking"
+    },
+    "Exposure.Texts.Warning.Title": {
+      "en": "Exposure at {0}%",
+      "zh": "暴露值已达 {0}%",
+      "text": "Exposition à {0} %",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Warning.Paused": {
+      "en": "Game paused. Press a speed button or the pause key to carry on.",
+      "zh": "游戏已暂停。点击速度按钮或按暂停键继续。",
+      "text": "Jeu en pause. Appuyez sur un bouton de vitesse ou la touche pause pour continuer.",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Warning.NeedsTimeControl": {
+      "en": "Not paused: pausing on expeditions needs Time Control.",
+      "zh": "未暂停：探索时暂停需要安装 Time Control。",
+      "text": "Pas de pause : mettre en pause en exploration demande Time Control.",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Warning.NeedsTimeControlOnExpeditions": {
+      "en": "Not paused: turn on TimeControlOnExpeditions in Time Control.",
+      "zh": "未暂停：请在 Time Control 中开启 TimeControlOnExpeditions。",
+      "text": "Pas de pause : activez TimeControlOnExpeditions dans Time Control.",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.Title": {
+      "en": "Trip summary",
+      "zh": "探索总结",
+      "text": "Bilan de l'exploration",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.NoExposure": {
+      "en": "No exposure added on this trip.",
+      "zh": "这次探索没有增加暴露值。",
+      "text": "Aucune exposition ajoutée pendant cette sortie.",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.NothingNew": {
+      "en": "Brought home: nothing new",
+      "zh": "带回家：没有新物品",
+      "text": "Rapporté : rien de nouveau",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.BroughtHome": {
+      "en": "Brought home: {0} ({1})",
+      "zh": "带回家：{0}（{1}）",
+      "text": "Rapporté : {0} ({1})",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.BroughtHomeWorth": {
+      "en": "Brought home: {0} ({1}), worth {2}$",
+      "zh": "带回家：{0}（{1}），价值 {2}$",
+      "text": "Rapporté : {0} ({1}), valeur {2}$",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.Items.One": {
+      "en": "{0} item",
+      "zh": "{0} 件物品",
+      "text": "{0} objet",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.Items.Many": {
+      "en": "{0} items",
+      "zh": "{0} 件物品",
+      "text": "{0} objets",
+      "counts": {
+        "one": "{0} objet",
+        "other": "{0} objets"
+      },
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.Kinds.One": {
+      "en": "{0} kind",
+      "zh": "{0} 种",
+      "text": "{0} type",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.Kinds.Many": {
+      "en": "{0} kinds",
+      "zh": "{0} 种",
+      "text": "{0} types",
+      "counts": {
+        "one": "{0} type",
+        "other": "{0} types"
+      },
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.Time": {
+      "en": "Time",
+      "zh": "时间",
+      "text": "Temps",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.Running": {
+      "en": "Running",
+      "zh": "跑步",
+      "text": "Course",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.SearchLootDoors": {
+      "en": "Searching, looting and doors",
+      "zh": "翻找、拾取和开门",
+      "text": "Fouille, ramassage et portes",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Trip.Events": {
+      "en": "Events",
+      "zh": "事件",
+      "text": "Événements",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Meter.FullInSeconds": {
+      "en": "full in about {0} s",
+      "zh": "约{0}秒后涨满",
+      "text": "plein dans environ {0} s",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Meter.FullInMinutes": {
+      "en": "full in about {0} min",
+      "zh": "约{0}分钟后涨满",
+      "text": "plein dans environ {0} min",
+      "context": "Exposure"
+    },
+    "Exposure.Texts.Meter.FullInHours": {
+      "en": "full in about {0} h",
+      "zh": "约{0}小时后涨满",
+      "text": "plein dans environ {0} h",
+      "context": "Exposure"
+    },
+    "Exposure.about.Name": {
+      "en": "Exposure",
+      "zh": "暴露值调整",
+      "text": "Exposition",
+      "context": "Exposure"
+    },
+    "Exposure.about.Description": {
+      "en": "Set how fast exposure rises on expeditions. The bar shows real numbers, search buttons show their cost, and you get warnings and a trip summary. It has presets from Default to Hardcore, a setting for each kind of exposure, and danger that grows by day or location.",
+      "zh": "设置探索时暴露值上涨的快慢。暴露值条显示具体数字，翻找按钮显示消耗，还有提醒和探索总结。提供从 Default 到 Hardcore 的预设、每类暴露值的单独设置，以及随天数或地点增加的危险度。",
+      "text": "Réglez la vitesse à laquelle l'exposition monte en exploration. La barre montre les vrais chiffres, les boutons de fouille montrent leur coût, et vous avez des alertes et un bilan de sortie. Il y a des préréglages de Default à Hardcore, un réglage pour chaque type d'exposition, et un danger qui grandit selon le jour ou le lieu.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.Preset": {
+      "en": "Sets all the exposure settings at once. Custom uses the settings below as you set them. Default keeps the normal exposure. Relaxed halves the exposure from time and from searching and looting, and running adds none. Tourist cuts exposure to a fifth, and running adds none. Hardcore makes exposure from time and from searching and looting rise a third faster, and running adds exposure as normal. Any preset other than Custom replaces every other setting here and in Danger.",
+      "zh": "一次设好所有暴露值设置。「Custom」使用下方你自己的设置。「Default」保持正常的暴露值。「Relaxed」让随时间和翻找拾取增加的暴露值减半，跑步不增加暴露值。「Tourist」让暴露值只有正常的五分之一，跑步不增加暴露值。「Hardcore」让随时间和翻找拾取增加的暴露值快三分之一，跑步照常增加暴露值。选择「Custom」以外的预设时，会替换此处和「Danger」中的所有其他设置。",
+      "text": "Règle tous les réglages d'exposition à la fois. Custom utilise les réglages ci-dessous tels que vous les avez mis. Default garde l'exposition normale. Relaxed divise par deux l'exposition due au temps, à la fouille et au ramassage, et courir n'en ajoute pas. Tourist réduit l'exposition à un cinquième, et courir n'en ajoute pas. Hardcore fait monter l'exposition due au temps, à la fouille et au ramassage un tiers plus vite, et courir en ajoute normalement. Tout préréglage autre que Custom remplace tous les autres réglages ici et dans Danger.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.TimeSlowdown": {
+      "en": "On an expedition, exposure from time spent out rises this many times slower. 1 is the game's rate. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "探索时，随时间上涨的暴露值会慢这么多倍。1 为正常速度。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "En exploration, l'exposition due au temps passé dehors monte autant de fois plus lentement. 1 est la vitesse du jeu. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.RunningAddsExposure": {
+      "en": "When false, running on an expedition adds no exposure. When true, running adds exposure like it normally does.",
+      "zh": "设为 false 时，探索时跑步不会增加暴露值。设为 true 时，跑步照常增加暴露值。",
+      "text": "Sur false, courir en exploration n'ajoute pas d'exposition. Sur true, courir en ajoute comme d'habitude.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.LootSlowdown": {
+      "en": "Exposure added at once by searching, picking up, breaking in, events and throwing Molotovs or Stun Grenades is divided by this, unless that kind has its own setting below. 1 is the game's amount. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "翻找、拾取、撬开、事件以及投掷燃烧瓶或震爆弹一次性增加的暴露值会除以这个数，除非该类在下方有单独设置。1 为正常的量。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée d'un coup par la fouille, le ramassage, l'effraction, les événements et le lancer de cocktails Molotov ou de grenades incapacitantes est divisée par ce nombre, sauf si ce type a son propre réglage ci-dessous. 1 est la quantité du jeu. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.SearchSlowdown": {
+      "en": "Exposure added by searching and looking over furniture is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "搜索、翻找和查看家具增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée en fouillant et en examinant les meubles est divisée par ce nombre. 0 utilise LootSlowdown. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.PickupSlowdown": {
+      "en": "Exposure added by picking up and taking out supplies is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "拾取和取出物资增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée en ramassant et en sortant des provisions est divisée par ce nombre. 0 utilise LootSlowdown. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.BreakInSlowdown": {
+      "en": "Exposure added by prying and forcing doors and locks open, unlocking, tearing down and swiping cards is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "撬开、强行开启、解锁、拆除和刷卡增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée en forçant portes et serrures, en déverrouillant, en démolissant et en passant des cartes est divisée par ce nombre. 0 utilise LootSlowdown. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.EventSlowdown": {
+      "en": "Exposure added by events and story rewards on an expedition is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "探索时事件和剧情奖励增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée par les événements et les récompenses d'histoire en exploration est divisée par ce nombre. 0 utilise LootSlowdown. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Exposure.AllowFasterThanGame": {
+      "en": "When true, a slowdown below 1 makes exposure rise faster than normal, down to 0.25, which is four times as fast. When false, no setting makes exposure rise faster than normal. The Hardcore preset always allows it.",
+      "zh": "设为 true 时，低于 1 的数值会让暴露值比正常上涨更快，最低 0.25，即四倍速。设为 false 时，任何设置都不会让暴露值比正常上涨更快。「Hardcore」预设总是允许。",
+      "text": "Sur true, un ralentissement sous 1 fait monter l'exposition plus vite que la normale, jusqu'à 0.25, soit quatre fois plus vite. Sur false, aucun réglage ne fait monter l'exposition plus vite que la normale. Le préréglage Hardcore l'autorise toujours.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Danger.StartMultiplier": {
+      "en": "How many times faster exposure rises on day 1, on top of the Exposure settings. 1 changes nothing, 2 is twice as fast, 0.5 is half as fast. From 0.1 to 10. Used with the Custom preset only.",
+      "zh": "第 1 天暴露值上涨的倍数，在「Exposure」设置之上再计算。1 不变，2 为两倍速，0.5 为一半。范围 0.1 到 10。仅在「Custom」预设下生效。",
+      "text": "Combien de fois plus vite l'exposition monte au jour 1, en plus des réglages Exposure. 1 ne change rien, 2 est deux fois plus rapide, 0.5 deux fois plus lent. De 0.1 à 10. Utilisé seulement avec le préréglage Custom.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Danger.EndMultiplier": {
+      "en": "How many times faster exposure rises once day RampDays is reached. Before that day, the multiplier climbs evenly from StartMultiplier on day 1. From 0.1 to 10. Used with the Custom preset only.",
+      "zh": "从第「RampDays」天起暴露值上涨的倍数。在那之前，倍数从第 1 天的「StartMultiplier」均匀变化到这个数。范围 0.1 到 10。仅在「Custom」预设下生效。",
+      "text": "Combien de fois plus vite l'exposition monte une fois le jour RampDays atteint. Avant ce jour, le multiplicateur évolue régulièrement depuis StartMultiplier au jour 1. De 0.1 à 10. Utilisé seulement avec le préréglage Custom.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Danger.RampDays": {
+      "en": "The day on which EndMultiplier is reached. 1 uses EndMultiplier from the first day. Used with the Custom preset only.",
+      "zh": "达到「EndMultiplier」的天数。设为 1 时从第一天起使用「EndMultiplier」。仅在「Custom」预设下生效。",
+      "text": "Le jour où EndMultiplier est atteint. 1 utilise EndMultiplier dès le premier jour. Utilisé seulement avec le préréglage Custom.",
+      "context": "Exposure"
+    },
+    "Exposure.config.Danger.Locations": {
+      "en": "Extra multipliers for single locations, written as id=multiplier and separated by commas, for example 1002=1.5, 1005=2. Ids: 1000 Hardware Store, 1002 Abandoned School, 1003 Tech Company, 1004 Deserted Supermarket, 1005 Abandoned Hospital, 1006 Suburban Equipment Base. Applied on top of the day multiplier. From 0.1 to 10. Used with the Custom preset only.",
+      "zh": "单个地点的额外倍数，格式为 编号=倍数，用英文逗号分隔，例如 1002=1.5, 1005=2。编号：1000「社区检修小屋」，1002「废弃学校」，1003「科技公司」，1004「残破超市」，1005「废弃医院」，1006「城郊装备基地」。在天数倍数之上再计算。范围 0.1 到 10。仅在「Custom」预设下生效。",
+      "text": "Multiplicateurs en plus pour des lieux précis, écrits id=multiplicateur et séparés par des virgules, par exemple 1002=1.5, 1005=2. Id : 1000 Quincaillerie, 1002 École abandonnée, 1003 Entreprise tech, 1004 Supermarché désert, 1005 Hôpital abandonné, 1006 Base d'équipement de banlieue. Appliqués en plus du multiplicateur du jour. De 0.1 à 10. Utilisé seulement avec le préréglage Custom.",
+      "context": "Exposure"
     }
   }
 }
