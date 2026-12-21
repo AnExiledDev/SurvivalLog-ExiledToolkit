@@ -35,13 +35,13 @@ public class WebPageTests
     {
         var page = new WebPage(typeof(WebPageTests).Assembly, Resource, "window.__sltest", "slmod|test|noscript", _log.Add, Run, null)
         {
-            ToolkitScripts = new[] { WebPage.Editor },
+            ToolkitScripts = new[] { WebPage.Text },
             ExtraResources = new[] { Extra }
         };
 
         Assert.True(page.Install());
 
-        Assert.Equal(Embedded(WebPage.Editor) + "\n;" + Embedded(Resource) + "\n;" + Embedded(Extra), _runs.Single());
+        Assert.Equal(Embedded(WebPage.Text) + "\n;" + Embedded(Resource) + "\n;" + Embedded(Extra), _runs.Single());
     }
 
     [Fact]

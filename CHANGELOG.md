@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.40.0
+
+- Made for Survival Log 1.2.24510.
+- The reward editor in New Loop Plus' Talents tab and More Rewards' Rewards tab shows its names, labels and buttons in your translation pack's language, for every line the pack translates. The text it writes into the game's reward files stays in English and Chinese, since those are the only languages the game reads there.
+- In Chinese, the reward editor's lists use Chinese commas, and a few labels that had two wordings now read the same everywhere.
+
 ## 0.39.0
 
 - Made for Survival Log 1.2.24510.

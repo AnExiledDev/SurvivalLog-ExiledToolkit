@@ -5,9 +5,9 @@
 // The tab fills T before anything is drawn, and sets T.levelsAddUp before it calls make, since a few effects are
 // worded differently there. A newer copy of this script replaces an older one; an older one never replaces a newer one.
 (function () {
-  if (window.ExiledEditor && window.ExiledEditor.version >= 1) return;
+  if (window.ExiledEditor && window.ExiledEditor.version >= 2) return;
 
-  window.ExiledEditor = { version: 1, make };
+  window.ExiledEditor = { version: 2, make };
 
   function make(T) {
       const MAX_LEVELS = 10;
@@ -20,19 +20,19 @@
 
       // The icon picker's groups are the folders the game keeps its images in; these are the ones worth a friendlier name.
       const ICON_GROUPS = {
-        rewards: ['Rewards', '奖励'],
-        Food: ['Food', '食物'],
-        Material: ['Materials', '材料'],
-        Consumable: ['Consumables', '消耗品'],
-        Furniture: ['Furniture', '家具'],
-        Electrical: ['Electrical', '电器'],
-        Structure: ['Structures', '建筑'],
-        Vehicle: ['Vehicles', '载具'],
-        RobotModule: ['Robot modules', '机器人模块'],
-        Literature: ['Books', '书籍'],
-        Renovation: ['Renovation', '装修'],
-        Camp: ['Camp', '营地'],
-        icon: ['Other', '其他']
+        rewards: 'Rewards',
+        Food: 'Food',
+        Material: 'Materials',
+        Consumable: 'Consumables',
+        Furniture: 'Furniture',
+        Electrical: 'Electrical',
+        Structure: 'Structures',
+        Vehicle: 'Vehicles',
+        RobotModule: 'Robot modules',
+        Literature: 'Books',
+        Renovation: 'Renovation',
+        Camp: 'Camp',
+        icon: 'Other'
       };
 
       const TOAST_MS = 2600;
@@ -84,7 +84,58 @@
 
       const range = n => Array.from({ length: Math.max(0, n) }, (_, i) => i);
 
-      const L = (en, zh) => T.st.lang === 'zh' ? zh : en;
+      // The words come from Exiled's Toolkit, keyed by their English. CHINESE has the Chinese of every line, for the
+      // game's files and the Chinese screen. packWords() has a translation pack's words, which the Toolkit sends
+      // again when the player picks another pack. They come first on screen, but a file never gets them, since the
+      // game reads only English and Chinese.
+      const CHINESE = window.__exiledEditorChinese || {};
+      const packWords = () => window.__exiledEditorWords || {};
+      const hasKey = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+      const zhOf = en => hasKey(CHINESE, en) ? CHINESE[en] : en;
+      const both = en => [en, zhOf(en)];
+
+      // A line for the game's files, in English or Chinese. {0} is the first value after the line. A number is rounded,
+      // and {0|hour} writes "1 hour" or "2 hours" in English.
+      function say(zh, en, ...args) {
+        return (zh ? zhOf(en) : en).replace(/\{(\d)(?:\|([^}]+))?\}/g, (slot, i, word) => {
+          const a = args[+i];
+
+          if (typeof a === 'string') return a;
+
+          return word && !zh ? plural(a, word) : fmt(a);
+        });
+      }
+
+      // Joins a list for a file with a line like "{0}, {1}", since Chinese joins a list with a different comma.
+      const sayList = (zh, en, list) => list.length ? list.reduce((a, b) => say(zh, en, a, b)) : '';
+
+      // On screen a pack's word comes first, then the Chinese or the English. An older tab still passes the Chinese.
+      function L(en, zh) {
+        const pack = packWords();
+
+        if (hasKey(pack, en)) return pack[en];
+
+        return T.st.lang === 'zh' ? (zh === undefined ? zhOf(en) : zh) : en;
+      }
+
+      let screenLang = null, screenPack = null, screenMap = {};
+
+      function screenWords() {
+        const pack = packWords();
+
+        if (screenLang !== T.st.lang || screenPack !== pack) {
+          screenLang = T.st.lang;
+          screenPack = pack;
+          screenMap = screenLang === 'zh' ? Object.assign({}, CHINESE, pack) : pack;
+        }
+
+        return screenMap;
+      }
+
+      // A screen line with {0}, {1}, ... filled in, and one for a count, which shows n as {0} unless shown is given.
+      const Lf = (en, ...args) => window.ExiledText.tr(screenWords(), en, ...args);
+      const Ln = (one, many, n, shown) => window.ExiledText.tr(null, window.ExiledText.countLine(screenWords(), one, many, n), shown === undefined ? window.ExiledText.number(n) : shown);
+      const listOn = list => list.length ? list.reduce((a, b) => Lf('{0}, {1}', a, b)) : '';
 
       const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -130,24 +181,24 @@
       const shown = (own, fallback, lang) => textIn(own, lang) || textIn(fallback, lang);
 
       const CATS = [
-        ['prep', 'Before the disaster', '灾前准备'],
-        ['body', 'Body and needs', '身体与需求'],
-        ['morale', 'Morale', '心态'],
-        ['items', 'Items and supplies', '物资'],
-        ['skills', 'Skills', '熟练度'],
-        ['speed', 'Speed', '速度'],
-        ['explore', 'Exploring', '探索'],
-        ['home', 'Home and power', '居所与电力'],
-        ['farm', 'Farming', '种植'],
-        ['defense', 'Traps and defense', '陷阱与防御'],
-        ['money', 'Money and trade', '金钱与交易'],
-        ['food', 'Food and cooking', '食物与烹饪'],
-        ['events', 'Wishes and events', '愿望与事件'],
-        ['camps', 'Camps and aid', '营地与求援'],
-        ['status', 'Statuses', '状态'],
-        ['loop', 'Loop', '轮回'],
-        ['raw', 'Other game scripts', '其他游戏脚本']
-      ].map(c => ({ id: c[0], en: c[1], zh: c[2] }));
+        ['prep', 'Before the disaster'],
+        ['body', 'Body and needs'],
+        ['morale', 'Morale'],
+        ['items', 'Items and supplies'],
+        ['skills', 'Skills'],
+        ['speed', 'Speed'],
+        ['explore', 'Exploring'],
+        ['home', 'Home and power'],
+        ['farm', 'Farming'],
+        ['defense', 'Traps and defense'],
+        ['money', 'Money and trade'],
+        ['food', 'Food and cooking'],
+        ['events', 'Wishes and events'],
+        ['camps', 'Camps and aid'],
+        ['status', 'Statuses'],
+        ['loop', 'Loop'],
+        ['raw', 'Other game scripts']
+      ].map(c => ({ id: c[0], en: c[1], zh: zhOf(c[1]) }));
 
       // Item groups the game's airdrop rewards use, named after those rewards.
       const GROUP_TALENTS = { 201: 3066, 202: 3067, 203: 3068, 204: 3069, 205: 3070, 206: 3071, 207: 3072, 208: 3073, 228: 3074, 222: 3077, 223: 3078, 224: 3079, 227: 3080 };
@@ -156,27 +207,27 @@
 
       const XP_SKILLS = [['Production', 'Production'], ['Cook', 'Cooking'], ['Plant', 'Plant'], ['Trap', 'Trap'], ['Explore', 'Explore'], ['Defense', 'Defense']];
 
-      const WORK = [['Production', 'Crafting', '制造'], ['Cook', 'Cooking', '烹饪'], ['Interact', 'Searching and using things', '搜索与交互'], ['Chore', 'Chores', '杂务']];
+      const WORK = [['Production', 'Crafting'], ['Cook', 'Cooking'], ['Interact', 'Searching and using things'], ['Chore', 'Chores']];
 
-      const STATS = [['Stamina', 'Stamina', '精力'], ['Satiety', 'Satiety', '饱腹'], ['Morale', 'Morale', '心态'], ['Health', 'Health', '健康'], ['Vitality', 'Life', '生命']].map(s => ({ v: s[0], en: s[1], zh: s[2] }));
+      const STATS = [['Stamina', 'Stamina'], ['Satiety', 'Satiety'], ['Morale', 'Morale'], ['Health', 'Health'], ['Vitality', 'Life']].map(s => ({ v: s[0], en: s[1], zh: zhOf(s[1]) }));
 
-      const ROBOTS = [['HK', 'HK-1 sorting robot', 'HK-1 整理机器人'], ['TB', 'GR-3 farming robot', 'GR-3 种植机器人'], ['WX', 'FX-5 repair robot', 'FX-5 维修机器人']];
+      const ROBOTS = [['HK', 'HK-1 sorting robot'], ['TB', 'GR-3 farming robot'], ['WX', 'FX-5 repair robot']];
 
       const robotScript = v => 'EndlessRobotGrant_' + v;
 
       // "an HK-1 sorting robot" but "a GR-3 farming robot": the article follows how the letter is said.
       function robotName(v, zh, withArticle) {
-        const r = ROBOTS.find(x => x[0] === v) || [v, v, v];
-        const name = zh ? r[2] : r[1];
+        const r = ROBOTS.find(x => x[0] === v) || [v, v];
+        const name = zh ? zhOf(r[1]) : r[1];
 
-        if (!withArticle) return name;
+        if (!withArticle || zh) return name;
 
         return (/^[AEFHILMNORSX]/.test(name) ? 'an ' : 'a ') + name;
       }
 
       // The game's food types, by the number in a food field's name (BuffSatietyFood4Add_Ratio is fish).
-      const FOOD_TYPES = [[1, 'Staple food', '主食'], [2, 'Meat', '肉类'], [3, 'Eggs and dairy', '蛋奶'], [4, 'Fish', '鱼类'], [5, 'Vegetables', '蔬菜'], [6, 'Fruit', '水果'],
-        [7, 'Snacks', '零食'], [8, 'Seasoning', '调味品'], [9, 'Soft drinks', '软饮料'], [10, 'Liquor', '酒类'], [11, 'Mushrooms', '菌菇']].map(f => ({ v: f[0], en: f[1], zh: f[2] }));
+      const FOOD_TYPES = [[1, 'Staple food'], [2, 'Meat'], [3, 'Eggs and dairy'], [4, 'Fish'], [5, 'Vegetables'], [6, 'Fruit'],
+        [7, 'Snacks'], [8, 'Seasoning'], [9, 'Soft drinks'], [10, 'Liquor'], [11, 'Mushrooms']].map(f => ({ v: f[0], en: f[1], zh: zhOf(f[1]) }));
 
       const FOOD_STATS = STATS.filter(s => s.v === 'Satiety' || s.v === 'Morale');
 
@@ -186,14 +237,14 @@
 
       const foodKeys = v => Object.keys(v).filter(k => FOOD_FIELD.test(k) && isNum(v[k]) && v[k] !== 0);
 
-      const POTS = [['Small', 'Small Flowerpot', '小型花盆'], ['Medium', 'Medium Flowerpot', '中型花盆'], ['Large', 'Large Flowerpot', '大型花盆']].map(p => ({ v: p[0], en: p[1], zh: p[2], script: 'AE_SkipTillSoil' + p[0] + 'Pot' }));
+      const POTS = [['Small', 'Small Flowerpot'], ['Medium', 'Medium Flowerpot'], ['Large', 'Large Flowerpot']].map(p => ({ v: p[0], en: p[1], zh: zhOf(p[1]), script: 'AE_SkipTillSoil' + p[0] + 'Pot' }));
 
-      const DISH_TIERS = [{ v: 2, en: 'Medium', zh: '中档' }, { v: 3, en: 'High', zh: '高档' }];
+      const DISH_TIERS = [{ v: 2, en: 'Medium' }, { v: 3, en: 'High' }];
 
       // The device groups AE_PowerCostByGroup can raise, by its IntValue0.
-      const POWER_GROUPS = [{ v: 2, en: 'Defense turrets (each shot)', zh: '塔防装置（每次开火）' }, { v: 1, en: 'Fridges and freezers', zh: '冰箱冷柜' }];
+      const POWER_GROUPS = [{ v: 2, en: 'Defense turrets (each shot)' }, { v: 1, en: 'Fridges and freezers' }];
 
-      const recipeUnknown =(v, zh) => (zh ? '配方 ' : 'Recipes ') + v;
+      const recipeUnknown = (v, zh) => say(zh, 'Recipes {0}', String(v));
 
       // Filled from the game's reward names once the data arrives.
       const named = { groups: [], skills: [], xp: [], work: [], robots: [], crafts: [], cooks: [] };
@@ -209,13 +260,13 @@
 
           if (l.script !== 'UnlockCraftRecipe' || v.StrValue0 !== skill || typeof recipes !== 'string' || seen.has(recipes)) return;
 
-          const desc = normText(l.desc) || { en: '', zh: '' };
-          const name = normText(t.name) || { en: '', zh: '' };
+          const desc = normText(l.desc) || { en: '' };
+          const name = normText(t.name) || { en: '' };
           const en = desc.en.replace(/^Unlocks (the )?/, '').replace(/ (crafting|cooking) recipes?\.?$/, '');
-          const zh = (desc.zh.match(/【[^】]+】/g) || []).map(s => s.slice(1, -1)).join('、');
+          const zh = (desc.zh.match(/【[^】]+】/g) || []).map(s => s.slice(1, -1)).join('、'); // text-rules: reads the recipe names out of the game's Chinese card
 
           seen.add(recipes);
-          out.push({ v: recipes, en: en && en !== desc.en ? en : name.en || 'Recipes ' + recipes, zh: zh || name.zh || '配方 ' + recipes });
+          out.push({ v: recipes, en: en && en !== desc.en ? en : name.en || recipeUnknown(recipes, false), zh: zh || name.zh || recipeUnknown(recipes, true) });
         }));
 
         return out;
@@ -234,7 +285,9 @@
         const skillLabel = (name, tid) => {
           const t = T.st.byId[tid];
 
-          return t ? { en: t.name.en.replace(/ Memory$/, '') || name, zh: t.name.zh.replace(/记忆$/, '') || name } : { en: name, zh: name };
+          if (!t) return { en: name, zh: name };
+
+          return { en: t.name.en.replace(/ Memory$/, '') || name, zh: t.name.zh.replace(/记忆$/, '') || name }; // text-rules: takes the word for Memory off the game's Chinese reward name
         };
 
         named.skills = SKILL_TALENTS.map(s => Object.assign({ v: s[0] }, skillLabel(s[0], s[1])));
@@ -243,8 +296,8 @@
 
           return Object.assign({ v: s[0], script: 'AE_' + s[0] + 'ExpMultiplier' }, skillLabel(s[1], from ? from[1] : 0));
         });
-        named.work = WORK.map(w => ({ v: w[0], en: w[1], zh: w[2], script: 'AE_' + w[0] + 'SpeedMultiplier' }));
-        named.robots = ROBOTS.map(r => ({ v: r[0], en: r[1], zh: r[2], script: robotScript(r[0]) }));
+        named.work = WORK.map(w => ({ v: w[0], en: w[1], zh: zhOf(w[1]), script: 'AE_' + w[0] + 'SpeedMultiplier' }));
+        named.robots = ROBOTS.map(r => ({ v: r[0], en: r[1], zh: zhOf(r[1]), script: robotScript(r[0]) }));
         named.crafts = recipeOptions('Production');
         named.cooks = recipeOptions('Cooking');
       }
@@ -253,27 +306,42 @@
       // stack is how the levels of a tab whose levels add up (More Rewards) combine: 'sum' adds the raw values, 'times'
       // multiplies them (what is left to pay after a discount), 'max' keeps the highest (a level a skill is raised to),
       // and 'each' is a limit every level checks on its own, so it has no total.
-      function num(key, en, zh, unit, def, o) {
-        return Object.assign({ type: 'num', key, en, zh, unit, def, step: 1, scale: 1, add: 0, min: 0, stack: 'sum' }, o);
+      // en is the label and unit the unit, in English ("kg"). A unit that starts with # is a Chinese counting word that
+      // English leaves out. An older tab passes the Chinese label after the English one and the unit as [en, zh].
+      function num(key, en, ...rest) {
+        const [zh, unit, def, o] = isArr(rest[1]) && typeof rest[1][0] === 'string' ? rest : [zhOf(en)].concat(rest);
+
+        return Object.assign({ type: 'num', key, en, zh, unit: unitPair(unit), def, step: 1, scale: 1, add: 0, min: 0, stack: 'sum' }, o);
       }
 
-      const pct = (key, en, zh, def, o) => num(key, en, zh, ['%', '%'], def, Object.assign({ step: 5, scale: 100 }, o));
+      const unitPair = u => typeof u !== 'string' ? u : u.charAt(0) === '#' ? ['', zhOf(u)] : [u, zhOf(u)];
+
+      // The label's Chinese, for the builders below: an older tab passes it after the English.
+      const withZh = (en, rest) => typeof rest[0] === 'string' ? rest : [zhOf(en)].concat(rest);
+
+      const pct = (key, en, ...rest) => {
+        const [zh, def, o] = withZh(en, rest);
+
+        return num(key, en, zh, ['%', '%'], def, Object.assign({ step: 5, scale: 100 }, o));
+      };
 
       // One value for the whole reward. A virtual pick is not a field: it chooses the script (a skill) or the field (a stat).
-      function pick(key, en, zh, options, def, o) {
+      function pick(key, en, ...rest) {
+        const [zh, options, def, o] = withZh(en, rest);
+
         return Object.assign({ type: 'pick', key, en, zh, options, def, virtual: false }, o);
       }
 
       // A field the effect needs at a fixed value; an effect row with another value is some other effect.
       const hide = (key, def) => ({ type: 'hide', key, def });
 
-      const optionsOf = p => p.options();
+      const optionsOf = p => p.options().map(o => hasKey(o, 'zh') ? o : Object.assign(o, { zh: zhOf(o.en) }));
 
       const isOptionOn = o => !o.script || T.st.scripts.has(o.script);
 
       const availableOptions = p => optionsOf(p).filter(isOptionOn);
 
-      const groupUnknown = (v, zh) => (zh ? '物品组' : 'Group ') + v;
+      const groupUnknown = (v, zh) => say(zh, 'Group {0}', String(v));
 
       function opt(p, v, zh) {
         const o = optionsOf(p).find(x => x.v === v);
@@ -283,7 +351,7 @@
         return p.unknown ? p.unknown(v, zh) : String(v == null ? '' : v);
       }
 
-      const itemCount = (n, zh) => fmt(n) + (zh ? '件' : n === 1 ? ' item' : ' items');
+      const itemCount = (n, zh) => say(zh, n === 1 ? '{0} item' : '{0} items', n);
 
       const plural = (n, word) => fmt(n) + ' ' + word + (n === 1 ? '' : 's');
 
@@ -299,6 +367,10 @@
         const made = Object.assign({ id: GAME_PREFIX + o.script, src: 'game', usedBy: [], finishes: [], params: [], modes: 'both', pickable: true, raw: false }, own, { scripts: o.scripts || [o.script] });
         const at = FX.findIndex(f => f.id === made.id);
 
+        if (!hasKey(made, 'zh')) made.zh = zhOf(made.en);
+
+        if (typeof made.what === 'string') made.what = both(made.what);
+
         made.line = fromTemplate(made.line, made.params);
         made.desc = fromTemplate(made.desc, made.params);
 
@@ -306,14 +378,14 @@
         else FX.push(made);
       }
 
-      // A line or desc can be text instead of a function: one string for both languages, or [en, zh]. {0} is the first
-      // number or pick the player sees, {1} the second, and {0|hour} writes "1 hour" or "2 hours" in English
+      // A line or desc can be text instead of a function: the English, with its Chinese looked up, or [en, zh]. {0} is
+      // the first number or pick the player sees, {1} the second, and {0|hour} writes "1 hour" or "2 hours" in English
       // (the s goes on the last word, so {0|more time} writes "2 more times").
       const fromTemplate = (t, params) => typeof t === 'string' || isArr(t) ? (v, zh) => fill(t, v, zh, params) : t;
 
       function fill(text, v, zh, params) {
         const shownParams = params.filter(p => p.type !== 'hide');
-        const t = isArr(text) ? text[zh ? 1 : 0] : text;
+        const t = isArr(text) ? text[zh ? 1 : 0] : zh ? zhOf(text) : text;
 
         return t.replace(/\{(\d)(?:\|([^}]+))?\}/g, (_, i, word) => {
           const p = shownParams[+i];
@@ -327,1167 +399,1188 @@
       }
 
       // A drop or a cut stored as a negative fraction (-0.25 reads as 25%).
-      const neg = (key, en, zh, def, o) => pct(key, en, zh, def, Object.assign({ scale: -100 }, o));
+      const neg = (key, en, ...rest) => {
+        const [zh, def, o] = withZh(en, rest);
+
+        return pct(key, en, zh, def, Object.assign({ scale: -100 }, o));
+      };
 
       // A whole number the game keeps in seconds, shown in hours.
-      const hours = (key, en, zh, def, o) => num(key, en, zh, ['h', '小时'], def, Object.assign({ scale: 1 / 3600 }, o));
+      const hours = (key, en, ...rest) => {
+        const [zh, def, o] = withZh(en, rest);
+
+        return num(key, en, zh, both('h'), def, Object.assign({ scale: 1 / 3600 }, o));
+      };
 
       fx({ id: 'game:countdown', src: 'game', cat: 'prep', script: 'PreDisaster_AddCountDownTime',
-        en: 'More time before the disaster', zh: '灾难前更多时间', what: ['Adds hours to the countdown before the disaster hits.', '增加灾难来临前的倒计时。'],
-        params: [num('IntValue0', 'Extra time', '额外时间', ['h', '小时'], [1, 2, 3, 4, 7], { scale: 1 / 3600 })],
-        line: (v, zh) => '+' + fmt(v.IntValue0) + (zh ? '小时' : 'h'),
-        desc: (v, zh) => zh ? '提升灾难前醒来时间' + fmt(v.IntValue0) + '小时' : 'Gives you ' + plural(v.IntValue0, 'hour') + ' of extra time before the disaster hits.' });
+        en: 'More time before the disaster', what: 'Adds hours to the countdown before the disaster hits.',
+        params: [num('IntValue0', 'Extra time', 'h', [1, 2, 3, 4, 7], { scale: 1 / 3600 })],
+        line: (v, zh) => say(zh, '+{0}h', v.IntValue0),
+        desc: (v, zh) => say(zh, 'Gives you {0|hour} of extra time before the disaster hits.', v.IntValue0)});
       fx({ id: 'game:gold', src: 'game', cat: 'prep', script: 'PreDisaster_AddGold',
-        en: 'Starting money', zh: '初始资金', what: ['Extra money before the disaster.', '灾前额外资金。'],
-        params: [num('IntValue0', 'Extra money', '额外资金', ['$', '$'], [100, 200, 300, 400, 600], { step: 50 })],
+        en: 'Starting money', what: 'Extra money before the disaster.',
+        params: [num('IntValue0', 'Extra money', '$', [100, 200, 300, 400, 600], { step: 50 })],
         line: v => '+$' + fmt(v.IntValue0),
-        desc: (v, zh) => zh ? '提升灾难前资金额度' + fmt(v.IntValue0) + '$' : 'Start with an extra $' + fmt(v.IntValue0) + ' before the disaster hits.' });
+        desc: (v, zh) => say(zh, 'Start with an extra ${0} before the disaster hits.', v.IntValue0)});
       fx({ id: 'game:weight', src: 'game', cat: 'prep', script: 'PreDisaster_AddWeight',
-        en: 'Carry more when shopping', zh: '购物负重', what: ['More carry weight on pre-disaster shopping trips.', '提升灾前购物时的负重。'],
-        params: [num('IntValue0', 'Extra weight', '额外负重', ['kg', 'KG'], [0.5, 1, 1.5, 2, 3], { step: 0.5, scale: 1 / 1200 })],
+        en: 'Carry more when shopping', what: 'More carry weight on pre-disaster shopping trips.',
+        params: [num('IntValue0', 'Extra weight', 'kg', [0.5, 1, 1.5, 2, 3], { step: 0.5, scale: 1 / 1200 })],
         line: v => '+' + fmt(v.IntValue0) + 'kg',
-        desc: (v, zh) => zh ? '提升购物负重' + fmt(v.IntValue0) + 'KG' : 'Carry ' + fmt(v.IntValue0) + 'kg more weight.' });
+        desc: (v, zh) => say(zh, 'Carry {0}kg more weight.', v.IntValue0)});
       fx({ id: 'game:short-life-discount', src: 'game', cat: 'prep', script: 'PreDisaster_AddDiscount',
-        en: 'Discount on short-life supplies', zh: '临期物资折扣', what: ['Cheaper supplies that spoil soon.', '购买即将过期的物资时打折。'],
-        params: [pct('FloatValue1', 'Discount', '折扣', [10, 15, 20, 25, 30], { scale: -100, add: 100, stack: 'times' }), num('FloatValue0', 'Shelf life under', '保质期小于', ['days', '天'], [5, 5, 5, 5, 5], { stack: 'each' })],
+        en: 'Discount on short-life supplies', what: 'Cheaper supplies that spoil soon.',
+        params: [pct('FloatValue1', 'Discount', [10, 15, 20, 25, 30], { scale: -100, add: 100, stack: 'times' }), num('FloatValue0', 'Shelf life under', 'days', [5, 5, 5, 5, 5], { stack: 'each' })],
         line: v => '-' + fmt(v.FloatValue1) + '%',
-        desc: (v, zh) => zh ? '购买保质期小于' + fmt(v.FloatValue0) + '天的物资时，获得' + fmt(v.FloatValue1) + '%折扣' : 'Get a ' + fmt(v.FloatValue1) + '% discount when purchasing supplies with a shelf life of less than ' + plural(v.FloatValue0, 'day') + '.' });
+        desc: (v, zh) => say(zh, 'Get a {0}% discount when purchasing supplies with a shelf life of less than {1|day}.', v.FloatValue1, v.FloatValue0)});
       fx({ id: 'game:bulk-discount', src: 'game', cat: 'prep', script: 'BigVolume_Discount',
-        en: 'Discount on big items', zh: '大件折扣', what: ['Cheaper supplies that take a lot of space.', '购买大体积物资时打折。'],
-        params: [pct('FloatValue1', 'Discount', '折扣', [5, 10, 15, 20, 25], { scale: -100, add: 100, stack: 'times' }), num('FloatValue0', 'Size at least', '体积至少', ['', ''], [6, 6, 6, 6, 6], { stack: 'each' })],
+        en: 'Discount on big items', what: 'Cheaper supplies that take a lot of space.',
+        params: [pct('FloatValue1', 'Discount', [5, 10, 15, 20, 25], { scale: -100, add: 100, stack: 'times' }), num('FloatValue0', 'Size at least', '', [6, 6, 6, 6, 6], { stack: 'each' })],
         line: v => '-' + fmt(v.FloatValue1) + '%',
-        desc: (v, zh) => zh ? '在购买大于等于' + fmt(v.FloatValue0) + '体积物资时，获得' + fmt(v.FloatValue1) + '%的价格折扣' : 'Get a ' + fmt(v.FloatValue1) + '% discount on supplies of size ' + fmt(v.FloatValue0) + ' or more.' });
+        desc: (v, zh) => say(zh, 'Get a {0}% discount on supplies of size {1} or more.', v.FloatValue1, v.FloatValue0)});
       fx({ id: 'game:drive', src: 'game', cat: 'prep', script: 'VehicleTimeReduce',
-        en: 'Drive and travel faster', zh: '载具驾驶', what: ['Unlocks buying a vehicle and cuts travel time.', '解锁购买车辆并减少行路时间。'],
-        params: [pct('FloatValue0', 'Less travel time', '行路时间减少', [10, 20, 30, 30, 30])],
+        en: 'Drive and travel faster', what: 'Unlocks buying a vehicle and cuts travel time.',
+        params: [pct('FloatValue0', 'Less travel time', [10, 20, 30, 30, 30])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '解锁购买车辆的能力，并减少' + fmt(v.FloatValue0) + '%的行路时间' : 'Unlocks buying a vehicle and cuts travel time by ' + fmt(v.FloatValue0) + '%.' });
+        desc: (v, zh) => say(zh, 'Unlocks buying a vehicle and cuts travel time by {0}%.', v.FloatValue0)});
       fx({ id: 'game:cabinet-food', src: 'game', cat: 'prep', script: 'PreDisaster_AddRandomItem',
-        en: 'Food left in the cupboards', zh: '柜中遗留食物', what: ['Random food waiting in your home\'s cupboards.', '居所柜子里遗留随机食物。'],
-        params: [hide('IntValue0', 301), num('IntValue1', 'Food items', '食物数量', ['items', '件'], [2, 3, 4, 5, 8])],
+        en: 'Food left in the cupboards', what: 'Random food waiting in your home\'s cupboards.',
+        params: [hide('IntValue0', 301), num('IntValue1', 'Food items', 'items', [2, 3, 4, 5, 8])],
         line: (v, zh) => itemCount(v.IntValue1, zh),
-        desc: (v, zh) => zh ? '在居所的柜子里，会遗留一些随机食物' + fmt(v.IntValue1) + '件' : 'Your home\'s cupboards hold ' + fmt(v.IntValue1) + ' random food items.' });
+        desc: (v, zh) => say(zh, 'Your home\'s cupboards hold {0} random food items.', v.IntValue1)});
       fx({ id: 'game:loan', src: 'game', cat: 'money', script: 'LoanMaxBonus',
-        en: 'Higher loan limit', zh: '借款上限', what: ['Borrow more before the disaster (the base limit is 500).', '提高灾前可借款上限（原500）。'],
-        params: [num('IntValue0', 'Loan limit', '借款上限', ['', ''], [800, 1200, 1800], { step: 100, add: 500 })],
+        en: 'Higher loan limit', what: 'Borrow more before the disaster (the base limit is 500).',
+        params: [num('IntValue0', 'Loan limit', '', [800, 1200, 1800], { step: 100, add: 500 })],
         line: v => fmt(v.IntValue0),
-        desc: (v, zh) => zh ? '可借款上限提高至' + fmt(v.IntValue0) + '（原500）' : 'Loan limit increased to ' + fmt(v.IntValue0) + ' (from 500).',
+        desc: (v, zh) => say(zh, 'Loan limit increased to {0} (from 500).', v.IntValue0),
         sum: {
-          params: [num('IntValue0', 'Loan limit raise', '借款上限提高', ['', ''], [300], { step: 100 })],
+          params: [num('IntValue0', 'Loan limit raise', '', [300], { step: 100 })],
           line: v => '+' + fmt(v.IntValue0),
-          desc: (v, zh) => zh ? '可借款上限提高' + fmt(v.IntValue0) + '（原500）' : 'Raises the loan limit by ' + fmt(v.IntValue0) + ' (from 500).'
+          desc: (v, zh) => say(zh, 'Raises the loan limit by {0} (from 500).', v.IntValue0)
         } });
       fx({ id: 'game:furniture', src: 'game', cat: 'home', script: 'AE_FurnitureDiscount',
-        en: 'Furniture discount', zh: '家具折扣', what: ['Cheaper furniture.', '购买家具打折。'],
-        params: [pct('FloatValue0', 'Discount', '折扣', [5, 10, 15])],
+        en: 'Furniture discount', what: 'Cheaper furniture.',
+        params: [pct('FloatValue0', 'Discount', [5, 10, 15])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '购买家具时享' + fmt(v.FloatValue0) + '%折扣' : fmt(v.FloatValue0) + '% off furniture.' });
+        desc: (v, zh) => say(zh, '{0}% off furniture.', v.FloatValue0)});
       fx({ id: 'game:sleep-stamina', src: 'game', cat: 'body', script: 'PostDisaster_AddEnergyEfficiency',
-        en: 'More Stamina from sleep', zh: '睡眠恢复精力', what: ['Sleep restores Stamina faster.', '睡眠时精力恢复更快。'],
-        params: [pct('FloatValue0', 'Stamina from sleep', '睡眠精力', [10, 20, 30, 40, 50])],
+        en: 'More Stamina from sleep', what: 'Sleep restores Stamina faster.',
+        params: [pct('FloatValue0', 'Stamina from sleep', [10, 20, 30, 40, 50])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '睡眠增加精力效率增加' + fmt(v.FloatValue0) + '%' : 'Increases Stamina recovery while sleeping by ' + fmt(v.FloatValue0) + '%.' });
+        desc: (v, zh) => say(zh, 'Increases Stamina recovery while sleeping by {0}%.', v.FloatValue0)});
       fx({ id: 'game:medicine', src: 'game', cat: 'body', script: 'PostDisaster_MedicalMaster',
-        en: 'Stronger medicine', zh: '医疗增效', what: ['Medical items work better and treat worse illness.', '医疗物品效果提升，可治疗更严重疾病。'],
-        params: [pct('FloatValue0', 'Medicine effect', '医疗效果', [10, 20, 30, 40, 50])],
+        en: 'Stronger medicine', what: 'Medical items work better and treat worse illness.',
+        params: [pct('FloatValue0', 'Medicine effect', [10, 20, 30, 40, 50])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '医疗物品效果提升' + fmt(v.FloatValue0) + '%' : 'Medical items are ' + fmt(v.FloatValue0) + '% more effective.' });
+        desc: (v, zh) => say(zh, 'Medical items are {0}% more effective.', v.FloatValue0)});
       fx({ id: 'game:eat-satiety', src: 'game', cat: 'body', script: 'Efficient_Nutrition',
-        en: 'More Satiety from food', zh: '进食饱腹', what: ['Every meal fills you more.', '进食获得更多饱腹。'],
-        params: [pct('FloatValue0', 'Satiety from food', '进食饱腹', [15, 20, 25])],
+        en: 'More Satiety from food', what: 'Every meal fills you more.',
+        params: [pct('FloatValue0', 'Satiety from food', [15, 20, 25])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '进食获得的饱腹度+' + fmt(v.FloatValue0) + '%' : 'Food gives ' + fmt(v.FloatValue0) + '% more Satiety.' });
+        desc: (v, zh) => say(zh, 'Food gives {0}% more Satiety.', v.FloatValue0)});
       fx({ id: 'game:staple-satiety', src: 'game', cat: 'body', script: 'Buff_304310_ComfortFood',
-        en: 'More Satiety from staple food', zh: '主食饱腹', what: ['Staple foods fill you more.', '食用主食获得更多饱腹。'],
-        params: [pct('FloatValue0', 'Satiety from staples', '主食饱腹', [12, 18, 24], { step: 2 })],
+        en: 'More Satiety from staple food', what: 'Staple foods fill you more.',
+        params: [pct('FloatValue0', 'Satiety from staples', [12, 18, 24], { step: 2 })],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '食用主食类别食品时，获得的饱腹效果增加' + fmt(v.FloatValue0) + '%' : 'Eating Staple Foods grants ' + fmt(v.FloatValue0) + '% more Satiety.' });
+        desc: (v, zh) => say(zh, 'Eating Staple Foods grants {0}% more Satiety.', v.FloatValue0)});
       fx({ id: 'game:sleep-satiety', src: 'game', cat: 'body', script: 'Deep_Sleep',
-        en: 'Less hunger while sleeping', zh: '睡眠饱腹下降减少', what: ['Satiety drops slower while you sleep.', '睡眠时饱腹下降更慢。'],
-        params: [pct('FloatValue0', 'Slower Satiety drop', '饱腹下降减少', [15, 25, 35], { scale: -100 })],
+        en: 'Less hunger while sleeping', what: 'Satiety drops slower while you sleep.',
+        params: [pct('FloatValue0', 'Slower Satiety drop', [15, 25, 35], { scale: -100 })],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '睡眠时饱腹度下降速度-' + fmt(v.FloatValue0) + '%' : 'Satiety drops ' + fmt(v.FloatValue0) + '% slower while sleeping.' });
+        desc: (v, zh) => say(zh, 'Satiety drops {0}% slower while sleeping.', v.FloatValue0)});
       // The game heals Life through BuffVitalityStart; a reward made on BuffHealthStart keeps that field.
       fx({ id: 'game:heal-now', src: 'game', cat: 'body', script: 'Buff_Default_StartNotify',
-        en: 'Restore Life at once', zh: '立即恢复生命', what: ['Restores Life the moment the reward is taken.', '获得奖励时立即恢复生命。'],
-        params: [num('heal', 'Life restored', '恢复生命', ['', '点'], [45, 60, 80], { step: 5, dyn: g => g.field })],
+        en: 'Restore Life at once', what: 'Restores Life the moment the reward is taken.',
+        params: [num('heal', 'Life restored', '#points', [45, 60, 80], { step: 5, dyn: g => g.field })],
         init: (g, tpl) => { g.field = !isEmptyVal(tpl.BuffHealthStart) && isEmptyVal(tpl.BuffVitalityStart) ? 'BuffHealthStart' : 'BuffVitalityStart'; },
         test: v => numericBuffKeys(v).every(k => k === 'BuffVitalityStart' || k === 'BuffHealthStart'),
         zeroOthers: (k, g) => /^Buff/.test(k) && k !== g.field,
         line: v => '+' + fmt(v.heal),
-        desc: (v, zh) => zh ? '立即恢复' + fmt(v.heal) + '点生命值' : 'Restore ' + fmt(v.heal) + ' Life at once.' });
+        desc: (v, zh) => say(zh, 'Restore {0} Life at once.', v.heal)});
       fx({ id: 'game:stat-max', src: 'game', cat: 'body', script: 'Buff_Default',
-        en: 'Raise a stat\'s maximum', zh: '提高属性上限', what: ['Raises the cap of Stamina, Satiety, Morale, Health or Life.', '提高精力、饱腹、心态、健康或生命的上限。'],
+        en: 'Raise a stat\'s maximum', what: 'Raises the cap of Stamina, Satiety, Morale, Health or Life.',
         params: [
-          pick('stat', 'Stat', '属性', () => STATS, 'Stamina', { virtual: true, from: v => { const k = numericBuffKeys(v).find(x => STAT_MAX.test(x)); return k ? k.slice(4, -3) : 'Stamina'; } }),
-          num('BuffMax', 'Extra maximum', '额外上限', ['', ''], [5, 10, 15, 20, 30], { step: 5, dyn: g => 'Buff' + g.pick.stat + 'Max' })
+          pick('stat', 'Stat', () => STATS, 'Stamina', { virtual: true, from: v => { const k = numericBuffKeys(v).find(x => STAT_MAX.test(x)); return k ? k.slice(4, -3) : 'Stamina'; } }),
+          num('BuffMax', 'Extra maximum', '', [5, 10, 15, 20, 30], { step: 5, dyn: g => 'Buff' + g.pick.stat + 'Max' })
         ],
         test: v => { const keys = numericBuffKeys(v); return keys.length === 1 && STAT_MAX.test(keys[0]); },
         zeroOthers: (k, g) => /^Buff/.test(k) && k !== 'Buff' + g.pick.stat + 'Max',
         line: v => '+' + fmt(v.BuffMax),
-        desc: (v, zh, p) => zh ? opt(p[0], v.stat, true) + '上限+' + fmt(v.BuffMax) : 'Max ' + opt(p[0], v.stat) + ' +' + fmt(v.BuffMax) + '.' });
+        desc: (v, zh, p) => say(zh, 'Max {0} +{1}.', opt(p[0], v.stat, zh), v.BuffMax)});
       fx({ id: 'game:cold', src: 'game', cat: 'body', script: 'AE_ColdDebuffReduce',
-        en: 'Resist the cold', zh: '耐寒', what: ['Cold snaps take less Satiety, Morale and Vitality.', '寒潮受冻时扣减的饱腹、心态、活力减少。'],
-        params: [pct('FloatValue0', 'Less cold damage', '受冻减免', [25, 40, 50])],
+        en: 'Resist the cold', what: 'Cold snaps take less Satiety, Morale and Vitality.',
+        params: [pct('FloatValue0', 'Less cold damage', [25, 40, 50])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '寒潮受冻时，扣减的饱腹 / 心态 / 活力减免' + fmt(v.FloatValue0) + '%' : 'Cold snaps take ' + fmt(v.FloatValue0) + '% less Satiety, Morale and Vitality.' });
+        desc: (v, zh) => say(zh, 'Cold snaps take {0}% less Satiety, Morale and Vitality.', v.FloatValue0)});
       fx({ id: 'game:morale-drop', src: 'game', cat: 'morale', script: 'PostDisaster_PsychologicalAdjustment',
-        en: 'Morale drops slower', zh: '心态下降减少', what: ['Morale falls slower on its own.', '心态值自然下降更慢。'],
-        params: [pct('FloatValue0', 'Slower Morale drop', '心态下降减少', [10, 20, 30, 40, 45], { scale: -100 })],
+        en: 'Morale drops slower', what: 'Morale falls slower on its own.',
+        params: [pct('FloatValue0', 'Slower Morale drop', [10, 20, 30, 40, 45], { scale: -100 })],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '心态值自然下降减少' + fmt(v.FloatValue0) + '%' : 'Morale drops ' + fmt(v.FloatValue0) + '% slower on its own.' });
+        desc: (v, zh) => say(zh, 'Morale drops {0}% slower on its own.', v.FloatValue0)});
       fx({ id: 'game:airdrop', src: 'game', cat: 'items', script: 'AddItemToBag_307510',
-        en: 'Airdrop next day', zh: '次日空投', what: ['A radio call brings random items of one kind the next day.', '无线电呼救，第二天获得一类随机物品。'],
-        params: [pick('IntValue0', 'What drops', '空投类别', () => named.groups, 201, { unknown: groupUnknown }), num('IntValue1', 'How many', '数量', ['items', '件'], [1, 2, 3])],
+        en: 'Airdrop next day', what: 'A radio call brings random items of one kind the next day.',
+        params: [pick('IntValue0', 'What drops', () => named.groups, 201, { unknown: groupUnknown }), num('IntValue1', 'How many', 'items', [1, 2, 3])],
         line: (v, zh) => itemCount(v.IntValue1, zh),
-        desc: (v, zh, p) => zh ? '无线电呼救请求紧急补给，第二天获得' + fmt(v.IntValue1) + '件随机' + opt(p[0], v.IntValue0, true) : 'A radio call brings ' + fmt(v.IntValue1) + ' random ' + opt(p[0], v.IntValue0) + ' the next day.' });
+        desc: (v, zh, p) => say(zh, 'A radio call brings {0} random {1} the next day.', v.IntValue1, opt(p[0], v.IntValue0, zh))});
       fx({ id: 'game:scavenge', src: 'game', cat: 'items', script: 'Survival_Context',
-        en: 'Random items each day', zh: '每日随机物品', what: ['Random items now, then more every day for a while.', '立即获得随机物品，之后每天再获得。'],
-        params: [num('IntValue1', 'Items each day', '每天数量', ['items', '件'], [2, 3, 4])],
-        line: (v, zh) => fmt(v.IntValue1) + (zh ? '件/天' : '/day'),
-        desc: (v, zh) => zh ? '立即获得' + fmt(v.IntValue1) + '件随机物品，之后数天每天再获得' + fmt(v.IntValue1) + '件' : 'Get ' + fmt(v.IntValue1) + ' random items at once, then ' + fmt(v.IntValue1) + ' more each day for a few days.' });
+        en: 'Random items each day', what: 'Random items now, then more every day for a while.',
+        params: [num('IntValue1', 'Items each day', 'items', [2, 3, 4])],
+        line: (v, zh) => say(zh, '{0}/day', v.IntValue1),
+        desc: (v, zh) => say(zh, 'Get {0} random items at once, then {0} more each day for a few days.', v.IntValue1)});
       fx({ id: 'game:skill-start', src: 'game', cat: 'skills', script: 'EndlessProficiencyGrant', modes: 'endless',
-        en: 'Start with a skill level', zh: '开局熟练度', what: ['A skill starts higher. Endless mode only.', '开局时某项熟练度提升。仅无尽模式。'],
-        params: [pick('StrValue0', 'Skill', '熟练度', () => named.skills, 'Production'), num('IntValue0', 'Levels', '等级', ['Lv', '级'], [1, 2], { stack: 'max' })],
-        line: (v, zh) => '+' + fmt(v.IntValue0) + (zh ? ' 级' : ' Lv'),
-        desc: (v, zh, p) => zh ? '开局时' + opt(p[0], v.StrValue0, true) + '熟练度提升 ' + fmt(v.IntValue0) + ' 级' : opt(p[0], v.StrValue0) + ' skill starts ' + plural(v.IntValue0, 'level') + ' higher.' });
+        en: 'Start with a skill level', what: 'A skill starts higher. Endless mode only.',
+        params: [pick('StrValue0', 'Skill', () => named.skills, 'Production'), num('IntValue0', 'Levels', 'Lv', [1, 2], { stack: 'max' })],
+        line: (v, zh) => say(zh, '+{0} Lv', v.IntValue0),
+        desc: (v, zh, p) => say(zh, '{0} skill starts {1|level} higher.', opt(p[0], v.StrValue0, zh), v.IntValue0)});
       fx({ id: 'game:skill-xp', src: 'game', cat: 'skills', script: 'AE_CookExpMultiplier', scripts: XP_SKILLS.map(s => 'AE_' + s[0] + 'ExpMultiplier'),
-        en: 'Learn a skill faster', zh: '熟练度经验加成', what: ['More experience for one skill.', '某项熟练度获得更多经验。'],
+        en: 'Learn a skill faster', what: 'More experience for one skill.',
         params: [
-          pick('skill', 'Skill', '熟练度', () => named.xp, 'Cook', { virtual: true, from: (v, script) => { const m = /^AE_(.*)ExpMultiplier$/.exec(script); return m ? m[1] : 'Cook'; } }),
-          pct('FloatValue0', 'More experience', '经验加成', [25, 50, 75])
+          pick('skill', 'Skill', () => named.xp, 'Cook', { virtual: true, from: (v, script) => { const m = /^AE_(.*)ExpMultiplier$/.exec(script); return m ? m[1] : 'Cook'; } }),
+          pct('FloatValue0', 'More experience', [25, 50, 75])
         ],
         scriptOf: g => 'AE_' + g.pick.skill + 'ExpMultiplier',
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh, p) => zh ? opt(p[0], v.skill, true) + '经验+' + fmt(v.FloatValue0) + '%' : opt(p[0], v.skill) + ' experience +' + fmt(v.FloatValue0) + '%.' });
+        desc: (v, zh, p) => say(zh, '{0} experience +{1}%.', opt(p[0], v.skill, zh), v.FloatValue0)});
       fx({ id: 'game:work-speed', src: 'game', cat: 'speed', script: 'AE_ProductionSpeedMultiplier', scripts: WORK.map(w => 'AE_' + w[0] + 'SpeedMultiplier'),
-        en: 'Work faster', zh: '工作加速', what: ['One kind of work takes less time.', '某类工作耗时更短。'],
+        en: 'Work faster', what: 'One kind of work takes less time.',
         params: [
-          pick('work', 'Work', '工作', () => named.work, 'Production', { virtual: true, from: (v, script) => { const m = /^AE_(.*)SpeedMultiplier$/.exec(script); return m ? m[1] : 'Production'; } }),
-          pct('FloatValue0', 'Faster by', '加速', [10, 20, 30])
+          pick('work', 'Work', () => named.work, 'Production', { virtual: true, from: (v, script) => { const m = /^AE_(.*)SpeedMultiplier$/.exec(script); return m ? m[1] : 'Production'; } }),
+          pct('FloatValue0', 'Faster by', [10, 20, 30])
         ],
         scriptOf: g => 'AE_' + g.pick.work + 'SpeedMultiplier',
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh, p) => zh ? opt(p[0], v.work, true) + '速度+' + fmt(v.FloatValue0) + '%' : opt(p[0], v.work) + ' ' + fmt(v.FloatValue0) + '% faster.' });
+        desc: (v, zh, p) => say(zh, '{0} {1}% faster.', opt(p[0], v.work, zh), v.FloatValue0)});
       fx({ id: 'game:night-move', src: 'game', cat: 'speed', script: 'DayNightMovement',
-        en: 'Move faster at night', zh: '夜间移动加速', what: ['Faster walking at night.', '夜间移动速度增加。'],
-        params: [pct('FloatValue0', 'Faster by', '加速', [30, 40, 50])],
+        en: 'Move faster at night', what: 'Faster walking at night.',
+        params: [pct('FloatValue0', 'Faster by', [30, 40, 50])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '夜间移动速度增加' + fmt(v.FloatValue0) + '%' : 'Move ' + fmt(v.FloatValue0) + '% faster at night.' });
+        desc: (v, zh) => say(zh, 'Move {0}% faster at night.', v.FloatValue0)});
       fx({ id: 'game:power-use', src: 'game', cat: 'home', script: 'AE_PowerCostReduce',
-        en: 'Use less power', zh: '降低耗电', what: ['Every powered device draws less.', '用电设备总耗电降低。'],
-        params: [pct('FloatValue0', 'Less power', '耗电降低', [10, 15, 20])],
+        en: 'Use less power', what: 'Every powered device draws less.',
+        params: [pct('FloatValue0', 'Less power', [10, 15, 20])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '用电设备总耗电降低' + fmt(v.FloatValue0) + '%' : 'Powered devices use ' + fmt(v.FloatValue0) + '% less power.' });
+        desc: (v, zh) => say(zh, 'Powered devices use {0}% less power.', v.FloatValue0)});
       fx({ id: 'game:solar', src: 'game', cat: 'home', script: 'AE_PowerSolarEfficiency',
-        en: 'Better solar panels', zh: '太阳能增效', what: ['Solar panels make more power.', '太阳能板产电效率提高。'],
-        params: [pct('FloatValue0', 'More power', '产电提高', [20, 30, 40])],
+        en: 'Better solar panels', what: 'Solar panels make more power.',
+        params: [pct('FloatValue0', 'More power', [20, 30, 40])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '太阳能板产电效率提高' + fmt(v.FloatValue0) + '%' : 'Solar panel output increased by ' + fmt(v.FloatValue0) + '%.' });
+        desc: (v, zh) => say(zh, 'Solar panel output increased by {0}%.', v.FloatValue0)});
       fx({ id: 'game:fridge', src: 'game', cat: 'home', script: 'AE_FridgeColdEnhance',
-        en: 'Fridge keeps food longer', zh: '冰箱保鲜', what: ['Food in the fridge spoils slower.', '冰箱内食物变质更慢。'],
-        params: [pct('FloatValue0', 'Slower spoiling', '变质减慢', [15, 30, 45])],
+        en: 'Fridge keeps food longer', what: 'Food in the fridge spoils slower.',
+        params: [pct('FloatValue0', 'Slower spoiling', [15, 30, 45])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '冰箱内食物变质速度再降低' + fmt(v.FloatValue0) + '%' : 'Food in the fridge spoils ' + fmt(v.FloatValue0) + '% slower.' });
+        desc: (v, zh) => say(zh, 'Food in the fridge spoils {0}% slower.', v.FloatValue0)});
       fx({ id: 'game:repair', src: 'game', cat: 'home', script: 'Buff_305510',
-        en: 'Repair doors and windows better', zh: '修理门窗增效', what: ['Each repair restores more.', '每次修理恢复更多。'],
-        params: [pct('FloatValue0', 'More per repair', '修理加成', [15, 30, 45, 60, 75])],
+        en: 'Repair doors and windows better', what: 'Each repair restores more.',
+        params: [pct('FloatValue0', 'More per repair', [15, 30, 45, 60, 75])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '修理门窗效率提升' + fmt(v.FloatValue0) + '%' : 'Repairs to windows and doors restore ' + fmt(v.FloatValue0) + '% more.' });
+        desc: (v, zh) => say(zh, 'Repairs to windows and doors restore {0}% more.', v.FloatValue0)});
       fx({ id: 'game:harvest', src: 'game', cat: 'farm', script: 'AE_HarvestWindowExtend',
-        en: 'Longer harvest window', zh: '延长收获窗口', what: ['Ripe crops wait longer before they rot.', '作物成熟后更晚腐烂。'],
-        params: [pct('FloatValue0', 'Longer by', '延长', [30, 60, 100], { step: 10 })],
+        en: 'Longer harvest window', what: 'Ripe crops wait longer before they rot.',
+        params: [pct('FloatValue0', 'Longer by', [30, 60, 100], { step: 10 })],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '作物成熟后的收获窗口延长' + fmt(v.FloatValue0) + '%' : 'Harvest window extended by ' + fmt(v.FloatValue0) + '%.' });
+        desc: (v, zh) => say(zh, 'Harvest window extended by {0}%.', v.FloatValue0)});
       fx({ id: 'game:no-till', src: 'game', cat: 'farm', script: 'AE_SkipTillSoil',
-        en: 'No tilling', zh: '免耕', what: ['Plant without tilling the soil first. No numbers.', '无需翻土即可种植。没有数值。'],
+        en: 'No tilling', what: 'Plant without tilling the soil first. No numbers.',
         params: [],
-        line: (v, zh) => zh ? '免耕' : 'No tilling',
-        desc: (v, zh) => zh ? '种植前无需翻土' : 'Plant without tilling the soil first.' });
+        line: 'No tilling',
+        desc: 'Plant without tilling the soil first.' });
       fx({ id: 'game:bite', src: 'game', cat: 'defense', script: 'AE_TowerBiteDamageReduce',
-        en: 'Defenses take less bite damage', zh: '防御设施减伤', what: ['Bites hurt your defense structures less.', '防御设施受到的啃咬伤害降低。'],
-        params: [pct('FloatValue0', 'Less damage', '伤害降低', [30, 40, 50])],
+        en: 'Defenses take less bite damage', what: 'Bites hurt your defense structures less.',
+        params: [pct('FloatValue0', 'Less damage', [30, 40, 50])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '防御设施受到的啃咬伤害降低 ' + fmt(v.FloatValue0) + '%' : 'Bite damage taken by defense structures reduced by ' + fmt(v.FloatValue0) + '%.' });
+        desc: (v, zh) => say(zh, 'Bite damage taken by defense structures reduced by {0}%.', v.FloatValue0)});
       fx({ id: 'game:trap-catch', src: 'game', cat: 'defense', script: 'AE_TrapCaptureMultiplier',
-        en: 'Traps catch more', zh: '陷阱捕获加成', what: ['Better odds of a catch.', '陷阱捕获几率提高。'],
-        params: [pct('FloatValue0', 'Better odds', '捕获加成', [10, 20, 30])],
+        en: 'Traps catch more', what: 'Better odds of a catch.',
+        params: [pct('FloatValue0', 'Better odds', [10, 20, 30])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '陷阱捕获几率+' + fmt(v.FloatValue0) + '%' : 'Traps catch ' + fmt(v.FloatValue0) + '% more often.' });
+        desc: (v, zh) => say(zh, 'Traps catch {0}% more often.', v.FloatValue0)});
       fx({ id: 'game:trade', src: 'game', cat: 'money', script: 'AE_StrangerTradeAppraisalBonus',
-        en: 'Better trades with strangers', zh: '交易估值提升', what: ['Strangers value what you offer higher.', '与陌生人交易时物品估值提升。'],
-        params: [pct('FloatValue0', 'Higher value', '估值提升', [10, 20, 30])],
+        en: 'Better trades with strangers', what: 'Strangers value what you offer higher.',
+        params: [pct('FloatValue0', 'Higher value', [10, 20, 30])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '与陌生人交易时，给出物品的估值提升' + fmt(v.FloatValue0) + '%，更易成交' : 'Items you offer strangers are valued ' + fmt(v.FloatValue0) + '% higher.' });
+        desc: (v, zh) => say(zh, 'Items you offer strangers are valued {0}% higher.', v.FloatValue0)});
       fx({ id: 'game:drone-trips', src: 'game', cat: 'money', script: 'AE_StrangerTradeDroneExtraTrip',
-        en: 'More drone trades a day', zh: '无人机交易次数', what: ['The trade drone can trade more times each day.', '无人机每日可交易次数增加。'],
-        params: [num('FloatValue0', 'More trades', '额外次数', ['', '次'], [1, 2], { min: 0 })],
+        en: 'More drone trades a day', what: 'The trade drone can trade more times each day.',
+        params: [num('FloatValue0', 'More trades', '#times', [1, 2], { min: 0 })],
         line: v => '+' + fmt(v.FloatValue0),
-        desc: (v, zh) => zh ? '无人机每日可交易次数+' + fmt(v.FloatValue0) : 'The trade drone can make ' + plural(v.FloatValue0, 'more trade') + ' a day.' });
+        desc: (v, zh) => say(zh, 'The trade drone can make {0|more trade} a day.', v.FloatValue0)});
       fx({ id: 'game:brew-speed', src: 'game', cat: 'food', script: 'AE_BrewSpeedUp',
-        en: 'Faster brewing', zh: '酿酒加速', what: ['Brewing takes less time.', '酿酒所需时间缩短。'],
-        params: [pct('FloatValue0', 'Less time', '时间缩短', [10, 20, 30])],
+        en: 'Faster brewing', what: 'Brewing takes less time.',
+        params: [pct('FloatValue0', 'Less time', [10, 20, 30])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '酿酒所需时间缩短' + fmt(v.FloatValue0) + '%' : 'Brewing takes ' + fmt(v.FloatValue0) + '% less time.' });
+        desc: (v, zh) => say(zh, 'Brewing takes {0}% less time.', v.FloatValue0)});
       fx({ id: 'game:brew-yield', src: 'game', cat: 'food', script: 'AE_BrewBottleYield',
-        en: 'More bottles per brew', zh: '酿酒出瓶更多', what: ['Each bottle needs less Satiety, so a brew gives more bottles.', '酿酒时每瓶所需的饱腹度降低，能酿出更多酒。'],
-        params: [pct('FloatValue0', 'Less per bottle', '每瓶降低', [10, 20, 30])],
+        en: 'More bottles per brew', what: 'Each bottle needs less Satiety, so a brew gives more bottles.',
+        params: [pct('FloatValue0', 'Less per bottle', [10, 20, 30])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '酿酒时每瓶所需的饱腹度降低' + fmt(v.FloatValue0) + '%' : 'Each bottle needs ' + fmt(v.FloatValue0) + '% less Satiety when brewing.' });
+        desc: (v, zh) => say(zh, 'Each bottle needs {0}% less Satiety when brewing.', v.FloatValue0)});
       fx({ id: 'game:settle-discount', src: 'game', cat: 'money', script: 'SettlementDiscount',
-        en: 'Cheaper end-of-day rewards', zh: '结算奖励折扣', what: ['Rewards bought at settlement cost less.', '结算时购买奖励更便宜。'],
-        params: [pct('FloatValue0', 'Discount', '折扣', [15, 20, 25])],
+        en: 'Cheaper end-of-day rewards', what: 'Rewards bought at settlement cost less.',
+        params: [pct('FloatValue0', 'Discount', [15, 20, 25])],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '结算时购买奖励选项享受' + fmt(v.FloatValue0) + '%折扣' : fmt(v.FloatValue0) + '% off rewards bought at settlement.' });
+        desc: (v, zh) => say(zh, '{0}% off rewards bought at settlement.', v.FloatValue0)});
       fx({ id: 'game:savings', src: 'game', cat: 'money', script: 'Savings_Plan',
-        en: 'More Survival Points each day', zh: '每日生存点加成', what: ['Each day pays more Survival Points.', '每天获得的生存点增加。'],
-        params: [pct('FloatValue0', 'More points', '生存点加成', [5, 10, 15])],
+        en: 'More Survival Points each day', what: 'Each day pays more Survival Points.',
+        params: [pct('FloatValue0', 'More points', [5, 10, 15])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '每天获得的生存点增加' + fmt(v.FloatValue0) + '%' : 'Daily Survival Points +' + fmt(v.FloatValue0) + '%.' });
+        desc: (v, zh) => say(zh, 'Daily Survival Points +{0}%.', v.FloatValue0)});
       fx({ id: 'game:backpack-life', src: 'game', cat: 'items', script: 'AE_BackpackShelfLife',
-        en: 'Backpack keeps food longer', zh: '背包保鲜', what: ['Items in your backpack spoil slower.', '随身背包里的物品保质期延长。'],
-        params: [num('FloatValue0', 'Shelf life', '保质期', ['x', '倍'], [2, 3, 4], { add: 1, min: 1, step: 0.5 })],
-        line: (v, zh) => fmt(v.FloatValue0) + (zh ? '倍' : 'x'),
-        desc: (v, zh) => zh ? '随身背包里的物品保质期延长至' + fmt(v.FloatValue0) + '倍' : 'Items in your backpack keep ' + fmt(v.FloatValue0) + 'x as long.',
+        en: 'Backpack keeps food longer', what: 'Items in your backpack spoil slower.',
+        params: [num('FloatValue0', 'Shelf life', 'x', [2, 3, 4], { add: 1, min: 1, step: 0.5 })],
+        line: (v, zh) => say(zh, '{0}x', v.FloatValue0),
+        desc: (v, zh) => say(zh, 'Items in your backpack keep {0}x as long.', v.FloatValue0),
         sum: {
-          params: [pct('FloatValue0', 'Longer shelf life', '保质期延长', [100], { step: 25 })],
+          params: [pct('FloatValue0', 'Longer shelf life', [100], { step: 25 })],
           line: v => '+' + fmt(v.FloatValue0) + '%',
-          desc: (v, zh) => zh ? '随身背包里的物品保质期延长' + fmt(v.FloatValue0) + '%' : 'Items in your backpack keep ' + fmt(v.FloatValue0) + '% longer.'
+          desc: (v, zh) => say(zh, 'Items in your backpack keep {0}% longer.', v.FloatValue0)
         } });
       fx({ id: 'game:quick-rest', src: 'game', cat: 'body', script: 'QuickRest',
-        en: 'Rest restores Stamina faster', zh: '休息恢复加快', what: ['Resting brings Stamina back faster.', '通过休息恢复精力更快。'],
-        params: [pct('FloatValue0', 'Faster by', '加快', [10, 20, 30])],
+        en: 'Rest restores Stamina faster', what: 'Resting brings Stamina back faster.',
+        params: [pct('FloatValue0', 'Faster by', [10, 20, 30])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '通过休息恢复精力的速度加快' + fmt(v.FloatValue0) + '%' : 'Resting restores Stamina ' + fmt(v.FloatValue0) + '% faster.' });
+        desc: (v, zh) => say(zh, 'Resting restores Stamina {0}% faster.', v.FloatValue0)});
       fx({ id: 'game:press-nutrition', src: 'game', cat: 'food', script: 'AE_CompressValueRate',
-        en: 'Ration Press keeps more nutrition', zh: '压制保留更多营养', what: ['The Ration Press keeps more of the food\'s nutrition (normally 60%).', '使用口粮压制机时保留更多营养（原本为 60%）。'],
-        params: [pct('FloatValue0', 'More kept', '多保留', [5, 10, 20])],
+        en: 'Ration Press keeps more nutrition', what: 'The Ration Press keeps more of the food\'s nutrition (normally 60%).',
+        params: [pct('FloatValue0', 'More kept', [5, 10, 20])],
         line: v => '+' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '使用口粮压制机时，营养保留从 60% 提高到 ' + fmt(60 + v.FloatValue0) + '%' : 'The Ration Press keeps ' + fmt(60 + v.FloatValue0) + '% of the food\'s nutrition, up from 60%.' });
+        desc: (v, zh) => say(zh, 'The Ration Press keeps {0}% of the food\'s nutrition, up from 60%.', 60 + v.FloatValue0)});
       fx({ id: 'game:exposure', src: 'game', cat: 'explore', script: 'AE_ExposureReduceMultiplier',
-        en: 'Exposure builds slower', zh: '暴露值增长降低', what: ['Exposure builds up slower while exploring.', '探索时暴露值增长更慢。'],
-        params: [pct('FloatValue0', 'Slower by', '降低', [10, 20, 30], { scale: -100 })],
+        en: 'Exposure builds slower', what: 'Exposure builds up slower while exploring.',
+        params: [pct('FloatValue0', 'Slower by', [10, 20, 30], { scale: -100 })],
         line: v => '-' + fmt(v.FloatValue0) + '%',
-        desc: (v, zh) => zh ? '探索时暴露值增长-' + fmt(v.FloatValue0) + '%' : 'Exposure builds up ' + fmt(v.FloatValue0) + '% slower while exploring.' });
+        desc: (v, zh) => say(zh, 'Exposure builds up {0}% slower while exploring.', v.FloatValue0)});
       fx({ id: 'game:robot', src: 'game', cat: 'home', script: robotScript('HK'), scripts: ROBOTS.map(r => robotScript(r[0])),
-        en: 'Start with a robot', zh: '开局机器人', what: ['A robot and all its crafting blueprints from the start of the run. No numbers.', '开局获得一台机器人及其全部制造图纸。没有数值。'],
-        params: [pick('robot', 'Robot', '机器人', () => named.robots, 'HK', { virtual: true, from: (v, script) => { const m = /^EndlessRobotGrant_(.*)$/.exec(script); return m ? m[1] : 'HK'; } })],
+        en: 'Start with a robot', what: 'A robot and all its crafting blueprints from the start of the run. No numbers.',
+        params: [pick('robot', 'Robot', () => named.robots, 'HK', { virtual: true, from: (v, script) => { const m = /^EndlessRobotGrant_(.*)$/.exec(script); return m ? m[1] : 'HK'; } })],
         scriptOf: g => robotScript(g.pick.robot),
-        line: (v, zh) => robotName(v.robot, zh).split(' ')[0] + (zh ? ' 机器人' : ' robot'),
-        desc: (v, zh) => zh ? '开局获得一台' + robotName(v.robot, true) + '，并掌握其全部制造图纸' : 'Start the run with ' + robotName(v.robot, false, true) + ' and all its crafting blueprints.' });
+        line: (v, zh) => say(zh, '{0} robot', robotName(v.robot, zh).split(' ')[0]),
+        desc: (v, zh) => say(zh, 'Start the run with {0} and all its crafting blueprints.', robotName(v.robot, zh, true)) });
 
       // Food and cooking.
-      fx({ cat: 'food', script: 'AE_BrewTierEase', en: 'Better liquor from the same brew', zh: '更易酿出好酒',
-        what: ['Liquor quality lines drop, so the same ingredients make better liquor.', '酿酒品质的分界线下移，同样的原料更容易酿出好酒。'],
-        params: [num('FloatValue0', 'Lines drop by', '分界线下移', ['', ''], [0.05, 0.1, 0.15], { step: 0.05 })],
+      fx({ cat: 'food', script: 'AE_BrewTierEase', en: 'Better liquor from the same brew',
+        what: 'Liquor quality lines drop, so the same ingredients make better liquor.',
+        params: [num('FloatValue0', 'Lines drop by', '', [0.05, 0.1, 0.15], { step: 0.05 })],
         line: '-{0}',
-        desc: ['Liquor quality lines drop by {0}, so the same ingredients make better liquor.', '酿酒品质的分界线下移 {0}，同样的原料更容易酿出好酒'] });
-      fx({ cat: 'food', script: 'AE_ColdChainKeeper', en: 'Cold storage keeps food longer', zh: '冷库保鲜',
-        what: ['Food in cold storage spoils slower.', '冷库中存放的食物变质更慢。'],
-        params: [pct('FloatValue0', 'Slower spoiling', '变质减慢', [25, 50])],
+        desc: 'Liquor quality lines drop by {0}, so the same ingredients make better liquor.' });
+      fx({ cat: 'food', script: 'AE_ColdChainKeeper', en: 'Cold storage keeps food longer',
+        what: 'Food in cold storage spoils slower.',
+        params: [pct('FloatValue0', 'Slower spoiling', [25, 50])],
         line: '-{0}%',
-        desc: ['Food in cold storage spoils {0}% slower.', '冷库中存放的食物变质速度降低{0}%'] });
-      fx({ cat: 'food', script: 'AE_CookDishNourish', en: 'Your dishes restore more', zh: '料理更养人',
-        what: ['Dishes you cook restore more when you eat them.', '你做的菜食用时恢复效果更好。'],
-        params: [pct('FloatValue0', 'More recovery', '恢复加成', [5, 10, 15])],
+        desc: 'Food in cold storage spoils {0}% slower.' });
+      fx({ cat: 'food', script: 'AE_CookDishNourish', en: 'Your dishes restore more',
+        what: 'Dishes you cook restore more when you eat them.',
+        params: [pct('FloatValue0', 'More recovery', [5, 10, 15])],
         line: '+{0}%',
-        desc: ['Dishes you cook restore {0}% more when you eat them.', '你做的菜更养人，食用时恢复效果+{0}%'] });
-      fx({ cat: 'food', script: 'AE_CookEatPerfectMorale', en: 'Morale from Perfect dishes', zh: '完美料理回复心态',
-        what: ['Eating a Perfect quality dish restores extra Morale.', '吃下完美品质的料理时额外回复心态。'],
-        params: [num('FloatValue0', 'Extra Morale', '额外心态', ['', '点'], [3, 6, 9])],
+        desc: 'Dishes you cook restore {0}% more when you eat them.' });
+      fx({ cat: 'food', script: 'AE_CookEatPerfectMorale', en: 'Morale from Perfect dishes',
+        what: 'Eating a Perfect quality dish restores extra Morale.',
+        params: [num('FloatValue0', 'Extra Morale', '#points', [3, 6, 9])],
         line: '+{0}',
-        desc: ['Eating a Perfect quality dish restores {0} extra Morale.', '吃下完美品质的料理时，额外回复{0}点心态'] });
-      fx({ cat: 'food', script: 'AE_CookRottenPenaltyReduce', en: 'Smaller penalty for spoiled ingredients', zh: '变质食材惩罚减免',
-        what: ['Cooking with spoiled ingredients costs less dish quality.', '用变质食材烹饪时，品质惩罚减少。'],
-        params: [pct('FloatValue0', 'Smaller by', '减免', [30, 60, 100], { step: 10 })],
+        desc: 'Eating a Perfect quality dish restores {0} extra Morale.' });
+      fx({ cat: 'food', script: 'AE_CookRottenPenaltyReduce', en: 'Smaller penalty for spoiled ingredients',
+        what: 'Cooking with spoiled ingredients costs less dish quality.',
+        params: [pct('FloatValue0', 'Smaller by', [30, 60, 100], { step: 10 })],
         line: '-{0}%',
-        desc: ['The quality penalty for cooking with spoiled ingredients is {0}% smaller.', '用变质食材烹饪时，品质惩罚减免{0}%'] });
-      fx({ cat: 'food', script: 'AE_CookTagQualityBonus', en: 'Better creative dishes', zh: '创意料理品质提升',
-        what: ['Creative dishes (cooked from a mix of ingredients instead of a recipe) come out better.', '创意料理（凭食材搭配、非固定菜谱）品质更高。'],
-        params: [num('FloatValue0', 'More quality', '品质提升', ['', ''], [5, 10, 15], { scale: 100 })],
+        desc: 'The quality penalty for cooking with spoiled ingredients is {0}% smaller.' });
+      fx({ cat: 'food', script: 'AE_CookTagQualityBonus', en: 'Better creative dishes',
+        what: 'Creative dishes (cooked from a mix of ingredients instead of a recipe) come out better.',
+        params: [num('FloatValue0', 'More quality', '', [5, 10, 15], { scale: 100 })],
         line: '+{0}',
-        desc: ['Creative dishes (cooked from a mix of ingredients instead of a recipe) get +{0} quality.', '创意料理（凭食材搭配、非固定菜谱）品质+{0}'] });
-      fx({ cat: 'food', script: 'AE_CookTagTierFloor', en: 'Lowest tier for creative dishes', zh: '创意料理保底',
-        what: ['Creative dishes never come out below the tier you pick.', '创意料理的成品档次有保底。'],
-        params: [pick('FloatValue0', 'At least', '至少', () => DISH_TIERS, 2)],
-        line: ['{0} or better', '至少{0}'],
-        desc: ['Creative dishes always come out at {0} quality or better.', '创意料理的成品档次至少为{0}'] });
-      fx({ cat: 'food', script: 'AE_PerfectQualityMultiplier', en: 'More Perfect dishes', zh: '完美料理概率',
-        what: ['Better odds of cooking a Perfect dish.', '做菜时做出完美料理的概率提高。'],
-        params: [pct('FloatValue0', 'Better odds', '概率提高', [15, 30, 45])],
+        desc: 'Creative dishes (cooked from a mix of ingredients instead of a recipe) get +{0} quality.' });
+      fx({ cat: 'food', script: 'AE_CookTagTierFloor', en: 'Lowest tier for creative dishes',
+        what: 'Creative dishes never come out below the tier you pick.',
+        params: [pick('FloatValue0', 'At least', () => DISH_TIERS, 2)],
+        line: '{0} or better',
+        desc: 'Creative dishes always come out at {0} quality or better.' });
+      fx({ cat: 'food', script: 'AE_PerfectQualityMultiplier', en: 'More Perfect dishes',
+        what: 'Better odds of cooking a Perfect dish.',
+        params: [pct('FloatValue0', 'Better odds', [15, 30, 45])],
         line: '+{0}%',
-        desc: ['+{0}% chance to cook a Perfect dish.', '做菜时，做出完美料理的概率+{0}%'] });
-      fx({ cat: 'food', script: 'AE_FuelSavingMultiplier', en: 'Stoves burn less fuel', zh: '燃料炉省燃料',
-        what: ['Cooking on a fuel stove burns less fuel.', '用燃料炉做菜时燃料消耗降低。'],
-        params: [pct('FloatValue0', 'Less fuel', '燃料减少', [20, 40, 60])],
+        desc: '+{0}% chance to cook a Perfect dish.' });
+      fx({ cat: 'food', script: 'AE_FuelSavingMultiplier', en: 'Stoves burn less fuel',
+        what: 'Cooking on a fuel stove burns less fuel.',
+        params: [pct('FloatValue0', 'Less fuel', [20, 40, 60])],
         line: '-{0}%',
-        desc: ['Cooking on a fuel stove burns {0}% less fuel.', '用燃料炉做菜时，燃料消耗-{0}%'] });
-      fx({ cat: 'food', script: 'AE_TiredOfFoodExtraEats', en: 'Eat a food more before tiring of it', zh: '同种食物多吃几次',
-        what: ['You can eat the same food more times before you get tired of it.', '同种食物可以多吃几次才会腻。'],
-        params: [num('FloatValue0', 'Extra times', '额外次数', ['', '次'], [1, 2, 3])],
+        desc: 'Cooking on a fuel stove burns {0}% less fuel.' });
+      fx({ cat: 'food', script: 'AE_TiredOfFoodExtraEats', en: 'Eat a food more before tiring of it',
+        what: 'You can eat the same food more times before you get tired of it.',
+        params: [num('FloatValue0', 'Extra times', '#times', [1, 2, 3])],
         line: '+{0}',
-        desc: ['You can eat the same food {0|more time} before you get tired of it.', '同种食物可以多吃{0}次才会腻'] });
-      fx({ cat: 'food', script: 'AE_ExpiredFoodEase', en: 'Shorter sickness from expired food', zh: '过期食物病程缩短',
-        what: ['Sickness from eating expired food ends sooner.', '吃过期食物的生病症状时长缩短。'],
-        params: [pct('FloatValue0', 'Shorter by', '缩短', [20, 40, 60])],
+        desc: 'You can eat the same food {0|more time} before you get tired of it.' });
+      fx({ cat: 'food', script: 'AE_ExpiredFoodEase', en: 'Shorter sickness from expired food',
+        what: 'Sickness from eating expired food ends sooner.',
+        params: [pct('FloatValue0', 'Shorter by', [20, 40, 60])],
         line: '-{0}%',
-        desc: ['Sickness from eating expired food is {0}% shorter.', '吃过期食物的生病症状时长-{0}%'] });
-      fx({ cat: 'food', script: 'AE_StorageShelfLife', en: 'Food keeps longer', zh: '食物保质期延长',
-        what: ['All food keeps longer before it goes bad.', '食物保质期延长。'],
-        params: [pct('FloatValue0', 'Longer by', '延长', [10, 20, 30])],
+        desc: 'Sickness from eating expired food is {0}% shorter.' });
+      fx({ cat: 'food', script: 'AE_StorageShelfLife', en: 'Food keeps longer',
+        what: 'All food keeps longer before it goes bad.',
+        params: [pct('FloatValue0', 'Longer by', [10, 20, 30])],
         line: '+{0}%',
-        desc: ['Food shelf life +{0}%.', '食物保质期+{0}%'] });
-      fx({ cat: 'food', script: 'Buff_EnergyFood_304410', en: 'Stamina from non-staple food', zh: '非主食回复精力',
-        what: ['Eating anything that is not a staple food gives a few points of Stamina.', '食用非主食类食品时获得随机精力。'],
-        params: [num('FloatValue0', 'At least', '至少', ['', '点'], [2, 4, 6]), num('FloatValue1', 'At most', '至多', ['', '点'], [4, 8, 12])],
-        line: ['+{0} to {1}', '+{0}到{1}'],
-        desc: ['Eating non-staple food gives {0} to {1} Stamina.', '食用非主食类食品时，获得随机{0}到{1}点精力'] });
-      fx({ cat: 'food', script: 'Buff_FlavorFood_304510', en: 'Morale from Delicacy food', zh: '特色风味回复心态',
-        what: ['Eating food with the Delicacy tag gives a few points of Morale.', '食用「特色风味」食品时获得随机心态。'],
-        params: [num('FloatValue0', 'At least', '至少', ['', '点'], [2, 4, 6]), num('FloatValue1', 'At most', '至多', ['', '点'], [4, 8, 12])],
-        line: ['+{0} to {1}', '+{0}到{1}'],
-        desc: ['Eating food with the Delicacy tag gives {0} to {1} extra Morale.', '食用「特色风味」食品时，获得额外随机{0}到{1}点心态'] });
-      fx({ cat: 'food', script: 'Buff_HealthFood_304610', en: 'Health from All-Natural food', zh: '绿色食品回复健康',
-        what: ['Eating food with the All-Natural tag gives a few points of Health.', '食用「绿色食品」时获得随机健康。'],
-        params: [num('FloatValue0', 'At least', '至少', ['', '点'], [1, 2, 3]), num('FloatValue1', 'At most', '至多', ['', '点'], [3, 6, 9])],
-        line: ['+{0} to {1}', '+{0}到{1}'],
-        desc: ['Eating food with the All-Natural tag gives {0} to {1} extra Health.', '食用「绿色食品」时，获得额外随机{0}到{1}点健康'] });
-      fx({ cat: 'food', script: 'Buff_NutritionFood_304710', en: 'Life from fruit, vegetables and fish', zh: '蔬果鱼类回复生命',
-        what: ['Eating fruit, vegetables or fish gives a few points of Life.', '食用水果、蔬菜、鱼类时恢复随机生命。'],
-        params: [num('FloatValue0', 'At least', '至少', ['', '点'], [2, 4, 6]), num('FloatValue1', 'At most', '至多', ['', '点'], [3, 6, 9])],
-        line: ['+{0} to {1}', '+{0}到{1}'],
-        desc: ['Eating fruit, vegetables or fish gives {0} to {1} Life.', '食用水果、蔬菜、鱼类时，可恢复{0}到{1}点生命'] });
-      fx({ cat: 'food', script: 'Eats_Anything', en: 'Shorter Appetite Loss from disliked food', zh: '厌食时间缩短',
-        what: ['Appetite Loss from eating food you dislike wears off sooner.', '食用不喜爱食物时产生的「厌食」时间缩短。'],
-        params: [neg('FloatValue0', 'Shorter by', '缩短', [70, 85, 100])],
+        desc: 'Food shelf life +{0}%.' });
+      fx({ cat: 'food', script: 'Buff_EnergyFood_304410', en: 'Stamina from non-staple food',
+        what: 'Eating anything that is not a staple food gives a few points of Stamina.',
+        params: [num('FloatValue0', 'At least', '#points', [2, 4, 6]), num('FloatValue1', 'At most', '#points', [4, 8, 12])],
+        line: '+{0} to {1}',
+        desc: 'Eating non-staple food gives {0} to {1} Stamina.' });
+      fx({ cat: 'food', script: 'Buff_FlavorFood_304510', en: 'Morale from Delicacy food',
+        what: 'Eating food with the Delicacy tag gives a few points of Morale.',
+        params: [num('FloatValue0', 'At least', '#points', [2, 4, 6]), num('FloatValue1', 'At most', '#points', [4, 8, 12])],
+        line: '+{0} to {1}',
+        desc: 'Eating food with the Delicacy tag gives {0} to {1} extra Morale.' });
+      fx({ cat: 'food', script: 'Buff_HealthFood_304610', en: 'Health from All-Natural food',
+        what: 'Eating food with the All-Natural tag gives a few points of Health.',
+        params: [num('FloatValue0', 'At least', '#points', [1, 2, 3]), num('FloatValue1', 'At most', '#points', [3, 6, 9])],
+        line: '+{0} to {1}',
+        desc: 'Eating food with the All-Natural tag gives {0} to {1} extra Health.' });
+      fx({ cat: 'food', script: 'Buff_NutritionFood_304710', en: 'Life from fruit, vegetables and fish',
+        what: 'Eating fruit, vegetables or fish gives a few points of Life.',
+        params: [num('FloatValue0', 'At least', '#points', [2, 4, 6]), num('FloatValue1', 'At most', '#points', [3, 6, 9])],
+        line: '+{0} to {1}',
+        desc: 'Eating fruit, vegetables or fish gives {0} to {1} Life.' });
+      fx({ cat: 'food', script: 'Eats_Anything', en: 'Shorter Appetite Loss from disliked food',
+        what: 'Appetite Loss from eating food you dislike wears off sooner.',
+        params: [neg('FloatValue0', 'Shorter by', [70, 85, 100])],
         line: '-{0}%',
-        desc: ['Appetite Loss from food you dislike is {0}% shorter.', '食用不喜爱食物时产生的「厌食」时间缩短{0}%'] });
-      fx({ cat: 'food', script: 'Buff_306110', en: 'More Satiety for 3 days', zh: '三天进食饱腹加成',
-        what: ['For 3 days, food fills you more.', '持续3天，进食获得的饱腹效果增加。'],
-        params: [pct('FloatValue0', 'More Satiety', '饱腹加成', [100, 200, 300], { step: 25 })],
+        desc: 'Appetite Loss from food you dislike is {0}% shorter.' });
+      fx({ cat: 'food', script: 'Buff_306110', en: 'More Satiety for 3 days',
+        what: 'For 3 days, food fills you more.',
+        params: [pct('FloatValue0', 'More Satiety', [100, 200, 300], { step: 25 })],
         line: '+{0}%',
-        desc: ['For 3 days, food gives {0}% more Satiety.', '持续3天，进食获得的饱腹效果增加{0}%'] });
+        desc: 'For 3 days, food gives {0}% more Satiety.' });
       // One food type and one stat. Carnivore and Vegetarian change eight fields at once and stay raw.
-      fx({ cat: 'food', script: 'AE_FoodTypeBonus', en: 'More from one food type', zh: '某类食物加成',
-        what: ['One kind of food gives more Satiety or Morale.', '食用某类食物时获得更多饱腹或心态。'],
+      fx({ cat: 'food', script: 'AE_FoodTypeBonus', en: 'More from one food type',
+        what: 'One kind of food gives more Satiety or Morale.',
         params: [
-          pick('food', 'Food', '食物', () => FOOD_TYPES, 1, { virtual: true, from: v => { const k = foodKeys(v)[0]; return k ? Number(FOOD_FIELD.exec(k)[2]) : 1; } }),
-          pick('stat', 'Stat', '属性', () => FOOD_STATS, 'Satiety', { virtual: true, from: v => { const k = foodKeys(v)[0]; return k && /^EF_/.test(k) ? 'Morale' : 'Satiety'; } }),
-          pct('ratio', 'More', '提升', [25, 50, 75], { dyn: g => foodField(g.pick.stat, g.pick.food) })
+          pick('food', 'Food', () => FOOD_TYPES, 1, { virtual: true, from: v => { const k = foodKeys(v)[0]; return k ? Number(FOOD_FIELD.exec(k)[2]) : 1; } }),
+          pick('stat', 'Stat', () => FOOD_STATS, 'Satiety', { virtual: true, from: v => { const k = foodKeys(v)[0]; return k && /^EF_/.test(k) ? 'Morale' : 'Satiety'; } }),
+          pct('ratio', 'More', [25, 50, 75], { dyn: g => foodField(g.pick.stat, g.pick.food) })
         ],
         test: v => { const keys = foodKeys(v); return keys.length === 1 && v[keys[0]] > 0; },
         zeroOthers: (k, g) => FOOD_FIELD.test(k) && k !== foodField(g.pick.stat, g.pick.food),
         line: '+{2}%',
-        desc: ['Eating {0} gives {2}% more {1}.', '食用{0}时，获得的{1}效果增加{2}%'] });
-      fx({ id: 'game:cook-recipe', cat: 'food', script: 'UnlockCraftRecipe', en: 'Learn a cooking recipe', zh: '解锁烹饪配方',
-        what: ['Learn to cook a dish.', '解锁一道菜的烹饪配方。'],
-        params: [hide('StrValue0', 'Cooking'), pick('StrValue1', 'Recipe', '配方', () => named.cooks, '2016', { unknown: recipeUnknown })],
+        desc: 'Eating {0} gives {2}% more {1}.' });
+      fx({ id: 'game:cook-recipe', cat: 'food', script: 'UnlockCraftRecipe', en: 'Learn a cooking recipe',
+        what: 'Learn to cook a dish.',
+        params: [hide('StrValue0', 'Cooking'), pick('StrValue1', 'Recipe', () => named.cooks, '2016', { unknown: recipeUnknown })],
         line: '{0}',
-        desc: ['Learn to cook: {0}.', '解锁烹饪配方：{0}'] });
+        desc: 'Learn to cook: {0}.' });
 
       // Items and carrying.
-      fx({ cat: 'items', script: 'UnlockCraftRecipe', en: 'Learn crafting recipes', zh: '解锁制作配方',
-        what: ['Learn to craft one or more items.', '解锁一件或几件物品的制作配方。'],
-        params: [hide('StrValue0', 'Production'), pick('StrValue1', 'Recipes', '配方', () => named.crafts, '305;337', { unknown: recipeUnknown })],
+      fx({ cat: 'items', script: 'UnlockCraftRecipe', en: 'Learn crafting recipes',
+        what: 'Learn to craft one or more items.',
+        params: [hide('StrValue0', 'Production'), pick('StrValue1', 'Recipes', () => named.crafts, '305;337', { unknown: recipeUnknown })],
         line: '{0}',
-        desc: ['Learn to craft: {0}.', '解锁制作配方：{0}'] });
-      fx({ cat: 'items', script: 'AE_BurdenFlat', en: 'Carry more weight', zh: '负重上限提升',
-        what: ['Your backpack holds more weight.', '背包负重上限提升。'],
-        params: [num('FloatValue0', 'Extra weight', '额外负重', ['kg', '千克'], [0.5, 0.75, 1], { step: 0.25, scale: 1 / 1200 })],
+        desc: 'Learn to craft: {0}.' });
+      fx({ cat: 'items', script: 'AE_BurdenFlat', en: 'Carry more weight',
+        what: 'Your backpack holds more weight.',
+        params: [num('FloatValue0', 'Extra weight', 'kg', [0.5, 0.75, 1], { step: 0.25, scale: 1 / 1200 })],
         line: '+{0}kg',
-        desc: ['Your backpack holds {0}kg more.', '背包负重上限提升{0}千克'] });
-      fx({ cat: 'items', script: 'AE_HeavyLoad', en: 'Carry more weight (percent)', zh: '负重上限按比例提升',
-        what: ['Your backpack holds more weight, by a percent of what it held.', '背包负重上限按比例提升。'],
-        params: [pct('FloatValue0', 'More weight', '负重提升', [15, 25])],
+        desc: 'Your backpack holds {0}kg more.' });
+      fx({ cat: 'items', script: 'AE_HeavyLoad', en: 'Carry more weight (percent)',
+        what: 'Your backpack holds more weight, by a percent of what it held.',
+        params: [pct('FloatValue0', 'More weight', [15, 25])],
         line: '+{0}%',
-        desc: ['Your backpack holds {0}% more weight.', '背包负重上限提升{0}%'] });
-      fx({ cat: 'items', script: 'AE_HeavyCarryEase', en: 'Move faster when overloaded', zh: '超重减速减少',
-        what: ['Carrying too much slows you down less.', '超重时移动速度惩罚减少。'],
-        params: [pct('FloatValue0', 'Smaller slowdown', '惩罚减少', [50, 75, 100])],
+        desc: 'Your backpack holds {0}% more weight.' });
+      fx({ cat: 'items', script: 'AE_HeavyCarryEase', en: 'Move faster when overloaded',
+        what: 'Carrying too much slows you down less.',
+        params: [pct('FloatValue0', 'Smaller slowdown', [50, 75, 100])],
         line: '-{0}%',
-        desc: ['Carrying too much slows you down {0}% less.', '超重时移动速度惩罚减少{0}%'] });
+        desc: 'Carrying too much slows you down {0}% less.' });
 
       // Farming.
-      fx({ cat: 'farm', script: 'AE_FertilizerMultiplier', en: 'Stronger fertilizer', zh: '肥料增效',
-        what: ['Fertilizer works better.', '肥料效果更好。'],
-        params: [pct('FloatValue0', 'Stronger by', '增效', [20, 40, 60])],
+      fx({ cat: 'farm', script: 'AE_FertilizerMultiplier', en: 'Stronger fertilizer',
+        what: 'Fertilizer works better.',
+        params: [pct('FloatValue0', 'Stronger by', [20, 40, 60])],
         line: '+{0}%',
-        desc: ['Fertilizer works {0}% better.', '肥料效果+{0}%'] });
-      fx({ cat: 'farm', script: 'AE_FlowerGrowthSpeed', en: 'Flowers grow faster', zh: '花卉生长加速',
-        what: ['Flowers you plant grow faster.', '种植的花卉生长更快。'],
-        params: [pct('FloatValue0', 'Faster by', '加速', [15, 30, 45])],
+        desc: 'Fertilizer works {0}% better.' });
+      fx({ cat: 'farm', script: 'AE_FlowerGrowthSpeed', en: 'Flowers grow faster',
+        what: 'Flowers you plant grow faster.',
+        params: [pct('FloatValue0', 'Faster by', [15, 30, 45])],
         line: '+{0}%',
-        desc: ['Flowers you plant grow {0}% faster.', '种植花卉的生长速度+{0}%'] });
-      fx({ cat: 'farm', script: 'AE_FlowerSeedDiscoverBonus', en: 'Find flower seeds', zh: '发现花朵种子',
-        what: ['Better odds of finding flower seeds when you harvest plants.', '收获植物时更容易发现花朵种子。'],
-        params: [pct('FloatValue0', 'Better odds', '概率提高', [5, 10, 15])],
+        desc: 'Flowers you plant grow {0}% faster.' });
+      fx({ cat: 'farm', script: 'AE_FlowerSeedDiscoverBonus', en: 'Find flower seeds',
+        what: 'Better odds of finding flower seeds when you harvest plants.',
+        params: [pct('FloatValue0', 'Better odds', [5, 10, 15])],
         line: '+{0}%',
-        desc: ['+{0}% chance to find flower seeds when you harvest plants.', '收获植物时发现花朵种子的概率+{0}%'] });
-      fx({ cat: 'farm', script: 'AE_RareSeedDiscoverBonus', en: 'Find Boston ivy seeds', zh: '发现爬山虎种子',
-        what: ['Better odds of finding Boston ivy seeds when you harvest plants.', '收获植物时更容易发现爬山虎种子。'],
-        params: [pct('FloatValue0', 'Better odds', '概率提高', [5, 10, 15])],
+        desc: '+{0}% chance to find flower seeds when you harvest plants.' });
+      fx({ cat: 'farm', script: 'AE_RareSeedDiscoverBonus', en: 'Find Boston ivy seeds',
+        what: 'Better odds of finding Boston ivy seeds when you harvest plants.',
+        params: [pct('FloatValue0', 'Better odds', [5, 10, 15])],
         line: '+{0}%',
-        desc: ['+{0}% chance to find Boston ivy seeds when you harvest plants.', '收获植物时发现爬山虎种子的概率+{0}%'] });
-      fx({ cat: 'farm', script: 'AE_PlantColdResistanceBonus', en: 'Plants handle cold better', zh: '植物更耐寒',
-        what: ['Plants hold up better in frost.', '植物更耐霜冻。'],
-        params: [num('FloatValue0', 'Cold resistance', '抗寒能力', ['', ''], [1, 2, 3])],
+        desc: '+{0}% chance to find Boston ivy seeds when you harvest plants.' });
+      fx({ cat: 'farm', script: 'AE_PlantColdResistanceBonus', en: 'Plants handle cold better',
+        what: 'Plants hold up better in frost.',
+        params: [num('FloatValue0', 'Cold resistance', '', [1, 2, 3])],
         line: '+{0}',
-        desc: ['Plant cold resistance +{0}.', '植物抗寒能力 +{0}，更耐霜冻'] });
-      fx({ cat: 'farm', script: 'AE_PlantLightNeedReduce', en: 'Plants need less light', zh: '植物更耐弱光',
-        what: ['Plants grow fine with less light.', '植物所需光照降低。'],
-        params: [num('FloatValue0', 'Less light needed', '光照需求降低', ['', ''], [1, 2, 3])],
+        desc: 'Plant cold resistance +{0}.' });
+      fx({ cat: 'farm', script: 'AE_PlantLightNeedReduce', en: 'Plants need less light',
+        what: 'Plants grow fine with less light.',
+        params: [num('FloatValue0', 'Less light needed', '', [1, 2, 3])],
         line: '-{0}',
-        desc: ['Plant light requirement -{0}.', '植物光照需求 -{0}，更耐弱光'] });
-      fx({ cat: 'farm', script: 'AE_PlantDroughtRateReduce', en: 'Fewer dry crops', zh: '作物少干旱',
-        what: ['Crops are less likely to dry out.', '作物出现干旱的概率降低。'],
-        params: [pct('FloatValue0', 'Less likely', '概率降低', [20, 40, 60])],
+        desc: 'Plant light requirement -{0}.' });
+      fx({ cat: 'farm', script: 'AE_PlantDroughtRateReduce', en: 'Fewer dry crops',
+        what: 'Crops are less likely to dry out.',
+        params: [pct('FloatValue0', 'Less likely', [20, 40, 60])],
         line: '-{0}%',
-        desc: ['Crops are {0}% less likely to dry out.', '作物出现干旱的概率降低{0}%'] });
-      fx({ cat: 'farm', script: 'AE_PlantPestRateReduce', en: 'Fewer pests', zh: '作物少虫害',
-        what: ['Crops are less likely to get pests.', '作物出现虫害的概率降低。'],
-        params: [pct('FloatValue0', 'Less likely', '概率降低', [20, 40, 60])],
+        desc: 'Crops are {0}% less likely to dry out.' });
+      fx({ cat: 'farm', script: 'AE_PlantPestRateReduce', en: 'Fewer pests',
+        what: 'Crops are less likely to get pests.',
+        params: [pct('FloatValue0', 'Less likely', [20, 40, 60])],
         line: '-{0}%',
-        desc: ['Crops are {0}% less likely to get pests.', '作物出现虫害的概率降低{0}%'] });
-      fx({ cat: 'farm', script: 'AE_PlantWeedRateReduce', en: 'Fewer weeds', zh: '作物少长草',
-        what: ['Crops are less likely to grow weeds.', '作物长草的概率降低。'],
-        params: [pct('FloatValue0', 'Less likely', '概率降低', [20, 40, 60])],
+        desc: 'Crops are {0}% less likely to get pests.' });
+      fx({ cat: 'farm', script: 'AE_PlantWeedRateReduce', en: 'Fewer weeds',
+        what: 'Crops are less likely to grow weeds.',
+        params: [pct('FloatValue0', 'Less likely', [20, 40, 60])],
         line: '-{0}%',
-        desc: ['Crops are {0}% less likely to grow weeds.', '作物长草的概率降低{0}%'] });
-      fx({ cat: 'farm', script: 'AE_PlantExtraSeed', en: 'Extra seed from harvests', zh: '收获额外种子',
-        what: ['A harvest can give a seed of a random crop you can already plant.', '收获时有概率额外获得一颗随机已解锁作物的种子。'],
-        params: [pct('FloatValue0', 'Chance', '概率', [10, 20, 30])],
+        desc: 'Crops are {0}% less likely to grow weeds.' });
+      fx({ cat: 'farm', script: 'AE_PlantExtraSeed', en: 'Extra seed from harvests',
+        what: 'A harvest can give a seed of a random crop you can already plant.',
+        params: [pct('FloatValue0', 'Chance', [10, 20, 30])],
         line: '{0}%',
-        desc: ['Each harvest has a {0}% chance to give 1 extra seed of a random crop you can already plant.', '每次收获有{0}%概率额外获得1颗随机已解锁作物的种子'] });
-      fx({ cat: 'farm', script: 'AE_PlantPerfectRateBonus', en: 'Bigger harvests', zh: '丰收概率',
-        what: ['Better odds of extra yield when you harvest plants.', '收获植物时更容易获得额外产出。'],
-        params: [pct('FloatValue0', 'Better odds', '概率提高', [15, 30, 45])],
+        desc: 'Each harvest has a {0}% chance to give 1 extra seed of a random crop you can already plant.' });
+      fx({ cat: 'farm', script: 'AE_PlantPerfectRateBonus', en: 'Bigger harvests',
+        what: 'Better odds of extra yield when you harvest plants.',
+        params: [pct('FloatValue0', 'Better odds', [15, 30, 45])],
         line: '+{0}%',
-        desc: ['+{0}% chance of extra yield when you harvest plants.', '植物收获时有额外 +{0}% 的概率获得额外产出'] });
-      fx({ cat: 'farm', script: 'AE_PlantSeedDropMultiplier', en: 'More seeds', zh: '种子更多',
-        what: ['Better odds of getting seeds.', '获得种子的概率提高。'],
-        params: [pct('FloatValue0', 'Better odds', '概率提高', [10, 20, 30])],
+        desc: '+{0}% chance of extra yield when you harvest plants.' });
+      fx({ cat: 'farm', script: 'AE_PlantSeedDropMultiplier', en: 'More seeds',
+        what: 'Better odds of getting seeds.',
+        params: [pct('FloatValue0', 'Better odds', [10, 20, 30])],
         line: '+{0}%',
-        desc: ['+{0}% chance to get seeds.', '提高种子获得概率 {0}%'] });
-      fx({ cat: 'farm', script: 'AE_PlantSlowGrowHighYield', en: 'Slow growth, big harvest', zh: '慢长多收',
-        what: ['Crops take longer to grow, then give more at harvest and more planting experience.', '作物生长更慢，收获时产出更多、种植经验更多。'],
+        desc: '+{0}% chance to get seeds.' });
+      fx({ cat: 'farm', script: 'AE_PlantSlowGrowHighYield', en: 'Slow growth, big harvest',
+        what: 'Crops take longer to grow, then give more at harvest and more planting experience.',
         params: [
-          pct('FloatValue0', 'More yield', '产出增加', [60, 120, 180]),
-          pct('FloatValue1', 'Longer growth', '生长延长', [50, 100, 150]),
-          pct('FloatValue2', 'More experience', '经验增加', [50, 100, 150])
+          pct('FloatValue0', 'More yield', [60, 120, 180]),
+          pct('FloatValue1', 'Longer growth', [50, 100, 150]),
+          pct('FloatValue2', 'More experience', [50, 100, 150])
         ],
         line: '+{0}%',
-        desc: ['Crops take {1}% longer to grow, give {0}% more at harvest and {2}% more planting experience.', '作物生长时间延长 {1}%，收获时常规产出增加 {0}%、种植经验增加 {2}%'] });
+        desc: 'Crops take {1}% longer to grow, give {0}% more at harvest and {2}% more planting experience.' });
       fx({ id: 'game:pot-no-till', cat: 'farm', script: 'AE_SkipTillSoilSmallPot', scripts: POTS.map(p => p.script),
-        en: 'No tilling in flowerpots', zh: '花盆免翻土',
-        what: ['One size of flowerpot needs no tilling after a harvest, so you can replant right away. No numbers.', '某种花盆收获后免翻土，可直接复种。没有数值。'],
-        params: [pick('pot', 'Flowerpot', '花盆', () => POTS, 'Small', { virtual: true, from: (v, script) => { const m = /^AE_SkipTillSoil(.*)Pot$/.exec(script); return m ? m[1] : 'Small'; } })],
+        en: 'No tilling in flowerpots',
+        what: 'One size of flowerpot needs no tilling after a harvest, so you can replant right away. No numbers.',
+        params: [pick('pot', 'Flowerpot', () => POTS, 'Small', { virtual: true, from: (v, script) => { const m = /^AE_SkipTillSoil(.*)Pot$/.exec(script); return m ? m[1] : 'Small'; } })],
         scriptOf: g => 'AE_SkipTillSoil' + g.pick.pot + 'Pot',
         line: '{0}',
-        desc: ['{0}s need no tilling after a harvest and can be replanted right away.', '{0}收获后免翻土，可直接复种'] });
-      fx({ cat: 'farm', script: 'AE_WitheredCompostBonus', en: 'Fertilizer from withered plants', zh: '枯萎堆肥',
-        what: ['Harvesting a withered plant gives extra fertilizer.', '收获枯萎植物时额外产出肥料。'],
-        params: [hide('IntValue0', 15501), num('IntValue1', 'Extra fertilizer', '额外肥料', ['', '个'], [1, 2])],
+        desc: '{0}s need no tilling after a harvest and can be replanted right away.' });
+      fx({ cat: 'farm', script: 'AE_WitheredCompostBonus', en: 'Fertilizer from withered plants',
+        what: 'Harvesting a withered plant gives extra fertilizer.',
+        params: [hide('IntValue0', 15501), num('IntValue1', 'Extra fertilizer', '#count', [1, 2])],
         line: '+{0}',
-        desc: ['Harvesting a withered plant gives {0} extra fertilizer.', '枯萎收获额外产出 {0} 个肥料'] });
-      fx({ cat: 'farm', script: 'AE_VaseLifeExtend', en: 'Vase flowers last longer', zh: '花瓶保鲜',
-        what: ['Flowers in vases stay fresh longer.', '花瓶里的花保鲜更久。'],
-        params: [pct('FloatValue0', 'Longer by', '延长', [25, 50, 75])],
+        desc: 'Harvesting a withered plant gives {0} extra fertilizer.' });
+      fx({ cat: 'farm', script: 'AE_VaseLifeExtend', en: 'Vase flowers last longer',
+        what: 'Flowers in vases stay fresh longer.',
+        params: [pct('FloatValue0', 'Longer by', [25, 50, 75])],
         line: '+{0}%',
-        desc: ['Flowers in vases stay fresh {0}% longer.', '花瓶里的花保鲜时长+{0}%'] });
-      fx({ cat: 'farm', script: 'AE_VaseMoraleBonus', en: 'More Morale from vase flowers', zh: '插花心态加成',
-        what: ['Floral Fragrance from flower arranging gives more Morale.', '插花带来的花香心态加成更高。'],
-        params: [pct('FloatValue0', 'More Morale', '心态加成', [10, 20, 30])],
+        desc: 'Flowers in vases stay fresh {0}% longer.' });
+      fx({ cat: 'farm', script: 'AE_VaseMoraleBonus', en: 'More Morale from vase flowers',
+        what: 'Floral Fragrance from flower arranging gives more Morale.',
+        params: [pct('FloatValue0', 'More Morale', [10, 20, 30])],
         line: '+{0}%',
-        desc: ['Floral Fragrance from flower arranging gives {0}% more Morale.', '插花带来的花香心态加成+{0}%'] });
+        desc: 'Floral Fragrance from flower arranging gives {0}% more Morale.' });
 
       // Home and power.
-      fx({ cat: 'home', script: 'AE_DeviceHeatBonus', en: 'Heaters warm more', zh: '暖气增温',
-        what: ['Each running air conditioner or electric heater raises the temperature more.', '每台运行中的空调或电暖器提升更多温度。'],
-        params: [num('FloatValue0', 'Extra warmth', '额外温度', ['', ''], [1, 2, 3])],
+      fx({ cat: 'home', script: 'AE_DeviceHeatBonus', en: 'Heaters warm more',
+        what: 'Each running air conditioner or electric heater raises the temperature more.',
+        params: [num('FloatValue0', 'Extra warmth', '', [1, 2, 3])],
         line: '+{0}',
-        desc: ['Each running Air Conditioning or Electric Heater raises the temperature by {0} more.', '每台运行中的空调或电暖器提升的温度+{0}'] });
-      fx({ cat: 'home', script: 'AE_GeneratorFuelSaving', en: 'Generators burn less fuel', zh: '发电机省燃料',
-        what: ['Generators burn less fuel.', '发电机燃料消耗降低。'],
-        params: [pct('FloatValue0', 'Less fuel', '燃料减少', [15, 30, 45])],
+        desc: 'Each running Air Conditioning or Electric Heater raises the temperature by {0} more.' });
+      fx({ cat: 'home', script: 'AE_GeneratorFuelSaving', en: 'Generators burn less fuel',
+        what: 'Generators burn less fuel.',
+        params: [pct('FloatValue0', 'Less fuel', [15, 30, 45])],
         line: '-{0}%',
-        desc: ['Generators burn {0}% less fuel.', '发电机燃料消耗-{0}%'] });
-      fx({ cat: 'home', script: 'AE_GeneratorFuelSlotBonus', en: 'More generator fuel slots', zh: '发电机燃料槽',
-        what: ['Diesel generators hold more fuel.', '柴油发电机的燃料槽增加。'],
-        params: [num('FloatValue0', 'Extra slots', '额外格数', ['', '格'], [1, 2, 3])],
+        desc: 'Generators burn {0}% less fuel.' });
+      fx({ cat: 'home', script: 'AE_GeneratorFuelSlotBonus', en: 'More generator fuel slots',
+        what: 'Diesel generators hold more fuel.',
+        params: [num('FloatValue0', 'Extra slots', '#slots', [1, 2, 3])],
         line: '+{0}',
-        desc: ['Diesel generators get {0|more fuel slot}.', '柴油发电机的燃料槽 +{0}'] });
-      fx({ cat: 'home', script: 'AE_PowerConsumerSaving', en: 'Furniture uses less power while running', zh: '家具用电降低',
-        what: ['Furniture draws less power while you use it.', '使用时家具用电降低。'],
-        params: [pct('FloatValue0', 'Less power', '用电降低', [15, 30, 45])],
+        desc: 'Diesel generators get {0|more fuel slot}.' });
+      fx({ cat: 'home', script: 'AE_PowerConsumerSaving', en: 'Furniture uses less power while running',
+        what: 'Furniture draws less power while you use it.',
+        params: [pct('FloatValue0', 'Less power', [15, 30, 45])],
         line: '-{0}%',
-        desc: ['Furniture uses {0}% less power while in use.', '使用时家具用电 -{0}%'] });
-      fx({ cat: 'home', script: 'AE_PowerGeneratorEfficiency', en: 'Diesel generators make more power', zh: '柴油发电增效',
-        what: ['Diesel generators make more power.', '柴油发电机产电效率提高。'],
-        params: [pct('FloatValue0', 'More power', '产电提高', [15, 30, 45])],
+        desc: 'Furniture uses {0}% less power while in use.' });
+      fx({ cat: 'home', script: 'AE_PowerGeneratorEfficiency', en: 'Diesel generators make more power',
+        what: 'Diesel generators make more power.',
+        params: [pct('FloatValue0', 'More power', [15, 30, 45])],
         line: '+{0}%',
-        desc: ['Diesel generators make {0}% more power.', '柴油发电机产电效率 +{0}%'] });
-      fx({ cat: 'home', script: 'AE_PowerStorageMultiplier', en: 'Store more power', zh: '储电上限提升',
-        what: ['Your batteries hold more power.', '储电量上限提高。'],
-        params: [pct('FloatValue0', 'More storage', '储电提高', [50, 100, 150], { step: 25 })],
+        desc: 'Diesel generators make {0}% more power.' });
+      fx({ cat: 'home', script: 'AE_PowerStorageMultiplier', en: 'Store more power',
+        what: 'Your batteries hold more power.',
+        params: [pct('FloatValue0', 'More storage', [50, 100, 150], { step: 25 })],
         line: '+{0}%',
-        desc: ['Max power capacity +{0}%.', '储电量上限+{0}%'] });
-      fx({ cat: 'home', script: 'AE_PowerCostByGroup', en: 'Some devices use more power', zh: '部分设备耗电增加',
-        what: ['One kind of device uses more power. The game uses this for the Power Hog and Costly Cold statuses.', '某类设备耗电增加。游戏用于「耗电大户」和「冷藏昂贵」状态。'],
-        params: [pick('IntValue0', 'Devices', '设备', () => POWER_GROUPS, 2), neg('FloatValue0', 'More power use', '耗电增加', [60])],
+        desc: 'Max power capacity +{0}%.' });
+      fx({ cat: 'home', script: 'AE_PowerCostByGroup', en: 'Some devices use more power',
+        what: 'One kind of device uses more power. The game uses this for the Power Hog and Costly Cold statuses.',
+        params: [pick('IntValue0', 'Devices', () => POWER_GROUPS, 2), neg('FloatValue0', 'More power use', [60])],
         line: '+{1}%',
-        desc: ['{0} use {1}% more power.', '{0}耗电增加{1}%'] });
-      fx({ cat: 'home', script: 'AE_HomePackageMax', en: 'More furniture packages at the entryway', zh: '玄关包裹上限',
-        what: ['The entryway can hold more furniture packages.', '玄关可囤的家具包裹更多。'],
-        params: [num('FloatValue0', 'Extra packages', '额外包裹', ['', '个'], [1, 2, 3])],
+        desc: '{0} use {1}% more power.' });
+      fx({ cat: 'home', script: 'AE_HomePackageMax', en: 'More furniture packages at the entryway',
+        what: 'The entryway can hold more furniture packages.',
+        params: [num('FloatValue0', 'Extra packages', '#count', [1, 2, 3])],
         line: '+{0}',
-        desc: ['The Entryway holds {0|more furniture package}.', '玄关可囤的家具包裹上限 +{0}'] });
-      fx({ cat: 'home', script: 'AE_PersonalColdResist', en: 'Feel warmer', zh: '体感温度提升',
-        what: ['Thermal Comfort moves up a step (Cold, Chilly, Warming, Comfortable), up to Comfortable.', '体感温度提升一档（受冷、微寒、取暖、舒适），最高至舒适。'],
-        params: [num('FloatValue0', 'Steps warmer', '提升档数', ['', '档'], [1, 2])],
+        desc: 'The Entryway holds {0|more furniture package}.' });
+      fx({ cat: 'home', script: 'AE_PersonalColdResist', en: 'Feel warmer',
+        what: 'Thermal Comfort moves up a step (Cold, Chilly, Warming, Comfortable), up to Comfortable.',
+        params: [num('FloatValue0', 'Steps warmer', '#tier', [1, 2])],
         line: '+{0}',
-        desc: ['Thermal Comfort is {0|step} warmer, up to Comfortable.', '体感温度提升{0}档（最高至舒适）'] });
-      fx({ cat: 'home', script: 'AE_EndlessBasementTemp', modes: 'endless', en: 'Warmer basement', zh: '地下室升温',
-        what: ['The basement is warmer.', '地下室的温度提高。'],
-        params: [num('FloatValue0', 'Warmer by', '升温', ['', '度'], [1, 2, 3])],
+        desc: 'Thermal Comfort is {0|step} warmer, up to Comfortable.' });
+      fx({ cat: 'home', script: 'AE_EndlessBasementTemp', modes: 'endless', en: 'Warmer basement',
+        what: 'The basement is warmer.',
+        params: [num('FloatValue0', 'Warmer by', '#degrees', [1, 2, 3])],
         line: '+{0}',
-        desc: ['The basement is {0|degree} warmer.', '地下室的温度提高 {0} 度'] });
-      fx({ cat: 'home', script: 'AE_EndlessIndoorTemp', modes: 'endless', en: 'Warmer indoors', zh: '室内升温',
-        what: ['Every indoor area is warmer.', '全部室内区域的温度提高。'],
-        params: [num('FloatValue0', 'Warmer by', '升温', ['', '度'], [1, 2, 3])],
+        desc: 'The basement is {0|degree} warmer.' });
+      fx({ cat: 'home', script: 'AE_EndlessIndoorTemp', modes: 'endless', en: 'Warmer indoors',
+        what: 'Every indoor area is warmer.',
+        params: [num('FloatValue0', 'Warmer by', '#degrees', [1, 2, 3])],
         line: '+{0}',
-        desc: ['Every indoor area is {0|degree} warmer.', '全部室内区域的温度提高 {0} 度'] });
-      fx({ cat: 'home', script: 'AE_EndlessCookHeat', modes: 'endless', en: 'Stoves warm the room', zh: '灶台供暖',
-        what: ['A stove in use warms the area it stands in.', '烹饪时灶台为所在区域供暖。'],
-        params: [num('FloatValue0', 'Warmer by', '升温', ['', '度'], [2, 4, 6])],
+        desc: 'Every indoor area is {0|degree} warmer.' });
+      fx({ cat: 'home', script: 'AE_EndlessCookHeat', modes: 'endless', en: 'Stoves warm the room',
+        what: 'A stove in use warms the area it stands in.',
+        params: [num('FloatValue0', 'Warmer by', '#degrees', [2, 4, 6])],
         line: '+{0}',
-        desc: ['A stove in use warms the area it stands in by {0|degree}.', '烹饪时灶台为所在区域供暖 {0} 度'] });
+        desc: 'A stove in use warms the area it stands in by {0|degree}.' });
 
       // Traps and defense.
-      fx({ cat: 'defense', script: 'AE_IvyShieldBonus', en: 'Stronger vine shields', zh: '藤蔓护盾增强',
-        what: ['Vines give your defense structures a stronger shield.', '藤蔓为防御设施提供的护盾更强。'],
-        params: [pct('FloatValue0', 'Stronger by', '增强', [15, 30, 45])],
+      fx({ cat: 'defense', script: 'AE_IvyShieldBonus', en: 'Stronger vine shields',
+        what: 'Vines give your defense structures a stronger shield.',
+        params: [pct('FloatValue0', 'Stronger by', [15, 30, 45])],
         line: '+{0}%',
-        desc: ['Vines give defense structures a {0}% stronger shield.', '藤蔓为防御设施提供的护盾+{0}%'] });
-      fx({ cat: 'defense', script: 'AE_MolotovDamageBonus', en: 'Molotovs burn harder', zh: '燃烧瓶伤害提升',
-        what: ['Molotov Cocktails deal more burn damage.', '燃烧瓶的爆燃伤害提高。'],
-        params: [pct('FloatValue0', 'More damage', '伤害提升', [25, 50, 75])],
+        desc: 'Vines give defense structures a {0}% stronger shield.' });
+      fx({ cat: 'defense', script: 'AE_MolotovDamageBonus', en: 'Molotovs burn harder',
+        what: 'Molotov Cocktails deal more burn damage.',
+        params: [pct('FloatValue0', 'More damage', [25, 50, 75])],
         line: '+{0}%',
-        desc: ['Molotov Cocktail burn damage +{0}%.', '燃烧瓶的爆燃伤害提升{0}%'] });
-      fx({ cat: 'defense', script: 'AE_MolotovRadiusBonus', en: 'Wider Molotov fire', zh: '燃烧瓶范围扩大',
-        what: ['Molotov Cocktails burn a wider area.', '燃烧瓶的爆燃范围更大。'],
-        params: [pct('FloatValue0', 'Wider by', '扩大', [20, 40, 60])],
+        desc: 'Molotov Cocktail burn damage +{0}%.' });
+      fx({ cat: 'defense', script: 'AE_MolotovRadiusBonus', en: 'Wider Molotov fire',
+        what: 'Molotov Cocktails burn a wider area.',
+        params: [pct('FloatValue0', 'Wider by', [20, 40, 60])],
         line: '+{0}%',
-        desc: ['Molotov Cocktail burn range +{0}%.', '燃烧瓶的爆燃范围扩大{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TowerBackupPower', en: 'Defenses run during outages', zh: '停电备用电池',
-        what: ['Electric traps and chainsaws keep running at half speed when the power is out. No numbers.', '停电时电网和电锯仍能以半速运转。没有数值。'],
+        desc: 'Molotov Cocktail burn range +{0}%.' });
+      fx({ cat: 'defense', script: 'AE_TowerBackupPower', en: 'Defenses run during outages',
+        what: 'Electric traps and chainsaws keep running at half speed when the power is out. No numbers.',
         params: [],
-        line: ['Half speed in outages', '停电半速运转'],
-        desc: ['Electric traps and chainsaws keep running at half speed during power outages.', '停电时电网和电锯仍能以半速继续运转'] });
-      fx({ cat: 'defense', script: 'AE_TowerDeviceDamageBonus', en: 'Defenses hit harder', zh: '防御装置攻击力',
-        what: ['Spikes, electric traps, chainsaws and other defense structures deal more damage.', '尖刺、电网、电锯等防御装置攻击力提高。'],
-        params: [pct('FloatValue0', 'More damage', '攻击力提升', [15, 30, 45])],
+        line: 'Half speed in outages',
+        desc: 'Electric traps and chainsaws keep running at half speed during power outages.' });
+      fx({ cat: 'defense', script: 'AE_TowerDeviceDamageBonus', en: 'Defenses hit harder',
+        what: 'Spikes, electric traps, chainsaws and other defense structures deal more damage.',
+        params: [pct('FloatValue0', 'More damage', [15, 30, 45])],
         line: '+{0}%',
-        desc: ['Spikes, electric traps, chainsaws and other defense structures deal {0}% more damage.', '尖刺、电网、电锯等防御装置的攻击力提升{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TowerDeviceMaxDurability', en: 'Tougher defenses', zh: '防御装置耐久提升',
-        what: ['Defense structures have more max Durability.', '防御装置的耐久上限提高。'],
-        params: [pct('FloatValue0', 'More Durability', '耐久提升', [30, 60, 90])],
+        desc: 'Spikes, electric traps, chainsaws and other defense structures deal {0}% more damage.' });
+      fx({ cat: 'defense', script: 'AE_TowerDeviceMaxDurability', en: 'Tougher defenses',
+        what: 'Defense structures have more max Durability.',
+        params: [pct('FloatValue0', 'More Durability', [30, 60, 90])],
         line: '+{0}%',
-        desc: ['Defense structures get {0}% more max Durability.', '防御装置的耐久上限提升{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TowerDeviceSpeedBonus', en: 'Defenses attack faster', zh: '防御装置攻速',
-        what: ['Defense structures wait less between attacks.', '防御装置的攻击间隔缩短。'],
-        params: [pct('FloatValue0', 'Shorter wait', '间隔缩短', [15, 30, 45])],
+        desc: 'Defense structures get {0}% more max Durability.' });
+      fx({ cat: 'defense', script: 'AE_TowerDeviceSpeedBonus', en: 'Defenses attack faster',
+        what: 'Defense structures wait less between attacks.',
+        params: [pct('FloatValue0', 'Shorter wait', [15, 30, 45])],
         line: '-{0}%',
-        desc: ['Defense structures wait {0}% less between attacks.', '防御装置的攻击间隔缩短{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TowerHitSlowEnhance', en: 'Stronger stun and slow', zh: '麻痹减速增强',
-        what: ['When a defense hits a zombie, its stun and slow work better.', '装置命中丧尸时的麻痹减速效果更强。'],
-        params: [pct('FloatValue0', 'Stronger by', '增强', [15, 30, 45])],
+        desc: 'Defense structures wait {0}% less between attacks.' });
+      fx({ cat: 'defense', script: 'AE_TowerHitSlowEnhance', en: 'Stronger stun and slow',
+        what: 'When a defense hits a zombie, its stun and slow work better.',
+        params: [pct('FloatValue0', 'Stronger by', [15, 30, 45])],
         line: '+{0}%',
-        desc: ['Stun and slow from defense hits are {0}% stronger.', '装置命中丧尸时的麻痹减速效果增强{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TowerWaveKillMorale', en: 'Morale from kills', zh: '击杀回复心态',
-        what: ['After each wave of defense, recover Morale for every 5 kills, up to 10 a wave.', '每波防守结束后按击杀数恢复心态，单波最多10点。'],
-        params: [num('FloatValue0', 'Morale per 5 kills', '每5杀心态', ['', '点'], [1, 2, 3], { scale: 5 })],
+        desc: 'Stun and slow from defense hits are {0}% stronger.' });
+      fx({ cat: 'defense', script: 'AE_TowerWaveKillMorale', en: 'Morale from kills',
+        what: 'After each wave of defense, recover Morale for every 5 kills, up to 10 a wave.',
+        params: [num('FloatValue0', 'Morale per 5 kills', '#points', [1, 2, 3], { scale: 5 })],
         line: '+{0}',
-        desc: ['After each wave, recover {0} Morale for every 5 kills, up to 10 a wave.', '每波防守结束后按击杀数恢复心态，每5杀恢复{0}点，单波最多10点'] });
-      fx({ cat: 'defense', script: 'AE_TrapBaitCapacityBonus', en: 'Bigger bait bay', zh: '诱饵仓扩容',
-        what: ['The Auto Trap Cage holds more bait (normally 8 slots).', '自动诱捕笼的诱饵仓更大（原本8格）。'],
-        params: [num('FloatValue0', 'Extra slots', '额外格数', ['', '格'], [1, 2])],
+        desc: 'After each wave, recover {0} Morale for every 5 kills, up to 10 a wave.' });
+      fx({ cat: 'defense', script: 'AE_TrapBaitCapacityBonus', en: 'Bigger bait bay',
+        what: 'The Auto Trap Cage holds more bait (normally 8 slots).',
+        params: [num('FloatValue0', 'Extra slots', '#slots', [1, 2])],
         line: '+{0}',
-        desc: ['The Auto Trap Cage bait bay gets {0|more slot} (normally 8).', '自动诱捕笼的诱饵仓增加 {0} 格（原本 8 格）'] });
-      fx({ cat: 'defense', script: 'AE_TrapBaitMultiplier', en: 'Better bait', zh: '诱饵增效',
-        what: ['Bait works better in every trap.', '所有陷阱的诱饵效果更好。'],
-        params: [pct('FloatValue0', 'Better by', '提升', [30, 60, 90])],
+        desc: 'The Auto Trap Cage bait bay gets {0|more slot} (normally 8).' });
+      fx({ cat: 'defense', script: 'AE_TrapBaitMultiplier', en: 'Better bait',
+        what: 'Bait works better in every trap.',
+        params: [pct('FloatValue0', 'Better by', [30, 60, 90])],
         line: '+{0}%',
-        desc: ['Bait works {0}% better in every trap.', '提升所有陷阱的诱饵系数+{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TrapDurabilityBonus', en: 'Tougher traps', zh: '陷阱耐久提升',
-        what: ['Traps have more max Durability.', '陷阱最大耐久提高。'],
-        params: [pct('FloatValue0', 'More Durability', '耐久提升', [20, 40, 60])],
+        desc: 'Bait works {0}% better in every trap.' });
+      fx({ cat: 'defense', script: 'AE_TrapDurabilityBonus', en: 'Tougher traps',
+        what: 'Traps have more max Durability.',
+        params: [pct('FloatValue0', 'More Durability', [20, 40, 60])],
         line: '+{0}%',
-        desc: ['Trap max Durability +{0}%.', '陷阱最大耐久 +{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TrapIntervalReduce', en: 'Traps catch sooner', zh: '陷阱捕获更快',
-        what: ['Traps wait less between catches.', '陷阱捕获间隔缩短。'],
-        params: [pct('FloatValue0', 'Shorter wait', '间隔缩短', [5, 10, 15])],
+        desc: 'Trap max Durability +{0}%.' });
+      fx({ cat: 'defense', script: 'AE_TrapIntervalReduce', en: 'Traps catch sooner',
+        what: 'Traps wait less between catches.',
+        params: [pct('FloatValue0', 'Shorter wait', [5, 10, 15])],
         line: '-{0}%',
-        desc: ['Traps wait {0}% less between catches.', '陷阱捕获间隔 -{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TrapNightCapture', en: 'Better catches at night', zh: '夜间捕获加成',
-        what: ['From 7 PM to 7 AM, traps are more likely to catch prey.', '夜间（19点至次日7点）陷阱更容易捕获猎物。'],
-        params: [pct('FloatValue0', 'More likely', '权重提高', [15, 30])],
+        desc: 'Traps wait {0}% less between catches.' });
+      fx({ cat: 'defense', script: 'AE_TrapNightCapture', en: 'Better catches at night',
+        what: 'From 7 PM to 7 AM, traps are more likely to catch prey.',
+        params: [pct('FloatValue0', 'More likely', [15, 30])],
         line: '+{0}%',
-        desc: ['From 7 PM to 7 AM, traps are {0}% more likely to catch prey.', '夜间（19点至次日7点）陷阱捕获猎物的权重提高{0}%'] });
-      fx({ cat: 'defense', script: 'AE_TrapPreySeedBonus', en: 'Seeds from trapped prey', zh: '猎物带种子',
-        what: ['Better odds of finding seeds when you collect trapped prey.', '取走陷阱猎物时更容易获得种子。'],
-        params: [pct('FloatValue0', 'Better odds', '概率提高', [5, 10, 15])],
+        desc: 'From 7 PM to 7 AM, traps are {0}% more likely to catch prey.' });
+      fx({ cat: 'defense', script: 'AE_TrapPreySeedBonus', en: 'Seeds from trapped prey',
+        what: 'Better odds of finding seeds when you collect trapped prey.',
+        params: [pct('FloatValue0', 'Better odds', [5, 10, 15])],
         line: '+{0}%',
-        desc: ['+{0}% chance to find seeds when you collect trapped prey.', '取走陷阱猎物时获得种子的概率+{0}%'] });
+        desc: '+{0}% chance to find seeds when you collect trapped prey.' });
       // The game starts a rat's chance to bolt at 70%, and each 0.1 also keeps rats in storage 0.5 seconds longer.
-      fx({ cat: 'defense', script: 'AE_RatCatchEase', en: 'Catch rats by hand', zh: '徒手抓鼠',
-        what: ['Rats are less likely to bolt when you grab them, and rats in storage stay longer.', '徒手抓鼠更容易得手，储物家具里的老鼠停留更久。'],
-        params: [pct('FloatValue0', 'Less likely to bolt', '逃跑概率降低', [10, 20, 30])],
+      fx({ cat: 'defense', script: 'AE_RatCatchEase', en: 'Catch rats by hand',
+        what: 'Rats are less likely to bolt when you grab them, and rats in storage stay longer.',
+        params: [pct('FloatValue0', 'Less likely to bolt', [10, 20, 30])],
         line: '-{0}%',
-        desc: (v, zh) => zh
-          ? '徒手抓鼠更容易得手：老鼠受惊逃跑的概率由 70% 降至 ' + fmt(Math.max(0, 70 - v.FloatValue0)) + '%，储物家具里的老鼠多停留 ' + fmt(v.FloatValue0 / 20) + ' 秒'
-          : 'Rats are easier to catch by hand: the chance a rat bolts drops from 70% to ' + fmt(Math.max(0, 70 - v.FloatValue0)) + '%, and rats in storage stay ' + fmt(v.FloatValue0 / 20) + 's longer.' });
-      fx({ cat: 'defense', script: 'AE_EndlessTrapCost', modes: 'endless', en: 'Traps wear less', zh: '陷阱损耗降低',
-        what: ['Each catch uses less trap Durability.', '陷阱每次捕获消耗的耐久降低。'],
-        params: [pct('FloatValue0', 'Less wear', '损耗降低', [30, 60, 90])],
+        desc: (v, zh) => say(zh, 'Rats are easier to catch by hand: the chance a rat bolts drops from 70% to {0}%, and rats in storage stay {1}s longer.', Math.max(0, 70 - v.FloatValue0), v.FloatValue0 / 20)});
+      fx({ cat: 'defense', script: 'AE_EndlessTrapCost', modes: 'endless', en: 'Traps wear less',
+        what: 'Each catch uses less trap Durability.',
+        params: [pct('FloatValue0', 'Less wear', [30, 60, 90])],
         line: '-{0}%',
-        desc: ['Each catch uses {0}% less trap Durability.', '陷阱每次捕获消耗的耐久降低 {0}%'] });
-      fx({ cat: 'defense', script: 'AE_EndlessEarlyWaveCut', modes: 'endless', en: 'Weaker early hordes', zh: '早期尸潮削弱',
-        what: ['For the first 10 days, zombies in hordes have less health.', '前10天的尸潮丧尸血量降低。'],
-        params: [pct('FloatValue0', 'Less health', '血量降低', [50, 75, 90])],
+        desc: 'Each catch uses {0}% less trap Durability.' });
+      fx({ cat: 'defense', script: 'AE_EndlessEarlyWaveCut', modes: 'endless', en: 'Weaker early hordes',
+        what: 'For the first 10 days, zombies in hordes have less health.',
+        params: [pct('FloatValue0', 'Less health', [50, 75, 90])],
         line: '-{0}%',
-        desc: ['For the first 10 days, zombies in hordes have {0}% less health.', '前 10 天的尸潮丧尸血量降低 {0}%'] });
+        desc: 'For the first 10 days, zombies in hordes have {0}% less health.' });
 
       // Money and trade.
-      const WISH_BONUSES = [[303311, 'Wish Reward I'], [303321, 'Wish Reward II'], [303331, 'Wish Reward III']].map((w, i) => ({ v: w[0], en: w[1], zh: '愿望奖励 Lv' + (i + 1) }));
+      const WISH_BONUSES = [[303311, 'Wish Reward I'], [303321, 'Wish Reward II'], [303331, 'Wish Reward III']].map((w, i) => ({ v: w[0], en: w[1], zh: zhOf(w[1]) }));
 
-      fx({ cat: 'money', script: 'AE_DroneForagingExtraTrip', en: 'More drone foraging trips', zh: '无人机拾荒次数',
-        what: ['The drone can go foraging more times each day.', '无人机每日可拾荒派遣次数增加。'],
-        params: [num('FloatValue0', 'Extra trips', '额外次数', ['', '次'], [1, 2])],
+      fx({ cat: 'money', script: 'AE_DroneForagingExtraTrip', en: 'More drone foraging trips',
+        what: 'The drone can go foraging more times each day.',
+        params: [num('FloatValue0', 'Extra trips', '#times', [1, 2])],
         line: '+{0}',
-        desc: ['The drone can go foraging {0|more time} each day.', '无人机每日可拾荒派遣次数 +{0}'] });
-      fx({ cat: 'money', script: 'AE_StrangerTradeBonusGift', en: 'Gifts from trades', zh: '交易附赠礼物',
-        what: ['A trade can come with a small free gift.', '成交时有概率额外获赠小礼物。'],
-        params: [pct('FloatValue0', 'Chance', '概率', [15, 30, 45])],
+        desc: 'The drone can go foraging {0|more time} each day.' });
+      fx({ cat: 'money', script: 'AE_StrangerTradeBonusGift', en: 'Gifts from trades',
+        what: 'A trade can come with a small free gift.',
+        params: [pct('FloatValue0', 'Chance', [15, 30, 45])],
         line: '{0}%',
-        desc: ['Each trade has a {0}% chance to come with a small gift.', '每次成交有{0}%概率额外获赠1件小礼物'] });
-      fx({ cat: 'money', script: 'AE_StrangerTradeDealMorale', en: 'Morale from trades', zh: '成交回复心态',
-        what: ['Each trade restores some Morale.', '每次成交额外回复心态。'],
-        params: [num('FloatValue0', 'Extra Morale', '额外心态', ['', '点'], [2, 4, 6])],
+        desc: 'Each trade has a {0}% chance to come with a small gift.' });
+      fx({ cat: 'money', script: 'AE_StrangerTradeDealMorale', en: 'Morale from trades',
+        what: 'Each trade restores some Morale.',
+        params: [num('FloatValue0', 'Extra Morale', '#points', [2, 4, 6])],
         line: '+{0}',
-        desc: ['Each trade restores {0} extra Morale.', '每次成交额外回 {0} 点心态'] });
-      fx({ cat: 'money', script: 'AE_MoraleToPointBoost', en: 'Better Morale to points rate', zh: '心态生金',
-        what: ['At the end of each day, Morale turns into Survival Points at a better rate (normally 5 Morale for 1 point).', '每日结算时，心态转化生存点的效率提升（原本5:1）。'],
-        params: [num('FloatValue0', 'Less Morale per point', '每点少用心态', ['', ''], [1, 2, 3])],
+        desc: 'Each trade restores {0} extra Morale.' });
+      fx({ cat: 'money', script: 'AE_MoraleToPointBoost', en: 'Better Morale to points rate',
+        what: 'At the end of each day, Morale turns into Survival Points at a better rate (normally 5 Morale for 1 point).',
+        params: [num('FloatValue0', 'Less Morale per point', '', [1, 2, 3])],
         line: (v, zh) => fmt(Math.max(1, 5 - v.FloatValue0)) + ':1',
-        desc: (v, zh) => zh
-          ? '每日结算时，心态转化生存点效率提升（5:1 到 ' + fmt(Math.max(1, 5 - v.FloatValue0)) + ':1）'
-          : 'At the end of each day, ' + fmt(Math.max(1, 5 - v.FloatValue0)) + ' Morale turns into 1 Survival Point, down from 5.' });
-      fx({ cat: 'money', script: 'AE_StockpileDailyPoints', en: 'Survival Points from stored food', zh: '储粮返生存点',
-        what: ['Each day, food stored at home pays Survival Points, up to 3 a day.', '每日结算按家中食物储备返还生存点，每日最多3点。'],
-        params: [num('FloatValue0', 'Points per 500 Satiety', '每500饱腹返点', ['', '点'], [1, 2, 3], { scale: 500 })],
+        desc: (v, zh) => say(zh, 'At the end of each day, {0} Morale turns into 1 Survival Point, down from 5.', Math.max(1, 5 - v.FloatValue0))});
+      fx({ cat: 'money', script: 'AE_StockpileDailyPoints', en: 'Survival Points from stored food',
+        what: 'Each day, food stored at home pays Survival Points, up to 3 a day.',
+        params: [num('FloatValue0', 'Points per 500 Satiety', '#points', [1, 2, 3], { scale: 500 })],
         line: '+{0}',
-        desc: ['Each day, get {0} Survival Points for every 500 Satiety of food stored at home, up to 3 a day.', '每日结算按家中食物储备返还生存点：每500点储备饱腹值返{0}点，每日最多3点'] });
-      fx({ cat: 'money', script: 'AE_PioneerCrisisBelief', en: 'Planning Points from crises', zh: '危机获得信念点',
-        what: ['Each crisis you get through gives Planning Points.', '每克服一次危机获得信念点。'],
-        params: [num('IntValue0', 'Planning Points', '信念点', ['', '点'], [5, 10, 15])],
+        desc: 'Each day, get {0} Survival Points for every 500 Satiety of food stored at home, up to 3 a day.' });
+      fx({ cat: 'money', script: 'AE_PioneerCrisisBelief', en: 'Planning Points from crises',
+        what: 'Each crisis you get through gives Planning Points.',
+        params: [num('IntValue0', 'Planning Points', '#points', [5, 10, 15])],
         line: '+{0}',
-        desc: ['Get {0} Planning Points for each crisis you get through.', '每成功克服一次危机，获得 {0} 点信念点'] });
-      fx({ cat: 'money', script: 'Annual_Bonus_0', en: 'Points now, fewer later', zh: '短期激励',
-        what: ['Extra Survival Points each day for 5 days, then 1 fewer each day for the next 5.', '此后5天每日多得生存点，之后5天每日少得1点。'],
-        params: [hide('IntValue1', 302611), num('IntValue0', 'Extra points a day', '每日多得', ['', '点'], [3, 6, 9])],
+        desc: 'Get {0} Planning Points for each crisis you get through.' });
+      fx({ cat: 'money', script: 'Annual_Bonus_0', en: 'Points now, fewer later',
+        what: 'Extra Survival Points each day for 5 days, then 1 fewer each day for the next 5.',
+        params: [hide('IntValue1', 302611), num('IntValue0', 'Extra points a day', '#points', [3, 6, 9])],
         line: '+{0}',
-        desc: ['Get {0} extra Survival Points each day for the next 5 days, then 1 fewer each day for the 5 days after.', '此后5天每日结算多得{0}点生存点，之后5天每日少得1点'] });
-      fx({ cat: 'money', script: 'CrisisSettlementBonus', en: 'Points during a crisis', zh: '危机红利',
-        what: ['During a crisis, each day pays extra Survival Points.', '危机期间每日结算额外获得生存点。'],
-        params: [num('IntValue0', 'Extra points', '额外生存点', ['', '点'], [3, 6, 9])],
+        desc: 'Get {0} extra Survival Points each day for the next 5 days, then 1 fewer each day for the 5 days after.' });
+      fx({ cat: 'money', script: 'CrisisSettlementBonus', en: 'Points during a crisis',
+        what: 'During a crisis, each day pays extra Survival Points.',
+        params: [num('IntValue0', 'Extra points', '#points', [3, 6, 9])],
         line: '+{0}',
-        desc: ['During a crisis, get {0} extra Survival Points at the end of each day.', '危机期间，每日结算额外获得{0}点生存点'] });
-      fx({ cat: 'money', script: 'Daily_Closing_Plan', en: 'Flat Survival Points each day', zh: '每日固定生存点',
-        what: ['Each day pays a few more Survival Points.', '每日结算时多得生存点。'],
-        params: [num('IntValue0', 'Extra points', '额外生存点', ['', '点'], [1, 2])],
+        desc: 'During a crisis, get {0} extra Survival Points at the end of each day.' });
+      fx({ cat: 'money', script: 'Daily_Closing_Plan', en: 'Flat Survival Points each day',
+        what: 'Each day pays a few more Survival Points.',
+        params: [num('IntValue0', 'Extra points', '#points', [1, 2])],
         line: '+{0}',
-        desc: ['Get {0} more Survival Points at the end of each day.', '每日结算时获得的生存点增加{0}点'] });
-      fx({ cat: 'money', script: 'Health_Reward', en: 'Points for a healthy day', zh: '健康奖励',
-        what: ['A day that ends with no bad statuses pays extra Survival Points.', '结算时若没有任何不良状态，额外获得生存点。'],
-        params: [num('IntValue0', 'Extra points', '额外生存点', ['', '点'], [2, 4, 6])],
+        desc: 'Get {0} more Survival Points at the end of each day.' });
+      fx({ cat: 'money', script: 'Health_Reward', en: 'Points for a healthy day',
+        what: 'A day that ends with no bad statuses pays extra Survival Points.',
+        params: [num('IntValue0', 'Extra points', '#points', [2, 4, 6])],
         line: '+{0}',
-        desc: ['Get {0} extra Survival Points at the end of a day with no bad statuses.', '结算时若没有任何不良状态，则额外获得生存点（{0}点）'] });
-      fx({ cat: 'money', script: 'Task_Bonus', en: 'Points for missions', zh: '任务奖金',
-        what: ['Each mission you finish pays extra Survival Points.', '每次完成任务额外获得生存点。'],
-        params: [num('IntValue0', 'Extra points', '额外生存点', ['', '点'], [1, 2, 3])],
+        desc: 'Get {0} extra Survival Points at the end of a day with no bad statuses.' });
+      fx({ cat: 'money', script: 'Task_Bonus', en: 'Points for missions',
+        what: 'Each mission you finish pays extra Survival Points.',
+        params: [num('IntValue0', 'Extra points', '#points', [1, 2, 3])],
         line: '+{0}',
-        desc: ['Get {0} extra Survival Points each time you finish a mission.', '每次完成任务后获得额外生存点 {0}点'] });
+        desc: 'Get {0} extra Survival Points each time you finish a mission.' });
       // Each status in WISH_BONUSES gives 1 point for 24 hours. The game gives one per level of Wish Reward.
-      fx({ cat: 'money', script: 'PostDisaster_AddWishRewardBuff', en: 'A point for each wish', zh: '愿望奖励生存点',
-        what: ['Fulfilling a wish gives 1 extra Survival Point. The game has one of these per level of Wish Reward.', '完成愿望后额外获得1点生存点。游戏中愿望奖励的每一级各有一个。'],
-        params: [pick('IntValue0', 'Bonus', '加成', () => WISH_BONUSES, 303311)],
+      fx({ cat: 'money', script: 'PostDisaster_AddWishRewardBuff', en: 'A point for each wish',
+        what: 'Fulfilling a wish gives 1 extra Survival Point. The game has one of these per level of Wish Reward.',
+        params: [pick('IntValue0', 'Bonus', () => WISH_BONUSES, 303311)],
         line: '+1',
-        desc: ['Fulfilling a wish gives 1 extra Survival Point ({0}).', '完成愿望后额外获得1点生存点（{0}）'] });
-      fx({ cat: 'money', script: 'Buff_305810', en: 'Trade Life for points', zh: '生命换生存点',
-        what: ['Lose some Life right away to get Survival Points.', '立即减少生命值，换取生存点。'],
-        params: [hide('FloatValue0', -20), num('IntValue0', 'Survival Points', '生存点', ['', '点'], [5, 10, 15]), num('FloatValue1', 'Life lost', '失去生命', ['', '点'], [20], { scale: -1 })],
+        desc: 'Fulfilling a wish gives 1 extra Survival Point ({0}).' });
+      fx({ cat: 'money', script: 'Buff_305810', en: 'Trade Life for points',
+        what: 'Lose some Life right away to get Survival Points.',
+        params: [hide('FloatValue0', -20), num('IntValue0', 'Survival Points', '#points', [5, 10, 15]), num('FloatValue1', 'Life lost', '#points', [20], { scale: -1 })],
         line: '+{0}',
-        desc: ['Lose {1} Life to get {0} Survival Points.', '主动减少{1}点生命值，以换取{0}点生存点'] });
-      fx({ cat: 'money', script: 'Buff_305910', en: 'Trade supplies for points', zh: '物资换生存点',
-        what: ['Lose some random supplies right away to get Survival Points.', '随机失去物资，换取生存点。'],
-        params: [num('IntValue0', 'Survival Points', '生存点', ['', '点'], [8, 16, 24]), num('IntValue1', 'Items lost', '失去物资', ['', '件'], [3, 6, 9])],
+        desc: 'Lose {1} Life to get {0} Survival Points.' });
+      fx({ cat: 'money', script: 'Buff_305910', en: 'Trade supplies for points',
+        what: 'Lose some random supplies right away to get Survival Points.',
+        params: [num('IntValue0', 'Survival Points', '#points', [8, 16, 24]), num('IntValue1', 'Items lost', '#items', [3, 6, 9])],
         line: '+{0}',
-        desc: ['Lose {1} random supply items to get {0} Survival Points.', '随机失去{1}件物资，以换取{0}点生存点'] });
-      fx({ cat: 'money', script: 'Buff_305410', en: 'Double crisis rewards', zh: '危机奖励翻倍',
-        what: ['Every reward for getting through a crisis is doubled. No numbers.', '成功度过危机后获得的所有奖励翻倍。没有数值。'],
+        desc: 'Lose {1} random supply items to get {0} Survival Points.' });
+      fx({ cat: 'money', script: 'Buff_305410', en: 'Double crisis rewards',
+        what: 'Every reward for getting through a crisis is doubled. No numbers.',
         params: [],
-        line: ['x2', '翻倍'],
-        desc: ['Rewards for getting through a crisis are doubled.', '成功度过危机后，获得的所有奖励翻倍'] });
+        line: 'x2',
+        desc: 'Rewards for getting through a crisis are doubled.' });
 
       // Camps and aid, all Endless mode.
-      fx({ cat: 'camps', script: 'AE_EndlessAidCooldown', modes: 'endless', en: 'Ask for aid more often', zh: '求援冷却缩短',
-        what: ['Asking for aid has a shorter cooldown (normally 12 days).', '主动求援的冷却时间缩短（原本12天）。'],
-        params: [num('FloatValue0', 'Days shorter', '缩短天数', ['', '天'], [1, 2, 3])],
+      fx({ cat: 'camps', script: 'AE_EndlessAidCooldown', modes: 'endless', en: 'Ask for aid more often',
+        what: 'Asking for aid has a shorter cooldown (normally 12 days).',
+        params: [num('FloatValue0', 'Days shorter', '#days', [1, 2, 3])],
         line: '-{0}',
-        desc: (v, zh) => zh ? '主动求援的冷却时间缩短至 ' + fmt(Math.max(0, 12 - v.FloatValue0)) + ' 天' : 'Asking for aid has a ' + plural(Math.max(0, 12 - v.FloatValue0), 'day') + ' cooldown, down from 12.' });
-      fx({ cat: 'camps', script: 'AE_EndlessAidForecast', modes: 'endless', en: 'Aid requests announced early', zh: '求援提前预告',
-        what: ['Camp aid requests show up a day early, with whether they need supplies or defense. No numbers.', '营地求援提前一天预告，并标明需要物资还是协防。没有数值。'],
+        desc: (v, zh) => say(zh, 'Asking for aid has a {0|day} cooldown, down from 12.', Math.max(0, 12 - v.FloatValue0))});
+      fx({ cat: 'camps', script: 'AE_EndlessAidForecast', modes: 'endless', en: 'Aid requests announced early',
+        what: 'Camp aid requests show up a day early, with whether they need supplies or defense. No numbers.',
         params: [],
-        line: ['1 day early', '提前1天'],
-        desc: ['Camp aid requests are announced a day early, with whether they need supplies or defense.', '营地求援提前一天预告，并标明对方需要物资还是协防'] });
-      fx({ cat: 'camps', script: 'AE_EndlessAidRetreat', modes: 'endless', en: 'Reinforcements draw more zombies', zh: '援军引走更多丧尸',
-        what: ['Reinforcements you call for draw away more zombies.', '主动求援时，援军能引走更多丧尸。'],
-        params: [pct('FloatValue0', 'More zombies', '引走更多', [50, 100, 150], { step: 25 })],
+        line: '1 day early',
+        desc: 'Camp aid requests are announced a day early, with whether they need supplies or defense.' });
+      fx({ cat: 'camps', script: 'AE_EndlessAidRetreat', modes: 'endless', en: 'Reinforcements draw more zombies',
+        what: 'Reinforcements you call for draw away more zombies.',
+        params: [pct('FloatValue0', 'More zombies', [50, 100, 150], { step: 25 })],
         line: '+{0}%',
-        desc: ['Reinforcements you call for draw away {0}% more zombies.', '主动求援时，援军引走的丧尸增加{0}%'] });
-      fx({ cat: 'camps', script: 'AE_EndlessCampAidRound', modes: 'endless', en: 'Camps can call for aid more', zh: '营地求援次数',
-        what: ['The Recycling Yard, East Camp and Rooftop Nursery can each call for aid more times.', '回收站、城东营地、育苗棚的求援次数上限提高。'],
-        params: [num('FloatValue0', 'Extra calls', '额外次数', ['', '次'], [1, 2, 3])],
+        desc: 'Reinforcements you call for draw away {0}% more zombies.' });
+      fx({ cat: 'camps', script: 'AE_EndlessCampAidRound', modes: 'endless', en: 'Camps can call for aid more',
+        what: 'The Recycling Yard, East Camp and Rooftop Nursery can each call for aid more times.',
+        params: [num('FloatValue0', 'Extra calls', '#times', [1, 2, 3])],
         line: '+{0}',
-        desc: ['The Recycling Yard, East Camp and Rooftop Nursery can each call for aid {0|more time}.', '回收站、城东营地、育苗棚的求援次数上限提高 {0} 次'] });
-      fx({ cat: 'camps', script: 'AE_EndlessCampDailyCap', modes: 'endless', en: 'Higher daily camp rewards', zh: '营地回馈上限',
-        what: ['Camps can pay more each day (normally up to 3 points).', '每日营地回馈上限提高（原本3点）。'],
-        params: [num('FloatValue0', 'Higher cap', '上限提高', ['', '点'], [1, 2, 3])],
+        desc: 'The Recycling Yard, East Camp and Rooftop Nursery can each call for aid {0|more time}.' });
+      fx({ cat: 'camps', script: 'AE_EndlessCampDailyCap', modes: 'endless', en: 'Higher daily camp rewards',
+        what: 'Camps can pay more each day (normally up to 3 points).',
+        params: [num('FloatValue0', 'Higher cap', '#points', [1, 2, 3])],
         line: '+{0}',
-        desc: (v, zh) => zh ? '每日营地回馈上限提高至 ' + fmt(3 + v.FloatValue0) + ' 点' : 'Daily camp rewards are capped at ' + plural(3 + v.FloatValue0, 'point') + ', up from 3.' });
-      fx({ cat: 'camps', script: 'AE_EndlessCampDailyDouble', modes: 'endless', en: 'Double camp rewards', zh: '营地回馈翻倍',
-        what: ['Daily camp rewards double while 4 or more camps you helped are still standing. No numbers.', '同时有4个及以上你帮助过的营地存活时，每日营地回馈翻倍。没有数值。'],
+        desc: (v, zh) => say(zh, 'Daily camp rewards are capped at {0|point}, up from 3.', 3 + v.FloatValue0)});
+      fx({ cat: 'camps', script: 'AE_EndlessCampDailyDouble', modes: 'endless', en: 'Double camp rewards',
+        what: 'Daily camp rewards double while 4 or more camps you helped are still standing. No numbers.',
         params: [],
-        line: ['x2', '翻倍'],
-        desc: ['Daily camp rewards are doubled while 4 or more camps you have helped remain.', '同时有 4 个及以上你帮助过的营地存活时，每日营地回馈翻倍'] });
-      fx({ cat: 'camps', script: 'AE_EndlessCampEvacPoint', modes: 'endless', en: 'More points for camp evacuations', zh: '协助撤离生存点',
-        what: ['Helping a camp evacuate pays more Survival Points (normally 10).', '协助营地撤离的一次性生存点提高（原本10点）。'],
-        params: [num('FloatValue0', 'Extra points', '额外生存点', ['', '点'], [10, 20, 30])],
+        line: 'x2',
+        desc: 'Daily camp rewards are doubled while 4 or more camps you have helped remain.' });
+      fx({ cat: 'camps', script: 'AE_EndlessCampEvacPoint', modes: 'endless', en: 'More points for camp evacuations',
+        what: 'Helping a camp evacuate pays more Survival Points (normally 10).',
+        params: [num('FloatValue0', 'Extra points', '#points', [10, 20, 30])],
         line: '+{0}',
-        desc: (v, zh) => zh ? '协助营地撤离的一次性生存点提高至 ' + fmt(10 + v.FloatValue0) + ' 点' : 'Helping a camp evacuate pays ' + plural(10 + v.FloatValue0, 'Survival Point') + ', up from 10.' });
-      fx({ cat: 'camps', script: 'AE_EndlessCampRestock', modes: 'endless', en: 'Camps restock more', zh: '营地补货增加',
-        what: ['Stable camps restock more items each day.', '状态稳定的营地每天多补货。'],
-        params: [num('FloatValue0', 'Extra items', '额外件数', ['', '件'], [1, 2, 3])],
+        desc: (v, zh) => say(zh, 'Helping a camp evacuate pays {0|Survival Point}, up from 10.', 10 + v.FloatValue0)});
+      fx({ cat: 'camps', script: 'AE_EndlessCampRestock', modes: 'endless', en: 'Camps restock more',
+        what: 'Stable camps restock more items each day.',
+        params: [num('FloatValue0', 'Extra items', '#items', [1, 2, 3])],
         line: '+{0}',
-        desc: ['Stable camps restock {0|more item} each day.', '状态稳定的营地每天多补 {0} 件货'] });
-      fx({ cat: 'camps', script: 'AE_EndlessCrisisPoint', modes: 'endless', en: 'Points for each crisis', zh: '危机生存点',
-        what: ['Each crisis you get through pays extra Survival Points.', '每度过一次危机额外获得生存点。'],
-        params: [num('FloatValue0', 'Extra points', '额外生存点', ['', '点'], [5, 10, 15])],
+        desc: 'Stable camps restock {0|more item} each day.' });
+      fx({ cat: 'camps', script: 'AE_EndlessCrisisPoint', modes: 'endless', en: 'Points for each crisis',
+        what: 'Each crisis you get through pays extra Survival Points.',
+        params: [num('FloatValue0', 'Extra points', '#points', [5, 10, 15])],
         line: '+{0}',
-        desc: ['Get {0} extra Survival Points each time you get through a crisis.', '每度过一次危机，额外获得 {0} 点生存点'] });
-      fx({ cat: 'camps', script: 'AE_EndlessEarlyDailyPoint', modes: 'endless', en: 'Points in the first 10 days', zh: '前10天生存点',
-        what: ['For the first 10 days, each day pays extra Survival Points.', '前10天每日结算额外获得生存点。'],
-        params: [num('FloatValue0', 'Extra points', '额外生存点', ['', '点'], [3, 5, 8])],
+        desc: 'Get {0} extra Survival Points each time you get through a crisis.' });
+      fx({ cat: 'camps', script: 'AE_EndlessEarlyDailyPoint', modes: 'endless', en: 'Points in the first 10 days',
+        what: 'For the first 10 days, each day pays extra Survival Points.',
+        params: [num('FloatValue0', 'Extra points', '#points', [3, 5, 8])],
         line: '+{0}',
-        desc: ['For the first 10 days, get {0} extra Survival Points at the end of each day.', '前 10 天每日结算时额外获得 {0} 点生存点'] });
-      fx({ cat: 'camps', script: 'AE_EndlessFallDefer', modes: 'endless', en: 'Sites fall later', zh: '探索点推迟沦陷',
-        what: ['Every exploration site falls 5 days later, and shows a countdown 5 days before it falls. No numbers.', '所有探索点的沦陷推迟5天，并在沦陷前5天显示倒计时。没有数值。'],
+        desc: 'For the first 10 days, get {0} extra Survival Points at the end of each day.' });
+      fx({ cat: 'camps', script: 'AE_EndlessFallDefer', modes: 'endless', en: 'Sites fall later',
+        what: 'Every exploration site falls 5 days later, and shows a countdown 5 days before it falls. No numbers.',
         params: [],
-        line: ['5 days later', '推迟5天'],
-        desc: ['All exploration sites fall 5 days later, with a countdown shown 5 days before they fall.', '所有探索点的沦陷推迟 5 天，并在沦陷前 5 天显示倒计时'] });
-      fx({ cat: 'camps', script: 'AE_EndlessPledgeReduce', modes: 'endless', en: 'Smaller swarms from defense pledges', zh: '协防尸群缩小',
-        what: ['Zombie swarms drawn in by a defense pledge are smaller.', '因协防承诺引来的尸群规模降低。'],
-        params: [pct('FloatValue0', 'Smaller by', '降低', [25, 50, 75])],
+        line: '5 days later',
+        desc: 'All exploration sites fall 5 days later, with a countdown shown 5 days before they fall.' });
+      fx({ cat: 'camps', script: 'AE_EndlessPledgeReduce', modes: 'endless', en: 'Smaller swarms from defense pledges',
+        what: 'Zombie swarms drawn in by a defense pledge are smaller.',
+        params: [pct('FloatValue0', 'Smaller by', [25, 50, 75])],
         line: '-{0}%',
-        desc: ['Zombie swarms drawn in by a defense pledge are {0}% smaller.', '因协防承诺引来的尸群规模降低 {0}%'] });
+        desc: 'Zombie swarms drawn in by a defense pledge are {0}% smaller.' });
 
       // Wishes and events.
-      fx({ cat: 'events', script: 'Clear_Requirements', en: 'More general wishes', zh: '大类愿望更多',
-        what: ['Wishes more often ask for a general kind of thing, like food or tools.', '许愿时更容易出现大类愿望（如食物、工具）。'],
-        params: [pct('FloatValue0', 'More likely', '概率增加', [20, 40, 60])],
+      fx({ cat: 'events', script: 'Clear_Requirements', en: 'More general wishes',
+        what: 'Wishes more often ask for a general kind of thing, like food or tools.',
+        params: [pct('FloatValue0', 'More likely', [20, 40, 60])],
         line: '+{0}%',
-        desc: ['+{0}% chance that a wish asks for a general kind of thing, like food or tools.', '许愿时出现大类愿望（如需要食物、工具等）的概率增加 {0}%'] });
-      fx({ cat: 'events', script: 'Focused_Wish', en: 'More wishes', zh: '许愿更频繁',
-        what: ['Wish events show up more often.', '许愿事件更容易触发。'],
-        params: [neg('FloatValue0', 'More likely', '概率提高', [20, 40, 60])],
+        desc: '+{0}% chance that a wish asks for a general kind of thing, like food or tools.' });
+      fx({ cat: 'events', script: 'Focused_Wish', en: 'More wishes',
+        what: 'Wish events show up more often.',
+        params: [neg('FloatValue0', 'More likely', [20, 40, 60])],
         line: '+{0}%',
-        desc: ['Wish events are {0}% more likely.', '许愿事件触发的概率提高{0}%'] });
-      fx({ cat: 'events', script: 'Fortune_Favors_The_Bold', en: 'More random events', zh: '随机事件更多',
-        what: ['Random events show up more often.', '随机事件更容易触发。'],
-        params: [pct('FloatValue0', 'More likely', '概率提高', [30, 60, 90])],
+        desc: 'Wish events are {0}% more likely.' });
+      fx({ cat: 'events', script: 'Fortune_Favors_The_Bold', en: 'More random events',
+        what: 'Random events show up more often.',
+        params: [pct('FloatValue0', 'More likely', [30, 60, 90])],
         line: '+{0}%',
-        desc: ['Random events are {0}% more likely.', '随机事件触发概率+{0}%'] });
-      fx({ cat: 'events', script: 'Sustained_Action', en: 'Longer missions', zh: '任务时间延长',
-        what: ['Mission events last longer.', '任务类事件持续更久。'],
-        params: [pct('FloatValue0', 'Longer by', '延长', [50, 100, 150], { step: 25 })],
+        desc: 'Random events are {0}% more likely.' });
+      fx({ cat: 'events', script: 'Sustained_Action', en: 'Longer missions',
+        what: 'Mission events last longer.',
+        params: [pct('FloatValue0', 'Longer by', [50, 100, 150], { step: 25 })],
         line: '+{0}%',
-        desc: ['Mission events last {0}% longer.', '任务类事件的持续时间增加 {0}%'] });
-      fx({ cat: 'events', script: 'Efficient_Action', en: 'More from events', zh: '事件奖励增加',
-        what: ['Finishing an event gives bigger stat rewards.', '完成事件获得的属性奖励更多。'],
-        params: [pct('FloatValue0', 'More reward', '奖励增加', [50, 100, 150], { step: 25 })],
+        desc: 'Mission events last {0}% longer.' });
+      fx({ cat: 'events', script: 'Efficient_Action', en: 'More from events',
+        what: 'Finishing an event gives bigger stat rewards.',
+        params: [pct('FloatValue0', 'More reward', [50, 100, 150], { step: 25 })],
         line: '+{0}%',
-        desc: ['Finishing an event gives {0}% more stat rewards.', '完成事件获得的属性奖励增加 {0}%'] });
-      fx({ cat: 'events', script: 'Excess_Return', en: 'Stats from fulfilled wishes', zh: '愿望超额回报',
-        what: ['Fulfilling a wish gives extra Satiety, Morale, Stamina, Health and Life.', '成功完成愿望后额外获得饱腹、心态、精力、健康和生命。'],
+        desc: 'Finishing an event gives {0}% more stat rewards.' });
+      fx({ cat: 'events', script: 'Excess_Return', en: 'Stats from fulfilled wishes',
+        what: 'Fulfilling a wish gives extra Satiety, Morale, Stamina, Health and Life.',
         params: [
-          num('FloatValue0', 'Satiety', '饱腹', ['', '点'], [10, 20, 30]),
-          num('FloatValue1', 'Morale', '心态', ['', '点'], [10, 20, 30]),
-          num('FloatValue2', 'Stamina', '精力', ['', '点'], [10, 20, 30]),
-          num('FloatValue3', 'Health', '健康', ['', '点'], [10, 20, 30]),
-          num('FloatValue4', 'Life', '生命', ['', '点'], [10, 20, 30])
+          num('FloatValue0', 'Satiety', '#points', [10, 20, 30]),
+          num('FloatValue1', 'Morale', '#points', [10, 20, 30]),
+          num('FloatValue2', 'Stamina', '#points', [10, 20, 30]),
+          num('FloatValue3', 'Health', '#points', [10, 20, 30]),
+          num('FloatValue4', 'Life', '#points', [10, 20, 30])
         ],
         line: '+{0}',
-        desc: ['After you fulfill a wish: Satiety +{0}, Morale +{1}, Stamina +{2}, Health +{3}, Life +{4}.', '成功完成愿望后：饱腹+{0}、心态+{1}、精力+{2}、健康+{3}、生命+{4}'] });
-      fx({ cat: 'events', script: 'Buff_306210_WishBoost', en: 'A wish every day for 3 days', zh: '三天每天许愿',
-        what: ['For 3 days, a wish event shows up every day. No numbers.', '持续3天，每天必定触发一个许愿事件。没有数值。'],
+        desc: 'After you fulfill a wish: Satiety +{0}, Morale +{1}, Stamina +{2}, Health +{3}, Life +{4}.' });
+      fx({ cat: 'events', script: 'Buff_306210_WishBoost', en: 'A wish every day for 3 days',
+        what: 'For 3 days, a wish event shows up every day. No numbers.',
         params: [],
-        line: ['3 days', '3天'],
-        desc: ['For 3 days, a wish event shows up every day.', '持续3天，每天必定触发一个许愿事件'] });
-      fx({ cat: 'events', script: 'Buff_306310_AntiAnorexia', en: 'No Appetite Loss for 3 days', zh: '三天免疫厌食',
-        what: ['For 3 days you can\'t get Appetite Loss, but no wishes show up. No numbers.', '持续3天免疫「厌食」，但不会出现许愿。没有数值。'],
+        line: '3 days',
+        desc: 'For 3 days, a wish event shows up every day.' });
+      fx({ cat: 'events', script: 'Buff_306310_AntiAnorexia', en: 'No Appetite Loss for 3 days',
+        what: 'For 3 days you can\'t get Appetite Loss, but no wishes show up. No numbers.',
         params: [],
-        line: ['3 days', '3天'],
-        desc: ['For 3 days you can\'t get Appetite Loss, but no wishes show up.', '持续3天，免疫「厌食」效果，但不会出现许愿'] });
-      fx({ id: 'game:Buff_Gratitude-wish', cat: 'events', script: 'Buff_Gratitude', en: 'Wish status lasts longer', zh: '愿望状态延长',
-        what: ['The status you get after fulfilling a wish lasts longer.', '满足愿望后获得的状态持续更久。'],
-        params: [hide('IntValue0', 1009), hide('IntValue1', 1017), hours('FloatValue0', 'Longer by', '延长', [2, 4, 6, 9, 12])],
-        line: '+{0}h',
-        desc: ['The status you get after fulfilling a wish lasts {0|hour} longer.', '满足愿望后获得的状态持续时间增加{0}小时'] });
-      fx({ id: 'game:Buff_Gratitude-appetite', cat: 'food', script: 'Buff_Gratitude', en: 'Shorter Appetite Loss', zh: '厌食时间缩短',
-        what: ['Appetite Loss wears off sooner.', '「厌食」状态时间缩短。'],
-        params: [hide('IntValue0', 200), hours('FloatValue0', 'Shorter by', '缩短', [1, 2, 3, 4, 5], { scale: -1 / 3600 })],
+        line: '3 days',
+        desc: 'For 3 days you can\'t get Appetite Loss, but no wishes show up.' });
+      fx({ id: 'game:Buff_Gratitude-wish', cat: 'events', script: 'Buff_Gratitude', en: 'Wish status lasts longer',
+        what: 'The status you get after fulfilling a wish lasts longer.',
+        params: [hide('IntValue0', 1009), hide('IntValue1', 1017), hours('FloatValue0', 'Longer by', [2, 4, 6, 9, 12])],
+        // The game's Chinese card says h too.
+        line: ['+{0}h', '+{0}h'],
+        desc: 'The status you get after fulfilling a wish lasts {0|hour} longer.' });
+      fx({ id: 'game:Buff_Gratitude-appetite', cat: 'food', script: 'Buff_Gratitude', en: 'Shorter Appetite Loss',
+        what: 'Appetite Loss wears off sooner.',
+        params: [hide('IntValue0', 200), hours('FloatValue0', 'Shorter by', [1, 2, 3, 4, 5], { scale: -1 / 3600 })],
         line: '-{0}h',
-        desc: ['Appetite Loss is {0|hour} shorter.', '厌食状态时间缩短{0}小时'] });
-      fx({ cat: 'events', script: 'ExtendSatisfaction', en: 'Contentment lasts longer', zh: '心满意足延长',
-        what: ['The Contentment status lasts longer.', '「心满意足」状态的持续时间延长。'],
-        params: [hide('IntValue0', 1009), pct('FloatValue0', 'Longer by', '延长', [50, 100, 150], { step: 25 })],
+        desc: 'Appetite Loss is {0|hour} shorter.' });
+      fx({ cat: 'events', script: 'ExtendSatisfaction', en: 'Contentment lasts longer',
+        what: 'The Contentment status lasts longer.',
+        params: [hide('IntValue0', 1009), pct('FloatValue0', 'Longer by', [50, 100, 150], { step: 25 })],
         line: '+{0}%',
-        desc: ['Contentment lasts {0}% longer.', '「心满意足」状态的持续时间延长{0}%'] });
-      fx({ id: 'game:ExtendSatisfaction-fail', cat: 'events', script: 'ExtendSatisfaction', en: 'Shorter penalty for a failed wish', zh: '愿望失败惩罚缩短',
-        what: ['The bad status from a failed wish ends sooner.', '愿望失败时的惩罚状态时间缩短。'],
-        params: [hide('IntValue0', 1010), neg('FloatValue0', 'Shorter by', '缩短', [50, 75, 100])],
+        desc: 'Contentment lasts {0}% longer.' });
+      fx({ id: 'game:ExtendSatisfaction-fail', cat: 'events', script: 'ExtendSatisfaction', en: 'Shorter penalty for a failed wish',
+        what: 'The bad status from a failed wish ends sooner.',
+        params: [hide('IntValue0', 1010), neg('FloatValue0', 'Shorter by', [50, 75, 100])],
         line: '-{0}%',
-        desc: ['The penalty for a failed wish is {0}% shorter.', '愿望失败时的惩罚时间减少{0}%'] });
+        desc: 'The penalty for a failed wish is {0}% shorter.' });
 
       // Body and needs.
-      fx({ cat: 'body', script: 'Accelerate_Recovery', en: 'Shorter illnesses', zh: '疾病时间缩短',
-        what: ['Illnesses wear off sooner.', '各类疾病状态的持续时间缩短。'],
-        params: [hide('IntValue0', 1), neg('FloatValue0', 'Shorter by', '缩短', [25, 50, 75])],
+      fx({ cat: 'body', script: 'Accelerate_Recovery', en: 'Shorter illnesses',
+        what: 'Illnesses wear off sooner.',
+        params: [hide('IntValue0', 1), neg('FloatValue0', 'Shorter by', [25, 50, 75])],
         line: '-{0}%',
-        desc: ['Illnesses are {0}% shorter.', '各类疾病状态的持续时间缩短{0}%'] });
-      fx({ cat: 'body', script: 'Anti_Corrosion_Training', en: 'Safer expired food', zh: '变质食物更安全',
-        what: ['Expired food is less likely to make you sick.', '食用变质食物后罹患疾病的概率降低。'],
-        params: [neg('FloatValue0', 'Less likely by', '概率降低', [25, 50, 75])],
+        desc: 'Illnesses are {0}% shorter.' });
+      fx({ cat: 'body', script: 'Anti_Corrosion_Training', en: 'Safer expired food',
+        what: 'Expired food is less likely to make you sick.',
+        params: [neg('FloatValue0', 'Less likely by', [25, 50, 75])],
         line: '-{0}%',
-        desc: ['Expired food is {0}% less likely to make you sick.', '食用变质食物后罹患疾病的概率降低{0}%'] });
-      fx({ cat: 'body', script: 'BlackoutAdaptation', en: 'Less Stamina used in outages', zh: '停电时精力消耗降低',
-        what: ['You use less Stamina while the power is out.', '停电期间精力消耗降低。'],
-        params: [hide('IntValue0', 30002), neg('FloatValue0', 'Less Stamina used', '精力消耗降低', [15])],
+        desc: 'Expired food is {0}% less likely to make you sick.' });
+      fx({ cat: 'body', script: 'BlackoutAdaptation', en: 'Less Stamina used in outages',
+        what: 'You use less Stamina while the power is out.',
+        params: [hide('IntValue0', 30002), neg('FloatValue0', 'Less Stamina used', [15])],
         line: '-{0}%',
-        desc: ['Use {0}% less Stamina during power outages.', '停电期间，精力消耗降低{0}%'] });
-      fx({ cat: 'body', script: 'Buff_300210_EnergyMetabolism', en: 'Slower hunger', zh: '饱腹下降减慢',
-        what: ['Satiety drops more slowly.', '饱腹度的下降速度减慢。'],
-        params: [neg('FloatValue0', 'Slower by', '减慢', [10, 20, 30])],
+        desc: 'Use {0}% less Stamina during power outages.' });
+      fx({ cat: 'body', script: 'Buff_300210_EnergyMetabolism', en: 'Slower hunger',
+        what: 'Satiety drops more slowly.',
+        params: [neg('FloatValue0', 'Slower by', [10, 20, 30])],
         line: '-{0}%',
-        desc: ['Satiety drops {0}% slower.', '饱腹度的下降速度减慢{0}%'] });
+        desc: 'Satiety drops {0}% slower.' });
 
-      const CRISIS_CALM = [{ v: 305311, en: 'Calm in Crisis: 50% less Morale used', zh: '临危不乱：心态消耗-50%' }, { v: 305611, en: 'Steady Focus: 30% less Stamina used', zh: '沉着冷静：精力消耗-30%' }];
+      const CRISIS_CALM = [{ v: 305311, en: 'Calm in Crisis: 50% less Morale used' }, { v: 305611, en: 'Steady Focus: 30% less Stamina used' }];
 
-      fx({ cat: 'body', script: 'Buff_305310', en: 'A boost when a crisis starts', zh: '危机开始时获得增益',
-        what: ['When a crisis starts, you get a status for 1 day. Pick which one.', '进入危机阶段时，获得持续1天的增益状态。可选择哪一种。'],
-        params: [pick('IntValue0', 'Status', '状态', () => CRISIS_CALM, 305311, { unknown: (v, zh) => (zh ? '状态 ' : 'Status ') + v })],
+      fx({ cat: 'body', script: 'Buff_305310', en: 'A boost when a crisis starts',
+        what: 'When a crisis starts, you get a status for 1 day. Pick which one.',
+        params: [pick('IntValue0', 'Status', () => CRISIS_CALM, 305311, { unknown: (v, zh) => say(zh, 'Status {0}', String(v)) })],
         line: '{0}',
-        desc: ['When a crisis starts, get 1 day of {0}.', '进入危机阶段时，获得持续1天的增益：{0}'] });
-      fx({ cat: 'body', script: 'Buff_306410_DiseaseImmunity', en: 'No diseases for 3 days', zh: '三天免疫疾病',
-        what: ['For 3 days you can\'t get sick, but Life doesn\'t recover. The numbers stay as the game set them.', '持续3天免疫所有疾病，但生命停止恢复。数值沿用游戏设定。'],
+        desc: 'When a crisis starts, get 1 day of {0}.' });
+      fx({ cat: 'body', script: 'Buff_306410_DiseaseImmunity', en: 'No diseases for 3 days',
+        what: 'For 3 days you can\'t get sick, but Life doesn\'t recover. The numbers stay as the game set them.',
         params: [],
-        line: ['3 days', '3天'],
-        desc: ['Immune to all diseases for 3 days, but Life doesn\'t recover.', '持续3天，免疫所有疾病效果，但生命停止恢复'] });
-      fx({ cat: 'body', script: 'Buff_306510', en: 'More Stamina from rest', zh: '休息精力增加',
-        what: ['For 3 days, resting gives more Stamina. It can also make Satiety drop faster.', '持续3天，休息获得的精力增加。也可以让饱腹下降加快。'],
-        params: [pct('FloatValue1', 'More Stamina from rest', '休息精力增加', [100], { step: 25 }), pct('FloatValue2', 'Satiety drops faster', '饱腹下降加快', [30])],
+        line: '3 days',
+        desc: 'Immune to all diseases for 3 days, but Life doesn\'t recover.' });
+      fx({ cat: 'body', script: 'Buff_306510', en: 'More Stamina from rest',
+        what: 'For 3 days, resting gives more Stamina. It can also make Satiety drop faster.',
+        params: [pct('FloatValue1', 'More Stamina from rest', [100], { step: 25 }), pct('FloatValue2', 'Satiety drops faster', [30])],
         line: '+{0}%',
-        desc: (v, zh) => zh
-          ? '持续3天，休息获得的精力+' + fmt(v.FloatValue1) + '%' + (v.FloatValue2 ? '，但饱腹下降速度增加' + fmt(v.FloatValue2) + '%' : '')
-          : 'For 3 days, resting gives ' + fmt(v.FloatValue1) + '% more Stamina' + (v.FloatValue2 ? ', but Satiety drops ' + fmt(v.FloatValue2) + '% faster.' : '.') });
-      fx({ cat: 'body', script: 'ColdAlertness', en: 'Less Stamina used when chilly', zh: '微寒时精力消耗降低',
-        what: ['During a cold wave, you use less Stamina while your room is slightly cold.', '寒潮中身处微寒环境时，精力消耗降低。'],
-        params: [neg('FloatValue0', 'Less Stamina used', '精力消耗降低', [15])],
+        desc: (v, zh) => v.FloatValue2
+          ? say(zh, 'For 3 days, resting gives {0}% more Stamina, but Satiety drops {1}% faster.', v.FloatValue1, v.FloatValue2)
+          : say(zh, 'For 3 days, resting gives {0}% more Stamina.', v.FloatValue1) });
+      fx({ cat: 'body', script: 'ColdAlertness', en: 'Less Stamina used when chilly',
+        what: 'During a cold wave, you use less Stamina while your room is slightly cold.',
+        params: [neg('FloatValue0', 'Less Stamina used', [15])],
         line: '-{0}%',
-        desc: ['During a cold wave, use {0}% less Stamina in a slightly cold room.', '寒潮中身处微寒环境时，精力消耗降低{0}%'] });
-      fx({ cat: 'body', script: 'DebuffFreeVigor', en: 'More Stamina with no bad statuses', zh: '无负面状态时精力增加',
-        what: ['You gain more Stamina while you have no bad statuses.', '身上没有任何负面状态时，精力获得提高。'],
-        params: [pct('FloatValue0', 'More Stamina', '精力获得提高', [15])],
+        desc: 'During a cold wave, use {0}% less Stamina in a slightly cold room.' });
+      fx({ cat: 'body', script: 'DebuffFreeVigor', en: 'More Stamina with no bad statuses',
+        what: 'You gain more Stamina while you have no bad statuses.',
+        params: [pct('FloatValue0', 'More Stamina', [15])],
         line: '+{0}%',
-        desc: ['Gain {0}% more Stamina while you have no bad statuses.', '身上没有任何负面状态时，精力获得提高{0}%'] });
-      fx({ cat: 'body', script: 'Fight_Fire_With_Fire', en: 'Trade Life to cure diseases', zh: '以生命清除疾病',
-        what: ['Lose some Life right away and get rid of every disease.', '立即减少生命值，清除身上所有疾病状态。'],
-        params: [hide('IntValue0', 1), num('FloatValue0', 'Life lost', '失去生命', ['', '点'], [10], { scale: -1 })],
+        desc: 'Gain {0}% more Stamina while you have no bad statuses.' });
+      fx({ cat: 'body', script: 'Fight_Fire_With_Fire', en: 'Trade Life to cure diseases',
+        what: 'Lose some Life right away and get rid of every disease.',
+        params: [hide('IntValue0', 1), num('FloatValue0', 'Life lost', '#points', [10], { scale: -1 })],
         line: '-{0}',
-        desc: ['Lose {0} Life to get rid of every disease right away.', '减少{0}点生命值，立即清除身上所有疾病状态'] });
-      fx({ cat: 'body', script: 'LightTravel', en: 'Faster with a light bag', zh: '轻装简行',
-        what: ['While your bag is light, you walk 15% faster and use less Stamina.', '背包很轻时，移动速度提高15%，精力消耗降低。'],
-        params: [hide('IntValue1', 319011), num('IntValue0', 'Bag weighs under', '背包总重低于', ['g', '克'], [1000], { step: 100, stack: 'each' }), neg('FloatValue0', 'Less Stamina used', '精力消耗降低', [10])],
+        desc: 'Lose {0} Life to get rid of every disease right away.' });
+      fx({ cat: 'body', script: 'LightTravel', en: 'Faster with a light bag',
+        what: 'While your bag is light, you walk 15% faster and use less Stamina.',
+        params: [hide('IntValue1', 319011), num('IntValue0', 'Bag weighs under', 'g', [1000], { step: 100, stack: 'each' }), neg('FloatValue0', 'Less Stamina used', [10])],
         line: '-{1}%',
-        desc: ['When your bag weighs under {0}g, walk 15% faster and use {1}% less Stamina.', '背包总重低于{0}克时，移动速度提高15%，精力消耗降低{1}%'] });
-      fx({ cat: 'body', script: 'Living_With_Illness', en: 'Lose less Life while sick', zh: '生病时生命下降减缓',
-        what: ['While you are sick, Life and Health drop more slowly. The reward card only names Life.', '生病期间，生命值和健康值的下降速度减缓。奖励卡片只提到生命。'],
-        params: [hide('IntValue0', 1), neg('FloatValue0', 'Life drops slower', '生命下降减缓', [25, 50, 75]), neg('FloatValue1', 'Health drops slower', '健康下降减缓', [25, 50, 75])],
+        desc: 'When your bag weighs under {0}g, walk 15% faster and use {1}% less Stamina.' });
+      fx({ cat: 'body', script: 'Living_With_Illness', en: 'Lose less Life while sick',
+        what: 'While you are sick, Life and Health drop more slowly. The reward card only names Life.',
+        params: [hide('IntValue0', 1), neg('FloatValue0', 'Life drops slower', [25, 50, 75]), neg('FloatValue1', 'Health drops slower', [25, 50, 75])],
         line: '-{0}%',
-        desc: ['While sick, Life drops {0}% slower and Health drops {1}% slower.', '生病期间，生命值的下降速度减缓{0}%，健康值的下降速度减缓{1}%'] });
-      fx({ cat: 'body', script: 'Process_Adapt', en: 'Starving hurts less', zh: '极度饥饿伤害减少',
-        what: ['While Starving, you lose less Life and Health.', '极度饥饿时，生命值和健康值的下降减少。'],
-        params: [hide('IntValue0', 1002), neg('FloatValue1', 'Less Life lost', '生命下降减少', [25, 50, 75]), neg('FloatValue0', 'Less Health lost', '健康下降减少', [25, 50, 75])],
+        desc: 'While sick, Life drops {0}% slower and Health drops {1}% slower.' });
+      fx({ cat: 'body', script: 'Process_Adapt', en: 'Starving hurts less',
+        what: 'While Starving, you lose less Life and Health.',
+        params: [hide('IntValue0', 1002), neg('FloatValue1', 'Less Life lost', [25, 50, 75]), neg('FloatValue0', 'Less Health lost', [25, 50, 75])],
         line: '-{0}%',
-        desc: ['While Starving, lose {0}% less Life and {1}% less Health.', '极度饥饿时，生命值下降减少{0}%，健康值下降减少{1}%'] });
-      fx({ cat: 'body', script: 'NightHibernation', en: 'Slower at night, slower hunger', zh: '夜间蛰伏',
-        what: ['You walk slower at night, but Satiety drops more slowly.', '晚上移动速度变慢，但饱腹度下降速度减慢。'],
-        params: [neg('FloatValue1', 'Satiety drops slower', '饱腹下降减慢', [10]), neg('FloatValue0', 'Walk slower at night', '夜间移动减慢', [20])],
+        desc: 'While Starving, lose {0}% less Life and {1}% less Health.' });
+      fx({ cat: 'body', script: 'NightHibernation', en: 'Slower at night, slower hunger',
+        what: 'You walk slower at night, but Satiety drops more slowly.',
+        params: [neg('FloatValue1', 'Satiety drops slower', [10]), neg('FloatValue0', 'Walk slower at night', [20])],
         line: '-{0}%',
-        desc: ['You walk {1}% slower at night, but Satiety drops {0}% slower.', '晚上移动速度减少{1}%，但饱腹度下降速度减少{0}%'] });
-      fx({ cat: 'body', script: 'Patience_Training', en: 'Slower hunger while Hungry', zh: '饥饿时饱腹下降减慢',
-        what: ['While Hungry, Satiety drops more slowly, but your max Satiety is lower.', '处于饥饿状态时，饱腹度下降速度减慢，但饱腹度上限降低。'],
-        params: [hide('IntValue0', 1001), hide('IntValue1', 1002), neg('FloatValue0', 'Slower while Hungry', '饥饿时减慢', [30]), num('BuffSatietyMax', 'Max Satiety lost', '饱腹上限降低', ['', '点'], [10], { scale: -1 })],
+        desc: 'You walk {1}% slower at night, but Satiety drops {0}% slower.' });
+      fx({ cat: 'body', script: 'Patience_Training', en: 'Slower hunger while Hungry',
+        what: 'While Hungry, Satiety drops more slowly, but your max Satiety is lower.',
+        params: [hide('IntValue0', 1001), hide('IntValue1', 1002), neg('FloatValue0', 'Slower while Hungry', [30]), num('BuffSatietyMax', 'Max Satiety lost', '#points', [10], { scale: -1 })],
         line: '-{0}%',
-        desc: ['While Hungry, Satiety drops {0}% slower, but max Satiety is {1} lower.', '处于饥饿状态时，饱腹度下降速度减慢{0}%，但饱腹度上限降低{1}'] });
-      fx({ cat: 'body', script: 'PostDisaster_HealthRecovery', en: 'Faster Health recovery', zh: '健康恢复加快',
-        what: ['Health recovers on its own faster.', '健康值的自然恢复速度加快。'],
-        params: [pct('FloatValue0', 'Faster by', '加快', [30, 60, 90])],
+        desc: 'While Hungry, Satiety drops {0}% slower, but max Satiety is {1} lower.' });
+      fx({ cat: 'body', script: 'PostDisaster_HealthRecovery', en: 'Faster Health recovery',
+        what: 'Health recovers on its own faster.',
+        params: [pct('FloatValue0', 'Faster by', [30, 60, 90])],
         line: '+{0}%',
-        desc: ['Health recovers {0}% faster.', '健康值的自然恢复速度加快{0}%'] });
-      fx({ cat: 'body', script: 'PostDisaster_VitalityRecovery', en: 'Faster Life recovery', zh: '生命恢复加快',
-        what: ['Life recovers on its own faster.', '生命值的自然恢复速度加快。'],
-        params: [pct('FloatValue0', 'Faster by', '加快', [30, 60, 90])],
+        desc: 'Health recovers {0}% faster.' });
+      fx({ cat: 'body', script: 'PostDisaster_VitalityRecovery', en: 'Faster Life recovery',
+        what: 'Life recovers on its own faster.',
+        params: [pct('FloatValue0', 'Faster by', [30, 60, 90])],
         line: '+{0}%',
-        desc: ['Life recovers {0}% faster.', '生命值的自然恢复速度加快{0}%'] });
-      fx({ cat: 'body', script: 'SleepEnergyManagement', en: 'More Stamina from night sleep', zh: '夜间睡眠精力增加',
-        what: ['Sleeping at night gives more Stamina, and sleeping in the day gives less.', '夜间睡觉恢复的精力增加，白天睡觉恢复的精力减少。'],
-        params: [pct('FloatValue1', 'More at night', '夜间增加', [50]), neg('FloatValue0', 'Less in the day', '白天减少', [50])],
+        desc: 'Life recovers {0}% faster.' });
+      fx({ cat: 'body', script: 'SleepEnergyManagement', en: 'More Stamina from night sleep',
+        what: 'Sleeping at night gives more Stamina, and sleeping in the day gives less.',
+        params: [pct('FloatValue1', 'More at night', [50]), neg('FloatValue0', 'Less in the day', [50])],
         line: '+{0}%',
-        desc: ['Sleeping at night gives {0}% more Stamina, and sleeping in the day gives {1}% less.', '夜间睡觉恢复的精力+{0}%，白天睡觉恢复的精力-{1}%'] });
-      fx({ cat: 'body', script: 'StarvingFocus', en: 'Less Stamina used at low Satiety', zh: '低饱腹时精力消耗降低',
-        what: ['When Satiety is very low, you use less Stamina.', '饱腹很低时，精力消耗降低。'],
-        params: [num('IntValue0', 'Satiety below', '饱腹低于', ['%', '%'], [10], { stack: 'each' }), neg('FloatValue0', 'Less Stamina used', '精力消耗降低', [20])],
+        desc: 'Sleeping at night gives {0}% more Stamina, and sleeping in the day gives {1}% less.' });
+      fx({ cat: 'body', script: 'StarvingFocus', en: 'Less Stamina used at low Satiety',
+        what: 'When Satiety is very low, you use less Stamina.',
+        params: [num('IntValue0', 'Satiety below', '%', [10], { stack: 'each' }), neg('FloatValue0', 'Less Stamina used', [20])],
         line: '-{1}%',
-        desc: ['When Satiety is below {0}%, use {1}% less Stamina.', '饱腹低于{0}%时，精力消耗降低{1}%'] });
+        desc: 'When Satiety is below {0}%, use {1}% less Stamina.' });
 
       // Morale.
-      fx({ cat: 'morale', script: 'Buff_300410_EmotionManagement', en: 'Slower Morale drop', zh: '心态下降减慢',
-        what: ['Morale drops more slowly.', '心态的下降速度减慢。'],
-        params: [neg('FloatValue0', 'Slower by', '减慢', [10, 20, 30])],
+      fx({ cat: 'morale', script: 'Buff_300410_EmotionManagement', en: 'Slower Morale drop',
+        what: 'Morale drops more slowly.',
+        params: [neg('FloatValue0', 'Slower by', [10, 20, 30])],
         line: '-{0}%',
-        desc: ['Morale drops {0}% slower.', '心态的下降速度减慢{0}%'] });
-      fx({ cat: 'morale', script: 'Endurance_Training', en: 'Hunger hurts Morale less', zh: '饥饿影响心态减少',
-        what: ['Being Hungry costs less Morale.', '饥饿导致的心态下降减少。'],
-        params: [hide('IntValue0', 1001), neg('FloatValue0', 'Less Morale lost', '心态下降减少', [25, 50, 75])],
+        desc: 'Morale drops {0}% slower.' });
+      fx({ cat: 'morale', script: 'Endurance_Training', en: 'Hunger hurts Morale less',
+        what: 'Being Hungry costs less Morale.',
+        params: [hide('IntValue0', 1001), neg('FloatValue0', 'Less Morale lost', [25, 50, 75])],
         line: '-{0}%',
-        desc: ['Being Hungry costs {0}% less Morale.', '饥饿导致的心态下降值减少{0}%'] });
-      fx({ cat: 'morale', script: 'HearthComfort', en: 'More Morale in a warm house', zh: '暖屋心态增加',
-        what: ['During a cold wave, you gain more Morale while your house is heated.', '寒潮中把屋子烧暖时，心态获得提高。'],
-        params: [pct('FloatValue0', 'More Morale', '心态获得提高', [20])],
+        desc: 'Being Hungry costs {0}% less Morale.' });
+      fx({ cat: 'morale', script: 'HearthComfort', en: 'More Morale in a warm house',
+        what: 'During a cold wave, you gain more Morale while your house is heated.',
+        params: [pct('FloatValue0', 'More Morale', [20])],
         line: '+{0}%',
-        desc: ['During a cold wave, gain {0}% more Morale while your house is heated.', '寒潮中把屋子烧暖时，心态获得提高{0}%'] });
-      fx({ cat: 'morale', script: 'AE_StockpileComfort', en: 'Morale from a full pantry', zh: '家底厚实',
-        what: ['Each day, if your stored food adds up to 500 Satiety or more, you get extra Morale.', '家中食物储备总饱腹值达500以上时，每日结算额外恢复心态。'],
-        params: [num('FloatValue0', 'Extra Morale', '额外心态', ['', '点'], [5])],
+        desc: 'During a cold wave, gain {0}% more Morale while your house is heated.' });
+      fx({ cat: 'morale', script: 'AE_StockpileComfort', en: 'Morale from a full pantry',
+        what: 'Each day, if your stored food adds up to 500 Satiety or more, you get extra Morale.',
+        params: [num('FloatValue0', 'Extra Morale', '#points', [5])],
         line: '+{0}',
-        desc: ['When your stored food adds up to 500 Satiety or more, get {0} extra Morale at the end of each day.', '家中食物储备总饱腹值达500以上时，每日结算额外恢复{0}点心态'] });
-      fx({ cat: 'morale', script: 'Multitask', en: 'Morale from steady work', zh: '乐在其中',
-        what: ['For 3 days, every full hour spent doing things gives Morale. Stopping only pauses the count.', '持续3天。做任何事都在累计，每满1小时恢复心态；中断只暂停，不清零。'],
-        params: [hide('BuffInterval', 3600), num('BuffMoraleInterval', 'Morale each hour', '每小时心态', ['', '点'], [3])],
+        desc: 'When your stored food adds up to 500 Satiety or more, get {0} extra Morale at the end of each day.' });
+      fx({ cat: 'morale', script: 'Multitask', en: 'Morale from steady work',
+        what: 'For 3 days, every full hour spent doing things gives Morale. Stopping only pauses the count.',
+        params: [hide('BuffInterval', 3600), num('BuffMoraleInterval', 'Morale each hour', '#points', [3])],
         line: '+{0}',
-        desc: ['For 3 days, get {0} Morale for every full hour spent doing things. Stopping only pauses the count.', '持续3天。做任何事都在累计，每满1小时恢复{0}点心态；中断只暂停，不清零'] });
-      fx({ cat: 'morale', script: 'Passive_Abundance', en: 'Abundance from a full home', zh: '家有余粮',
-        what: ['While your home has lots of supplies, you get the Abundance status, and Morale and Stamina keep recovering.', '物资储备充足时获得「富足」状态，心态和精力持续回复。'],
-        params: [hide('IntValue0', 314220), num('IntValue1', 'Starts at', '达到时获得', ['', '件'], [150], { step: 10, stack: 'each' }), num('IntValue3', 'Ends below', '低于时移除', ['', '件'], [100], { step: 10, stack: 'each' })],
+        desc: 'For 3 days, get {0} Morale for every full hour spent doing things. Stopping only pauses the count.' });
+      fx({ cat: 'morale', script: 'Passive_Abundance', en: 'Abundance from a full home',
+        what: 'While your home has lots of supplies, you get the Abundance status, and Morale and Stamina keep recovering.',
+        params: [hide('IntValue0', 314220), num('IntValue1', 'Starts at', '#items', [150], { step: 10, stack: 'each' }), num('IntValue3', 'Ends below', '#items', [100], { step: 10, stack: 'each' })],
         line: '{0}+',
-        desc: ['With {0} or more items at home you get Abundance. It ends when you have fewer than {1}.', '家中物资达到{0}件时获得「富足」，低于{1}件时移除'] });
+        desc: 'With {0} or more items at home you get Abundance. It ends when you have fewer than {1}.' });
 
       // Statuses the game puts on you. Each one's "what" names the status.
-      fx({ cat: 'status', script: 'BagOverweight', en: 'Walk slower (Encumbered)', zh: '移动变慢（超重）',
-        what: ['The Encumbered status: you walk slower.', '「超重」状态：移动速度降低。'],
-        params: [neg('FloatValue0', 'Slower by', '降低', [40])],
+      fx({ cat: 'status', script: 'BagOverweight', en: 'Walk slower (Encumbered)',
+        what: 'The Encumbered status: you walk slower.',
+        params: [neg('FloatValue0', 'Slower by', [40])],
         line: '-{0}%',
-        desc: ['Walk {0}% slower.', '移动速度降低{0}%'] });
-      fx({ cat: 'status', script: 'BloodSeal', en: 'Lose Life when the disaster starts (Sold Blood)', zh: '灾后开局扣生命（卖血印记）',
-        what: ['The Sold Blood status: you lose Life right after the disaster starts. The heavier marks also give Blood Donor Weakness.', '「卖血印记」状态：灾后开局立即扣除生命。较重的印记还会附加献血虚弱。'],
-        params: [num('BuffVitalityStart', 'Life lost', '扣除生命', ['', '点'], [5, 15, 25], { scale: -1 })],
+        desc: 'Walk {0}% slower.' });
+      fx({ cat: 'status', script: 'BloodSeal', en: 'Lose Life when the disaster starts (Sold Blood)',
+        what: 'The Sold Blood status: you lose Life right after the disaster starts. The heavier marks also give Blood Donor Weakness.',
+        params: [num('BuffVitalityStart', 'Life lost', '#points', [5, 15, 25], { scale: -1 })],
         line: '-{0}',
-        desc: ['Lose {0} Life right after the disaster starts.', '灾后开局立即扣除{0}点生命'] });
-      fx({ cat: 'status', script: 'BloodWeak', en: 'Slower recovery (Blood Donor Weakness)', zh: '恢复变慢（献血虚弱）',
-        what: ['The Blood Donor Weakness status: every stat recovers more slowly.', '「献血虚弱」状态：所有属性恢复速度降低。'],
-        params: [neg('FloatValue0', 'Slower by', '降低', [25, 30])],
+        desc: 'Lose {0} Life right after the disaster starts.' });
+      fx({ cat: 'status', script: 'BloodWeak', en: 'Slower recovery (Blood Donor Weakness)',
+        what: 'The Blood Donor Weakness status: every stat recovers more slowly.',
+        params: [neg('FloatValue0', 'Slower by', [25, 30])],
         line: '-{0}%',
-        desc: ['All stats recover {0}% slower.', '所有属性恢复速度降低{0}%'] });
-      fx({ cat: 'status', script: 'Buff20011', en: 'Stamina doesn\'t drop (Energy Drink)', zh: '精力不下降（功能饮料）',
-        what: ['The Energy Drink rush: Stamina doesn\'t drop for a while. The numbers stay as the game set them.', '「功能饮料-兴奋」状态：一段时间内精力不下降。数值沿用游戏设定。'],
+        desc: 'All stats recover {0}% slower.' });
+      fx({ cat: 'status', script: 'Buff20011', en: 'Stamina doesn\'t drop (Energy Drink)',
+        what: 'The Energy Drink rush: Stamina doesn\'t drop for a while. The numbers stay as the game set them.',
         params: [],
-        line: ['No Stamina drop', '精力不降'],
-        desc: ['Stamina doesn\'t drop.', '精力不下降'] });
-      fx({ cat: 'status', script: 'Buff20012', en: 'Stamina drops twice as fast (Energy Drink side effects)', zh: '精力双倍下降（功能饮料副作用）',
-        what: ['The Energy Drink side effects: Stamina drops twice as fast for a while. The numbers stay as the game set them.', '「功能饮料-副作用」状态：一段时间内精力双倍下降。数值沿用游戏设定。'],
+        line: 'No Stamina drop',
+        desc: 'Stamina doesn\'t drop.' });
+      fx({ cat: 'status', script: 'Buff20012', en: 'Stamina drops twice as fast (Energy Drink side effects)',
+        what: 'The Energy Drink side effects: Stamina drops twice as fast for a while. The numbers stay as the game set them.',
         params: [],
-        line: ['x2 Stamina drop', '精力双倍下降'],
-        desc: ['Stamina drops twice as fast.', '精力双倍下降'] });
-      fx({ cat: 'status', script: 'Buff_1300_Satiated', en: 'Work faster, eat more (Well-Fed)', zh: '做事更快（饱足）',
-        what: ['The Well-Fed status: you work faster and Morale and Stamina recover faster, but Satiety drops faster.', '「饱足」状态：做事更快，心态和精力恢复更快，但饱腹下降也更快。'],
-        params: [pct('FloatValue3', 'Work faster', '做事加快', [10]), pct('FloatValue0', 'Satiety drops faster', '饱腹下降加快', [30]), pct('FloatValue1', 'Morale recovers faster', '心态恢复加快', [20]), pct('FloatValue2', 'Stamina recovers faster', '精力恢复加快', [20])],
+        line: 'x2 Stamina drop',
+        desc: 'Stamina drops twice as fast.' });
+      fx({ cat: 'status', script: 'Buff_1300_Satiated', en: 'Work faster, eat more (Well-Fed)',
+        what: 'The Well-Fed status: you work faster and Morale and Stamina recover faster, but Satiety drops faster.',
+        params: [pct('FloatValue3', 'Work faster', [10]), pct('FloatValue0', 'Satiety drops faster', [30]), pct('FloatValue1', 'Morale recovers faster', [20]), pct('FloatValue2', 'Stamina recovers faster', [20])],
         line: '+{0}%',
-        desc: ['Work {0}% faster, but Satiety drops {1}% faster. Morale recovers {2}% faster and Stamina {3}% faster.', '做事速度+{0}%，但饱腹下降速度+{1}%；心态恢复+{2}%，精力恢复+{3}%'] });
-      fx({ cat: 'status', script: 'Buff_CondOnOtherBuff', en: 'No losses from the outbreak', zh: '疫病不再消耗属性',
-        what: ['Fever Reducing and Anti-Infection give you this status. While you have it, the disease outbreak costs you no stats. The numbers stay as the game set them.', '「退烧中」和「抗感染」会给你这个状态。持续期间，疫病不会让你损失属性。数值沿用游戏设定。'],
+        desc: 'Work {0}% faster, but Satiety drops {1}% faster. Morale recovers {2}% faster and Stamina {3}% faster.' });
+      fx({ cat: 'status', script: 'Buff_CondOnOtherBuff', en: 'No losses from the outbreak',
+        what: 'Fever Reducing and Anti-Infection give you this status. While you have it, the disease outbreak costs you no stats. The numbers stay as the game set them.',
         params: [],
-        line: ['No outbreak losses', '疫病不掉属性'],
-        desc: ['The disease outbreak costs you no stats.', '疫病不会让你损失属性'] });
-      fx({ cat: 'status', script: 'Child_Dismay', en: 'Gain less (Depressed)', zh: '获得减少（沮丧）',
-        what: ['The Depressed status: you gain less Satiety and Stamina.', '「沮丧」状态：饱腹和精力的获得减少。'],
-        params: [neg('FloatValue0', 'Less Satiety gained', '饱腹获得减少', [10]), neg('FloatValue1', 'Less Stamina gained', '精力获得减少', [10])],
+        line: 'No outbreak losses',
+        desc: 'The disease outbreak costs you no stats.' });
+      fx({ cat: 'status', script: 'Child_Dismay', en: 'Gain less (Depressed)',
+        what: 'The Depressed status: you gain less Satiety and Stamina.',
+        params: [neg('FloatValue0', 'Less Satiety gained', [10]), neg('FloatValue1', 'Less Stamina gained', [10])],
         line: '-{0}%',
-        desc: ['Gain {0}% less Satiety and {1}% less Stamina.', '饱腹获得减少{0}%，精力获得减少{1}%'] });
-      fx({ cat: 'status', script: 'Child_Dying', en: 'Gain less, walk slower (Critical)', zh: '获得减少，移动变慢（垂危）',
-        what: ['The Critical status: lower max Stamina, less Satiety, Morale and Stamina gained, and slower walking.', '「垂危」状态：精力上限降低，饱腹、心态、精力获得减少，移动变慢。'],
-        params: [num('IntValue0', 'Max Stamina lost', '精力上限降低', ['', '点'], [10], { scale: -1 }), neg('FloatValue0', 'Less Satiety gained', '饱腹获得减少', [10]),
-          neg('FloatValue1', 'Less Morale gained', '心态获得减少', [10]), neg('FloatValue2', 'Less Stamina gained', '精力获得减少', [10]), neg('BuffSpeed', 'Walk slower', '移动减慢', [30])],
+        desc: 'Gain {0}% less Satiety and {1}% less Stamina.' });
+      fx({ cat: 'status', script: 'Child_Dying', en: 'Gain less, walk slower (Critical)',
+        what: 'The Critical status: lower max Stamina, less Satiety, Morale and Stamina gained, and slower walking.',
+        params: [num('IntValue0', 'Max Stamina lost', '#points', [10], { scale: -1 }), neg('FloatValue0', 'Less Satiety gained', [10]),
+          neg('FloatValue1', 'Less Morale gained', [10]), neg('FloatValue2', 'Less Stamina gained', [10]), neg('BuffSpeed', 'Walk slower', [30])],
         line: '-{1}%',
-        desc: ['Max Stamina {0} lower. Gain {1}% less Satiety, {2}% less Morale and {3}% less Stamina. Walk {4}% slower.', '精力上限-{0}；饱腹获得-{1}%，心态获得-{2}%，精力获得-{3}%；移动速度-{4}%'] });
-      fx({ cat: 'status', script: 'Child_ExtremeFatigue', en: 'Lose Life, walk slower (Exhausted)', zh: '失去生命，移动变慢（极度疲劳）',
-        what: ['The Exhausted status: less Satiety, Morale and Life gained, Life lost every hour, and slower walking.', '「极度疲劳」状态：饱腹、心态、生命获得减少，每小时失去生命，移动变慢。'],
-        params: [hide('IntValue0', 3600), neg('FloatValue0', 'Less Satiety gained', '饱腹获得减少', [10]), neg('FloatValue1', 'Less Morale gained', '心态获得减少', [10]),
-          neg('FloatValue3', 'Less Life gained', '生命获得减少', [10]), num('FloatValue4', 'Life lost each hour', '每小时失去生命', ['', '点'], [2], { scale: -1 }), neg('BuffSpeed', 'Walk slower', '移动减慢', [30])],
+        desc: 'Max Stamina {0} lower. Gain {1}% less Satiety, {2}% less Morale and {3}% less Stamina. Walk {4}% slower.' });
+      fx({ cat: 'status', script: 'Child_ExtremeFatigue', en: 'Lose Life, walk slower (Exhausted)',
+        what: 'The Exhausted status: less Satiety, Morale and Life gained, Life lost every hour, and slower walking.',
+        params: [hide('IntValue0', 3600), neg('FloatValue0', 'Less Satiety gained', [10]), neg('FloatValue1', 'Less Morale gained', [10]),
+          neg('FloatValue3', 'Less Life gained', [10]), num('FloatValue4', 'Life lost each hour', '#points', [2], { scale: -1 }), neg('BuffSpeed', 'Walk slower', [30])],
         line: '-{3}',
-        desc: ['Gain {0}% less Satiety, {1}% less Morale and {2}% less Life. Lose {3} Life every hour. Walk {4}% slower.', '饱腹获得-{0}%，心态获得-{1}%，生命获得-{2}%；每小时生命-{3}；移动速度-{4}%'] });
-      fx({ cat: 'status', script: 'Child_ExtremeHunger', en: 'Lose Life, walk slower (Starving)', zh: '失去生命，移动变慢（极度饥饿）',
-        what: ['The Starving status: you lose Life every 2 hours and walk slower.', '「极度饥饿」状态：每2小时失去生命，移动变慢。'],
-        params: [hide('IntValue0', 7200), num('FloatValue2', 'Life lost every 2 hours', '每2小时失去生命', ['', '点'], [6], { scale: -1 }), neg('BuffSpeed', 'Walk slower', '移动减慢', [30])],
+        desc: 'Gain {0}% less Satiety, {1}% less Morale and {2}% less Life. Lose {3} Life every hour. Walk {4}% slower.' });
+      fx({ cat: 'status', script: 'Child_ExtremeHunger', en: 'Lose Life, walk slower (Starving)',
+        what: 'The Starving status: you lose Life every 2 hours and walk slower.',
+        params: [hide('IntValue0', 7200), num('FloatValue2', 'Life lost every 2 hours', '#points', [6], { scale: -1 }), neg('BuffSpeed', 'Walk slower', [30])],
         line: '-{0}',
-        desc: ['Lose {0} Life every 2 hours. Walk {1}% slower.', '每2小时生命-{0}；移动速度-{1}%'] });
-      fx({ cat: 'status', script: 'Child_Fatigue', en: 'Gain less (Fatigued)', zh: '获得减少（疲劳）',
-        what: ['The Fatigued status: you gain less Satiety, Morale and Life.', '「疲劳」状态：饱腹、心态、生命的获得减少。'],
-        params: [neg('FloatValue0', 'Less Satiety gained', '饱腹获得减少', [10]), neg('FloatValue1', 'Less Morale gained', '心态获得减少', [10]), neg('FloatValue3', 'Less Life gained', '生命获得减少', [10])],
+        desc: 'Lose {0} Life every 2 hours. Walk {1}% slower.' });
+      fx({ cat: 'status', script: 'Child_Fatigue', en: 'Gain less (Fatigued)',
+        what: 'The Fatigued status: you gain less Satiety, Morale and Life.',
+        params: [neg('FloatValue0', 'Less Satiety gained', [10]), neg('FloatValue1', 'Less Morale gained', [10]), neg('FloatValue3', 'Less Life gained', [10])],
         line: '-{0}%',
-        desc: ['Gain {0}% less Satiety, {1}% less Morale and {2}% less Life.', '饱腹获得-{0}%，心态获得-{1}%，生命获得-{2}%'] });
-      fx({ cat: 'status', script: 'Child_Obesity', en: 'Walk slower, get hungry faster (Overweight)', zh: '移动变慢，更易饿（肥胖）',
-        what: ['The Overweight status: you walk slower and Satiety drops faster, but eating also gives Morale.', '「肥胖」状态：移动变慢，饱腹下降加快，但进食时额外获得心态。'],
-        params: [neg('FloatValue0', 'Walk slower', '移动减慢', [50]), pct('FloatValue1', 'Morale from eating', '进食心态', [20]), pct('FloatValue2', 'Satiety drops faster', '饱腹下降加快', [50])],
+        desc: 'Gain {0}% less Satiety, {1}% less Morale and {2}% less Life.' });
+      fx({ cat: 'status', script: 'Child_Obesity', en: 'Walk slower, get hungry faster (Overweight)',
+        what: 'The Overweight status: you walk slower and Satiety drops faster, but eating also gives Morale.',
+        params: [neg('FloatValue0', 'Walk slower', [50]), pct('FloatValue1', 'Morale from eating', [20]), pct('FloatValue2', 'Satiety drops faster', [50])],
         line: '-{0}%',
-        desc: ['Walk {0}% slower. Eating gives Morale equal to {1}% of the Satiety it gives. Satiety drops {2}% faster.', '移动速度-{0}%；进食时额外获得相当于饱腹{1}%的心态；饱腹下降速度+{2}%'] });
-      fx({ cat: 'status', script: 'Child_Subhealth', en: 'Lower max Life and Stamina (Weakened)', zh: '上限降低（亚健康）',
-        what: ['The Weakened status: max Life and max Stamina are lower.', '「亚健康」状态：生命上限和精力上限降低。'],
-        params: [num('IntValue0', 'Max Life lost', '生命上限降低', ['', '点'], [10], { scale: -1 }), num('IntValue1', 'Max Stamina lost', '精力上限降低', ['', '点'], [10], { scale: -1 })],
+        desc: 'Walk {0}% slower. Eating gives Morale equal to {1}% of the Satiety it gives. Satiety drops {2}% faster.' });
+      fx({ cat: 'status', script: 'Child_Subhealth', en: 'Lower max Life and Stamina (Weakened)',
+        what: 'The Weakened status: max Life and max Stamina are lower.',
+        params: [num('IntValue0', 'Max Life lost', '#points', [10], { scale: -1 }), num('IntValue1', 'Max Stamina lost', '#points', [10], { scale: -1 })],
         line: '-{0}',
-        desc: ['Max Life {0} lower and max Stamina {1} lower.', '生命上限-{0}，精力上限-{1}'] });
-      fx({ cat: 'status', script: 'Energetic', en: 'More Morale gained', zh: '心态获得增加',
-        what: ['You gain more Morale.', '心态获得增加。'],
-        params: [pct('FloatValue0', 'More Morale', '心态获得增加', [50])],
+        desc: 'Max Life {0} lower and max Stamina {1} lower.' });
+      fx({ cat: 'status', script: 'Energetic', en: 'More Morale gained',
+        what: 'You gain more Morale.',
+        params: [pct('FloatValue0', 'More Morale', [50])],
         line: '+{0}%',
-        desc: ['Gain {0}% more Morale.', '心态获得+{0}%'] });
-      fx({ cat: 'status', script: 'Excited', en: 'Higher Morale target (Excited)', zh: '心态目标提高（兴奋）',
-        what: ['The Excited status. It adds this number to a Morale target the game keeps. What that target changes is not known yet.', '「兴奋」状态。为游戏中的心态目标值增加该数值，具体影响尚不清楚。'],
-        params: [num('IntValue0', 'Morale target', '心态目标', ['', '点'], [30])],
+        desc: 'Gain {0}% more Morale.' });
+      fx({ cat: 'status', script: 'Excited', en: 'Higher Morale target (Excited)',
+        what: 'The Excited status. It adds this number to a Morale target the game keeps. What that target changes is not known yet.',
+        params: [num('IntValue0', 'Morale target', '#points', [30])],
         line: '+{0}',
-        desc: ['Morale target +{0}.', '心态目标+{0}'] });
-      fx({ cat: 'status', script: 'ExpiredFood', en: 'A food poisoning symptom', zh: '变质食物症状',
-        what: ['The Food Poisoning status: you get one symptom at random, such as Diarrhea, Stomachache, Vomiting, Fever or Poisoned. The numbers stay as the game set them.', '「过期食品影响」状态：随机获得一种症状，如腹泻、胃痛、呕吐、发热或中毒。数值沿用游戏设定。'],
+        desc: 'Morale target +{0}.' });
+      fx({ cat: 'status', script: 'ExpiredFood', en: 'A food poisoning symptom',
+        what: 'The Food Poisoning status: you get one symptom at random, such as Diarrhea, Stomachache, Vomiting, Fever or Poisoned. The numbers stay as the game set them.',
         params: [],
-        line: ['1 symptom', '1种症状'],
-        desc: ['Get one food poisoning symptom at random.', '随机获得一种变质食物症状'] });
-      fx({ cat: 'status', script: 'FullStomach', en: 'Less Satiety from some food', zh: '部分食物饱腹减少',
-        what: ['One kind of food gives less Satiety. Which kind is not known yet.', '某一类食物提供的饱腹减少，具体是哪一类尚不清楚。'],
-        params: [neg('FloatValue0', 'Less Satiety', '饱腹减少', [50])],
+        line: '1 symptom',
+        desc: 'Get one food poisoning symptom at random.' });
+      fx({ cat: 'status', script: 'FullStomach', en: 'Less Satiety from some food',
+        what: 'One kind of food gives less Satiety. Which kind is not known yet.',
+        params: [neg('FloatValue0', 'Less Satiety', [50])],
         line: '-{0}%',
-        desc: ['That food gives {0}% less Satiety.', '该类食物的饱腹获得减少{0}%'] });
-      fx({ cat: 'status', script: 'FurnitureDurabilityMax', en: 'Tougher furniture (Durable)', zh: '家具更耐用（耐久强化）',
-        what: ['The Durable status: furniture has more max durability.', '「耐久强化」状态：家具耐久上限提高。'],
-        params: [num('IntValue0', 'Extra durability', '耐久上限提高', ['', ''], [50, 100, 200], { step: 10 })],
+        desc: 'That food gives {0}% less Satiety.' });
+      fx({ cat: 'status', script: 'FurnitureDurabilityMax', en: 'Tougher furniture (Durable)',
+        what: 'The Durable status: furniture has more max durability.',
+        params: [num('IntValue0', 'Extra durability', '', [50, 100, 200], { step: 10 })],
         line: '+{0}',
-        desc: ['Furniture max durability +{0}.', '家具耐久上限+{0}'] });
-      fx({ cat: 'status', script: 'IvyShield', en: 'Vine shield (Vine Transplant)', zh: '藤蔓护盾（藤蔓移植）',
-        what: ['The Vine Transplant status: thorny vines form a shield, and zombies that bite it take damage. Its other two numbers stay as the game set them.', '「藤蔓移植」状态：带刺的藤蔓形成护盾，啃咬它的丧尸会受到反伤。另外两个数值沿用游戏设定。'],
-        params: [num('IntValue0', 'Shield', '护盾', ['', '点'], [300], { step: 50 })],
+        desc: 'Furniture max durability +{0}.' });
+      fx({ cat: 'status', script: 'IvyShield', en: 'Vine shield (Vine Transplant)',
+        what: 'The Vine Transplant status: thorny vines form a shield, and zombies that bite it take damage. Its other two numbers stay as the game set them.',
+        params: [num('IntValue0', 'Shield', '#points', [300], { step: 50 })],
         line: '{0}',
-        desc: ['A {0} point vine shield.', '{0}点藤蔓护盾'] });
-      fx({ cat: 'status', script: 'Life_Movement', en: 'Max Life and more gains (Athlete)', zh: '生命上限与获得提高（生命在于运动）',
-        what: ['The Athlete status: higher max Life, and you gain more Health and Stamina.', '「生命在于运动」状态：生命上限提高，健康和精力获得增加。'],
-        params: [num('IntValue0', 'Max Life', '生命上限', ['', '点'], [10]), pct('FloatValue0', 'More Health', '健康获得增加', [100], { step: 25 }), pct('FloatValue1', 'More Stamina', '精力获得增加', [50], { step: 25 })],
+        desc: 'A {0} point vine shield.' });
+      fx({ cat: 'status', script: 'Life_Movement', en: 'Max Life and more gains (Athlete)',
+        what: 'The Athlete status: higher max Life, and you gain more Health and Stamina.',
+        params: [num('IntValue0', 'Max Life', '#points', [10]), pct('FloatValue0', 'More Health', [100], { step: 25 }), pct('FloatValue1', 'More Stamina', [50], { step: 25 })],
         line: '+{0}',
-        desc: ['Max Life +{0}. Gain {1}% more Health and {2}% more Stamina.', '生命上限+{0}；健康获得+{1}%，精力获得+{2}%'] });
-      fx({ cat: 'status', script: 'PoorAppetite', en: 'Appetite Loss', zh: '厌食',
-        what: ['The Appetite Loss status, as the game sets it. No numbers.', '「厌食」状态，效果按游戏设定。没有数值。'],
+        desc: 'Max Life +{0}. Gain {1}% more Health and {2}% more Stamina.' });
+      fx({ cat: 'status', script: 'PoorAppetite', en: 'Appetite Loss',
+        what: 'The Appetite Loss status, as the game sets it. No numbers.',
         params: [],
-        line: ['Appetite Loss', '厌食'],
-        desc: ['You get Appetite Loss.', '获得「厌食」状态'] });
-      fx({ cat: 'status', script: 'Sweets', en: 'Health lost when you sleep (Sweets)', zh: '睡觉时失去健康（甜食）',
-        what: ['The Sweets status: if you sleep while you have it, you lose Health.', '「甜食」状态：带着它睡觉会失去健康。'],
-        params: [num('FloatValue0', 'Health lost', '失去健康', ['', '点'], [3], { scale: -1 })],
+        line: 'Appetite Loss',
+        desc: 'You get Appetite Loss.' });
+      fx({ cat: 'status', script: 'Sweets', en: 'Health lost when you sleep (Sweets)',
+        what: 'The Sweets status: if you sleep while you have it, you lose Health.',
+        params: [num('FloatValue0', 'Health lost', '#points', [3], { scale: -1 })],
         line: '-{0}',
-        desc: ['Lose {0} Health when you sleep.', '睡觉时失去{0}点健康'] });
-      fx({ cat: 'status', script: 'RiotTrampling', en: 'Lose Morale and Stamina at once', zh: '立即失去心态和精力',
-        what: ['You lose Morale and Stamina right away. The game has no text for it.', '立即失去心态和精力。游戏中没有它的说明。'],
-        params: [num('BuffMoraleStart', 'Morale lost', '失去心态', ['', '点'], [10], { scale: -1 }), num('BuffStaminaStart', 'Stamina lost', '失去精力', ['', '点'], [20], { scale: -1 })],
+        desc: 'Lose {0} Health when you sleep.' });
+      fx({ cat: 'status', script: 'RiotTrampling', en: 'Lose Morale and Stamina at once',
+        what: 'You lose Morale and Stamina right away. The game has no text for it.',
+        params: [num('BuffMoraleStart', 'Morale lost', '#points', [10], { scale: -1 }), num('BuffStaminaStart', 'Stamina lost', '#points', [20], { scale: -1 })],
         line: '-{0}',
-        desc: ['Lose {0} Morale and {1} Stamina right away.', '立即失去{0}点心态和{1}点精力'] });
-      fx({ cat: 'money', script: 'PostDisaster_AddSurvivalPointsByLayer', en: 'Survival Points each day', zh: '每日额外生存点',
-        what: ['You get extra Survival Points at the end of each day. The Wish Reward statuses give it.', '每日结算时额外获得生存点。「愿望奖励」状态使用它。'],
-        params: [num('IntValue0', 'Extra points', '额外生存点', ['', '点'], [1, 2, 3])],
+        desc: 'Lose {0} Morale and {1} Stamina right away.' });
+      fx({ cat: 'money', script: 'PostDisaster_AddSurvivalPointsByLayer', en: 'Survival Points each day',
+        what: 'You get extra Survival Points at the end of each day. The Wish Reward statuses give it.',
+        params: [num('IntValue0', 'Extra points', '#points', [1, 2, 3])],
         line: '+{0}',
-        desc: ['Get {0|extra Survival Point} at the end of each day.', '每日结算时额外获得{0}点生存点'] });
-      fx({ cat: 'status', script: 'SymptomForcedAction', en: 'Lose Satiety and Stamina (Vomiting)', zh: '失去饱腹和精力（呕吐）',
-        what: ['The Vomiting status: you lose Satiety and Stamina every 3 hours and sometimes stop to throw up.', '「呕吐」状态：每3小时失去饱腹和精力，并会被打断去呕吐。'],
-        params: [hide('BuffInterval', 10800), num('BuffSatietyInterval', 'Satiety lost', '失去饱腹', ['', '点'], [3], { scale: -1 }), num('BuffStaminaInterval', 'Stamina lost', '失去精力', ['', '点'], [3], { scale: -1 })],
+        desc: 'Get {0|extra Survival Point} at the end of each day.' });
+      fx({ cat: 'status', script: 'SymptomForcedAction', en: 'Lose Satiety and Stamina (Vomiting)',
+        what: 'The Vomiting status: you lose Satiety and Stamina every 3 hours and sometimes stop to throw up.',
+        params: [hide('BuffInterval', 10800), num('BuffSatietyInterval', 'Satiety lost', '#points', [3], { scale: -1 }), num('BuffStaminaInterval', 'Stamina lost', '#points', [3], { scale: -1 })],
         line: '-{0}',
-        desc: ['Lose {0} Satiety and {1} Stamina every 3 hours.', '每3小时饱腹-{0}，精力-{1}'] });
-      fx({ cat: 'status', script: 'SymptomForcedToiletAction', en: 'Lose Satiety (Diarrhea)', zh: '失去饱腹（腹泻）',
-        what: ['The Diarrhea status: you lose Satiety every 3 hours and sometimes have to run to the toilet.', '「腹泻」状态：每3小时失去饱腹，并会被打断去上厕所。'],
-        params: [hide('BuffInterval', 10800), num('BuffSatietyInterval', 'Satiety lost', '失去饱腹', ['', '点'], [3], { scale: -1 })],
+        desc: 'Lose {0} Satiety and {1} Stamina every 3 hours.' });
+      fx({ cat: 'status', script: 'SymptomForcedToiletAction', en: 'Lose Satiety (Diarrhea)',
+        what: 'The Diarrhea status: you lose Satiety every 3 hours and sometimes have to run to the toilet.',
+        params: [hide('BuffInterval', 10800), num('BuffSatietyInterval', 'Satiety lost', '#points', [3], { scale: -1 })],
         line: '-{0}',
-        desc: ['Lose {0} Satiety every 3 hours.', '每3小时饱腹-{0}'] });
+        desc: 'Lose {0} Satiety every 3 hours.' });
 
       // The game's watchers for low stats: each adds a status when the stat falls to one level and takes it off once
       // the stat is back up to another.
-      [['Passive_Hunger', 1001, 'Hungry', '饥饿', 'Satiety', 30], ['Passive_Dismay', 1003, 'Depressed', '沮丧', 'Morale', 30], ['Passive_Fatigue', 1004, 'Fatigued', '疲劳', 'Stamina', 10],
-        ['Passive_Subhealth', 1006, 'Weakened', '亚健康', 'Health', 30], ['Passive_Dying', 1007, 'Critical', '垂危', 'Vitality', 15]].forEach(w => {
-        const stat = STATS.find(s => s.v === w[4]);
-
-        fx({ cat: 'status', script: w[0], en: w[2] + ' at low ' + stat.en, zh: stat.zh + '低时' + w[3],
-          what: ['Adds the ' + w[2] + ' status when ' + stat.en + ' falls low, and takes it off once ' + stat.en + ' is back up.', stat.zh + '降低时添加「' + w[3] + '」状态，回升后移除。'],
-          params: [hide('IntValue0', w[1]), num('IntValue1', 'Starts at or below', '低于等于时添加', ['', ''], [w[5]], { stack: 'each' }), num('IntValue2', 'Ends at or above', '高于等于时移除', ['', ''], [w[5]], { stack: 'each' })],
-          line: ['{0} or less', '{0}及以下'],
-          desc: [w[2] + ' starts when ' + stat.en + ' is {0} or lower and ends when it is back to {1} or higher.', stat.zh + '低于等于{0}时出现「' + w[3] + '」，回到{1}及以上时移除'] });
+      [
+        ['Passive_Hunger', 1001, 30, 'Hungry at low Satiety',
+          'Adds the Hungry status when Satiety falls low, and takes it off once Satiety is back up.',
+          'Hungry starts when Satiety is {0} or lower and ends when it is back to {1} or higher.'],
+        ['Passive_Dismay', 1003, 30, 'Depressed at low Morale',
+          'Adds the Depressed status when Morale falls low, and takes it off once Morale is back up.',
+          'Depressed starts when Morale is {0} or lower and ends when it is back to {1} or higher.'],
+        ['Passive_Fatigue', 1004, 10, 'Fatigued at low Stamina',
+          'Adds the Fatigued status when Stamina falls low, and takes it off once Stamina is back up.',
+          'Fatigued starts when Stamina is {0} or lower and ends when it is back to {1} or higher.'],
+        ['Passive_Subhealth', 1006, 30, 'Weakened at low Health',
+          'Adds the Weakened status when Health falls low, and takes it off once Health is back up.',
+          'Weakened starts when Health is {0} or lower and ends when it is back to {1} or higher.'],
+        ['Passive_Dying', 1007, 15, 'Critical at low Life',
+          'Adds the Critical status when Life falls low, and takes it off once Life is back up.',
+          'Critical starts when Life is {0} or lower and ends when it is back to {1} or higher.']
+      ].forEach(w => {
+        fx({ cat: 'status', script: w[0], en: w[3], what: w[4],
+          params: [hide('IntValue0', w[1]), num('IntValue1', 'Starts at or below', '', [w[2]], { stack: 'each' }), num('IntValue2', 'Ends at or above', '', [w[2]], { stack: 'each' })],
+          line: '{0} or less',
+          desc: w[5] });
       });
-      [['Passive_ExtremeHunger', 1002, 'Starving', '极度饥饿', 'Satiety'], ['Passive_ExtremeFatigue', 1005, 'Exhausted', '极度疲劳', 'Stamina']].forEach(w => {
-        const stat = STATS.find(s => s.v === w[4]);
-
-        fx({ cat: 'status', script: w[0], en: w[2] + ' at 0 ' + stat.en, zh: stat.zh + '为0时' + w[3],
-          what: ['Adds the ' + w[2] + ' status when ' + stat.en + ' hits 0, and takes it off once it is above 0. The numbers stay as the game set them.', stat.zh + '降到0时添加「' + w[3] + '」状态，高于0后移除。数值沿用游戏设定。'],
+      [
+        ['Passive_ExtremeHunger', 1002, 'Starving at 0 Satiety',
+          'Adds the Starving status when Satiety hits 0, and takes it off once it is above 0. The numbers stay as the game set them.',
+          'Starving starts when Satiety hits 0 and ends once it is above 0.'],
+        ['Passive_ExtremeFatigue', 1005, 'Exhausted at 0 Stamina',
+          'Adds the Exhausted status when Stamina hits 0, and takes it off once it is above 0. The numbers stay as the game set them.',
+          'Exhausted starts when Stamina hits 0 and ends once it is above 0.']
+      ].forEach(w => {
+        fx({ cat: 'status', script: w[0], en: w[2], what: w[3],
           params: [hide('IntValue0', w[1])],
-          line: ['at 0', '为0时'],
-          desc: [w[2] + ' starts when ' + stat.en + ' hits 0 and ends once it is above 0.', stat.zh + '降到0时出现「' + w[3] + '」，高于0后移除'] });
+          line: 'at 0',
+          desc: w[4] });
       });
-      fx({ cat: 'status', script: 'Passive_Obesity', en: 'Overweight at high Satiety', zh: '饱腹高时肥胖',
-        what: ['Adds the Overweight status while Satiety stays high, and takes it off once Satiety stays lower.', '饱腹持续偏高时添加「肥胖」状态，持续偏低后移除。'],
-        params: [hide('IntValue0', 1008), num('IntValue1', 'Starts at or above', '高于等于时添加', ['', ''], [70], { stack: 'each' }), num('IntValue3', 'Ends below', '低于时移除', ['', ''], [70], { stack: 'each' })],
-        line: ['{0} or more', '{0}及以上'],
-        desc: ['Overweight starts when Satiety stays at {0} or higher and ends when it stays below {1}.', '饱腹持续高于等于{0}时出现「肥胖」，持续低于{1}时移除'] });
-      fx({ cat: 'status', script: 'Passive_Satiated', en: 'Well-Fed at high Satiety', zh: '饱腹高时饱足',
-        what: ['Adds the Well-Fed status when Satiety is high, and takes it off once Satiety drops.', '饱腹偏高时添加「饱足」状态，饱腹下降后移除。'],
-        params: [hide('IntValue0', 1300), num('IntValue1', 'Starts at or above', '高于等于时添加', ['', ''], [80], { stack: 'each' }), num('IntValue3', 'Ends below', '低于时移除', ['', ''], [60], { stack: 'each' })],
-        line: ['{0} or more', '{0}及以上'],
-        desc: ['Well-Fed starts when Satiety is {0} or higher and ends when it is below {1}.', '饱腹高于等于{0}时出现「饱足」，低于{1}时移除'] });
-      fx({ cat: 'status', script: 'Passive_ColdFever', en: 'Chance of High Temperature in the cold', zh: '受寒发烧概率',
-        what: ['Staying out in the cold during a cold wave can give you High Temperature.', '寒潮中持续受冻时，可能患上「发烧」。'],
-        params: [hide('IntValue0', 1110), pct('FloatValue0', 'Chance', '概率', [50])],
+      fx({ cat: 'status', script: 'Passive_Obesity', en: 'Overweight at high Satiety',
+        what: 'Adds the Overweight status while Satiety stays high, and takes it off once Satiety stays lower.',
+        params: [hide('IntValue0', 1008), num('IntValue1', 'Starts at or above', '', [70], { stack: 'each' }), num('IntValue3', 'Ends below', '', [70], { stack: 'each' })],
+        line: '{0} or more',
+        desc: 'Overweight starts when Satiety stays at {0} or higher and ends when it stays below {1}.' });
+      fx({ cat: 'status', script: 'Passive_Satiated', en: 'Well-Fed at high Satiety',
+        what: 'Adds the Well-Fed status when Satiety is high, and takes it off once Satiety drops.',
+        params: [hide('IntValue0', 1300), num('IntValue1', 'Starts at or above', '', [80], { stack: 'each' }), num('IntValue3', 'Ends below', '', [60], { stack: 'each' })],
+        line: '{0} or more',
+        desc: 'Well-Fed starts when Satiety is {0} or higher and ends when it is below {1}.' });
+      fx({ cat: 'status', script: 'Passive_ColdFever', en: 'Chance of High Temperature in the cold',
+        what: 'Staying out in the cold during a cold wave can give you High Temperature.',
+        params: [hide('IntValue0', 1110), pct('FloatValue0', 'Chance', [50])],
         line: '{0}%',
-        desc: ['{0}% chance to get High Temperature from the cold.', '受冻时有{0}%的概率患上「发烧」'] });
-      fx({ cat: 'status', script: 'Passive_ColdSickness', en: 'Chance of Wind Chill in the cold', zh: '受寒风寒概率',
-        what: ['Going without heat during a cold wave can give you Wind Chill.', '寒潮中持续没有取暖时，可能患上「风寒」。'],
-        params: [hide('IntValue0', 1116), pct('FloatValue0', 'Chance', '概率', [60])],
+        desc: '{0}% chance to get High Temperature from the cold.' });
+      fx({ cat: 'status', script: 'Passive_ColdSickness', en: 'Chance of Wind Chill in the cold',
+        what: 'Going without heat during a cold wave can give you Wind Chill.',
+        params: [hide('IntValue0', 1116), pct('FloatValue0', 'Chance', [60])],
         line: '{0}%',
-        desc: ['{0}% chance to get Wind Chill from the cold.', '受冻时有{0}%的概率患上「风寒」'] });
-      fx({ cat: 'status', script: 'Passive_Warmth', en: 'Cold wave statuses from room heat', zh: '寒潮时按室温切换状态',
-        what: ['During a cold wave, sets your cold status from how warm your room is: Warm, Comfortable, Slight Chill or Freezing. Heating takes off Freezing and Wind Chill. The numbers stay as the game set them.', '寒潮期间，根据屋内温度切换状态：温暖、舒适、微寒或寒冷。取暖会移除寒冷和风寒。数值沿用游戏设定。'],
+        desc: '{0}% chance to get Wind Chill from the cold.' });
+      fx({ cat: 'status', script: 'Passive_Warmth', en: 'Cold wave statuses from room heat',
+        what: 'During a cold wave, sets your cold status from how warm your room is: Warm, Comfortable, Slight Chill or Freezing. Heating takes off Freezing and Wind Chill. The numbers stay as the game set them.',
         params: [],
-        line: ['Cold wave', '寒潮'],
-        desc: ['During a cold wave, your status follows how warm your room is.', '寒潮期间，状态随屋内温度变化'] });
+        line: 'Cold wave',
+        desc: 'During a cold wave, your status follows how warm your room is.' });
       const FX_BY_ID = {};
 
       const picksOf = f => f.params.filter(p => p.type === 'pick');
@@ -1533,9 +1626,9 @@
       }
 
       // The boxes of an effect with no name are numbered from 1 in the order they show.
-      const rawLabel = i => ({ en: 'Number ' + (i + 1), zh: '数值 ' + (i + 1) });
+      const rawLabel = i => ({ en: say(false, 'Number {0}', i + 1), zh: say(true, 'Number {0}', i + 1) });
 
-      const RAW_NOTE = ['This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game\'s card text says what they do.', '此效果尚未命名。数值框是游戏存储的原始数值，游戏卡片上的说明会告诉你它们的作用。'];
+      const RAW_NOTE = both('This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game\'s card text says what they do.');
 
       const unitText = (p, zh) => p.unit ? p.unit[zh ? 1 : 0] : '';
 
@@ -1579,10 +1672,10 @@
         const made = {
           id: 'raw:' + script, src: 'game', cat: 'raw', script, scripts: [script], raw: true, pickable: true, modes: 'both',
           usedBy: [], finishes: [], en: name, zh: name,
-          what: card ? [card.en || card.zh, card.zh || card.en] : ['A game effect with no name yet. No reward in the game uses it.', '尚未命名的游戏效果，游戏中没有奖励使用它。'],
+          what: card ? [card.en || card.zh, card.zh || card.en] : both('A game effect with no name yet. No reward in the game uses it.'),
           params,
           line: (v, zh) => params.map(p => fmt(v[p.key]) + unitText(p, zh)).join(', '),
-          desc: (v, zh) => params.map(p => (zh ? p.zh + '：' : p.en + ': ') + fmt(v[p.key]) + unitText(p, zh)).join(zh ? '，' : ', ')
+          desc: (v, zh) => sayList(zh, '{0}, {1}', params.map(p => say(zh, '{0}: {1}', zh ? p.zh : p.en, fmt(v[p.key]) + unitText(p, zh))))
         };
 
         rawCache[script] = made;
@@ -1617,16 +1710,16 @@
         const lang = T.st.lang;
         const cards = gameCards(f);
         const extra = c => {
-          if (c.byLevel) return L('By level: ', '各级：') + textIn(c.byLevel, lang);
+          if (c.byLevel) return Lf('By level: {0}', textIn(c.byLevel, lang));
 
-          if (c.last) return (lang === 'zh' ? '第' + c.lastAt + '级：' : 'Level ' + c.lastAt + ': ') + textIn(c.last, lang);
+          if (c.last) return Lf('Level {0}: {1}', c.lastAt, textIn(c.last, lang));
 
           return '';
         };
 
         if (!cards.length) return '';
 
-        return '<h4>' + L('WHAT THE GAME SAYS', '游戏内说明') + '</h4>' + cards.map(c => '<div class="fxd-gc">' +
+        return '<h4>' + L('WHAT THE GAME SAYS') + '</h4>' + cards.map(c => '<div class="fxd-gc">' +
           '<div class="n">' + esc(textIn(c.name, lang)) + '</div><div class="d">' + esc(textIn(c.desc, lang)) + '</div>' +
           (extra(c) ? '<div class="m">' + esc(extra(c)) + '</div>' : '') + '</div>').join('');
       }
@@ -1657,7 +1750,7 @@
         return t && t.icon ? t.icon : cat.defaultIcon.icon;
       }
 
-      const fxName = (f, zh) => zh ? f.zh : f.en;
+      const fxName = (f, zh) => hasKey(packWords(), f.en) ? packWords()[f.en] : zh ? f.zh : f.en;
 
       const fromRoot = path => String(path || '').replace(/^(\.\.\/)+/, '');
 
@@ -1721,25 +1814,29 @@
       const autoLine = (g, i, zh) => g.fx.line(valsOf(g, i), zh);
 
       function autoLevelText(e, zh) {
-        return range(e.levels.length).map(i => e.gives.map(g => autoLine(g, i, zh)).join(zh ? '，' : ', ')).join(' / ');
+        return range(e.levels.length).map(i => sayList(zh, '{0}, {1}', e.gives.map(g => autoLine(g, i, zh)))).join(' / ');
       }
 
       // Where levels add up, a level's card also says what the player has in total, after each effect's own sentence.
       function autoDesc(e, i, zh) {
         const withTotals = i > 0 && addsUp(e);
 
-        return e.gives.map(g => g.fx.desc(valsOf(g, i), zh, g.fx.params) + (withTotals ? totalAfter(g, i, zh) : '')).join(zh ? '；' : ' ');
+        return sayList(zh, '{0} {1}', e.gives.map(g => {
+          const desc = g.fx.desc(valsOf(g, i), zh, g.fx.params);
+
+          return withTotals ? withTotal(g, i, zh, desc) : desc;
+        }));
       }
 
       // The card text a tab wrote before cards named their totals, so a tab can still tell it made that text itself.
-      const plainDesc = (e, i, zh) => e.gives.map(g => g.fx.desc(valsOf(g, i), zh, g.fx.params)).join(zh ? '；' : ' ');
+      const plainDesc = (e, i, zh) => sayList(zh, '{0} {1}', e.gives.map(g => g.fx.desc(valsOf(g, i), zh, g.fx.params)));
 
-      function totalAfter(g, i, zh) {
+      function withTotal(g, i, zh, desc) {
         const total = g.fx.line(totalVals(g, i), zh);
 
-        if (total === autoLine(g, i, zh)) return '';
+        if (total === autoLine(g, i, zh)) return desc;
 
-        return zh ? '（累计' + total + '）' : ' In total: ' + total + '.';
+        return say(zh, '{0} In total: {1}.', desc, total);
       }
 
       // A tab sets T.levelsAddUp when each level is a reward of its own that adds to the ones below it (More Rewards).
@@ -1768,7 +1865,7 @@
         return v;
       }
 
-      const totalText = (e, i, zh) => e.gives.map(g => g.fx.line(totalVals(g, i), zh)).join(zh ? '，' : ', ');
+      const totalText = (e, i, zh) => sayList(zh, '{0}, {1}', e.gives.map(g => g.fx.line(totalVals(g, i), zh)));
 
       const baseText = (e, key) => e.base ? e.base[key] : null;
 
@@ -1866,7 +1963,7 @@
       }
 
       function writeText(own, fallback) {
-        const fb = fallback || { en: '', zh: '' };
+        const fb = fallback || { en: '' };
         const en = (own && own.en) || fb.en || (own && own.zh) || '';
         const zh = (own && own.zh) || fb.zh || (own && own.en) || '';
 
@@ -1895,7 +1992,7 @@
 
       const numText = v => String(Math.round((isNum(v) ? v : 0) * 10000) / 10000);
 
-      const unitOf = p => p.unit ? (T.st.lang === 'zh' ? p.unit[1] : p.unit[0]) : '';
+      const unitOf = p => p.unit ? L(p.unit[0], p.unit[1]) : '';
 
       const tag = (cls, en, zh) => '<span class="tg ' + cls + '">' + L(en, zh) + '</span>';
 
@@ -1949,16 +2046,16 @@
         const q = T.st.q || '';
 
         return '<div class="srch">' + SEARCH_ICON +
-          '<input data-a="rq" value="' + esc(q) + '" placeholder="' + esc(L('Search names and descriptions', '搜索名称和描述')) + '" spellcheck="false" autocomplete="off">' +
-          '<span class="clr' + (q ? '' : ' is-hid') + '" data-a="rqx" title="' + esc(L('Clear the search', '清除搜索')) + '">&#x2715;</span></div>';
+          '<input data-a="rq" value="' + esc(q) + '" placeholder="' + esc(L('Search names and descriptions')) + '" spellcheck="false" autocomplete="off">' +
+          '<span class="clr' + (q ? '' : ' is-hid') + '" data-a="rqx" title="' + esc(L('Clear the search')) + '">&#x2715;</span></div>';
       }
 
       // Shown in place of the rows when the search finds nothing.
       function noMatchHtml() {
         const q = esc(T.st.q || '');
-        const all = T.st.view !== 'all' ? '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SEARCH ALL REWARDS', '搜索全部奖励') + '</span>' : '';
+        const all = T.st.view !== 'all' ? '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SEARCH ALL REWARDS') + '</span>' : '';
 
-        return '<div class="nomatch">' + L('Nothing matches "<b>' + q + '</b>".', '没有找到「<b>' + q + '</b>」。') + all + '</div>';
+        return '<div class="nomatch">' + Lf('Nothing matches "{0}".', '<b>' + q + '</b>') + all + '</div>';
       }
 
       // Typing in the search box redraws only the list, so the box keeps its focus and what is typed in it.
@@ -2155,7 +2252,7 @@
       function pvBarHtml() {
         const mini = (v, label) => '<span data-a="pvl" data-v="' + v + '"' + (T.st.pvLang === v ? ' class="is-on"' : '') + '>' + label + '</span>';
 
-        return '<div class="pv-bar">' + L('As the game shows it', '游戏内显示') + '<span class="mini">' + mini('en', 'EN') + mini('zh', '中文') + '</span></div>';
+        return '<div class="pv-bar">' + L('As the game shows it') + '<span class="mini">' + mini('en', 'EN') + mini('zh', '中文') + '</span></div>'; // text-rules: the button names the language in that language
       }
 
       function editorHtml(e) {
@@ -2178,13 +2275,13 @@
       }
 
       function ghostHtml(e) {
-        const names = e.gives.map(g => esc(fxName(g.fx, T.st.lang === 'zh'))).join(', ');
+        const names = listOn(e.gives.map(g => esc(fxName(g.fx, T.st.lang === 'zh'))));
 
-        return (names ? '<div class="nnote">' + L('It gives', '效果') + ': <b>' + names + '</b></div>' : '') +
+        return (names ? '<div class="nnote">' + Lf('It gives: {0}', '<b>' + names + '</b>') + '</div>' : '') +
           ghostLevelsHtml(e) +
           '<div class="ed-acts">' +
-          '<span class="gbtn" data-a="edit">' + L('CHANGE THIS REWARD', '修改此奖励') + '</span>' +
-          '<span class="gbtn dim" data-a="copy">' + L('COPY INTO A NEW REWARD', '复制为新奖励') + '</span>' +
+          '<span class="gbtn" data-a="edit">' + L('CHANGE THIS REWARD') + '</span>' +
+          '<span class="gbtn dim" data-a="copy">' + L('COPY INTO A NEW REWARD') + '</span>' +
           '</div>';
       }
 
@@ -2202,11 +2299,11 @@
           (sums ? '<td class="t">' + esc(totalText(e, i, zh)) + '</td>' : '') +
           '<td>' + esc(descOf(e, i, T.st.lang)) + '</td>' +
           '</tr>').join('');
-        const head = '<tr><th>' + L('LEVEL', '等级') + '</th><th>' + L('COST', '消耗') + '</th>' +
-          (sums ? '<th>' + L('IN TOTAL', '累计') + '</th><th>' + L('CARD TEXT', '卡面描述') + '</th>' : '<th>' + L('WHAT IT DOES', '效果') + '</th>') + '</tr>';
+        const head = '<tr><th>' + L('LEVEL') + '</th><th>' + L('COST') + '</th>' +
+          (sums ? '<th>' + L('IN TOTAL') + '</th><th>' + L('CARD TEXT') + '</th>' : '<th>' + L('WHAT IT DOES') + '</th>') + '</tr>';
 
-        return '<div class="lvs is-ghost"><b>' + L('LEVELS', '等级') + '</b>' +
-          '<span class="total">' + L('To max level', '升满共需') + ' <b>' + numText(total) + '</b> ' + L('points', '点') + '</span></div>' +
+        return '<div class="lvs is-ghost"><b>' + L('LEVELS') + '</b>' +
+          '<span class="total">' + Ln('To max level: {0} point', 'To max level: {0} points', total, '<b>' + numText(total) + '</b>') + '</span></div>' +
           '<table class="lt glv">' + head + rows + '</table>' + (sums ? totalNoteHtml(e) : '');
       }
 
@@ -2214,11 +2311,11 @@
       // another way.
       function totalNoteHtml(e) {
         const stacks = e ? e.gives.reduce((all, g) => all.concat(numsOf(g.fx).map(p => p.stack)), []) : [];
-        const lines = [L('Each level adds to the ones below it. IN TOTAL is what the player has from that level and every level before it.', '每一级都会叠加前面等级的效果。「累计」是该级加上前面所有等级的总效果。')];
+        const lines = [L('Each level adds to the ones below it. IN TOTAL is what the player has from that level and every level before it.')];
 
-        if (stacks.indexOf('times') >= 0) lines.push(L('Discounts multiply: two levels of 10% off make 19% off.', '折扣相乘：两级各10%的折扣，合计19%。'));
+        if (stacks.indexOf('times') >= 0) lines.push(L('Discounts multiply: two levels of 10% off make 19% off.'));
 
-        if (stacks.indexOf('max') >= 0) lines.push(L('Skill levels at the start do not add up: the highest level counts.', '开局熟练度不叠加，以最高一级为准。'));
+        if (stacks.indexOf('max') >= 0) lines.push(L('Skill levels at the start do not add up: the highest level counts.'));
 
         return '<div class="nnote">' + lines.join(' ') + '</div>';
       }
@@ -2325,7 +2422,7 @@
         if (!lists.shown.some(f => f.id === T.st.picker.selId)) T.st.picker.selId = lists.shown.length ? lists.shown[0].id : '';
 
         el.querySelector('.fxp-bd').innerHTML = railHtml(lists.bySrc) + listHtml(e, lists.shown) + T.detailHtml(e, lists.shown);
-        el.querySelector('.fxp-ft').innerHTML = lists.shown.length + ' ' + L('effects', '个效果') + '<span class="sp"></span>' + L('Double-click or Enter adds &middot; Esc closes', '双击或回车添加 &middot; Esc 关闭');
+        el.querySelector('.fxp-ft').innerHTML = Ln('{0} effect', '{0} effects', lists.shown.length) + '<span class="sp"></span>' + L('Double-click or Enter adds &middot; Esc closes');
 
         const newList = el.querySelector('.fxp-list');
 
@@ -2336,24 +2433,26 @@
         const p = T.st.picker;
         const item = (v, label, n) => '<div class="ri' + (p.cat === v ? ' is-on' : '') + (n === 0 ? ' is-zero' : '') + '" data-a="cat" data-v="' + v + '"><span>' + label + '</span><b>' + n + '</b></div>';
 
-        return '<div class="fxp-rail"><div class="rh">' + L('KIND', '类别') + '</div>' +
-          item('all', L('Everything', '全部'), bySrc.length) +
+        return '<div class="fxp-rail"><div class="rh">' + L('KIND') + '</div>' +
+          item('all', L('Everything'), bySrc.length) +
           CATS.map(c => item(c.id, L(c.en, c.zh), bySrc.filter(f => f.cat === c.id).length)).join('') +
           '</div>';
       }
 
       function cardMeta(e, f) {
-        if (e.gives.some(g => g.fx === f)) return '<span class="tg ex">' + L('ADDED', '已添加') + '</span>';
+        if (e.gives.some(g => g.fx === f)) return '<span class="tg ex">' + L('ADDED') + '</span>';
 
-        if (f.finishes.length) return L('Finishes', '完成') + ' ' + esc(talentName(f.finishes[0]));
+        if (f.finishes.length) return Lf('Finishes {0}', esc(talentName(f.finishes[0])));
 
-        if (!f.usedBy.length) return L('No reward uses it yet', '暂无奖励使用');
+        if (!f.usedBy.length) return L('No reward uses it yet');
 
-        return L('Used by', '用于') + ' ' + esc(talentName(f.usedBy[0])) + (f.usedBy.length > 1 ? ' +' + (f.usedBy.length - 1) : '');
+        const user = esc(talentName(f.usedBy[0]));
+
+        return f.usedBy.length > 1 ? Lf('Used by {0} +{1}', user, f.usedBy.length - 1) : Lf('Used by {0}', user);
       }
 
       function listHtml(e, shown) {
-        if (!shown.length) return '<div class="fxp-list"><div class="fxp-none">' + L('Nothing matches. Try fewer words, or another kind on the left.', '没有匹配项。试试更少的词，或左边的其他类别。') + '</div></div>';
+        if (!shown.length) return '<div class="fxp-list"><div class="fxp-none">' + L('Nothing matches. Try fewer words, or another kind on the left.') + '</div></div>';
 
         const groups = CATS.map(c => {
           const mine = shown.filter(f => f.cat === c.id);
@@ -2380,12 +2479,13 @@
 
       function paramRow(p, count) {
         if (p.type === 'pick') {
-          return '<tr><td>' + esc(L(p.en, p.zh)) + ' (' + L('one of', '可选') + ')</td><td>' + esc(availableOptions(p).map(o => L(o.en, o.zh)).join(', ')) + '</td></tr>';
+          return '<tr><td>' + esc(Lf('{0} (one of)', L(p.en, p.zh))) + '</td><td>' + esc(listOn(availableOptions(p).map(o => L(o.en, o.zh)))) + '</td></tr>';
         }
 
         const values = range(count).map(i => fmt(defaultAt(p, i)));
         const isSameEachLevel = T.levelsAddUp && count > 1 && values.every(v => v === values[0]);
-        const text = isSameEachLevel ? values[0] + ' ' + unitOf(p) + ' ' + L('each level', '每级') : values.join(' / ') + ' ' + unitOf(p);
+        const unit = unitOf(p);
+        const text = isSameEachLevel ? (unit ? Lf('{0} {1} each level', values[0], unit) : Lf('{0} each level', values[0])) : (values.join(' / ') + ' ' + unit).trim();
 
         return '<tr><td>' + esc(L(p.en, p.zh)) + '</td><td>' + esc(text) + '</td></tr>';
       }
@@ -2409,17 +2509,17 @@
 
         if (!T.levelsAddUp || g.fx.raw || totals.join() === perLevel.join()) return perLevel.join(' / ');
 
-        const each = perLevel.every(x => x === perLevel[0]) ? L('Each level: ', '每级：') + perLevel[0] : L('Levels: ', '各级：') + perLevel.join(' / ');
+        if (perLevel.every(x => x === perLevel[0])) return Lf('Each level: {0}. In total: {1}', perLevel[0], totals.join(' / '));
 
-        return each + L('. In total: ', '。累计：') + totals.join(' / ');
+        return Lf('Levels: {0}. In total: {1}', perLevel.join(' / '), totals.join(' / '));
       }
 
       function chooseButton(e, f) {
-        if (isOnOtherGive(e, f)) return '<span class="gbtn is-dis">' + L('ALREADY ON THIS REWARD', '已在此奖励上') + '</span>';
+        if (isOnOtherGive(e, f)) return '<span class="gbtn is-dis">' + L('ALREADY ON THIS REWARD') + '</span>';
 
-        if (T.st.picker.mode === 'replace') return '<span class="gbtn" data-a="choose">' + L('USE THIS INSTEAD', '改用此效果') + '</span>';
+        if (T.st.picker.mode === 'replace') return '<span class="gbtn" data-a="choose">' + L('USE THIS INSTEAD') + '</span>';
 
-        return '<span class="gbtn" data-a="choose">' + L('ADD TO', '添加到') + ' ' + esc(nameOf(e, T.st.lang)) + '</span>';
+        return '<span class="gbtn" data-a="choose">' + Lf('ADD TO {0}', esc(nameOf(e, T.st.lang))) + '</span>';
       }
 
       function choose() {
@@ -2433,7 +2533,7 @@
         setGive(e, f, isReplace ? T.st.picker.gi : -1);
         closePicker();
         T.render();
-        T.toast((isReplace ? L('Now gives', '现在的效果：') : L('Added', '已添加')) + ' <b>' + esc(fxName(f, T.st.lang === 'zh')) + '</b>');
+        T.toast(Lf(isReplace ? 'Now gives {0}' : 'Added {0}', '<b>' + esc(fxName(f, T.st.lang === 'zh')) + '</b>'));
       }
 
       function onPickerDouble(ev) {
@@ -2469,7 +2569,7 @@
       function iconGroupName(group) {
         const known = ICON_GROUPS[group];
 
-        return known ? L(known[0], known[1]) : group;
+        return known ? L(known) : group;
       }
 
       function showIconGroup(group) {
@@ -2524,7 +2624,7 @@
       }
 
       function setText(t, lang, value) {
-        const o = t ? { en: t.en, zh: t.zh } : { en: '', zh: '' };
+        const o = t ? { en: t.en, zh: t.zh } : { en: '' };
 
         o[lang] = value;
 
@@ -2832,6 +2932,6 @@
       return CSS_BASE.slice(0, at).concat(extra, CSS_BASE.slice(at + 1)).map(line => line.split('{c}').join(cls));
     }
 
-    return { MAX_LEVELS, MAX_GIVES, GAME_PREFIX, REWARD_ICONS, ICON_GROUPS, TOAST_MS, INT_FIELD, STAT_MAX, NO_SCRIPT, VARS, scopedCss, injectStyle, isObj, isArr, isNum, clone, round2, fmt, range, L, ESCAPES, esc, isEmptyVal, zeroOf, allKeys, sameVal, h, normText, textIn, shown, CATS, GROUP_TALENTS, SKILL_TALENTS, XP_SKILLS, WORK, STATS, ROBOTS, robotScript, robotName, named, nameOptions, num, pct, neg, hours, pick, hide, fromTemplate, fill, optionsOf, isOptionOn, availableOptions, groupUnknown, opt, itemCount, plural, numericBuffKeys, FX, fx, FX_BY_ID, picksOf, numsOf, hidesOf, fieldName, display, toRaw, defaultAt, match, rawCache, FIELD_RANK, prettyScript, rawLabel, RAW_NOTE, unitText, cardText, readsAsPercent, rawFx, gameCards, gameCardsHtml, cat, talentIcons, fxIcon, fxName, fromRoot, scriptOfGive, fixedFrom, roundTrips, isEditable, isAutoOn, showsAuto, valsOf, autoLine, autoLevelText, autoDesc, plainDesc, addsUp, totalVals, totalText, totalNoteHtml, baseText, nameOf, descOf, hasLevelDescs, entryOf, entryOrGhost, levelCount, markChanged, givesChanged, adopt, resetOrDelete, nextStep, setGive, setPick, writeText, saved, discard, send, numText, unitOf, tag, isGhost, listIds, searchWords, searchText, matchesSearch, searchHtml, noMatchHtml, refreshList, clearSearch, focusSearch, showSelectedRow, fitHeight, watchHeight, renderAfterChange, watchPresses, onSearchKey, refreshSaved, pvBarHtml, editorHtml, hasNoScript, ghostHtml, ghostLevelsHtml, pickHtml, stepper, descTarget, refreshPreview, talentName, winEl, haystack, matchesQuery, pickerLists, isOnOtherGive, closePicker, renderPicker, railHtml, cardMeta, listHtml, paramRow, readsHtml, readsLine, chooseButton, choose, onPickerDouble, onPickerKey, iconsHtml, iconGroupName, showIconGroup, closeIcons, onDocDown, closeOverlays, closeToast, clampLevel, select, setText, viewIds, keepSelectionInView, afterRemove, onInput, hideTab, escapeTab, editorCss };
+    return { MAX_LEVELS, MAX_GIVES, GAME_PREFIX, REWARD_ICONS, ICON_GROUPS, TOAST_MS, INT_FIELD, STAT_MAX, NO_SCRIPT, VARS, scopedCss, injectStyle, isObj, isArr, isNum, clone, round2, fmt, range, L, Lf, Ln, listOn, zhOf, both, say, sayList, CHINESE, packWords, ESCAPES, esc, isEmptyVal, zeroOf, allKeys, sameVal, h, normText, textIn, shown, CATS, GROUP_TALENTS, SKILL_TALENTS, XP_SKILLS, WORK, STATS, ROBOTS, robotScript, robotName, named, nameOptions, num, pct, neg, hours, pick, hide, fromTemplate, fill, optionsOf, isOptionOn, availableOptions, groupUnknown, opt, itemCount, plural, numericBuffKeys, FX, fx, FX_BY_ID, picksOf, numsOf, hidesOf, fieldName, display, toRaw, defaultAt, match, rawCache, FIELD_RANK, prettyScript, rawLabel, RAW_NOTE, unitText, cardText, readsAsPercent, rawFx, gameCards, gameCardsHtml, cat, talentIcons, fxIcon, fxName, fromRoot, scriptOfGive, fixedFrom, roundTrips, isEditable, isAutoOn, showsAuto, valsOf, autoLine, autoLevelText, autoDesc, plainDesc, addsUp, totalVals, totalText, totalNoteHtml, baseText, nameOf, descOf, hasLevelDescs, entryOf, entryOrGhost, levelCount, markChanged, givesChanged, adopt, resetOrDelete, nextStep, setGive, setPick, writeText, saved, discard, send, numText, unitOf, tag, isGhost, listIds, searchWords, searchText, matchesSearch, searchHtml, noMatchHtml, refreshList, clearSearch, focusSearch, showSelectedRow, fitHeight, watchHeight, renderAfterChange, watchPresses, onSearchKey, refreshSaved, pvBarHtml, editorHtml, hasNoScript, ghostHtml, ghostLevelsHtml, pickHtml, stepper, descTarget, refreshPreview, talentName, winEl, haystack, matchesQuery, pickerLists, isOnOtherGive, closePicker, renderPicker, railHtml, cardMeta, listHtml, paramRow, readsHtml, readsLine, chooseButton, choose, onPickerDouble, onPickerKey, iconsHtml, iconGroupName, showIconGroup, closeIcons, onDocDown, closeOverlays, closeToast, clampLevel, select, setText, viewIds, keepSelectionInView, afterRemove, onInput, hideTab, escapeTab, editorCss };
   }
 })();

@@ -1,3 +1,7 @@
+using System.Text.RegularExpressions;
+using ExiledToolkit.Core;
+using ExiledToolkit.Kit;
+using ExiledToolkit.Web;
 using Jint;
 using Xunit;
 
@@ -6,16 +10,23 @@ namespace ExiledToolkit.Tests;
 /// <summary>
 /// editor.js as the Toolkit embeds it, run in Jint: the reward editor two tabs share. Each tab that makes one gets its
 /// own effect list, its own class name in the styles with its own lines where they belong, and an older copy of the
-/// script never replaces a newer one a mod already sent.
+/// script never replaces a newer one a mod already sent. Its words come from the Toolkit: a translation changes what the
+/// player reads on screen, and never the lines it writes into the game's files.
 /// </summary>
-public class EditorTests
+[Collection(nameof(TranslationTests))]
+public sealed class EditorTests : IDisposable
 {
+    private const string Han = "/[\\u4e00-\\u9fff]/";
+
     private readonly Engine _engine = new();
 
     public EditorTests()
     {
+        Translation.Use("en", null);
         _engine.Execute("var window = this;");
     }
+
+    public void Dispose() => Translation.Use("en", null);
 
     [Fact]
     public void Each_tab_gets_its_own_effect_list_with_the_games_effects_in_it()
@@ -45,7 +56,7 @@ public class EditorTests
     [Fact]
     public void An_older_copy_never_replaces_a_newer_one()
     {
-        _engine.Execute("window.ExiledEditor = { version: 2, make: function () { return 'newer'; } };");
+        _engine.Execute("window.ExiledEditor = { version: 3, make: function () { return 'newer'; } };");
 
         Load();
 
@@ -721,7 +732,105 @@ public class EditorTests
         return _engine.Evaluate("tab.listIds().join(',')").AsString();
     }
 
-    private void Load() => _engine.Execute(Resource("ExiledToolkit.editor.js"));
+    [Fact]
+    public void Every_effect_has_its_name_what_it_does_its_labels_and_its_choices_in_Chinese()
+    {
+        Load();
+
+        _engine.Execute("var t = window.ExiledEditor.make({ st: { lang: 'en' } }), han = " + Han + ";");
+        _engine.Execute("""
+            var bad = [];
+            t.FX.forEach(f => {
+              if (!han.test(f.zh) || !han.test(f.what[1])) bad.push(f.id);
+              f.params.filter(p => p.type !== 'hide').forEach(p => {
+                if (!han.test(p.zh)) bad.push(f.id + ' ' + p.key);
+                if (p.options) p.options().forEach(o => { if (!han.test(o.zh === undefined ? t.zhOf(o.en) : o.zh)) bad.push(f.id + ' ' + o.en); });
+              });
+            });
+            """);
+
+        Assert.True(Bool("t.FX.length > 200"));
+        Assert.Equal("", Str("bad.join(', ')"));
+    }
+
+    [Fact]
+    public void Every_line_the_editor_shows_on_screen_is_one_a_translation_can_change()
+    {
+        var script = Resource("ExiledToolkit.editor.js");
+        var shown = EditorWords.Shown().Select(phrase => phrase.En).ToHashSet();
+        const string literal = @"'((?:[^'\\]|\\.)*)'";
+        var lines = Regex.Matches(script, @"\b(?:L|Lf)\(" + literal).Select(match => match.Groups[1].Value)
+            .Concat(Regex.Matches(script, @"\bLn\(" + literal + @",\s*" + literal).SelectMany(match => new[] { match.Groups[1].Value, match.Groups[2].Value }))
+            .Select(line => line.Replace("\\'", "'"))
+            .ToArray();
+
+        Assert.True(lines.Length > 30);
+        Assert.Empty(lines.Where(line => !shown.Contains(line) && line != EditorTexts.ToMaxLevel.One.En && line != EditorTexts.ToMaxLevel.Many.En && line != EditorTexts.Effects.One.En && line != EditorTexts.Effects.Many.En));
+    }
+
+    [Fact]
+    public void The_editors_words_pass_the_text_check_and_each_english_line_has_one_chinese_line()
+    {
+        // {0|hour} fills a number in and writes the English unit after it, so the check sees it as {0}.
+        var gameLines = EditorGameText.Lines.Select(line => ("EditorGameText." + line.En, new Phrase(Regex.Replace(line.En, @"\{(\d)\|[^}]+\}", "{$1}"), line.Zh)));
+
+        Assert.Empty(TextsCheck.Problems(typeof(EditorTexts)));
+        Assert.Empty(TextsCheck.Problems(gameLines));
+        Assert.Empty(EditorGameText.Lines.Select(line => line.En).Intersect(EditorWords.Shown().Select(phrase => phrase.En)));
+    }
+
+    [Fact]
+    public void A_translation_shows_on_screen_but_the_games_files_keep_english_and_chinese()
+    {
+        Translation.Use("ko-KR", new Dictionary<string, TranslatedText>
+        {
+            ["Better solar panels"] = new("태양광 패널 강화"),
+            ["Solar panels make more power."] = new("태양광 패널의 전력이 늘어납니다."),
+            ["{0} effects"] = new("효과 {0}개"),
+            ["Solar panel output increased by {0}%."] = new("이 줄은 파일에 들어가면 안 됩니다")
+        });
+        Load();
+
+        _engine.Execute("var t = window.ExiledEditor.make({ st: { lang: 'en' } }), solar = t.FX.find(f => f.id === 'game:solar');");
+
+        Assert.Equal("태양광 패널 강화", Str("t.fxName(solar, false)"));
+        Assert.Equal("태양광 패널 강화", Str("t.fxName(solar, true)"));
+        Assert.Equal("태양광 패널의 전력이 늘어납니다.", Str("t.L(solar.what[0], solar.what[1])"));
+        Assert.Equal("효과 12개", Str("t.Ln('{0} effect', '{0} effects', 12)"));
+        // The page never gets a translation of a line for the game's files, and would not use one if it did.
+        Assert.DoesNotContain("Solar panel output", EditorWords.PackScript());
+        _engine.Execute("window.__exiledEditorWords['Solar panel output increased by {0}%.'] = 'not for the file';");
+
+        Assert.Equal("Solar panel output increased by 15%.", Str("solar.desc({ FloatValue0: 15 }, false, solar.params)"));
+        Assert.Equal("太阳能板产电效率提高15%", Str("solar.desc({ FloatValue0: 15 }, true, solar.params)"));
+        Assert.Equal("Better solar panels", Str("solar.en"));
+    }
+
+    [Fact]
+    public void Without_a_translation_the_screen_follows_the_editors_language()
+    {
+        Load();
+
+        _engine.Execute("var T = { st: { lang: 'en' } }, t = window.ExiledEditor.make(T);");
+
+        Assert.Equal("1 effect", Str("t.Ln('{0} effect', '{0} effects', 1)"));
+        Assert.Equal("1,200 effects", Str("t.Ln('{0} effect', '{0} effects', 1200)"));
+        Assert.Equal("Added Better solar panels", Str("t.Lf('Added {0}', 'Better solar panels')"));
+
+        _engine.Execute("T.st.lang = 'zh';");
+
+        Assert.Equal("1,200 个效果", Str("t.Ln('{0} effect', '{0} effects', 1200)"));
+        Assert.Equal("已添加 太阳能", Str("t.Lf('Added {0}', '太阳能')"));
+        Assert.Equal("a，b，c", Str("t.listOn(['a', 'b', 'c'])"));
+    }
+
+    private void Load()
+    {
+        _engine.Execute(Resource("ExiledToolkit.text.js"));
+        _engine.Execute(EditorWords.ChineseScript);
+        _engine.Execute(EditorWords.PackScript());
+        _engine.Execute(Resource("ExiledToolkit.editor.js"));
+    }
 
     private bool Bool(string expression) => _engine.Evaluate(expression).AsBoolean();
 

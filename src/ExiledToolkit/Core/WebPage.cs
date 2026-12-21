@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using ExiledToolkit.Core;
 using ExiledToolkit.Kit;
@@ -33,6 +34,8 @@ public sealed class WebPage
     private double _nextCheckAt = double.NaN;
     private readonly Func<bool, string>? _wordsScript;
     private readonly WordsDue? _wordsDue;
+    private readonly IReadOnlyList<string> _toolkitScripts = Array.Empty<string>();
+    private readonly WordsDue? _editorWordsDue;
     private bool _hasReportedRunFailure;
 
     /// <param name="assembly">The mod's own assembly, which embeds the script: <c>typeof(Plugin).Assembly</c>.</param>
@@ -90,9 +93,19 @@ public sealed class WebPage
 
     /// <summary>
     /// Scripts from Exiled's Toolkit itself, such as <see cref="Editor"/>, sent ahead of the mod's own so they are there
-    /// when it runs. Toolkit 0.24.0 and newer.
+    /// when it runs. Toolkit 0.24.0 and newer. With <see cref="Editor"/>, the editor's words and <see cref="Text"/> go
+    /// too, and a translation's words for the editor go again when the player picks another one (Toolkit 0.40.0 and
+    /// newer).
     /// </summary>
-    public IReadOnlyList<string> ToolkitScripts { get; init; } = Array.Empty<string>();
+    public IReadOnlyList<string> ToolkitScripts
+    {
+        get => _toolkitScripts;
+        init
+        {
+            _toolkitScripts = value ?? Array.Empty<string>();
+            _editorWordsDue = _toolkitScripts.Contains(Editor) ? new WordsDue(_ => EditorWords.PackScript()) : null;
+        }
+    }
 
     /// <summary>
     /// The tr function pages use to show their words, as window.ExiledText (see <see cref="PageWords"/>). Toolkit
@@ -155,8 +168,9 @@ public sealed class WebPage
     public bool Install()
     {
         _wordsDue?.Forget();
+        _editorWordsDue?.Forget();
 
-        if (!Run(Script())) return false;
+        if (!Run(EditorWordsDue() + Script())) return false;
 
         _log(Name + " script sent to the web UI");
 
@@ -164,7 +178,11 @@ public sealed class WebPage
     }
 
     /// <summary>The page said it installed itself afresh, so it holds no words yet.</summary>
-    public void ForgetWords() => _wordsDue?.Forget();
+    public void ForgetWords()
+    {
+        _wordsDue?.Forget();
+        _editorWordsDue?.Forget();
+    }
 
     /// <summary>
     /// Calls <c>Global.expression</c> when the script is there, and asks for the script when it is not. The words go
@@ -172,11 +190,11 @@ public sealed class WebPage
     /// </summary>
     public bool Call(string expression)
     {
-        var words = _wordsDue == null ? "" : _wordsDue.Take((_isChinese ?? DefaultIsChinese)());
+        var words = EditorWordsDue() + (_wordsDue == null ? "" : _wordsDue.Take((_isChinese ?? DefaultIsChinese)()));
 
         if (Run(words + Global + "?" + Global + "." + expression + ":" + NoScriptReply)) return true;
 
-        _wordsDue?.Forget();
+        ForgetWords();
 
         return false;
     }
@@ -217,7 +235,18 @@ public sealed class WebPage
 
         var script = "";
 
-        foreach (var shared in ToolkitScripts) script += Resource(typeof(WebPage).Assembly, shared) + "\n;";
+        foreach (var shared in ToolkitScripts)
+        {
+            if (shared == Editor)
+            {
+                // The editor reads the Chinese as it loads, so it goes first. It shows its words with text.js.
+                if (!ToolkitScripts.Contains(Text)) script += Resource(typeof(WebPage).Assembly, Text) + "\n;";
+
+                script += EditorWords.ChineseScript + "\n;";
+            }
+
+            script += Resource(typeof(WebPage).Assembly, shared) + "\n;";
+        }
 
         script += Resource(_assembly, _resource);
 
@@ -225,6 +254,11 @@ public sealed class WebPage
 
         return _script = script;
     }
+
+    /// <summary>
+    /// A translation's words for the editor, when the page lacks them; the editor reads them as it shows each line.
+    /// </summary>
+    private string EditorWordsDue() => _editorWordsDue?.Take(false) ?? "";
 
     private static string Resource(Assembly assembly, string name)
     {
