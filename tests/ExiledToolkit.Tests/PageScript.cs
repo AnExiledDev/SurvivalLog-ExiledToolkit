@@ -33,7 +33,10 @@ internal sealed class PageScript
     /// <summary>Every command the page sent, oldest first.</summary>
     public List<PageCommand> Sent { get; } = new();
 
-    public void Apply(params PageOp[] ops) => Run(ToastScript.Apply(ops));
+    /// <summary>The list comma sent with each batch of ops. Set it to test another language.</summary>
+    public string ListComma { get; set; } = ", ";
+
+    public void Apply(params PageOp[] ops) => Run(ToastScript.Apply(ops, ListComma));
 
     /// <summary>Moves the page's clock on, firing its timers on the way.</summary>
     public void Advance(int milliseconds) => Run($"advance({milliseconds})");

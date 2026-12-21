@@ -588,6 +588,8 @@ public sealed class EditorTests : IDisposable
         Assert.Equal("raw:MadeUpScript", Str("raw.id"));
         Assert.Equal("Number 1: -30%, Number 2: 0.5, Number 3: 5", Str("raw.desc(v, false)"));
         Assert.Equal("数值 1：-30%，数值 2：0.5，数值 3：5", Str("raw.desc(v, true)"));
+        Assert.Equal("-30%, 0.5, 5", Str("raw.line(v, false)"));
+        Assert.Equal("-30%，0.5，5", Str("raw.line(v, true)"));
         Assert.Equal("-30,-60", Str("raw.params[0].def.join(',')"));
         Assert.Equal("Use 30% less Stamina for 5 days.", Str("raw.what[0]"));
     }

@@ -232,12 +232,12 @@ public sealed class WebPage
 
     internal bool Send(string javaScript) => Run(javaScript);
 
-    /// <summary>One frame's toast changes.</summary>
-    internal void Apply(IReadOnlyList<PageOp> ops)
+    /// <summary>One frame's toast changes, with the game language's list comma.</summary>
+    internal void Apply(IReadOnlyList<PageOp> ops, string listComma)
     {
         if (ops.Count == 0) return;
 
-        Run(ToastScript.Apply(ops));
+        Run(ToastScript.Apply(ops, listComma));
     }
 
     private void ReportRunFailureOnce(Exception failure)

@@ -20,8 +20,8 @@ internal static class ToastScript
     /// <summary>Run every couple of seconds; silent while the script is installed.</summary>
     public const string Probe = Global + "||" + NoScriptReply;
 
-    /// <summary>One frame's changes to the stack, in order.</summary>
-    public static string Apply(IEnumerable<PageOp> ops) => $"{Global}?{Global}.apply({Json(ops)}):{NoScriptReply}";
+    /// <summary>One frame's changes to the stack, in order, and the list comma for a card's line of items.</summary>
+    public static string Apply(IEnumerable<PageOp> ops, string listComma) => $"{Global}?{Global}.apply({Json(ops)},{Str(listComma)}):{NoScriptReply}";
 
     public static string Json(IEnumerable<PageOp> ops) => "[" + string.Join(",", ops.Select(OpJson)) + "]";
 

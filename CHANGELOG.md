@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.41.2
+
+- Made for Survival Log 1.2.24510.
+- In Chinese, when toasts stack up, the cards behind the front one list their items with the Chinese list comma.
+- In Chinese, a game effect with no name yet shows its numbers in the reward editor with the Chinese comma between them.
+
 ## 0.41.1
 
 - Made for Survival Log 1.2.24510.

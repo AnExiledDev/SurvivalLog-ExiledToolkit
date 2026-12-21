@@ -97,7 +97,9 @@ public sealed class ToastTicker : MonoBehaviour
 
             while (PageMessages.TryTake(out var command)) Handle(command, center, page, now);
 
-            page.Apply(center.Pump(Toasts.Listeners()));
+            var ops = center.Pump(Toasts.Listeners());
+
+            if (ops.Count > 0) page.Apply(ops, JoinTexts.ListComma.Pick(GameLanguage.IsChinese()));
 
             if (!page.HasWebView) Area.Forget();
 

@@ -1,5 +1,6 @@
 using System.Globalization;
 using ExiledToolkit.Core;
+using ExiledToolkit.Kit;
 using Xunit;
 
 namespace ExiledToolkit.Tests;
@@ -668,12 +669,22 @@ public class PageScriptTests
     }
 
     [Fact]
+    public void The_line_of_items_uses_the_list_comma_of_the_game_language()
+    {
+        var page = new PageScript { ListComma = JoinTexts.ListComma.Zh };
+
+        page.Apply(new PageOp.Show(WithItems(1, new ToastItem("铁矿石") { Count = 6 }, new ToastItem("布料"))));
+
+        Assert.Equal("铁矿石 x6、布料", page.Text("part(boxes()[0], 'etk-itemline').textContent"));
+    }
+
+    [Fact]
     public void Items_without_a_label_are_dropped_and_no_more_than_the_max_are_sent()
     {
         var items = Enumerable.Range(1, ToastItem.Max + 3).Select(n => new ToastItem("Item " + n)).Prepend(new ToastItem("")).ToArray();
 
         var kept = ToastItems.From(items).List;
-        var script = ToastScript.Apply(new PageOp[] { new PageOp.Show(View(1, Stamina)) });
+        var script = ToastScript.Apply(new PageOp[] { new PageOp.Show(View(1, Stamina)) }, ", ");
 
         Assert.Equal(ToastItem.Max, kept.Count);
         Assert.Equal("Item 1", kept[0].Label);

@@ -1700,7 +1700,7 @@
           usedBy: [], finishes: [], en: name, zh: name,
           what: card ? [card.en || card.zh, card.zh || card.en] : both('A game effect with no name yet. No reward in the game uses it.'),
           params,
-          line: (v, zh) => params.map(p => fmt(v[p.key]) + unitText(p, zh)).join(', '),
+          line: (v, zh) => sayList(zh, '{0}, {1}', params.map(p => fmt(v[p.key]) + unitText(p, zh))),
           desc: (v, zh) => sayList(zh, '{0}, {1}', params.map(p => say(zh, '{0}: {1}', zh ? p.zh : p.en, fmt(v[p.key]) + unitText(p, zh))))
         };
 

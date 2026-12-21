@@ -209,13 +209,16 @@
     });
   }
 
+  // The list comma for the game's language. It comes with each batch of changes.
+  var listComma = ', ';
+
   // Item chips: a picture when it loads, the name, and the amount. Text goes in with textContent only. A card that is
   // not in front has no room for chips, so it lists the items on one line instead.
   function fillItems(parent, items) {
     if (!items || !items.length) return;
     child(parent, 'etk-itemline').textContent = items.map(function (item) {
       return (item.label || '') + (item.count > 0 ? ' x' + item.count : '');
-    }).join(', ');
+    }).join(listComma);
     var row = child(parent, 'etk-items');
 
     items.forEach(function (item) {
@@ -814,7 +817,8 @@
   }
 
   // A burst of ops lays the deck out again once, when the last of them has settled.
-  function apply(ops) {
+  function apply(ops, comma) {
+    if (typeof comma === 'string') listComma = comma;
     (ops || []).forEach(function (op) {
       try {
         if (op.op === 'place') place(op.pos);

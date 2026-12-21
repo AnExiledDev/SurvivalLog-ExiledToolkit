@@ -87,10 +87,10 @@ public class PageTests
     {
         var toast = new ToastView(new ToastId(4), new ToastContent("Mod", "A <b>", null, ToastKind.Error, null), 2, 7_000, true);
 
-        var script = ToastScript.Apply(new PageOp[] { new PageOp.Place(ToastPosition.BottomLeft), new PageOp.Show(toast), new PageOp.Merge(toast with { Count = 3, HasClick = false }), new PageOp.Remove(new ToastId(4)) });
+        var script = ToastScript.Apply(new PageOp[] { new PageOp.Place(ToastPosition.BottomLeft), new PageOp.Show(toast), new PageOp.Merge(toast with { Count = 3, HasClick = false }), new PageOp.Remove(new ToastId(4)) }, ", ");
 
         Assert.StartsWith("window.__exiledtoolkit?window.__exiledtoolkit.apply([", script);
-        Assert.EndsWith("]):window.vuplex&&window.vuplex.postMessage('slmod|toolkit|noscript')", script);
+        Assert.EndsWith("],\", \"):window.vuplex&&window.vuplex.postMessage('slmod|toolkit|noscript')", script);
         Assert.Contains("{\"op\":\"place\",\"pos\":\"bottom-left\"}", script);
         Assert.Contains("{\"op\":\"show\",\"id\":4,\"source\":\"Mod\",\"title\":\"A " + Backslash + "u003cb>\",\"body\":\"\",\"kind\":\"error\",\"icon\":\"\",\"count\":2,\"ms\":7000,\"click\":true}", script);
         Assert.Contains("{\"op\":\"merge\",\"id\":4,\"source\":\"Mod\",\"title\":\"A " + Backslash + "u003cb>\",\"body\":\"\",\"kind\":\"error\",\"icon\":\"\",\"count\":3,\"ms\":7000,\"click\":false}", script);
@@ -134,7 +134,7 @@ public class PageTests
         var odd = new ToastView(new ToastId(1), new ToastContent("Newer mod", "Odd", null, (ToastKind)99, null), 1, 7_000, false);
         var normal = new ToastView(new ToastId(2), new ToastContent("Mod", "Normal", null, ToastKind.Success, null), 1, 7_000, false);
 
-        var script = ToastScript.Apply(new PageOp[] { new PageOp.Show(odd), new PageOp.Show(normal) });
+        var script = ToastScript.Apply(new PageOp[] { new PageOp.Show(odd), new PageOp.Show(normal) }, ", ");
 
         Assert.Contains("{\"op\":\"show\",\"id\":1,\"source\":\"Newer mod\",\"title\":\"Odd\",\"body\":\"\",\"kind\":\"info\"", script);
         Assert.Contains("{\"op\":\"show\",\"id\":2,\"source\":\"Mod\",\"title\":\"Normal\",\"body\":\"\",\"kind\":\"success\"", script);
@@ -143,7 +143,7 @@ public class PageTests
     [Fact]
     public void A_position_this_version_does_not_know_places_the_stack_beside_the_hud()
     {
-        var script = ToastScript.Apply(new PageOp[] { new PageOp.Place((ToastPosition)7) });
+        var script = ToastScript.Apply(new PageOp[] { new PageOp.Place((ToastPosition)7) }, ", ");
 
         Assert.Contains("{\"op\":\"place\",\"pos\":\"hud\"}", script);
     }
