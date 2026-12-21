@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using ExiledToolkit.Core;
 using ExiledToolkit.Kit;
 
@@ -40,15 +39,7 @@ internal static class EditorWords
         var lines = Shown().Select(phrase => (phrase.En, phrase.Zh))
             .Concat(Counts.SelectMany(counted => new[] { (counted.One.En, counted.One.Zh), (counted.Many.En, counted.Many.Zh) }))
             .Concat(EditorGameText.Lines);
-        var script = new StringBuilder("window.__exiledEditorChinese={");
-        var first = true;
 
-        foreach (var (en, zh) in lines)
-        {
-            script.Append(first ? "" : ",").Append(JsText.Literal(en)).Append(':').Append(JsText.Literal(zh));
-            first = false;
-        }
-
-        return script.Append("};").ToString();
+        return "window.__exiledEditorChinese=" + JsText.Object(lines) + ";";
     }
 }

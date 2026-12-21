@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
@@ -38,5 +39,20 @@ public static class JsText
         }
 
         return literal.Append('"').ToString();
+    }
+
+    /// <summary>A JavaScript object of string keys and values, in the order given. Toolkit 0.41.0 and newer.</summary>
+    public static string Object(IEnumerable<(string Key, string Value)> entries)
+    {
+        var script = new StringBuilder("{");
+        var first = true;
+
+        foreach (var (key, value) in entries)
+        {
+            script.Append(first ? "" : ",").Append(Literal(key)).Append(':').Append(Literal(value));
+            first = false;
+        }
+
+        return script.Append('}').ToString();
     }
 }

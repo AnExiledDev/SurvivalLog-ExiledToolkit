@@ -15,7 +15,7 @@ namespace ExiledToolkit.Kit;
 /// </summary>
 public static class TextsCheck
 {
-    private static readonly Regex Placeholder = new(@"(?<!\{)\{(\d+)(?:[,:][^{}]*)?\}(?!\})", RegexOptions.Compiled);
+    private static readonly Regex Placeholder = new(@"(?<!\{)\{(\d+)(?:[,:|][^{}]*)?\}(?!\})", RegexOptions.Compiled);
     private static readonly Regex Tag = new(@"</?([A-Za-z][A-Za-z0-9]*)\b[^<>]*>", RegexOptions.Compiled);
     private static readonly Regex Word = new(@"[A-Za-z]{3,}", RegexOptions.Compiled);
 
@@ -67,9 +67,14 @@ public static class TextsCheck
         return problems;
     }
 
-    /// <summary>The {0}, {1:N0}, ... slots in a line, in order, without the escaped {{ and }}.</summary>
+    /// <summary>
+    /// The {0}, {1:N0}, ... slots in a line, in order, without the escaped {{ and }}. The reward editor's {0|hour},
+    /// which writes "1 hour" or "2 hours" in English, counts as {0}, since Chinese has no plural.
+    /// </summary>
     public static IReadOnlyList<string> Placeholders(string? text) =>
-        string.IsNullOrEmpty(text) ? Array.Empty<string>() : Placeholder.Matches(text).Select(match => match.Value).ToArray();
+        string.IsNullOrEmpty(text)
+            ? Array.Empty<string>()
+            : Placeholder.Matches(text).Select(match => match.Value.Contains('|') ? "{" + match.Groups[1].Value + "}" : match.Value).ToArray();
 
     /// <summary>The names of the tags in a line, such as "b", "/b" and "br".</summary>
     public static IReadOnlyList<string> Tags(string? text) =>

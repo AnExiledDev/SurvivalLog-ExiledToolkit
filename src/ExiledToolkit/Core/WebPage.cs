@@ -36,6 +36,8 @@ public sealed class WebPage
     private readonly WordsDue? _wordsDue;
     private readonly IReadOnlyList<string> _toolkitScripts = Array.Empty<string>();
     private readonly WordsDue? _editorWordsDue;
+    private readonly EditorTabWords? _editorTab;
+    private readonly WordsDue? _tabWordsDue;
     private bool _hasReportedRunFailure;
 
     /// <param name="assembly">The mod's own assembly, which embeds the script: <c>typeof(Plugin).Assembly</c>.</param>
@@ -120,6 +122,20 @@ public sealed class WebPage
     public const string Editor = "ExiledToolkit.editor.js";
 
     /// <summary>
+    /// The words of a tab that draws with the <see cref="Editor"/>. Their Chinese goes ahead of the mod's script, and a
+    /// translation's words for them go with it and again when the player picks another one. Toolkit 0.41.0 and newer.
+    /// </summary>
+    public EditorTabWords? EditorTab
+    {
+        get => _editorTab;
+        init
+        {
+            _editorTab = value;
+            _tabWordsDue = value == null ? null : new WordsDue(_ => value.PackScript());
+        }
+    }
+
+    /// <summary>
     /// The script that hands the page its words, in Chinese when given true; <see cref="PageWords.Script"/> makes one.
     /// When set, a <see cref="Call"/> runs it first whenever the page lacks the words or holds another language's, so a
     /// change of the game's language or translation shows at the next call without resending the words with every call.
@@ -167,10 +183,12 @@ public sealed class WebPage
     /// <summary>Sends the whole script. A page that needed it back has lost its words too, so they go with the next call.</summary>
     public bool Install()
     {
-        _wordsDue?.Forget();
-        _editorWordsDue?.Forget();
+        ForgetWords();
 
-        if (!Run(EditorWordsDue() + Script())) return false;
+        // The tab's translation goes after the script, since the script makes the object that holds it.
+        var tabWords = _tabWordsDue == null ? "" : "\n;" + TabWordsDue();
+
+        if (!Run(EditorWordsDue() + Script() + tabWords)) return false;
 
         _log(Name + " script sent to the web UI");
 
@@ -182,6 +200,7 @@ public sealed class WebPage
     {
         _wordsDue?.Forget();
         _editorWordsDue?.Forget();
+        _tabWordsDue?.Forget();
     }
 
     /// <summary>
@@ -190,7 +209,7 @@ public sealed class WebPage
     /// </summary>
     public bool Call(string expression)
     {
-        var words = EditorWordsDue() + (_wordsDue == null ? "" : _wordsDue.Take((_isChinese ?? DefaultIsChinese)()));
+        var words = EditorWordsDue() + TabWordsDue() + (_wordsDue == null ? "" : _wordsDue.Take((_isChinese ?? DefaultIsChinese)()));
 
         if (Run(words + Global + "?" + Global + "." + expression + ":" + NoScriptReply)) return true;
 
@@ -248,6 +267,8 @@ public sealed class WebPage
             script += Resource(typeof(WebPage).Assembly, shared) + "\n;";
         }
 
+        if (_editorTab != null) script += _editorTab.ChineseScript + "\n;";
+
         script += Resource(_assembly, _resource);
 
         foreach (var extra in ExtraResources) script += "\n;" + Resource(_assembly, extra);
@@ -259,6 +280,9 @@ public sealed class WebPage
     /// A translation's words for the editor, when the page lacks them; the editor reads them as it shows each line.
     /// </summary>
     private string EditorWordsDue() => _editorWordsDue?.Take(false) ?? "";
+
+    /// <summary>A translation's words for the <see cref="EditorTab"/>, when the page lacks them.</summary>
+    private string TabWordsDue() => _tabWordsDue?.Take(false) ?? "";
 
     private static string Resource(Assembly assembly, string name)
     {

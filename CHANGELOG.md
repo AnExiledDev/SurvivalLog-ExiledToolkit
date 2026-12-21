@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.41.0
+
+- Made for Survival Log 1.2.24510.
+- For mod makers: a tab that draws with the reward editor can keep its words in C#, so a translation pack changes them on screen too.
+
 ## 0.40.0
 
 - Made for Survival Log 1.2.24510.

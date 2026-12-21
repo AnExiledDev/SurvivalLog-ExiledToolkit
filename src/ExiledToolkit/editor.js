@@ -3,11 +3,12 @@
 // gets its own copy of the effect list, the effect and icon pickers, the level and text editors and the helpers they
 // use. T is the tab's side: its state (st), its styles, names and messages, and the parts each tab draws its own way.
 // The tab fills T before anything is drawn, and sets T.levelsAddUp before it calls make, since a few effects are
-// worded differently there. A newer copy of this script replaces an older one; an older one never replaces a newer one.
+// worded differently there. T.words holds the tab's words, which Exiled's Toolkit sends (WebPage.EditorTab).
+// A newer copy of this script replaces an older one; an older one never replaces a newer one.
 (function () {
-  if (window.ExiledEditor && window.ExiledEditor.version >= 2) return;
+  if (window.ExiledEditor && window.ExiledEditor.version >= 3) return;
 
-  window.ExiledEditor = { version: 2, make };
+  window.ExiledEditor = { version: 3, make };
 
   function make(T) {
       const MAX_LEVELS = 10;
@@ -87,11 +88,34 @@
       // The words come from Exiled's Toolkit, keyed by their English. CHINESE has the Chinese of every line, for the
       // game's files and the Chinese screen. packWords() has a translation pack's words, which the Toolkit sends
       // again when the player picks another pack. They come first on screen, but a file never gets them, since the
-      // game reads only English and Chinese.
+      // game reads only English and Chinese. The tab's words (T.words) have the same two parts, zh and pack, and
+      // come before the editor's.
       const CHINESE = window.__exiledEditorChinese || {};
-      const packWords = () => window.__exiledEditorWords || {};
+      const NONE = {};
       const hasKey = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-      const zhOf = en => hasKey(CHINESE, en) ? CHINESE[en] : en;
+      const tabWords = () => T.words || NONE;
+      const zhOf = en => {
+        const tab = tabWords().zh || NONE;
+
+        return hasKey(tab, en) ? tab[en] : hasKey(CHINESE, en) ? CHINESE[en] : en;
+      };
+
+      let packOfEditor = null, packOfTab = null, packBoth = NONE;
+
+      function packWords() {
+        const editor = window.__exiledEditorWords || NONE, tab = tabWords().pack || NONE;
+
+        if (editor !== packOfEditor || tab !== packOfTab) {
+          packOfEditor = editor;
+          packOfTab = tab;
+          packBoth = Object.assign({}, editor, tab);
+
+          if (editor.$counts || tab.$counts) packBoth.$counts = Object.assign({}, editor.$counts, tab.$counts);
+        }
+
+        return packBoth;
+      }
+
       const both = en => [en, zhOf(en)];
 
       // A line for the game's files, in English or Chinese. {0} is the first value after the line. A number is rounded,
@@ -118,15 +142,16 @@
         return T.st.lang === 'zh' ? (zh === undefined ? zhOf(en) : zh) : en;
       }
 
-      let screenLang = null, screenPack = null, screenMap = {};
+      let screenLang = null, screenPack = null, screenTab = null, screenMap = {};
 
       function screenWords() {
-        const pack = packWords();
+        const pack = packWords(), tab = tabWords().zh || NONE;
 
-        if (screenLang !== T.st.lang || screenPack !== pack) {
+        if (screenLang !== T.st.lang || screenPack !== pack || screenTab !== tab) {
           screenLang = T.st.lang;
           screenPack = pack;
-          screenMap = screenLang === 'zh' ? Object.assign({}, CHINESE, pack) : pack;
+          screenTab = tab;
+          screenMap = screenLang === 'zh' ? Object.assign({}, CHINESE, tab, pack) : pack;
         }
 
         return screenMap;

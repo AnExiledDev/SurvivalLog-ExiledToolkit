@@ -56,7 +56,7 @@ public sealed class EditorTests : IDisposable
     [Fact]
     public void An_older_copy_never_replaces_a_newer_one()
     {
-        _engine.Execute("window.ExiledEditor = { version: 3, make: function () { return 'newer'; } };");
+        _engine.Execute("window.ExiledEditor = { version: 4, make: function () { return 'newer'; } };");
 
         Load();
 
@@ -822,6 +822,67 @@ public sealed class EditorTests : IDisposable
         Assert.Equal("1,200 个效果", Str("t.Ln('{0} effect', '{0} effects', 1200)"));
         Assert.Equal("已添加 太阳能", Str("t.Lf('Added {0}', '太阳能')"));
         Assert.Equal("a，b，c", Str("t.listOn(['a', 'b', 'c'])"));
+    }
+
+    [Fact]
+    public void A_tabs_own_words_give_its_chinese_and_a_translation_changes_only_what_it_shows()
+    {
+        var words = new EditorTabWords(
+            "window.__tabWords",
+            new[] { new Phrase("Long rest", "长休息"), new Phrase("Rest time", "休息时间") },
+            new[] { new Phrase("Gives you {0|hour} of rest.", "让你多休息{0}小时。") },
+            new[] { new Counted(new Phrase("{0} level", "{0}级"), new Phrase("{0} levels", "{0}级")) });
+
+        Translation.Use("ko-KR", new Dictionary<string, TranslatedText>
+        {
+            ["Long rest"] = new("긴 휴식"),
+            ["Better solar panels"] = new("태양광 패널 강화")
+        });
+        LoadTab(words);
+        // A file line in the pack by mistake still never reaches a file.
+        _engine.Execute("window.__tabWords.pack = Object.assign({ 'Gives you {0|hour} of rest.': 'not for the file' }, window.__tabWords.pack);");
+
+        Assert.Equal("长休息", Str("rest.zh"));
+        Assert.Equal("让你多休息3小时。", Str("rest.desc({ IntValue0: 3 }, true, rest.params)"));
+        Assert.Equal("Gives you 1 hour of rest.", Str("rest.desc({ IntValue0: 1 }, false, rest.params)"));
+        Assert.Equal("긴 휴식", Str("t.fxName(rest, true)"));
+        Assert.Equal("休息时间", Str("t.L('Rest time')"));
+        Assert.Equal("3级", Str("t.Ln('{0} level', '{0} levels', 3)"));
+        // The editor's words still come through next to the tab's.
+        Assert.Equal("태양광 패널 강화", Str("t.fxName(t.FX.find(f => f.id === 'game:solar'), true)"));
+    }
+
+    [Fact]
+    public void Count_forms_from_a_translation_reach_the_tabs_lines_and_the_editors_alike()
+    {
+        var words = new EditorTabWords(
+            "window.__tabWords",
+            Array.Empty<Phrase>(),
+            Array.Empty<Phrase>(),
+            new[] { new Counted(new Phrase("{0} level", "{0}级"), new Phrase("{0} levels", "{0}级")) });
+
+        Translation.Use("ru-RU", new Dictionary<string, TranslatedText>
+        {
+            ["{0} levels"] = new("", new Dictionary<string, string> { ["one"] = "{0} уровень", ["few"] = "{0} уровня", ["many"] = "{0} уровней" }),
+            ["{0} effects"] = new("", new Dictionary<string, string> { ["one"] = "{0} эффект", ["few"] = "{0} эффекта", ["many"] = "{0} эффектов" })
+        });
+        LoadTab(words);
+
+        Assert.Equal("22 уровня", Str("t.Ln('{0} level', '{0} levels', 22)"));
+        Assert.Equal("25 эффектов", Str("t.Ln('{0} effect', '{0} effects', 25)"));
+    }
+
+    private void LoadTab(EditorTabWords words)
+    {
+        Load();
+        _engine.Execute(words.ChineseScript);
+        _engine.Execute(words.PackScript());
+        _engine.Execute("""
+            var T = { st: { lang: 'zh' }, words: window.__tabWords }, t = window.ExiledEditor.make(T);
+            t.fx({ id: 'nlp:rest', src: 'nlp', cat: 'home', script: 'Rest_Add', en: 'Long rest', what: 'Rest time',
+              params: [t.num('IntValue0', 'Rest time', 'h', 1)], line: '', desc: 'Gives you {0|hour} of rest.' });
+            var rest = t.FX.find(f => f.id === 'nlp:rest');
+            """);
     }
 
     private void Load()
