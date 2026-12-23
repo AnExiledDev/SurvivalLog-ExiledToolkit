@@ -5690,7 +5690,7 @@
     "ModManager.PageTexts.Lines.remove": {
       "en": "Remove",
       "zh": "移除",
-      "text": "삭제",
+      "text": "제거",
       "context": "Mod Manager, More Rewards, Cooking Hub, Defense Manager"
     },
     "ModManager.PageTexts.Lines.addItem": {
@@ -12905,7 +12905,7 @@
     "CookingHub.Texts.Page.sHealth": {
       "en": "Fitness",
       "zh": "健康",
-      "text": "체력",
+      "text": "건강",
       "context": "Cooking Hub"
     },
     "CookingHub.Texts.Page.sQuality": {
@@ -15266,13 +15266,13 @@
     "DefenseManager.Texts.Page.setForts": {
       "en": "Reinforce Fortifications from day one",
       "zh": "第一天起解锁「强化加固」",
-      "text": "첫날부터 방어 시설 보강",
+      "text": "첫날부터 방비 강화",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.setFortsDesc": {
       "en": "Reinforce Fortifications on doors and windows, with its recipe, from the first day of a story run. The base game gives it on day 54.",
       "zh": "剧情模式第一天起即可对门窗使用「强化加固」，并获得对应配方。游戏本来在第 54 天提供。",
-      "text": "스토리 모드 첫날부터 문과 창문의 방어 시설 보강을 레시피와 함께 쓸 수 있습니다. 기본 게임에서는 54일차에 얻습니다.",
+      "text": "스토리 모드 첫날부터 문과 창문의 방비 강화을 레시피와 함께 쓸 수 있습니다. 기본 게임에서는 54일차에 얻습니다.",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.keyClose": {
@@ -15356,7 +15356,7 @@
     "DefenseManager.about.Description": {
       "en": "One panel for the traps and barricades outside your home. Repair all damaged defenses in one press, clear the broken ones, or repair and remove them one by one. Opens from a HUD button, with Repair all and Clear all broken also on the game's Layout screen. Switches electrical defenses on only while zombies are at the base, only when zombies come near, or always. Can let the chainsaw hit crawler zombies. Can give the door, window and Reinforce Fortifications upgrades from day one.",
       "zh": "一个面板管理家外面的所有陷阱和路障：一键修理全部受损的防御设施、清除损毁的防御设施，或逐个修理和拆除。用 HUD 按钮打开，游戏的「规划模式」界面上也有「全部修理」和「清除全部损毁」按钮。电力防御设施可以设为只在丧尸到达基地时、只在丧尸靠近时或一直开启。还能让电锯打到爬行者丧尸，并可从第一天起提供门、窗户和「强化加固」的升级。",
-      "text": "집 밖의 덫과 바리케이드를 한 패널에서 관리합니다. 버튼 한 번으로 손상된 방어 시설을 모두 수리하고, 파손된 것을 치우고, 하나씩 수리하거나 철거할 수 있습니다. HUD 버튼으로 열며, 게임의 배치 화면에도 '모두 수리'와 '파손된 것 모두 치우기'가 있습니다. 전기 방어 시설을 좀비가 기지에 있을 때만, 좀비가 가까이 올 때만, 또는 항상 켭니다. 전기톱이 기어다니는 좀비를 맞히게 할 수 있습니다. 문, 창문, 방어 시설 보강 업그레이드를 첫날부터 줄 수 있습니다.",
+      "text": "집 밖의 덫과 바리케이드를 한 패널에서 관리합니다. 버튼 한 번으로 손상된 방어 시설을 모두 수리하고, 파손된 것을 치우고, 하나씩 수리하거나 철거할 수 있습니다. HUD 버튼으로 열며, 게임의 배치 화면에도 '모두 수리'와 '파손된 것 모두 치우기'가 있습니다. 전기 방어 시설을 좀비가 기지에 있을 때만, 좀비가 가까이 올 때만, 또는 항상 켭니다. 전기톱이 기어다니는 좀비를 맞히게 할 수 있습니다. 문, 창문, 방비 강화 업그레이드를 첫날부터 줄 수 있습니다.",
       "context": "Defense Manager"
     },
     "DefenseManager.config.Combat.CrawlerDodgeChance": {
@@ -15434,7 +15434,7 @@
     "DefenseManager.config.Unlocks.FortificationsFromDayOne": {
       "en": "Give the Reinforce Fortifications option on doors and windows, with the Fortification Reinforcement Components recipe, from the first day of a story run. The base game gives it on day 54. Off by default. Turning it off takes back what the mod gave, unless the game has given it by then.",
       "zh": "在剧情模式开局第一天就提供门窗的「强化加固」选项，以及「强化加固件」配方。游戏本来在第 54 天提供。默认关闭。关闭后会收回本模组提供的内容，游戏已经提供的除外。",
-      "text": "스토리 모드 첫날부터 문과 창문의 방어 시설 보강을 보강 부품 레시피와 함께 줍니다. 기본 게임에서는 54일차에 줍니다. 기본값은 꺼짐입니다. 끄면 그사이 게임이 준 것을 빼고 모드가 준 것을 거둬들입니다.",
+      "text": "스토리 모드 첫날부터 문과 창문의 방비 강화을 보강 부품 레시피와 함께 줍니다. 기본 게임에서는 54일차에 줍니다. 기본값은 꺼짐입니다. 끄면 그사이 게임이 준 것을 빼고 모드가 준 것을 거둬들입니다.",
       "context": "Defense Manager"
     },
     "WindPower.Texts.Unpack": {
@@ -15758,7 +15758,7 @@
     "WindPower.config.LargeTurbine.Materials": {
       "en": "What crafting a Large Mast Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作大型桅杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "대형 마스트 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 전선, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
+      "text": "대형 마스트 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 철사, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
       "context": "Wind Power"
     },
     "WindPower.config.LargeTurbine.Returns": {
@@ -15794,7 +15794,7 @@
     "WindPower.config.MediumTurbine.Materials": {
       "en": "What crafting a Medium Drum Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作中型筒式风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "중형 드럼 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 전선, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
+      "text": "중형 드럼 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 철사, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
       "context": "Wind Power"
     },
     "WindPower.config.MediumTurbine.Returns": {
@@ -15830,7 +15830,7 @@
     "WindPower.config.SmallTurbine.Materials": {
       "en": "What crafting a Small Pole Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作小型立杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "소형 기둥 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 전선, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
+      "text": "소형 기둥 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 철사, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
       "context": "Wind Power"
     },
     "WindPower.config.SmallTurbine.Returns": {
@@ -15932,7 +15932,7 @@
     "WindPower.config.Wind.UseGameWind": {
       "en": "Turbines feel the same wind as the game's Wind Generators: still on clear days and in Heavy Smog, 50% when it's cloudy, 75% in rain and the milder cold snaps, and 100% in Severe Cold and Heavy Rain. Turn this off to set each weather's wind yourself under Weather.",
       "zh": "风机和游戏的风力发电机吹同样的风：晴天和「大雾霾天」无风，「阴天」50%，下雨和较轻的寒潮 75%，「重度寒潮」和「暴雨」100%。关掉此项后，可以在 Weather 下自己设置每种天气的风力。",
-      "text": "터빈이 게임의 풍력 발전기와 같은 바람을 받습니다. 맑은 날과 짙은 스모그에는 멈추고, 흐리면 50%, 비와 약한 한파에는 75%, 극심한 한파와 폭우에는 100%입니다. 끄면 Weather에서 날씨별 바람을 직접 정할 수 있습니다.",
+      "text": "터빈이 게임의 풍력 발전기와 같은 바람을 받습니다. 맑은 날과 짙은 스모그에는 멈추고, 흐리면 50%, 비와 비교적 약한 한파에는 75%, 극심한 한파와 폭우에는 100%입니다. 끄면 Weather에서 날씨별 바람을 직접 정할 수 있습니다.",
       "context": "Wind Power"
     },
     "WindPower.config.Wind.TerraceBonus": {

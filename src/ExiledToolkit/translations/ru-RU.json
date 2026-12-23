@@ -13094,7 +13094,7 @@
     "CookingHub.Texts.Page.sHealth": {
       "en": "Fitness",
       "zh": "健康",
-      "text": "Форма",
+      "text": "Здоровье",
       "context": "Cooking Hub"
     },
     "CookingHub.Texts.Page.sQuality": {
@@ -13550,7 +13550,7 @@
     "CraftingHub.Texts.OutOfStamina": {
       "en": "Out of stamina: not enough to craft {0} once",
       "zh": "精力不足：不够制作一次{0}",
-      "text": "Мало выносливости: не хватает и на одно изготовление, {0}",
+      "text": "Мало выносливости: не хватает даже на одно изготовление ({0})",
       "context": "Crafting Hub"
     },
     "CraftingHub.Texts.NotLaidOut": {
@@ -15998,19 +15998,19 @@
     "WindPower.config.LargeTurbine.Materials": {
       "en": "What crafting a Large Mast Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作大型桅杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "Что нужно для изготовления: упаковка, большой мачтовый ветряк. Пишется парами id предмета:количество через запятую. 20004 это металлолом, 20104 провод, 20210 электронные компоненты, 20373 лист нержавеющей стали. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет, краситель или те же материалы, что в другом рецепте), берётся список по умолчанию, а причина записывается в LogOutput.log.",
+      "text": "Что нужно для изготовления упаковки большого мачтового ветряка. Пишется парами id предмета:количество через запятую. 20004 это металлолом, 20104 проволока, 20210 электронные компоненты, 20373 лист нержавеющей стали. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет, краситель или те же материалы, что в другом рецепте), берётся список по умолчанию, а причина записывается в LogOutput.log.",
       "context": "Wind Power"
     },
     "WindPower.config.LargeTurbine.Returns": {
       "en": "What taking a Large Mast Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
       "zh": "拆除大型桅杆风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
-      "text": "Что возвращает разборка: большой мачтовый ветряк. Пишется как Materials. Пустое поле возвращает долю материалов по ReturnPercent (раздел Dismantle), none не возвращает ничего. Список возвращает ровно эти предметы, и это могут быть любые предметы игры. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет), вернётся доля ReturnPercent, а причина записывается в LogOutput.log.",
+      "text": "Что возвращает разборка большого мачтового ветряка. Пишется как Materials. Пустое поле возвращает долю материалов по ReturnPercent (раздел Dismantle), none не возвращает ничего. Список возвращает ровно эти предметы, и это могут быть любые предметы игры. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет), вернётся доля ReturnPercent, а причина записывается в LogOutput.log.",
       "context": "Wind Power"
     },
     "WindPower.config.LargeTurbine.ShopPrice": {
       "en": "What the Classic Furniture shop asks for a Large Mast Turbine before the disaster. The Large Solar Panel costs 80 there.",
       "zh": "灾难前「经典家具综合」商店卖大型桅杆风机的价格。大型太阳能发电板在那里卖 80。",
-      "text": "Сколько магазин «Классическая мебель» просит до катастрофы: большой мачтовый ветряк. Большая солнечная панель там стоит 80.",
+      "text": "Сколько магазин «Классическая мебель» просит до катастрофы за большой мачтовый ветряк. Большая солнечная панель там стоит 80.",
       "context": "Wind Power"
     },
     "WindPower.config.LargeTurbine.ShopStock": {
@@ -16022,7 +16022,7 @@
     "WindPower.config.LargeTurbine.Enabled": {
       "en": "Whether the Large Mast Turbine can be crafted and bought. The game has no wind generator this big. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
       "zh": "是否可以制作和购买大型桅杆风机。游戏里没有这么大的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
-      "text": "Можно ли изготовить и купить: большой мачтовый ветряк. В игре нет ветрогенератора такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать.",
+      "text": "Можно ли изготовить и купить большой мачтовый ветряк. В игре нет ветрогенератора такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать.",
       "context": "Wind Power"
     },
     "WindPower.config.MediumTurbine.RatedPower": {
@@ -16034,19 +16034,19 @@
     "WindPower.config.MediumTurbine.Materials": {
       "en": "What crafting a Medium Drum Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作中型筒式风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "Что нужно для изготовления: упаковка, средний барабанный ветряк. Пишется парами id предмета:количество через запятую. 20004 это металлолом, 20104 провод, 20210 электронные компоненты, 20373 лист нержавеющей стали. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет, краситель или те же материалы, что в другом рецепте), берётся список по умолчанию, а причина записывается в LogOutput.log.",
+      "text": "Что нужно для изготовления упаковки среднего барабанного ветряка. Пишется парами id предмета:количество через запятую. 20004 это металлолом, 20104 проволока, 20210 электронные компоненты, 20373 лист нержавеющей стали. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет, краситель или те же материалы, что в другом рецепте), берётся список по умолчанию, а причина записывается в LogOutput.log.",
       "context": "Wind Power"
     },
     "WindPower.config.MediumTurbine.Returns": {
       "en": "What taking a Medium Drum Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
       "zh": "拆除中型筒式风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
-      "text": "Что возвращает разборка: средний барабанный ветряк. Пишется как Materials. Пустое поле возвращает долю материалов по ReturnPercent (раздел Dismantle), none не возвращает ничего. Список возвращает ровно эти предметы, и это могут быть любые предметы игры. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет), вернётся доля ReturnPercent, а причина записывается в LogOutput.log.",
+      "text": "Что возвращает разборка среднего барабанного ветряка. Пишется как Materials. Пустое поле возвращает долю материалов по ReturnPercent (раздел Dismantle), none не возвращает ничего. Список возвращает ровно эти предметы, и это могут быть любые предметы игры. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет), вернётся доля ReturnPercent, а причина записывается в LogOutput.log.",
       "context": "Wind Power"
     },
     "WindPower.config.MediumTurbine.ShopPrice": {
       "en": "What the Classic Furniture shop asks for a Medium Drum Turbine before the disaster. The Medium Solar Panel costs 40 there.",
       "zh": "灾难前「经典家具综合」商店卖中型筒式风机的价格。中型太阳能发电板在那里卖 40。",
-      "text": "Сколько магазин «Классическая мебель» просит до катастрофы: средний барабанный ветряк. Средняя солнечная панель там стоит 40.",
+      "text": "Сколько магазин «Классическая мебель» просит до катастрофы за средний барабанный ветряк. Средняя солнечная панель там стоит 40.",
       "context": "Wind Power"
     },
     "WindPower.config.MediumTurbine.ShopStock": {
@@ -16058,7 +16058,7 @@
     "WindPower.config.MediumTurbine.Enabled": {
       "en": "Whether the Medium Drum Turbine can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
       "zh": "是否可以制作和购买中型筒式风机。默认关闭，因为游戏现在有同尺寸的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
-      "text": "Можно ли изготовить и купить: средний барабанный ветряк. Сначала выключено, потому что в игре теперь есть свой ветрогенератор такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать.",
+      "text": "Можно ли изготовить и купить средний барабанный ветряк. Сначала выключено, потому что в игре теперь есть свой ветрогенератор такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать.",
       "context": "Wind Power"
     },
     "WindPower.config.SmallTurbine.RatedPower": {
@@ -16070,19 +16070,19 @@
     "WindPower.config.SmallTurbine.Materials": {
       "en": "What crafting a Small Pole Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作小型立杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "Что нужно для изготовления: упаковка, малый ветряк на столбе. Пишется парами id предмета:количество через запятую. 20004 это металлолом, 20104 провод, 20210 электронные компоненты, 20373 лист нержавеющей стали. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет, краситель или те же материалы, что в другом рецепте), берётся список по умолчанию, а причина записывается в LogOutput.log.",
+      "text": "Что нужно для изготовления упаковки малого ветряка на столбе. Пишется парами id предмета:количество через запятую. 20004 это металлолом, 20104 проволока, 20210 электронные компоненты, 20373 лист нержавеющей стали. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет, краситель или те же материалы, что в другом рецепте), берётся список по умолчанию, а причина записывается в LogOutput.log.",
       "context": "Wind Power"
     },
     "WindPower.config.SmallTurbine.Returns": {
       "en": "What taking a Small Pole Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
       "zh": "拆除小型立杆风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
-      "text": "Что возвращает разборка: малый ветряк на столбе. Пишется как Materials. Пустое поле возвращает долю материалов по ReturnPercent (раздел Dismantle), none не возвращает ничего. Список возвращает ровно эти предметы, и это могут быть любые предметы игры. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет), вернётся доля ReturnPercent, а причина записывается в LogOutput.log.",
+      "text": "Что возвращает разборка малого ветряка на столбе. Пишется как Materials. Пустое поле возвращает долю материалов по ReturnPercent (раздел Dismantle), none не возвращает ничего. Список возвращает ровно эти предметы, и это могут быть любые предметы игры. До 7 разных предметов, до 99 каждого. Если игра не может использовать список (неизвестный предмет), вернётся доля ReturnPercent, а причина записывается в LogOutput.log.",
       "context": "Wind Power"
     },
     "WindPower.config.SmallTurbine.ShopPrice": {
       "en": "What the Classic Furniture shop asks for a Small Pole Turbine before the disaster. The Small Solar Panel costs 20 there.",
       "zh": "灾难前「经典家具综合」商店卖小型立杆风机的价格。小型太阳能电板在那里卖 20。",
-      "text": "Сколько магазин «Классическая мебель» просит до катастрофы: малый ветряк на столбе. Малая солнечная панель там стоит 20.",
+      "text": "Сколько магазин «Классическая мебель» просит до катастрофы за малый ветряк на столбе. Малая солнечная панель там стоит 20.",
       "context": "Wind Power"
     },
     "WindPower.config.SmallTurbine.ShopStock": {
@@ -16094,7 +16094,7 @@
     "WindPower.config.SmallTurbine.Enabled": {
       "en": "Whether the Small Pole Turbine can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
       "zh": "是否可以制作和购买小型立杆风机。默认关闭，因为游戏现在有同尺寸的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
-      "text": "Можно ли изготовить и купить: малый ветряк на столбе. Сначала выключено, потому что в игре теперь есть свой ветрогенератор такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать.",
+      "text": "Можно ли изготовить и купить малый ветряк на столбе. Сначала выключено, потому что в игре теперь есть свой ветрогенератор такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать.",
       "context": "Wind Power"
     },
     "WindPower.config.Uninstall.UninstallPrep": {

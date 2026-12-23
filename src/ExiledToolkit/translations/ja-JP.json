@@ -4826,7 +4826,7 @@
     "ModManager.PageTexts.Lines.updateBody": {
       "en": "You have {0}.",
       "zh": "你的版本是 {0}。",
-      "text": "今：{0}。",
+      "text": "現在：{0}。",
       "context": "Mod Manager, Defense Manager"
     },
     "ModManager.PageTexts.Lines.updChecking": {
@@ -5690,7 +5690,7 @@
     "ModManager.PageTexts.Lines.remove": {
       "en": "Remove",
       "zh": "移除",
-      "text": "削除",
+      "text": "外す",
       "context": "Mod Manager, More Rewards, Cooking Hub, Defense Manager"
     },
     "ModManager.PageTexts.Lines.addItem": {
@@ -12905,7 +12905,7 @@
     "CookingHub.Texts.Page.sHealth": {
       "en": "Fitness",
       "zh": "健康",
-      "text": "体力",
+      "text": "健康",
       "context": "Cooking Hub"
     },
     "CookingHub.Texts.Page.sQuality": {
@@ -14822,7 +14822,7 @@
     "DefenseManager.Texts.Page.hint": {
       "en": "Click a defense, a row number or a square",
       "zh": "点击防御设施、行号或格子",
-      "text": "防衛設備、列の番号、マスのどれかをクリック",
+      "text": "防衛設備、行の番号、マスのどれかをクリック",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.road": {
@@ -14888,7 +14888,7 @@
     "DefenseManager.Texts.Page.where": {
       "en": "Row {0}, square {1}",
       "zh": "第 {0} 行，第 {1} 格",
-      "text": "{0}列目、{1}マス目",
+      "text": "{0}行目、{1}マス目",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.offGrid": {
@@ -14930,7 +14930,7 @@
     "DefenseManager.Texts.Page.row": {
       "en": "Row {0}",
       "zh": "第 {0} 行",
-      "text": "{0}列目",
+      "text": "{0}行目",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.againstHouse": {
@@ -14954,7 +14954,7 @@
     "DefenseManager.Texts.Page.repairRow": {
       "en": "Repair row {0} ({1})",
       "zh": "修理第 {0} 行（{1}）",
-      "text": "{0}列目を修理（{1}）",
+      "text": "{0}行目を修理（{1}）",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.emptySquare": {
@@ -15050,13 +15050,13 @@
     "DefenseManager.Texts.Page.planInstall": {
       "en": "Install {0} on row {1}, square {2}",
       "zh": "在第 {1} 行第 {2} 格安装{0}",
-      "text": "{0}を{1}列目、{2}マス目に設置",
+      "text": "{0}を{1}行目、{2}マス目に設置",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.planMove": {
       "en": "Move {0} to row {1}, square {2}",
       "zh": "把{0}移动到第 {1} 行第 {2} 格",
-      "text": "{0}を{1}列目、{2}マス目に移動",
+      "text": "{0}を{1}行目、{2}マス目に移動",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.legPlan": {
@@ -15290,15 +15290,15 @@
     "DefenseManager.Texts.PageCounts.rowsOut.One": {
       "en": "{0} row out from the house",
       "zh": "离房屋 {0} 行",
-      "text": "家から{0}列離れた位置",
+      "text": "家から{0}行離れた位置",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.PageCounts.rowsOut.Many": {
       "en": "{0} rows out from the house",
       "zh": "离房屋 {0} 行",
-      "text": "家から{0}列離れた位置",
+      "text": "家から{0}行離れた位置",
       "counts": {
-        "other": "家から{0}列離れた位置"
+        "other": "家から{0}行離れた位置"
       },
       "context": "Defense Manager"
     },
@@ -15758,7 +15758,7 @@
     "WindPower.config.LargeTurbine.Materials": {
       "en": "What crafting a Large Mast Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作大型桅杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "大型マストタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は電線、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。",
+      "text": "大型マストタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は針金、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。",
       "context": "Wind Power"
     },
     "WindPower.config.LargeTurbine.Returns": {
@@ -15794,7 +15794,7 @@
     "WindPower.config.MediumTurbine.Materials": {
       "en": "What crafting a Medium Drum Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作中型筒式风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "中型ドラムタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は電線、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。",
+      "text": "中型ドラムタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は針金、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。",
       "context": "Wind Power"
     },
     "WindPower.config.MediumTurbine.Returns": {
@@ -15830,7 +15830,7 @@
     "WindPower.config.SmallTurbine.Materials": {
       "en": "What crafting a Small Pole Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作小型立杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "小型ポールタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は電線、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。",
+      "text": "小型ポールタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は針金、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。",
       "context": "Wind Power"
     },
     "WindPower.config.SmallTurbine.Returns": {

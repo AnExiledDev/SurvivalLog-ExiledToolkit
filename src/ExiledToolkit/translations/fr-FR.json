@@ -12968,7 +12968,7 @@
     "CookingHub.Texts.Page.sHealth": {
       "en": "Fitness",
       "zh": "健康",
-      "text": "Forme",
+      "text": "Santé",
       "context": "Cooking Hub"
     },
     "CookingHub.Texts.Page.sQuality": {
@@ -14502,16 +14502,16 @@
     "DefenseManager.Texts.AlreadyClearing.One": {
       "en": "Already clearing: {0} removal still queued.",
       "zh": "已在清除：还有 {0} 项拆除在排队。",
-      "text": "Nettoyage déjà en cours : encore {0} retrait en file.",
+      "text": "Retrait déjà en cours : encore {0} en file.",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.AlreadyClearing.Many": {
       "en": "Already clearing: {0} removals still queued.",
       "zh": "已在清除：还有 {0} 项拆除在排队。",
-      "text": "Nettoyage déjà en cours : encore {0} retraits en file.",
+      "text": "Retrait déjà en cours : encore {0} en file.",
       "counts": {
-        "one": "Nettoyage déjà en cours : encore {0} retrait en file.",
-        "other": "Nettoyage déjà en cours : encore {0} retraits en file."
+        "one": "Retrait déjà en cours : encore {0} en file.",
+        "other": "Retrait déjà en cours : encore {0} en file."
       },
       "context": "Defense Manager"
     },
@@ -14988,13 +14988,13 @@
     "DefenseManager.Texts.Page.onNow": {
       "en": "On now",
       "zh": "当前通电",
-      "text": "Activée",
+      "text": "En marche",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.offNow": {
       "en": "Off now",
       "zh": "当前断电",
-      "text": "Désactivée",
+      "text": "À l'arrêt",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.sameAsType": {
@@ -15270,7 +15270,7 @@
     "DefenseManager.Texts.Page.setCrawlerDesc": {
       "en": "Chance a Crawler Zombie dodges a hit from the Mechanical Chainsaw or the High-Speed Chainsaw. In the base game it's 100%.",
       "zh": "「爬行者丧尸」闪避「机械电锯」和「高速电锯」攻击的概率。不装模组时为 100%。",
-      "text": "Chance qu'un zombie rampant esquive un coup de la Tronçonneuse mécanique ou de la Tronçonneuse à grande vitesse. Dans le jeu de base, c'est 100%.",
+      "text": "Chance qu'un zombie rampant esquive un coup de la Tronçonneuse mécanique ou de la Tronçonneuse à grande vitesse. Dans le jeu de base, c'est 100 %.",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.setArmored": {
@@ -15282,7 +15282,7 @@
     "DefenseManager.Texts.Page.setArmoredDesc": {
       "en": "Chance an Armored Crawler Zombie dodges a hit from the Mechanical Chainsaw or the High-Speed Chainsaw. In the base game it's 100%.",
       "zh": "「重甲爬行者丧尸」闪避「机械电锯」和「高速电锯」攻击的概率。不装模组时为 100%。",
-      "text": "Chance qu'un zombie rampant blindé esquive un coup de la Tronçonneuse mécanique ou de la Tronçonneuse à grande vitesse. Dans le jeu de base, c'est 100%.",
+      "text": "Chance qu'un zombie rampant blindé esquive un coup de la Tronçonneuse mécanique ou de la Tronçonneuse à grande vitesse. Dans le jeu de base, c'est 100 %.",
       "context": "Defense Manager"
     },
     "DefenseManager.Texts.Page.setRate": {
@@ -15538,7 +15538,7 @@
     "WindPower.Texts.TerraceNote": {
       "en": "2F terrace +{0}%",
       "zh": "二楼露台 +{0}%",
-      "text": "Terrasse 1er étage +{0} %",
+      "text": "Terrasse 2F +{0} %",
       "context": "Wind Power"
     },
     "WindPower.Texts.WindLabel": {
@@ -15562,7 +15562,7 @@
     "WindPower.Texts.Medium.Description": {
       "en": "Medium drum turbine. Its two half drums catch wind from any side, so it turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
       "zh": "中型筒式风机，两片半圆筒四面来风都能接住，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。",
-      "text": "Éolienne moyenne à tambour. Ses deux demi-tambours prennent le vent de tous les côtés : elle tourne jour et nuit et produit plus quand le vent est fort. Elle ne s'installe qu'en extérieur : dans la cour ou sur la terrasse du 1er étage.",
+      "text": "Éolienne moyenne à tambour. Ses deux demi-tambours prennent le vent de tous les côtés : elle tourne jour et nuit et produit plus quand le vent est fort. Elle ne s'installe qu'en extérieur : dans la cour ou sur la terrasse 2F.",
       "context": "Wind Power"
     },
     "WindPower.Texts.Medium.DyedPackage": {
@@ -15592,7 +15592,7 @@
     "WindPower.Texts.Large.Description": {
       "en": "Large mast turbine. It turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
       "zh": "大型桅杆风机，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。",
-      "text": "Grande éolienne à mât. Elle tourne jour et nuit et produit plus quand le vent est fort. Elle ne s'installe qu'en extérieur : dans la cour ou sur la terrasse du 1er étage.",
+      "text": "Grande éolienne à mât. Elle tourne jour et nuit et produit plus quand le vent est fort. Elle ne s'installe qu'en extérieur : dans la cour ou sur la terrasse 2F.",
       "context": "Wind Power"
     },
     "WindPower.Texts.Large.DyedPackage": {
@@ -15838,7 +15838,7 @@
     "WindPower.config.LargeTurbine.Materials": {
       "en": "What crafting a Large Mast Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作大型桅杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "Ce que demande la fabrication du colis (grande éolienne à mât), écrit en paires id d'objet:nombre séparées par des virgules. 20004 est la ferraille, 20104 le fil électrique, 20210 les composants électroniques et 20373 la plaque d'acier inoxydable. Jusqu'à 7 objets différents, jusqu'à 99 de chaque. Une liste que le jeu ne peut pas utiliser (objet inconnu, teinture ou mêmes matériaux qu'une autre recette) est remplacée par celle par défaut, et LogOutput.log dit pourquoi.",
+      "text": "Ce que demande la fabrication du colis (grande éolienne à mât), écrit en paires id d'objet:nombre séparées par des virgules. 20004 est la ferraille, 20104 le fil de fer, 20210 les composants électroniques et 20373 la plaque d'acier inoxydable. Jusqu'à 7 objets différents, jusqu'à 99 de chaque. Une liste que le jeu ne peut pas utiliser (objet inconnu, teinture ou mêmes matériaux qu'une autre recette) est remplacée par celle par défaut, et LogOutput.log dit pourquoi.",
       "context": "Wind Power"
     },
     "WindPower.config.LargeTurbine.Returns": {
@@ -15874,7 +15874,7 @@
     "WindPower.config.MediumTurbine.Materials": {
       "en": "What crafting a Medium Drum Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作中型筒式风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "Ce que demande la fabrication du colis (éolienne moyenne à tambour), écrit en paires id d'objet:nombre séparées par des virgules. 20004 est la ferraille, 20104 le fil électrique, 20210 les composants électroniques et 20373 la plaque d'acier inoxydable. Jusqu'à 7 objets différents, jusqu'à 99 de chaque. Une liste que le jeu ne peut pas utiliser (objet inconnu, teinture ou mêmes matériaux qu'une autre recette) est remplacée par celle par défaut, et LogOutput.log dit pourquoi.",
+      "text": "Ce que demande la fabrication du colis (éolienne moyenne à tambour), écrit en paires id d'objet:nombre séparées par des virgules. 20004 est la ferraille, 20104 le fil de fer, 20210 les composants électroniques et 20373 la plaque d'acier inoxydable. Jusqu'à 7 objets différents, jusqu'à 99 de chaque. Une liste que le jeu ne peut pas utiliser (objet inconnu, teinture ou mêmes matériaux qu'une autre recette) est remplacée par celle par défaut, et LogOutput.log dit pourquoi.",
       "context": "Wind Power"
     },
     "WindPower.config.MediumTurbine.Returns": {
@@ -15910,7 +15910,7 @@
     "WindPower.config.SmallTurbine.Materials": {
       "en": "What crafting a Small Pole Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
       "zh": "制作小型立杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
-      "text": "Ce que demande la fabrication du colis (petite éolienne sur poteau), écrit en paires id d'objet:nombre séparées par des virgules. 20004 est la ferraille, 20104 le fil électrique, 20210 les composants électroniques et 20373 la plaque d'acier inoxydable. Jusqu'à 7 objets différents, jusqu'à 99 de chaque. Une liste que le jeu ne peut pas utiliser (objet inconnu, teinture ou mêmes matériaux qu'une autre recette) est remplacée par celle par défaut, et LogOutput.log dit pourquoi.",
+      "text": "Ce que demande la fabrication du colis (petite éolienne sur poteau), écrit en paires id d'objet:nombre séparées par des virgules. 20004 est la ferraille, 20104 le fil de fer, 20210 les composants électroniques et 20373 la plaque d'acier inoxydable. Jusqu'à 7 objets différents, jusqu'à 99 de chaque. Une liste que le jeu ne peut pas utiliser (objet inconnu, teinture ou mêmes matériaux qu'une autre recette) est remplacée par celle par défaut, et LogOutput.log dit pourquoi.",
       "context": "Wind Power"
     },
     "WindPower.config.SmallTurbine.Returns": {
@@ -16018,7 +16018,7 @@
     "WindPower.config.Wind.TerraceBonus": {
       "en": "How much more power a turbine makes when it stands on the 2F terrace, in percent. 0 means the terrace is no different from the yard. Up to 100.",
       "zh": "风机装在二楼露台时多发多少电，按百分比计。0 表示露台和屋外空地一样。最多 100。",
-      "text": "Combien d'énergie en plus produit une éolienne sur la terrasse du 1er étage, en pourcentage. À 0, la terrasse ne change rien par rapport à la cour. Jusqu'à 100.",
+      "text": "Combien d'énergie en plus produit une éolienne sur la terrasse 2F, en pourcentage. À 0, la terrasse ne change rien par rapport à la cour. Jusqu'à 100.",
       "context": "Wind Power"
     }
   }
