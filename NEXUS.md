@@ -4,7 +4,7 @@ Summary: The shared library my Survival Log mods use. It lets you make mod windo
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/1-save-safe.png[/img][/center]
 
-Exiled's Toolkit is the shared part of my Survival Log mods. Install it when another mod says it needs it. On its own it only changes the look and size of the phone and bag buttons on the HUD. Right now it gives mods ten things:
+Exiled's Toolkit is the shared part of my Survival Log mods. Install it when another mod says it needs it. On its own it only changes the look and size of the phone and bag buttons on the HUD. Right now it gives mods eleven things:
 [list]
 [*]Toasts. A toast is a short notice that shows up next to the tool buttons on the left of the HUD, stays a few seconds, and goes away by itself. Mods that use the Toolkit show their messages this way instead of each drawing their own.[/*]
 [*]Live settings. When you change a setting in the Mod Manager, mods can apply it while you play, without restarting the game.[/*]
@@ -16,6 +16,7 @@ Exiled's Toolkit is the shared part of my Survival Log mods. Install it when ano
 [*]Buttons in the pause menu and title screen that always fit on the screen.[/*]
 [*]The reward editor that New Loop Plus' Talents tab and More Rewards' Rewards tab share, with search and a table of each reward's levels.[/*]
 [*]Change reports. Mods can tell the Mod Manager what they change in the game, so it can show when two mods change the same thing.[/*]
+[*]Upgradable furniture. Mods can add furniture you improve with materials, and they all use the same upgrade screen.[/*]
 [/list]
 Mod authors: see [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#for-mod-authors]For mod authors[/url] in the README.
 
@@ -37,7 +38,7 @@ Mod authors: see [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#f
 [*][b]Bigger or smaller mod windows[/b]: the UiScale setting makes mod windows, panels and toasts anywhere from 75% to 200% of their normal size. Changes show right away, without a restart. A window only grows as far as it still fits on the screen.[/*]
 [/list]
 
-The Toolkit adds nothing to your save and does not edit game files.
+On its own, the Toolkit adds nothing to your save, and it does not edit game files. For a mod with furniture you can upgrade, it keeps each piece's upgrades in your save. The save still loads without the mods.
 
 Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations of the Toolkit, Mod Manager, More Rewards, Stacking, Exposure, Floor Plan, Action Speed, Cooking Hub, Crafting Hub, Defense Manager and Wind Power. My other mods still show English in these languages for now. If the game has no pack for your language, like French, pick it in the Language setting. For other languages, see Translate the mods below.
 
@@ -86,7 +87,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToo
 [line]
 [size=5]简体中文[/size]
 
-Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说需要它时再安装。单独安装时，它只会改变 HUD 上手机和背包按钮的外观和大小。目前它为模组提供十样东西：
+Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说需要它时再安装。单独安装时，它只会改变 HUD 上手机和背包按钮的外观和大小。目前它为模组提供十一样东西：
 [list]
 [*]通知。通知是一条简短的提示，出现在 HUD 左侧工具按钮的旁边，停留几秒后自动消失。使用 Toolkit 的模组都用这种方式显示消息，不用各自绘制。[/*]
 [*]即时设置。在 Mod Manager 里改了设置后，模组可以在游戏进行中直接应用，无需重启游戏。[/*]
@@ -98,6 +99,7 @@ Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说�
 [*]暂停菜单和标题画面里的模组按钮，总能在屏幕上放下。[/*]
 [*]New Loop Plus 的天赋页和 More Rewards 的奖励页共用的奖励编辑器，可以搜索，还有每个奖励各等级的表格。[/*]
 [*]改动报告。模组可以告诉 Mod Manager 它们改了游戏里的什么，这样它能提示两个模组改了同一样东西。[/*]
+[*]可升级的家具。模组可以加入能用材料升级的家具，并共用同一个升级界面。[/*]
 [/list]
 模组作者请看 README 中的 [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#for-mod-authors]For mod authors[/url] 一节（英文）。
 
@@ -119,7 +121,7 @@ Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说�
 [*][b]模组窗口可放大缩小[/b]：UiScale 设置可以把模组的窗口、面板和通知按正常大小的 75% 到 200% 显示。改动立即生效，无需重启。窗口只会放大到屏幕还能完整显示的程度。[/*]
 [/list]
 
-Toolkit 不会往存档里写入任何内容，也不会修改游戏文件。
+Toolkit 本身不会往存档里写入任何内容，也不会修改游戏文件。如果某个模组有可升级的家具，它会把每件家具的升级记在存档里。没有这些模组，存档也能正常读取。
 
 支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是 Toolkit、Mod Manager、More Rewards、Stacking、Exposure、Floor Plan、Action Speed、Cooking Hub、Crafting Hub、Defense Manager 和 Wind Power 的机器翻译。我的其他模组在这些语言下暂时仍显示英文。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。其他语言见下方「翻译模组」。
 

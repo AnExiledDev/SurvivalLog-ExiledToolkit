@@ -3701,6 +3701,108 @@
       "en": "ru-RU",
       "zh": "俄语",
       "text": "Русский"
+    },
+    "ExiledToolkit.UpgradeTexts.Button": {
+      "en": "Upgrade",
+      "zh": "升级",
+      "text": "Улучшить",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.ButtonTip": {
+      "en": "Improve it with materials",
+      "zh": "使用材料改进",
+      "text": "Улучшить с помощью материалов",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Doing": {
+      "en": "Opening upgrades",
+      "zh": "正在打开升级界面",
+      "text": "Открываем улучшения",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Progress": {
+      "en": "{0} of {1} upgrades",
+      "zh": "已完成 {0} / {1} 项升级",
+      "text": "Улучшения: {0} из {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "Закрыть",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Max": {
+      "en": "Done",
+      "zh": "已完成",
+      "text": "Готово",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Locked": {
+      "en": "Locked",
+      "zh": "未解锁",
+      "text": "Закрыто",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Lack": {
+      "en": "Need materials",
+      "zh": "材料不足",
+      "text": "Не хватает материалов",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Ready": {
+      "en": "Ready",
+      "zh": "可升级",
+      "text": "Доступно",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Next": {
+      "en": "Next: {0}",
+      "zh": "下一级：{0}",
+      "text": "Далее: {0}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Maxed": {
+      "en": "Fully upgraded",
+      "zh": "已满级",
+      "text": "Улучшено полностью",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Step": {
+      "en": "{0} of {1}",
+      "zh": "{0} / {1}",
+      "text": "{0} из {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Changes": {
+      "en": "What changes",
+      "zh": "变化",
+      "text": "Что изменится",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Materials": {
+      "en": "Materials (you have / needed)",
+      "zh": "所需材料（拥有 / 需要）",
+      "text": "Материалы (есть / нужно)",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Needs": {
+      "en": "Needs",
+      "zh": "前置条件",
+      "text": "Требуется",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Paid": {
+      "en": "Uses materials from your backpack and storage.",
+      "zh": "使用背包和仓库中的材料。",
+      "text": "Берёт материалы из рюкзака и хранилищ.",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Preview": {
+      "en": "Preview: {0}",
+      "zh": "预览：{0}",
+      "text": "Предпросмотр: {0}",
+      "context": "Exiled's Toolkit"
     }
   }
 }

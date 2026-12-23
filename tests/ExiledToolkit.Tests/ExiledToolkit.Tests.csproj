@@ -27,6 +27,8 @@
     <EmbeddedResource Include="..\..\src\ExiledToolkit\text.js" LogicalName="ExiledToolkit.text.js" Link="text.js" />
     <EmbeddedResource Include="UiFake.js" LogicalName="ExiledToolkit.Tests.UiFake.js" />
     <EmbeddedResource Include="..\..\src\ExiledToolkit\menu.js" LogicalName="ExiledToolkit.menu.js" Link="menu.js" />
+    <EmbeddedResource Include="..\..\src\ExiledToolkit\upgrades.js" LogicalName="ExiledToolkit.upgrades.js" Link="upgrades.js" />
+    <EmbeddedResource Include="UpgradesFake.js" LogicalName="ExiledToolkit.Tests.UpgradesFake.js" />
     <EmbeddedResource Include="MenuFake.js" LogicalName="ExiledToolkit.Tests.MenuFake.js" />
     <EmbeddedResource Include="MenuV1.js" LogicalName="ExiledToolkit.Tests.MenuV1.js" />
     <EmbeddedResource Include="..\..\src\ExiledToolkit\gamemenu.js" LogicalName="ExiledToolkit.gamemenu.js" Link="gamemenu.js" />

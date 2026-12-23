@@ -1,0 +1,34 @@
+using System.Collections.Generic;
+using ExiledToolkit.Kit;
+
+namespace ExiledToolkit.Core;
+
+/// <summary>The words of the upgrade screen and its button. A mod brings the names of its own upgrades.</summary>
+internal static class UpgradeTexts
+{
+    public static readonly Phrase Button = new("Upgrade", "升级");
+    public static readonly Phrase ButtonTip = new("Improve it with materials", "使用材料改进");
+    public static readonly Phrase Doing = new("Opening upgrades", "正在打开升级界面");
+    public static readonly Phrase Progress = new("{0} of {1} upgrades", "已完成 {0} / {1} 项升级");
+    public static readonly Phrase Close = new("Close", "关闭");
+    public static readonly Phrase Max = new("Done", "已完成");
+    public static readonly Phrase Locked = new("Locked", "未解锁");
+    public static readonly Phrase Lack = new("Need materials", "材料不足");
+    public static readonly Phrase Ready = new("Ready", "可升级");
+    public static readonly Phrase Next = new("Next: {0}", "下一级：{0}");
+    public static readonly Phrase Maxed = new("Fully upgraded", "已满级");
+    public static readonly Phrase Step = new("{0} of {1}", "{0} / {1}");
+    public static readonly Phrase Changes = new("What changes", "变化");
+    public static readonly Phrase Materials = new("Materials (you have / needed)", "所需材料（拥有 / 需要）");
+    public static readonly Phrase Needs = new("Needs", "前置条件");
+    public static readonly Phrase Paid = new("Uses materials from your backpack and storage.", "使用背包和仓库中的材料。");
+    public static readonly Phrase Preview = new("Preview: {0}", "预览：{0}");
+
+    /// <summary>The words upgrades.js reads, by the name it uses for each.</summary>
+    public static IReadOnlyList<(string Name, Phrase Phrase)> Page { get; } = new[]
+    {
+        ("progress", Progress), ("close", Close), ("max", Max), ("locked", Locked), ("lack", Lack), ("ready", Ready),
+        ("next", Next), ("maxed", Maxed), ("step", Step), ("changes", Changes), ("materials", Materials),
+        ("needs", Needs), ("buy", Button), ("paid", Paid), ("preview", Preview),
+    };
+}

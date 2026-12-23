@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using ExiledToolkit.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
+using ExiledToolkit.Upgrades;
 using ExiledToolkit.Web;
 using UnityEngine;
 
@@ -151,6 +152,15 @@ public sealed class ToastTicker : MonoBehaviour
         try
         {
             GameMenu?.Tick(Now);
+        }
+        catch (Exception ex)
+        {
+            ReportOnce(ex);
+        }
+
+        try
+        {
+            FurnitureUpgrades.Runner?.Tick(Now);
         }
         catch (Exception ex)
         {

@@ -33,9 +33,10 @@ Right now the Toolkit gives mods ten things:
 - **Typing stays in the box**: while a text box in any mod's window has the keyboard, the game's hotkeys and camera keys are off. Typing "p" in a search box doesn't take a photo, and WASD doesn't move the camera. Click the world, or anywhere outside the box, to give the keys back to the game.
 - **Pause menu that always fits**: buttons that mods add to the pause (Esc) menu and the title screen look like the game's buttons. When there are more than the screen has room for, the menu's buttons, gaps and text shrink just enough to keep Save & Exit on screen, down to half size. Past that, the button list scrolls. A menu that already fits stays at its normal size.
 - **Kept through reloads**: if the game's web interface reloads, the toasts on screen come back with the time they had left.
+- **Upgradable furniture**: mods can add furniture you improve with materials, piece by piece. They all use the same upgrade screen, which shows each upgrade's cost, what you have, what it changes and a picture of the piece with it.
 - **Translations**: if you play with a community translation pack, mods built on the Toolkit show their text in your language too, once someone has made a translation file for them. See [Translating the mods](#translating-the-mods).
 
-The Toolkit adds nothing to your save and does not edit game files.
+On its own, the Toolkit adds nothing to your save, and it does not edit game files. A mod with furniture you can upgrade has the Toolkit keep each piece's upgrades in your save. The game loads that save fine without the mods, and the piece turns into a normal game one.
 
 ## Known issues and limits
 
@@ -568,6 +569,48 @@ All in `ExiledToolkit.Kit`:
 - `SlicedJob(steps)`: a long job as an `IEnumerable<bool>`. `Advance(isSliceSpent)` runs steps until a step yields false, the slice is spent or the job ends, at least one step per call, and returns `IsDone`.
 - `Clock.Now`: seconds as a `double`, any thread, without the boxing Unity's clocks cost.
 - `ReplySlot`: `Open()` numbers a call to the page, `Offer(call, reply)` (any thread) keeps only the answer to the newest call, `Take()` hands it over once.
+
+### Upgradable furniture
+
+Toolkit 0.48.0 and newer. `FurnitureUpgrades` (in `ExiledToolkit.Upgrades`) gives a furniture upgrades the player pays for with materials. You describe the upgrades, and the Toolkit does the button, the screen, the paying, the saving and the loading.
+
+```csharp
+using ExiledToolkit.Kit;
+using ExiledToolkit.Upgrades;
+
+FurnitureUpgrades.Register(new UpgradeSet
+{
+    Guid = Plugin.Guid,
+    Id = "MyMod.Bench",
+    Title = new Phrase("Big Bench", "大工作台"),
+    FirstFurnitureId = 990100,
+    StockFurnitureId = 60009,
+    Tracks = new[]
+    {
+        new UpgradeTrack("lamp", new Phrase("Lamp", "灯"), LampSvg, new[]
+        {
+            new UpgradeStep(new Phrase("Desk lamp", "台灯"), new Phrase("Lets you work at night.", "夜里也能工作。"))
+            {
+                Materials = new[] { new ItemCount(20372, 2) },
+            },
+        }),
+    },
+    Stats = levels => MyStats(levels),
+    WriteRows = levels => WriteMyRow(levels.FurnitureId, levels["lamp"]),
+    Changed = (instanceId, before, after) => RedrawMyBench(instanceId, after),
+});
+```
+
+- **Every mix of upgrades is a furniture row of its own.** The rows start at `FirstFurnitureId`, and there are `Combinations` of them, so keep all those ids free. `WriteRows` writes one row when a piece first needs it, and the game then reads its power, stats and anything else from that row. A furniture that grows plants gets plant rows the same way, from `FirstPlantId`.
+- **Write the rows again** for everything in `RowsInUse(setId)` when the game loads its tables afresh, and when a setting changes your numbers. The base row is always in that list.
+- **The button**: call `FurnitureUpgrades.WriteButton(config)` each time you write your rows. When it returns true, add `FurnitureUpgrades.ButtonId` to the row's `FurnitureFunc` list.
+- **Never change** the set's `Id`, a track's `Id` or the order of a track's steps after a release, since saves hold them. Add new steps at the end of a track.
+- **Settings**: call `Register` again with the new materials or levels. It replaces the old set, and an open screen shows the change.
+- **Saves**: a piece is saved as `StockFurnitureId` with a mark that holds its upgrades, so a save still loads without your mod. Return true from `SavesAsStock` while your uninstall setting is on, and pieces are saved as plain game furniture.
+- **Multiplayer**: only the host can open the screen and buy. `Changed` runs on every player's game.
+- **The picture** is optional. Give `UpgradePicture` its parts, each with an image and a depth image of the same size, and `Shown` the names of the parts for a mix of upgrades. In a depth image, red * 256 + green is how far away the pixel is.
+- Every upgrade changes the piece's furniture row. If your mod remembers furniture by row id, remember `FurnitureUpgrades.BaseId(id)`.
+- Everything here is for the game's main thread.
 
 ### Mods menu
 

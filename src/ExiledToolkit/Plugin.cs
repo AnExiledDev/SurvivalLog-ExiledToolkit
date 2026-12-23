@@ -9,6 +9,7 @@ using ExiledToolkit.Adapters;
 using ExiledToolkit.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
+using ExiledToolkit.Upgrades;
 using ExiledToolkit.Web;
 using HarmonyLib;
 
@@ -19,7 +20,7 @@ public sealed class Plugin : BasePlugin
 {
     /// <summary>For <c>[BepInDependency(ExiledToolkit.Plugin.Guid)]</c> in a mod that shows toasts.</summary>
     public const string Guid = "com.dev.survivallog.exiledtoolkit";
-    public const string Version = "0.47.0";
+    public const string Version = "0.48.0";
 
     public override void Load()
     {
@@ -47,6 +48,8 @@ public sealed class Plugin : BasePlugin
         TypingGate.Apply(harmony, log.Write);
         WorldRules.Apply(harmony, log.Write);
         GameKeys.Apply(new PatchKit(harmony, log.Write));
+        UpgradeSaves.Apply(new PatchKit(harmony, log.Write));
+        UpgradeButton.Apply(new PatchKit(harmony, log.Write));
 
         Toasts.Center = center;
         OtherPlayers.Log = log.Write;
@@ -60,6 +63,8 @@ public sealed class Plugin : BasePlugin
         ToastTicker.Api = new WebPage(log.Write, "ExiledToolkit.api.js", "", "page API");
         ToastTicker.Menu = new MenuRunner(new WebPage(log.Write, "ExiledToolkit.menu.js", MenuScript.Probe, "Mods menu"), log.Write);
         ToastTicker.GameMenu = new GameMenuRunner(new WebPage(log.Write, "ExiledToolkit.gamemenu.js", GameMenuScript.Probe, "game menu buttons"), log.Write);
+        FurnitureUpgrades.Log = log.Write;
+        FurnitureUpgrades.Runner = new UpgradeRunner(log.Write);
         ToastTicker.Log = log.Write;
 
         AddComponent<ToastTicker>();

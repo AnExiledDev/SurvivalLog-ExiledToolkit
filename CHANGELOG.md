@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.48.0
+
+- Made for Survival Log 1.2.24510.
+- Mods can now add furniture you upgrade with materials. The upgrade screen shows each upgrade's cost, what you have, what it changes and a picture of the piece with it. You won't see it until a mod that uses it is installed.
+- For mod authors: `FurnitureUpgrades` does the button, the screen, the paying and the saving. The steps are in the README.
+
 ## 0.47.0
 
 - Made for Survival Log 1.2.24806.

@@ -3695,6 +3695,108 @@
       "en": "ru-RU",
       "zh": "俄语",
       "text": "러시아어"
+    },
+    "ExiledToolkit.UpgradeTexts.Button": {
+      "en": "Upgrade",
+      "zh": "升级",
+      "text": "업그레이드",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.ButtonTip": {
+      "en": "Improve it with materials",
+      "zh": "使用材料改进",
+      "text": "재료를 써서 개선합니다",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Doing": {
+      "en": "Opening upgrades",
+      "zh": "正在打开升级界面",
+      "text": "업그레이드 여는 중",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Progress": {
+      "en": "{0} of {1} upgrades",
+      "zh": "已完成 {0} / {1} 项升级",
+      "text": "업그레이드 {0} / {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "닫기",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Max": {
+      "en": "Done",
+      "zh": "已完成",
+      "text": "완료",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Locked": {
+      "en": "Locked",
+      "zh": "未解锁",
+      "text": "잠김",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Lack": {
+      "en": "Need materials",
+      "zh": "材料不足",
+      "text": "재료 부족",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Ready": {
+      "en": "Ready",
+      "zh": "可升级",
+      "text": "가능",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Next": {
+      "en": "Next: {0}",
+      "zh": "下一级：{0}",
+      "text": "다음: {0}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Maxed": {
+      "en": "Fully upgraded",
+      "zh": "已满级",
+      "text": "모두 업그레이드됨",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Step": {
+      "en": "{0} of {1}",
+      "zh": "{0} / {1}",
+      "text": "{0} / {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Changes": {
+      "en": "What changes",
+      "zh": "变化",
+      "text": "바뀌는 점",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Materials": {
+      "en": "Materials (you have / needed)",
+      "zh": "所需材料（拥有 / 需要）",
+      "text": "재료 (보유 / 필요)",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Needs": {
+      "en": "Needs",
+      "zh": "前置条件",
+      "text": "필요 조건",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Paid": {
+      "en": "Uses materials from your backpack and storage.",
+      "zh": "使用背包和仓库中的材料。",
+      "text": "배낭과 보관함의 재료를 사용합니다.",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Preview": {
+      "en": "Preview: {0}",
+      "zh": "预览：{0}",
+      "text": "미리 보기: {0}",
+      "context": "Exiled's Toolkit"
     }
   }
 }

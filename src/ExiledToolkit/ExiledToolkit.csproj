@@ -4,7 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>ExiledToolkit</AssemblyName>
     <RootNamespace>ExiledToolkit</RootNamespace>
-    <Version>0.47.0</Version>
+    <Version>0.48.0</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -35,6 +35,7 @@
   <ItemGroup>
     <EmbeddedResource Include="toasts.js" LogicalName="ExiledToolkit.toasts.js" />
     <EmbeddedResource Include="menu.js" LogicalName="ExiledToolkit.menu.js" />
+    <EmbeddedResource Include="upgrades.js" LogicalName="ExiledToolkit.upgrades.js" />
     <EmbeddedResource Include="gamemenu.js" LogicalName="ExiledToolkit.gamemenu.js" />
     <EmbeddedResource Include="dock.js" LogicalName="ExiledToolkit.dock.js" />
     <EmbeddedResource Include="phone.js" LogicalName="ExiledToolkit.phone.js" />
