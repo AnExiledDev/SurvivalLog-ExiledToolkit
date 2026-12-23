@@ -11706,7 +11706,7 @@
     "FloorPlan.Texts.ProblemNames.Narrow": {
       "en": "has a gap beside it too narrow to walk through",
       "zh": "旁边的空隙太窄，无法通过",
-      "text": "a sur le côté un passage trop étroit pour marcher",
+      "text": "a à côté un passage trop étroit pour passer",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.SlotTypeNames.1": {
@@ -12028,7 +12028,7 @@
     "FloorPlan.Texts.BuyFor": {
       "en": "Unlock for {0} Planning Points",
       "zh": "花费 {0} 信念点解锁",
-      "text": "Débloquer ({0} pts planif.)",
+      "text": "Débloquer ({0} points de planification)",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.PresetsTitle": {
@@ -12112,13 +12112,13 @@
     "FloorPlan.Texts.SnapIsOn": {
       "en": "Snap: on",
       "zh": "吸附：开",
-      "text": "Aimantation : oui",
+      "text": "Aimantation : activée",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.SnapIsOff": {
       "en": "Snap: off",
       "zh": "吸附：关",
-      "text": "Aimantation : non",
+      "text": "Aimantation : désactivée",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.ProblemLine": {

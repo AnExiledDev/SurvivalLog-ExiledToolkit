@@ -11561,7 +11561,7 @@
     "FloorPlan.Texts.Notes.presetPicked": {
       "en": "Preset picked. Load sets your spots to match it. Update saves your spots into it.",
       "zh": "已选择预设。点「载入」按预设摆放家具槽位，点「更新」把当前的家具槽位存入预设。",
-      "text": "プリセットを選びました。「読み込む」でスポットをプリセットに合わせ、「更新」で今のスポットをプリセットに保存します。",
+      "text": "プリセットを選びました。「セット」でスポットをプリセットに合わせ、「更新」で今のスポットをプリセットに保存します。",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.Notes.presetLoaded": {
@@ -11798,7 +11798,7 @@
     "FloorPlan.Texts.Step": {
       "en": "Step",
       "zh": "步长",
-      "text": "1回の移動量",
+      "text": "移動幅",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.Left": {
@@ -11984,7 +11984,7 @@
     "FloorPlan.Texts.LoadPreset": {
       "en": "Load",
       "zh": "载入",
-      "text": "読み込む",
+      "text": "セット",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.UpdatePreset": {
@@ -12026,7 +12026,7 @@
     "FloorPlan.Texts.InFront": {
       "en": "In front",
       "zh": "前方",
-      "text": "手前側",
+      "text": "前方",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.LineUp": {

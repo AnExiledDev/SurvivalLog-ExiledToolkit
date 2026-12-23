@@ -12152,7 +12152,7 @@
     "FloorPlan.Texts.BuyFor": {
       "en": "Unlock for {0} Planning Points",
       "zh": "花费 {0} 信念点解锁",
-      "text": "Открыть за очки план.: {0}",
+      "text": "Открыть за {0} очк. планирования",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.PresetsTitle": {

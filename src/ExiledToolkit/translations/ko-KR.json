@@ -11561,7 +11561,7 @@
     "FloorPlan.Texts.Notes.presetPicked": {
       "en": "Preset picked. Load sets your spots to match it. Update saves your spots into it.",
       "zh": "已选择预设。点「载入」按预设摆放家具槽位，点「更新」把当前的家具槽位存入预设。",
-      "text": "프리셋을 골랐습니다. 불러오기는 자리를 프리셋대로 바꾸고, 업데이트는 지금 자리를 프리셋에 저장합니다.",
+      "text": "프리셋을 골랐습니다. 세팅은 자리를 프리셋대로 바꾸고, 업데이트는 지금 자리를 프리셋에 저장합니다.",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.Notes.presetLoaded": {
@@ -11984,7 +11984,7 @@
     "FloorPlan.Texts.LoadPreset": {
       "en": "Load",
       "zh": "载入",
-      "text": "불러오기",
+      "text": "세팅",
       "context": "Floor Plan"
     },
     "FloorPlan.Texts.UpdatePreset": {
