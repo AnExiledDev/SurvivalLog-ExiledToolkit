@@ -18,6 +18,7 @@ public static class GameLanguage
     private static IntPtr _settingsPointer;
     private static SettingManager? _settings;
     private static IntPtr _shownTable = new(-1);
+    private static bool _isReloadDue;
 
     /// <summary>Whether the game shows Chinese, Simplified or (from a translation pack) Traditional.</summary>
     public static bool IsChinese()
@@ -81,6 +82,16 @@ public static class GameLanguage
         if (Translation.Version > 0) Refresh();
     }
 
+    /// <summary>Reads the translation again after the mods have loaded, since theirs come with them. Pages already open show it.</summary>
+    internal static void Reload()
+    {
+        if (Translation.Version == 0) return;
+
+        _isReloadDue = true;
+        _shownTable = new IntPtr(-1);
+        Refresh();
+    }
+
     /// <summary>
     /// Switches <see cref="Translation"/> when the game shows a different text table than last time. The check is a
     /// few memory reads, so it runs on every language question instead of on a timer.
@@ -104,7 +115,9 @@ public static class GameLanguage
 
             PackFallsBackToEnglish = fallsBackToEnglish;
 
-            if (code != Translation.Code || Translation.Version == 0) Translation.Use(code, TranslationFiles.TableFor(code));
+            if (code != Translation.Code || Translation.Version == 0 || _isReloadDue) Translation.Use(code, TranslationFiles.TableFor(code));
+
+            _isReloadDue = false;
         }
         catch (Exception e)
         {

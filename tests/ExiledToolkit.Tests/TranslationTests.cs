@@ -612,10 +612,10 @@ public sealed class TranslationTests : IDisposable
         lines.ToDictionary(line => line.En, line => new TranslatedText(line.Text));
 
     [Fact]
-    public void A_players_file_wins_over_one_that_comes_with_the_Toolkit()
+    public void A_players_file_wins_over_one_built_into_a_DLL()
     {
         // The shipped file fits better (ko-KR for a ko-KR game) and comes first by name, and still loses each line the player translated.
-        var shipped = File("a.json", "ko-KR", ("Storage", "shipped"), ("Saved {0}", "shipped {0}")) with { Shipped = true };
+        var shipped = File("a.json", "ko-KR", ("Storage", "shipped"), ("Saved {0}", "shipped {0}")) with { Source = TranslationSource.Mod };
         var mine = File("z.json", "ko", ("Storage", "mine"));
         var issues = new List<string>();
 
@@ -636,8 +636,8 @@ public sealed class TranslationTests : IDisposable
     public void A_translation_a_person_wrote_wins_over_a_machine_translation()
     {
         // The machine file fits better (ko-KR for a ko-KR game) and comes first by name, and still loses each line a person translated.
-        var machine = File("a.json", "ko-KR", ("Storage", "machine"), ("Saved {0}", "machine {0}")) with { Shipped = true, IsMachine = true };
-        var person = File("z.json", "ko", ("Storage", "person")) with { Shipped = true };
+        var machine = File("a.json", "ko-KR", ("Storage", "machine"), ("Saved {0}", "machine {0}")) with { Source = TranslationSource.Mod, IsMachine = true };
+        var person = File("z.json", "ko", ("Storage", "person")) with { Source = TranslationSource.OlderMods };
         var issues = new List<string>();
 
         var table = TranslationFile.Table(new[] { machine, person }, "ko-KR", issues);
@@ -651,7 +651,7 @@ public sealed class TranslationTests : IDisposable
     public void A_players_file_wins_over_a_shipped_one_even_when_the_players_is_a_machine_translation()
     {
         // The player put the file there on purpose, so it still comes first.
-        var shipped = File("a.json", "ko-KR", ("Storage", "person"), ("Saved {0}", "person {0}")) with { Shipped = true };
+        var shipped = File("a.json", "ko-KR", ("Storage", "person"), ("Saved {0}", "person {0}")) with { Source = TranslationSource.Mod };
         var mine = File("z.json", "ko-KR", ("Storage", "mine")) with { IsMachine = true };
         var issues = new List<string>();
 
@@ -705,75 +705,124 @@ public sealed class TranslationTests : IDisposable
         Assert.Null(LanguageChoice.ChineseName("xx-YY"));
     }
 
+    [Fact]
+    public void A_mods_own_translation_wins_over_the_Toolkits_and_that_over_the_lines_kept_for_older_mods()
+    {
+        // All machine translations. The worse ones fit better and come first by name, and still lose.
+        var older = File("a.json", "ko-KR", ("Storage", "older"), ("Door", "older"), ("Saved {0}", "older {0}")) with { Source = TranslationSource.OlderMods, IsMachine = true, AssemblyName = "ExiledToolkit" };
+        var toolkit = File("b.json", "ko-KR", ("Storage", "toolkit"), ("Door", "toolkit")) with { Source = TranslationSource.Toolkit, IsMachine = true, AssemblyName = "ExiledToolkit" };
+        var mod = File("c.json", "ko", ("Storage", "mod")) with { Source = TranslationSource.Mod, IsMachine = true, AssemblyName = "FloorPlan" };
+        var issues = new List<string>();
+
+        var table = TranslationFile.Table(new[] { older, toolkit, mod }, "ko-KR", issues);
+
+        Assert.Equal("mod", table["Storage"].Text);
+        Assert.Equal("toolkit", table["Door"].Text);
+        Assert.Equal("older {0}", table["Saved {0}"].Text);
+        Assert.Empty(issues);
+    }
+
+    [Fact]
+    public void Two_mods_that_translate_a_line_differently_are_not_the_players_problem()
+    {
+        var crafting = File("ko-KR.json", "ko-KR", ("Storage", "crafting")) with { Source = TranslationSource.Mod, AssemblyName = "CraftingHub" };
+        var floor = File("ko-KR.json", "ko-KR", ("Storage", "floor")) with { Source = TranslationSource.Mod, AssemblyName = "FloorPlan" };
+        var issues = new List<string>();
+
+        // The same one wins whatever order the mods load in.
+        Assert.Equal("crafting", TranslationFile.Table(new[] { floor, crafting }, "ko-KR", issues)["Storage"].Text);
+        Assert.Equal("crafting", TranslationFile.Table(new[] { crafting, floor }, "ko-KR", issues)["Storage"].Text);
+        Assert.Empty(issues);
+    }
+
     [Theory]
-    [InlineData("ExiledToolkit.translations.ko-KR.json", "ko-KR.json")]
-    [InlineData("ExiledToolkit.translations.pt-BR.json", "pt-BR.json")]
-    [InlineData("ExiledToolkit.toasts.js", null)]
-    [InlineData("ExiledToolkit.translations.README.md", null)]
-    [InlineData("ExiledToolkit.translations..json", null)]
-    public void Only_json_files_in_the_translations_folder_are_read_from_the_DLL(string resource, string? fileName)
+    [InlineData("FloorPlan.translations.ko-KR.json", "FloorPlan", "ko-KR.json")]
+    [InlineData("ExiledToolkit.translations.pt-BR.json", "ExiledToolkit", "pt-BR.json")]
+    [InlineData("FloorPlan.translations.ko-KR.json", "ExiledToolkit", null)]
+    [InlineData("ExiledToolkit.older-translations.ko-KR.json", "ExiledToolkit", null)]
+    [InlineData("ExiledToolkit.toasts.js", "ExiledToolkit", null)]
+    [InlineData("ExiledToolkit.translations.README.md", "ExiledToolkit", null)]
+    [InlineData("ExiledToolkit.translations..json", "ExiledToolkit", null)]
+    public void Only_json_files_in_a_mods_translations_folder_are_read_from_its_DLL(string resource, string assemblyName, string? fileName)
     {
-        Assert.Equal(fileName, TranslationFile.ShippedFileName(resource));
+        Assert.Equal(fileName, TranslationFile.ShippedFileName(resource, assemblyName));
     }
 
     [Fact]
-    public void Every_translation_that_comes_with_the_Toolkit_reads_clean_and_credits_its_translator()
+    public void The_update_of_a_mods_file_has_only_that_mods_lines_and_never_takes_the_name_of_a_players_file()
     {
-        var folder = ShippedFolder();
-
-        foreach (var path in Directory.GetFiles(folder, "*.json"))
+        var shared = new Phrase("Locked", "\u5df2\u9501\u5b9a");
+        var all = new[]
         {
-            var name = Path.GetFileName(path);
-            var file = TranslationFile.Parse(name, System.IO.File.ReadAllText(path));
+            ("Cooking Hub", "CookingHub.Texts.Locked", shared),
+            ("Floor Plan", "FloorPlan.Texts.Door", new Phrase("Door", "\u95e8")),
+            ("Floor Plan", "FloorPlan.Texts.Locked", shared),
+        };
+        var file = File("ko-KR.json", "ko-KR", ("Door", "mun")) with { Source = TranslationSource.Mod, AssemblyName = "FloorPlan" };
 
-            Assert.True(file.Issues.Count == 0, name + ": " + string.Join("; ", file.Issues));
-            Assert.True(TranslationFile.MatchScore(file.Language, file.Language) > 0, name + " is for English or Simplified Chinese, which the mods carry themselves");
-            Assert.False(string.IsNullOrWhiteSpace(file.Name), name + " has no name");
-            Assert.False(string.IsNullOrWhiteSpace(file.Author), name + " does not say who translated it");
-            Assert.NotEmpty(file.Entries);
-
-            foreach (var entry in file.Entries.Where(entry => entry.Counts != null))
-            {
-                var missing = Enumerable.Range(0, 200).Select(n => Translation.CountForm(file.Language, n)).Distinct().Where(form => !entry.Counts!.ContainsKey(form) || entry.Counts[form].Length == 0);
-
-                Assert.True(!missing.Any(), $"{name}: {entry.Key} has no {string.Join(", ", missing)} form");
-            }
-        }
+        Assert.Equal(new[] { "FloorPlan.Texts.Door", "FloorPlan.Texts.Locked" }, TranslationFile.LinesOf("FloorPlan", all).Select(line => line.Key));
+        Assert.Equal("_update_from_FloorPlan_ko-KR.json", file.UpdateName);
+        Assert.Equal("_update_ko-KR.json", (file with { Source = TranslationSource.Player }).UpdateName);
     }
 
     [Fact]
-    public void Every_Toolkit_line_in_a_shipped_translation_still_has_the_English_the_Toolkit_shows()
+    public void Every_Toolkit_line_has_a_translation_in_every_language_the_Toolkit_comes_in()
     {
-        // A translation finds its line by the English. If the English changes and the file doesn't, the player sees English again.
         var textsClasses = typeof(ToolkitTexts).Assembly.GetTypes()
             .Where(type => type.IsAbstract && type.IsSealed && !type.IsNested && type.Name.EndsWith("Texts", StringComparison.Ordinal) && type.Namespace != typeof(TranslationTests).Namespace)
             .ToArray();
-        var current = TextsCheck.Collect(textsClasses).Select(found => ("ExiledToolkit." + found.Key, found.Phrase.En)).ToHashSet();
-        var prefixes = textsClasses.Select(type => "ExiledToolkit." + type.Name + ".").ToArray();
 
-        Assert.Contains(("ExiledToolkit.EditorTexts.Labels.What drops", "What drops"), current);
-
-        foreach (var path in Directory.GetFiles(ShippedFolder(), "*.json"))
-        {
-            var name = Path.GetFileName(path);
-            var file = TranslationFile.Parse(name, System.IO.File.ReadAllText(path));
-            var stale = file.Entries.Where(entry => prefixes.Any(entry.Key.StartsWith) && !current.Contains((entry.Key, entry.En))).Select(entry => entry.Key).ToArray();
-
-            Assert.True(stale.Length == 0, name + " has lines whose English the Toolkit no longer shows: " + string.Join(", ", stale));
-        }
+        Assert.Contains(typeof(EditorTexts), textsClasses);
+        AssertNone(TranslationCheck.Problems(typeof(TranslationTests).Assembly, "ExiledToolkit", textsClasses));
     }
 
-    private static string ShippedFolder()
+    [Fact]
+    public void The_lines_kept_for_older_mods_read_clean()
     {
-        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
-        {
-            var folder = Path.Combine(dir.FullName, "src", "ExiledToolkit", "translations");
+        var files = TranslationFile.In(typeof(TranslationTests).Assembly, "ExiledToolkit", TranslationSource.OlderMods, TranslationFile.OlderModsFolder);
 
-            if (Directory.Exists(folder)) return folder;
-        }
-
-        throw new DirectoryNotFoundException("src/ExiledToolkit/translations was not found above " + AppContext.BaseDirectory);
+        Assert.NotEmpty(files);
+        AssertNone(files.SelectMany(file => file.Issues));
+        AssertNone(files.SelectMany(file => file.Entries).Where(entry => entry.Key.StartsWith("ExiledToolkit.", StringComparison.Ordinal)).Select(entry => entry.Key));
     }
+
+    private static class CheckedTexts
+    {
+        public static readonly Phrase Door = new("Door", "\u95e8");
+        public static readonly Counted Traps = new(new Phrase("{0} trap", "{0}\u4e2a\u9677\u9631"), new Phrase("{0} traps", "{0}\u4e2a\u9677\u9631"));
+    }
+
+    [Fact]
+    public void The_check_a_mod_runs_finds_a_line_without_a_translation_and_a_translation_without_a_line()
+    {
+        const string json = """
+            { "format": 1, "language": "ru-RU", "name": "R", "author": "", "entries": {
+              "Mod.CheckedTexts.Door": { "en": "Old door", "text": "dver" },
+              "Mod.CheckedTexts.Traps.One": { "en": "{0} trap", "text": "{0} l" },
+              "Mod.CheckedTexts.Traps.Many": { "en": "{0} traps", "text": "{0} l", "counts": { "one": "{0} l", "other": "{0} l" } },
+              "Other.Texts.Line": { "en": "Line", "text": "l" }
+            } }
+            """;
+
+        var problems = TranslationCheck.Problems(TranslationFile.Parse("ru-RU.json", json), "Mod", typeof(CheckedTexts)).ToArray();
+
+        Assert.Equal(new[]
+        {
+            "it does not say who translated it",
+            "Mod.CheckedTexts.Traps.Many has no many, few form",
+            "Other.Texts.Line is not a line of Mod",
+            "Mod.CheckedTexts.Door has no translation: Door",
+            "Mod.CheckedTexts.Door is for a line the mod no longer shows: Old door",
+        }, problems);
+    }
+
+    [Fact]
+    public void The_check_a_mod_runs_fails_when_its_DLL_has_no_translations()
+    {
+        Assert.Single(TranslationCheck.Problems(typeof(TranslationTests).Assembly, "NoSuchMod", typeof(CheckedTexts)));
+    }
+
+    private static void AssertNone(IEnumerable<string> problems) => Assert.True(!problems.Any(), string.Join("\n", problems));
 
     private static TranslationFile File(string name, string language, params (string En, string Text)[] lines) =>
         new(name, language, "", "", lines.Select((line, i) => new TranslationEntry("k" + i, line.En, "", line.Text, null, "")).ToArray(), Array.Empty<string>());

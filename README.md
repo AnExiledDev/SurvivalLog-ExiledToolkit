@@ -81,13 +81,13 @@ To make one:
 5. Restart the game. Files are read once, the first time the game shows your pack.
 6. When you're happy with it, send it to me: message `exiled.dev` on Discord, or post it in the [unofficial modding Discord](https://discord.gg/pDrQtqbZgb). I add it to the Toolkit, so everyone who plays in your language gets it with the next update, and your name goes in the changelog.
 
-Translations that come with the Toolkit:
+Translations you already have:
 
-- Korean (`ko-KR`), Japanese (`ja-JP`), Russian (`ru-RU`) and French (`fr-FR`), for Exiled's Toolkit, Mod Manager, More Rewards, Stacking, Exposure, Floor Plan, Action Speed, Cooking Hub, Crafting Hub, Defense Manager and Wind Power. These are machine translations, so some lines may read a little off. Other mods show English in these languages for now.
+- Korean (`ko-KR`), Japanese (`ja-JP`), Russian (`ru-RU`) and French (`fr-FR`), for Exiled's Toolkit, Mod Manager, More Rewards, Stacking, Exposure, Floor Plan, Action Speed, Cooking Hub, Crafting Hub, Defense Manager and Wind Power. Each mod comes with its own. These are machine translations, so some lines may read a little off. Other mods show English in these languages for now.
 
 A file with `"machine": true` is a machine translation. A translation without that line wins over it, line by line, so a file with only the lines you fixed is enough. If you fix lines in one of these, send me your file and your name goes in the changelog.
 
-The Toolkit reads the translations that come with it too, but your own file always wins. For a line both translate, the mods show yours. With `WriteTranslationFiles` on, each translation that comes with the Toolkit also gets an update copy, `_update_from_toolkit_<file>`, so you can pick up where its translator left off.
+Your own file always wins over the translations the mods come with. For a line both translate, the mods show yours. With `WriteTranslationFiles` on, each translation a mod comes with also gets an update copy, such as `_update_from_FloorPlan_ko-KR.json`, so you can pick up where its translator left off. It has only that mod's lines.
 
 The Toolkit checks every file when it reads it. A line that would break a mod (a missing `{0}`, a text tag the game doesn't allow) is left out, and the reason goes in `_report.txt` in the same folder. The log line `mods shown in ko-KR: ...` says how many lines it found.
 
@@ -547,6 +547,15 @@ var page = new WebPage(...) { Words = words.Script, ToolkitScripts = new[] { Web
 - A page with its own English and Chinese switch, such as a Mod Manager tab, sends `ScriptForBoth()` with its data, from 0.35.0. The page gets `{ en: {...}, zh: {...} }` and shows a line with `ExiledText.tr(words[lang], "Saved {0}", name)`. With a translation in use, both sides hold the translation.
 - A mod that sends its own calls in place of `WebPage.Call` keeps a `WordsDue` for each page, from 0.36.0. `Take(isChinese)` gives the words when the page needs them and an empty string otherwise; put it in the call ahead of whatever shows them. Call `Forget()` when the script is sent again or a call did not leave.
 - Join lists and sentences with `JoinTexts` (0.34.0 and newer), never with a comma or space of your own: `List(isChinese, items)` gives "Rope, Nails" and "绳子、钉子", `ListWithAnd` "Rope, Nails and Glue", `Semicolons` "a; b", `Sentences` puts sentences one after the other (a space in English, nothing in Chinese) and `Label(isChinese, "Stove", name)` gives "Stove: ..." and "...：...". A translation can change each one. `JoinTexts.cs` has no game types, so your tests can compile it in.
+- Ship translations inside your own DLL, from 0.47.0. Put them in `translations/<code>.json` in your project, in the same format as a player's file, and embed them with the line below. The name has to start with your assembly's name. Everyone who has your mod and Toolkit 0.47.0 gets them. A player's own file wins over yours.
+- Give your file every line your mod shows, also one another mod shows with the same English. Lines are looked up by their English, for all mods together, so when two mods translate the same English in different ways, only one of them shows, everywhere.
+- `TranslationCheck.Problems(typeof(Texts).Assembly, "MyMod", typeof(Texts))` (0.47.0) lists the lines with no translation, the translations whose English changed, and anything the Toolkit would leave out. Add a test that asserts it is empty. Embed the same files in your test project under the same names, and compile in `Phrase.cs`, `TextsCheck.cs`, `TranslationFile.cs` and `TranslationCheck.cs`, which have no game types.
+- The `Language` setting lists the languages the Toolkit itself comes in and those in the player's own files. A language only your mod has still shows when the player's language pack is in it.
+
+```xml
+<EmbeddedResource Include="translations\*.json" LogicalName="MyMod.translations.%(Filename)%(Extension)" />
+```
+
 - `Bilingual.Split(text)` splits text written as English lines then Chinese lines, the way config descriptions are written, into a `Phrase`. Mod Manager splits them the same way.
 - `GameLanguage.Code()` is `"en"`, `"zh"` or the pack's code. `Translation.Version` goes up whenever the language or the translation changes: key anything you cache from picked text on it.
 - Config descriptions stay English, then `\n`, then Chinese. Mod Manager shows the translation of the English when there is one.

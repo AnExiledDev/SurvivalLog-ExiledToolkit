@@ -35,6 +35,8 @@
     <EmbeddedResource Include="TypingFake.js" LogicalName="ExiledToolkit.Tests.TypingFake.js" />
     <EmbeddedResource Include="..\..\src\ExiledToolkit\api.js" LogicalName="ExiledToolkit.api.js" Link="api.js" />
     <EmbeddedResource Include="ApiFake.js" LogicalName="ExiledToolkit.Tests.ApiFake.js" />
+    <EmbeddedResource Include="..\..\src\ExiledToolkit\translations\*.json" LogicalName="ExiledToolkit.translations.%(Filename)%(Extension)" Link="translations\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\src\ExiledToolkit\older-translations\*.json" LogicalName="ExiledToolkit.older-translations.%(Filename)%(Extension)" Link="older-translations\%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

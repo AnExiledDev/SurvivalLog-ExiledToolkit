@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -9,6 +12,22 @@ namespace ExiledToolkit.Kit;
 
 /// <summary>One line of a translation file. Key names the phrase for the translator; En is what the mods look it up by.</summary>
 public sealed record TranslationEntry(string Key, string En, string Zh, string Text, IReadOnlyDictionary<string, string>? Counts, string Context);
+
+/// <summary>Where a translation file comes from, best first: a line is taken from the first of these that has it.</summary>
+public enum TranslationSource
+{
+    /// <summary>A file in the player's Translations folder.</summary>
+    Player,
+
+    /// <summary>Built into the DLL of the mod it translates.</summary>
+    Mod,
+
+    /// <summary>Built into the Toolkit, for the Toolkit's lines.</summary>
+    Toolkit,
+
+    /// <summary>Built into the Toolkit, for mods too old to carry their translations.</summary>
+    OlderMods,
+}
 
 /// <summary>
 /// A translation file for the mods, laid out like the game's translation packs:
@@ -19,11 +38,26 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 {
     public const int Format = 1;
 
-    /// <summary>Where the translations that come with the Toolkit sit in its DLL, one resource per file.</summary>
-    public const string ShippedPrefix = "ExiledToolkit.translations.";
+    /// <summary>The folder a DLL keeps the mod's translations in, one resource per file: "FloorPlan.translations.ko-KR.json" in FloorPlan.dll.</summary>
+    public const string ShippedFolder = "translations";
 
-    /// <summary>True for a translation that comes with the Toolkit. A player's file always wins over one of these.</summary>
-    public bool Shipped { get; init; }
+    /// <summary>The folder in the Toolkit's DLL with the lines of mods too old to carry their translations.</summary>
+    public const string OlderModsFolder = "older-translations";
+
+    /// <summary>Where the file comes from. Toolkit 0.47.0 and newer.</summary>
+    public TranslationSource Source { get; init; }
+
+    /// <summary>The assembly name of the mod whose DLL has the file, such as FloorPlan; empty for a player's file. Toolkit 0.47.0 and newer.</summary>
+    public string AssemblyName { get; init; } = "";
+
+    /// <summary>Starts the name of a file's copy with the new and changed lines marked.</summary>
+    public const string UpdatePrefix = "_update_";
+
+    /// <summary>The name of that copy. A file built into a DLL has the mod's name in it, so it never takes the name of a player's file.</summary>
+    public string UpdateName => UpdatePrefix + (Shipped ? "from_" + AssemblyName + "_" : "") + FileName;
+
+    /// <summary>True for a translation built into a mod or the Toolkit. A player's file always wins over one of these.</summary>
+    public bool Shipped => Source != TranslationSource.Player;
 
     /// <summary>
     /// True for a machine translation (the file says "machine": true). A file a person wrote wins over one of these, so
@@ -31,11 +65,39 @@ public sealed record TranslationFile(string FileName, string Language, string Na
     /// </summary>
     public bool IsMachine { get; init; }
 
-    /// <summary>The file name of a translation that comes with the Toolkit, from its resource name; null for any other resource.</summary>
-    public static string? ShippedFileName(string resourceName) =>
-        resourceName.StartsWith(ShippedPrefix, StringComparison.Ordinal) && resourceName.EndsWith(".json", StringComparison.OrdinalIgnoreCase) && resourceName.Length > ShippedPrefix.Length + ".json".Length
-            ? resourceName.Substring(ShippedPrefix.Length)
+    /// <summary>The file name of a translation in a DLL, from its resource name; null for any other resource.</summary>
+    public static string? ShippedFileName(string resourceName, string assemblyName, string folder = ShippedFolder)
+    {
+        var prefix = assemblyName + "." + folder + ".";
+
+        return resourceName.StartsWith(prefix, StringComparison.Ordinal) && resourceName.EndsWith(".json", StringComparison.OrdinalIgnoreCase) && resourceName.Length > prefix.Length + ".json".Length
+            ? resourceName.Substring(prefix.Length)
             : null;
+    }
+
+    /// <summary>
+    /// The translations built into a DLL, by file name. <paramref name="assemblyName"/> is the mod they belong to,
+    /// which a mod's test DLL passes on its own, since it carries the same files under the mod's name.
+    /// </summary>
+    public static IReadOnlyList<TranslationFile> In(Assembly assembly, string assemblyName, TranslationSource source, string folder = ShippedFolder)
+    {
+        var files = new List<TranslationFile>();
+
+        foreach (var resource in assembly.GetManifestResourceNames().OrderBy(name => name, StringComparer.OrdinalIgnoreCase))
+        {
+            if (ShippedFileName(resource, assemblyName, folder) is not { } fileName) continue;
+
+            using var stream = assembly.GetManifestResourceStream(resource);
+
+            if (stream == null) continue;
+
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+
+            files.Add(Parse(fileName, reader.ReadToEnd()) with { Source = source, AssemblyName = assemblyName });
+        }
+
+        return files;
+    }
 
     /// <summary>The tags a translation may use besides the ones its English has, the same ones the game allows.</summary>
     private static readonly string[] AllowedTags = { "b", "/b", "br", "color", "/color" };
@@ -103,21 +165,23 @@ public sealed record TranslationFile(string FileName, string Language, string Na
     }
 
     /// <summary>
-    /// The lines for one language from every file that fits it, by English. A player's file wins over one that
-    /// comes with the Toolkit, and a file a person wrote wins over a machine translation. Then a closer fit wins (ko-KR
-    /// over ko); among equal fits the file first by name wins, and each line it overrules goes into
-    /// <paramref name="issues"/>.
+    /// The lines for one language from every file that fits it, by English. A player's file wins over one built
+    /// into a DLL, and a file a person wrote wins over a machine translation. Then a mod's file wins over the
+    /// Toolkit's, and a closer fit wins (ko-KR over ko). Among equal fits the file first by name wins, and each line of
+    /// a player's file it overrules goes into <paramref name="issues"/>.
     /// </summary>
     public static IReadOnlyDictionary<string, TranslatedText> Table(IEnumerable<TranslationFile> files, string code, ICollection<string> issues)
     {
         var table = new Dictionary<string, TranslatedText>(StringComparer.Ordinal);
-        var from = new Dictionary<string, (string File, int Score, bool Shipped, bool IsMachine)>(StringComparer.Ordinal);
+        var from = new Dictionary<string, (string File, int Score, TranslationSource Source, bool IsMachine)>(StringComparer.Ordinal);
         var fitting = files.Select(file => (File: file, Score: MatchScore(file.Language, code))).Where(fit => fit.Score > 0);
 
         var ordered = fitting
             .OrderBy(fit => fit.File.Shipped)
             .ThenBy(fit => fit.File.IsMachine)
+            .ThenBy(fit => fit.File.Source)
             .ThenByDescending(fit => fit.Score)
+            .ThenBy(fit => fit.File.AssemblyName, StringComparer.Ordinal)
             .ThenBy(fit => fit.File.FileName, StringComparer.OrdinalIgnoreCase);
 
         foreach (var (file, score) in ordered)
@@ -128,13 +192,13 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 
                 if (from.TryGetValue(entry.En, out var earlier))
                 {
-                    if (earlier.Score == score && earlier.Shipped == file.Shipped && earlier.IsMachine == file.IsMachine && table[entry.En].Text != entry.Text) issues.Add($"{file.FileName}: {entry.Key} is left out, {earlier.File} already translates \"{entry.En}\"");
+                    if (!file.Shipped && earlier.Source == file.Source && earlier.Score == score && earlier.IsMachine == file.IsMachine && table[entry.En].Text != entry.Text) issues.Add($"{file.FileName}: {entry.Key} is left out, {earlier.File} already translates \"{entry.En}\"");
 
                     continue;
                 }
 
                 table[entry.En] = new TranslatedText(entry.Text, entry.Counts);
-                from[entry.En] = (file.FileName, score, file.Shipped, file.IsMachine);
+                from[entry.En] = (file.FileName, score, file.Source, file.IsMachine);
             }
         }
 
@@ -167,6 +231,10 @@ public sealed record TranslationFile(string FileName, string Language, string Na
 
         return lines;
     }
+
+    /// <summary>One mod's lines, from the lines of every mod. A line two mods show is in each mod's list under that mod's key.</summary>
+    public static IReadOnlyList<(string Mod, string Key, Phrase Phrase)> LinesOf(string assemblyName, IEnumerable<(string Mod, string Key, Phrase Phrase)> phrases) =>
+        Unique(phrases.Where(phrase => phrase.Key.StartsWith(assemblyName + ".", StringComparison.Ordinal)));
 
     /// <summary>
     /// The template a translator starts from: every phrase with its English and Chinese and an empty text, keyed and

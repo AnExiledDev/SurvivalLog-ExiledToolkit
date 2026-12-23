@@ -33,7 +33,7 @@ With `Hud`, toasts hide while the pointer is on the tool buttons or the speed bu
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `WriteTranslationFiles` | `false` | For translators. Writes `_template.json` to `BepInEx\config\ExiledToolkit\Translations` with every line the mods show, ready to translate. For each translation file already there, and each one that comes with the Toolkit, it also writes a copy starting with `_update_` that marks the lines that are new or changed since it was made. Written when you turn this on, and each time the game starts while it is on. |
+| `WriteTranslationFiles` | `false` | For translators. Writes `_template.json` to `BepInEx\config\ExiledToolkit\Translations` with every line the mods show, ready to translate. For each translation file already there, and each one that comes with the Toolkit or a mod, it also writes a copy starting with `_update_` that marks the lines that are new or changed since it was made. Written when you turn this on, and each time the game starts while it is on. |
 | `Language` | `Auto` | Which language the mods show. `Auto` follows the game's language pack. Pick a language to show the mods in it whatever language the game is in. The game has no French pack, so this is how to get French. Item names and other text from the game stay in the game's language. `Off` shows the mods in English, or in Chinese while the game is in Chinese. The list has every language there is a translation for: `ko-KR` is Korean, `ja-JP` Japanese, `ru-RU` Russian and `fr-FR` French. Changes show right away. |
 
 A value outside a setting's range is moved to the nearest end of it.

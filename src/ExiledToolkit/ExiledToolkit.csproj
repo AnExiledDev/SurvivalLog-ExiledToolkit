@@ -4,7 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>ExiledToolkit</AssemblyName>
     <RootNamespace>ExiledToolkit</RootNamespace>
-    <Version>0.46.0</Version>
+    <Version>0.47.0</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -44,6 +44,7 @@
     <EmbeddedResource Include="editor.js" LogicalName="ExiledToolkit.editor.js" />
     <EmbeddedResource Include="text.js" LogicalName="ExiledToolkit.text.js" />
     <EmbeddedResource Include="translations\*.json" LogicalName="ExiledToolkit.translations.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="older-translations\*.json" LogicalName="ExiledToolkit.older-translations.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- What the Mod Manager's Mods screen shows about this mod. -->

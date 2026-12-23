@@ -13,17 +13,14 @@ namespace ExiledToolkit.Adapters;
 
 /// <summary>
 /// Writes the files a translator works from into the Translations folder: _template.json with every line the mods
-/// show, and an _update_ copy of each translation file there, and of each one that comes with the Toolkit, with its
-/// new, changed and removed lines marked. The lines come from every loaded plugin: the Texts classes of mods built on the Toolkit, every config description written in
+/// show, and an _update_ copy of each translation file there, and of each one built into the Toolkit or a mod, with its
+/// new, changed and removed lines marked. A copy of a built-in file has only that mod's lines. The lines come from every loaded plugin: the Texts classes of mods built on the Toolkit, every config description written in
 /// English and Chinese, and Mod Manager's name, description and hotkey labels.
 /// </summary>
 internal static class TranslationExport
 {
     public const string TemplateName = "_template.json";
-    public const string UpdatePrefix = "_update_";
-
-    /// <summary>Starts the update of a translation that comes with the Toolkit, so it never takes the name of a player's file.</summary>
-    public const string ShippedUpdatePrefix = UpdatePrefix + "from_toolkit_";
+    public const string UpdatePrefix = TranslationFile.UpdatePrefix;
 
     private const string MetadataPrefix = "ModManager.";
 
@@ -31,17 +28,16 @@ internal static class TranslationExport
     {
         try
         {
-            var phrases = TranslationFile.Unique(Collect());
+            var collected = Collect().ToArray();
+            var phrases = TranslationFile.Unique(collected);
             var folder = TranslationFiles.Folder;
 
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, TemplateName), TranslationFile.Template(phrases), new UTF8Encoding(false));
 
-            foreach (var file in TranslationFiles.Files().Where(file => file.Language.Length > 0))
+            foreach (var file in TranslationFiles.Files().Where(file => file.Language.Length > 0 && file.Source != TranslationSource.OlderMods))
             {
-                var name = (file.Shipped ? ShippedUpdatePrefix : UpdatePrefix) + file.FileName;
-
-                File.WriteAllText(Path.Combine(folder, name), TranslationFile.Update(file, phrases), new UTF8Encoding(false));
+                File.WriteAllText(Path.Combine(folder, file.UpdateName), TranslationFile.Update(file, file.Shipped ? TranslationFile.LinesOf(file.AssemblyName, collected) : phrases), new UTF8Encoding(false));
             }
 
             log($"translation template written: {phrases.Count} lines, in {folder}");

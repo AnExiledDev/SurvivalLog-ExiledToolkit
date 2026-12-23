@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using BepInEx;
 using ExiledToolkit.Kit;
@@ -9,15 +10,17 @@ using ExiledToolkit.Kit;
 namespace ExiledToolkit.Adapters;
 
 /// <summary>
-/// The translation files players put in BepInEx/config/ExiledToolkit/Translations, and the ones that come with the
-/// Toolkit (sent in by players, built into the DLL). They are read once, the first time the game shows a language the
-/// mods don't carry, and every problem found goes into _report.txt in that folder.
+/// The translation files players put in BepInEx/config/ExiledToolkit/Translations, and the ones built into the DLLs of
+/// the Toolkit and the mods. They are read once, the first time the game shows a language the mods don't have in their
+/// code, and every problem found goes into _report.txt in that folder.
 /// </summary>
 internal static class TranslationFiles
 {
     public const string ReportName = "_report.txt";
 
+    private static IReadOnlyList<TranslationFile>? _playerFiles;
     private static IReadOnlyList<TranslationFile>? _files;
+    private static IReadOnlyList<Assembly> _mods = Array.Empty<Assembly>();
     private static readonly Dictionary<string, IReadOnlyDictionary<string, TranslatedText>> Tables = new(StringComparer.OrdinalIgnoreCase);
 
     public static Action<string>? Log { get; set; }
@@ -41,37 +44,48 @@ internal static class TranslationFiles
     }
 
     /// <summary>
-    /// Every file in the folder, skipping the ones that start with "_" (the template, updates and report), then the ones
-    /// that come with the Toolkit.
+    /// Takes the loaded mods, so their translations are read along with the rest. The Toolkit loads before the mods,
+    /// so until then only its files and the player's are known.
     /// </summary>
-    public static IReadOnlyList<TranslationFile> Files() => _files ??= Read().Concat(Shipped()).ToArray();
-
-    private static IEnumerable<TranslationFile> Shipped()
+    public static void Use(IReadOnlyList<Assembly> mods)
     {
-        var assembly = typeof(TranslationFiles).Assembly;
-        var files = new List<TranslationFile>();
+        _mods = mods;
+        _files = null;
+        Tables.Clear();
+    }
 
-        foreach (var resource in assembly.GetManifestResourceNames().OrderBy(name => name, StringComparer.OrdinalIgnoreCase))
+    /// <summary>The languages a player can pick: those of the Toolkit's translations and of the files in the folder.</summary>
+    public static IEnumerable<string> Languages() => PlayerFiles().Concat(In(Toolkit, TranslationSource.Toolkit)).Select(file => file.Language);
+
+    /// <summary>
+    /// Every file in the folder, skipping the ones that start with "_" (the template, updates and report), then the
+    /// ones built into the mods and the Toolkit.
+    /// </summary>
+    public static IReadOnlyList<TranslationFile> Files() => _files ??= PlayerFiles()
+        .Concat(_mods.Where(mod => mod != Toolkit).SelectMany(mod => In(mod, TranslationSource.Mod)))
+        .Concat(In(Toolkit, TranslationSource.Toolkit))
+        .Concat(In(Toolkit, TranslationSource.OlderMods, TranslationFile.OlderModsFolder))
+        .ToArray();
+
+    private static Assembly Toolkit => typeof(TranslationFiles).Assembly;
+
+    private static IReadOnlyList<TranslationFile> PlayerFiles() => _playerFiles ??= Read();
+
+    private static IReadOnlyList<TranslationFile> In(Assembly assembly, TranslationSource source, string folder = TranslationFile.ShippedFolder)
+    {
+        var name = assembly.GetName().Name ?? "";
+
+        try
         {
-            if (TranslationFile.ShippedFileName(resource) is not { } fileName) continue;
-
-            try
-            {
-                using var stream = assembly.GetManifestResourceStream(resource);
-
-                if (stream == null) continue;
-
-                using var reader = new StreamReader(stream, Encoding.UTF8);
-
-                files.Add(TranslationFile.Parse(fileName, reader.ReadToEnd()) with { Shipped = true });
-            }
-            catch (IOException e)
-            {
-                Log?.Invoke($"could not read the translation {fileName} that comes with the Toolkit: {e.Message}");
-            }
+            return TranslationFile.In(assembly, name, source, folder);
         }
+        catch (Exception e)
+        {
+            // One bad DLL must not stop the others from loading.
+            Log?.Invoke($"could not read the translations in {name}.dll: {e.Message}");
 
-        return files;
+            return Array.Empty<TranslationFile>();
+        }
     }
 
     private static IReadOnlyList<TranslationFile> Read()
@@ -102,7 +116,7 @@ internal static class TranslationFiles
 
         Log?.Invoke($"mods shown in {code}: {lines} translated lines from {files.Count(file => TranslationFile.MatchScore(file.Language, code) > 0)} of {files.Count} translation files");
 
-        // A player with no folder of their own gets no report; the files that come with the Toolkit are checked before release.
+        // A player with no folder of their own gets no report. The files built into the DLLs are checked before release.
         if (files.Count == 0 || !Directory.Exists(Folder)) return;
 
         var report = new StringBuilder().AppendLine($"Translations for the mods, read {DateTime.Now:yyyy-MM-dd HH:mm} while the game showed {code}.").AppendLine();
@@ -110,7 +124,12 @@ internal static class TranslationFiles
         foreach (var file in files)
         {
             var by = file.Author.Length > 0 ? $", by {file.Author}" : "";
-            var where = file.Shipped ? " (comes with the Toolkit)" : "";
+            var where = file.Source switch
+            {
+                TranslationSource.Player => "",
+                TranslationSource.OlderMods => " (in the Toolkit, for older versions of the mods)",
+                _ => $" (in {file.AssemblyName}.dll)",
+            };
 
             report.AppendLine($"{file.FileName}{where}: {(file.Language.Length > 0 ? file.Language : "no language")}, {file.Entries.Count} lines{by}{(TranslationFile.MatchScore(file.Language, code) > 0 ? ", in use" : "")}");
 
