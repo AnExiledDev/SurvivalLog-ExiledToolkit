@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.45.0
+
+- Made for Survival Log 1.2.24510.
+- Floor Plan now comes in Korean, Japanese, Russian and French too. These are machine translations, so some lines may read a little off.
+- In Russian, the reward editor's Medium and High choices now read right.
+
 ## 0.44.0
 
 - Made for Survival Log 1.2.24510.

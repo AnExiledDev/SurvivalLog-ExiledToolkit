@@ -83,7 +83,7 @@ To make one:
 
 Translations that come with the Toolkit:
 
-- Korean (`ko-KR`), Japanese (`ja-JP`), Russian (`ru-RU`) and French (`fr-FR`), for Exiled's Toolkit, Mod Manager, More Rewards, Stacking and Exposure. These are machine translations, so some lines may read a little off. Other mods show English in these languages for now.
+- Korean (`ko-KR`), Japanese (`ja-JP`), Russian (`ru-RU`) and French (`fr-FR`), for Exiled's Toolkit, Mod Manager, More Rewards, Stacking, Exposure and Floor Plan. These are machine translations, so some lines may read a little off. Other mods show English in these languages for now.
 
 A file with `"machine": true` is a machine translation. A translation without that line wins over it, line by line, so a file with only the lines you fixed is enough. If you fix lines in one of these, send me your file and your name goes in the changelog.
 
