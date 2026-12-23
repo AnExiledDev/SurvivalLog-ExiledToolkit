@@ -46,7 +46,7 @@ The Toolkit adds nothing to your save and does not edit game files.
 
 ## Requirements
 
-- Survival Log 1.2.24510. Built and tested on this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24806. Built and tested on this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Using Mod Manager? Update it to 0.14.1 or newer together with this Toolkit. Older Mod Manager versions lose their Mods screen with Toolkit 0.19.0 and newer.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
@@ -95,7 +95,7 @@ When the mods change, start the game with `WriteTranslationFiles` on. Next to ea
 
 ## Troubleshooting
 
-Tested on Survival Log 1.2.24510 with BepInEx `6.0.0-be.788`.
+Tested on Survival Log 1.2.24806 with BepInEx `6.0.0-be.788`.
 
 Check `BepInEx\LogOutput.log` for `===== Exiled's Toolkit 0.36.0 started`. A few lines below it, `toasts shown ...` tells you whether toasts are shown, where they appear, how long they stay and how many show at once. That line is written again whenever one of those settings changes. `mod windows drawn at ...%` gives the UI size and `HUD buttons drawn at ...%` gives the button size. Both are written again on every change. A mod with its own UI size writes `<mod> windows drawn at ...%` when it sets it. Once the game's interface is up, `toast script sent to the web UI` means toasts can appear. The same lines are in `BepInEx\exiled-toolkit.log`, which survives restarts.
 

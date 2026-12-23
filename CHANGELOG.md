@@ -2,7 +2,7 @@
 
 ## 0.47.0
 
-- Made for Survival Log 1.2.24510.
+- Made for Survival Log 1.2.24806.
 - Each mod can now come with its own translations, so a fix to one mod's text no longer needs a new Toolkit. The Toolkit keeps its own lines. It also keeps the Korean, Japanese, Russian and French lines of ten of my mods for now, so an older version of those mods still shows them.
 - With `WriteTranslationFiles` on, each mod's translations get an update copy of their own, such as `_update_from_FloorPlan_ko-KR.json`. The Toolkit's own is now `_update_from_ExiledToolkit_<file>`.
 - For mod authors: put your translations in your DLL as `<YourMod>.translations.<code>.json`, and check them in a test with `TranslationCheck.Problems`. The steps are in the README.
