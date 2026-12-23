@@ -609,6 +609,7 @@ FurnitureUpgrades.Register(new UpgradeSet
 - **Saves**: a piece is saved as `StockFurnitureId` with a mark that holds its upgrades, so a save still loads without your mod. Return true from `SavesAsStock` while your uninstall setting is on, and pieces are saved as plain game furniture.
 - **Multiplayer**: only the host can open the screen and buy. `Changed` runs on every player's game.
 - **The picture** is optional. Give `UpgradePicture` its parts, each with an image and a depth image of the same size, and `Shown` the names of the parts for a mix of upgrades. In a depth image, red * 256 + green is how far away the pixel is.
+- To give a placed piece upgrades for free, such as from a test button, call `FurnitureUpgrades.Give(instanceId, levels)`. Get the levels from `set.With(...)`. It returns false in a friend's game.
 - Every upgrade changes the piece's furniture row. If your mod remembers furniture by row id, remember `FurnitureUpgrades.BaseId(id)`.
 - Everything here is for the game's main thread.
 

@@ -90,6 +90,12 @@ public static class FurnitureUpgrades
     public static bool Open(long instanceId) => Runner?.Open(instanceId) == true;
 
     /// <summary>
+    /// Gives a placed piece this mix of upgrades for free, such as from a cheat. False when it isn't one that can be
+    /// upgraded, it already has them, or this is a friend's game.
+    /// </summary>
+    public static bool Give(long instanceId, UpgradeLevels levels) => Runner?.Give(instanceId, levels) == true;
+
+    /// <summary>
     /// Writes the button and its action into the game's tables. Call it with the mod's own rows, each time they are
     /// written. False when the game lacks the rows it copies or another mod holds the id, and then leave the button off.
     /// </summary>

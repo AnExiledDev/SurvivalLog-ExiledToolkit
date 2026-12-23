@@ -151,6 +151,25 @@ internal sealed class UpgradeRunner
         }
 
         Pay(scene, payer, piece.Levels.Next(track)!);
+        ApplyForEveryone(scene, piece, after);
+    }
+
+    /// <summary>Applies upgrades nobody pays for. Only the host's game can, like buying.</summary>
+    public bool Give(long instanceId, UpgradeLevels levels)
+    {
+        if (OtherPlayers.IsGuest || Ready() is not { } scene || Find(scene, instanceId) is not { } piece) return false;
+
+        if (levels.Equals(piece.Levels) || piece.Set.LevelsOf(levels.FurnitureId) == null || !FurnitureUpgrades.EnsureRows(scene.Config, piece.Set, levels)) return false;
+
+        ApplyForEveryone(scene, piece, levels);
+
+        return true;
+    }
+
+    private void ApplyForEveryone(Scene scene, Piece piece, UpgradeLevels after)
+    {
+        var instanceId = piece.Furniture.InstanceId;
+
         Apply(scene, piece, after);
 
         if (OtherPlayers.IsHost) OtherPlayers.SendToEveryone(NewsChannel, UpgradeWire.Write(new UpgradeWire.News(instanceId, after.FurnitureId)));
