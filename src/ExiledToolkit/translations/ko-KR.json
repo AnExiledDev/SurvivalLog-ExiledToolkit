@@ -1371,19 +1371,19 @@
       "en": "Satiety",
       "zh": "饱腹",
       "text": "포만감",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, Cooking Hub"
     },
     "ExiledToolkit.EditorTexts.Options.Morale": {
       "en": "Morale",
       "zh": "心态",
       "text": "사기",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, Cooking Hub"
     },
     "ExiledToolkit.EditorTexts.Options.Stamina": {
       "en": "Stamina",
       "zh": "精力",
       "text": "스태미나",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, Cooking Hub, Crafting Hub"
     },
     "ExiledToolkit.EditorTexts.Options.Health": {
       "en": "Health",
@@ -1395,7 +1395,7 @@
       "en": "Life",
       "zh": "生命",
       "text": "생명력",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, Cooking Hub"
     },
     "ExiledToolkit.EditorTexts.Options.Calm in Crisis: 50% less Morale used": {
       "en": "Calm in Crisis: 50% less Morale used",
@@ -1419,7 +1419,7 @@
       "en": "Materials",
       "zh": "材料",
       "text": "재료",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, Crafting Hub"
     },
     "ExiledToolkit.EditorTexts.Options.Consumables": {
       "en": "Consumables",
@@ -1581,7 +1581,7 @@
       "en": "Crafting",
       "zh": "制造",
       "text": "제작",
-      "context": "Exiled's Toolkit, More Rewards"
+      "context": "Exiled's Toolkit, More Rewards, Crafting Hub"
     },
     "ExiledToolkit.EditorTexts.Options.Cooking": {
       "en": "Cooking",
@@ -2085,7 +2085,7 @@
       "en": "Recipes",
       "zh": "配方",
       "text": "레시피",
-      "context": "Exiled's Toolkit, Mod Manager, More Rewards"
+      "context": "Exiled's Toolkit, Mod Manager, More Rewards, Crafting Hub"
     },
     "ExiledToolkit.EditorTexts.Labels.More weight": {
       "en": "More weight",
@@ -4017,7 +4017,7 @@
       "en": "Clear the search",
       "zh": "清除搜索",
       "text": "검색 지우기",
-      "context": "Exiled's Toolkit"
+      "context": "Exiled's Toolkit, Crafting Hub"
     },
     "ExiledToolkit.EditorTexts.Screen.SEARCH ALL REWARDS": {
       "en": "SEARCH ALL REWARDS",
@@ -4149,13 +4149,13 @@
       "en": "{0}, {1}",
       "zh": "{0}，{1}",
       "text": "{0}, {1}",
-      "context": "Exiled's Toolkit, Mod Manager"
+      "context": "Exiled's Toolkit, Mod Manager, Cooking Hub, Crafting Hub"
     },
     "ExiledToolkit.EditorTexts.Screen., ": {
       "en": ", ",
       "zh": "、",
       "text": ", ",
-      "context": "Exiled's Toolkit, Mod Manager, More Rewards, Floor Plan"
+      "context": "Exiled's Toolkit, Mod Manager, More Rewards, Floor Plan, Cooking Hub, Crafting Hub, Defense Manager"
     },
     "ExiledToolkit.EditorTexts.Screen.This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game's card text says what they do.": {
       "en": "This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game's card text says what they do.",
@@ -4257,7 +4257,7 @@
       "en": "Storage",
       "zh": "储物",
       "text": "보관함",
-      "context": "Exiled's Toolkit, More Rewards"
+      "context": "Exiled's Toolkit, More Rewards, Cooking Hub"
     },
     "ExiledToolkit.JoinTexts.ListSemicolon": {
       "en": "; ",
@@ -4275,7 +4275,7 @@
       "en": "{0} {1}",
       "zh": "{0}{1}",
       "text": "{0} {1}",
-      "context": "Exiled's Toolkit, Mod Manager, More Rewards"
+      "context": "Exiled's Toolkit, Mod Manager, More Rewards, Defense Manager"
     },
     "ExiledToolkit.JoinTexts.Labeled": {
       "en": "{0}: {1}",
@@ -4467,7 +4467,7 @@
       "en": "All",
       "zh": "全部",
       "text": "전체",
-      "context": "Mod Manager, More Rewards"
+      "context": "Mod Manager, More Rewards, Cooking Hub, Crafting Hub"
     },
     "ModManager.PageTexts.Lines.changed": {
       "en": "Changed",
@@ -4611,7 +4611,7 @@
       "en": "None",
       "zh": "无",
       "text": "없음",
-      "context": "Mod Manager"
+      "context": "Mod Manager, Defense Manager"
     },
     "ModManager.PageTexts.Lines.alsoUsed": {
       "en": "Also used by {0}.",
@@ -4826,8 +4826,8 @@
     "ModManager.PageTexts.Lines.updateBody": {
       "en": "You have {0}.",
       "zh": "你的版本是 {0}。",
-      "text": "현재 버전: {0}.",
-      "context": "Mod Manager"
+      "text": "현재: {0}.",
+      "context": "Mod Manager, Defense Manager"
     },
     "ModManager.PageTexts.Lines.updChecking": {
       "en": "checking for updates",
@@ -5067,7 +5067,7 @@
       "en": "Settings",
       "zh": "设置",
       "text": "설정",
-      "context": "Mod Manager"
+      "context": "Mod Manager, Defense Manager"
     },
     "ModManager.PageTexts.Lines.tabConflicts": {
       "en": "Conflicts",
@@ -5283,7 +5283,7 @@
       "en": "and {0} more",
       "zh": "另外 {0} 处",
       "text": "외 {0}개",
-      "context": "Mod Manager"
+      "context": "Mod Manager, Defense Manager"
     },
     "ModManager.PageTexts.Lines.claimsTitle": {
       "en": "Change the same things",
@@ -5691,7 +5691,7 @@
       "en": "Remove",
       "zh": "移除",
       "text": "삭제",
-      "context": "Mod Manager, More Rewards"
+      "context": "Mod Manager, More Rewards, Cooking Hub, Defense Manager"
     },
     "ModManager.PageTexts.Lines.addItem": {
       "en": "ADD ITEM",
@@ -7341,7 +7341,7 @@
       "en": "Needs {0}",
       "zh": "需要「{0}」才能使用",
       "text": "{0} 필요",
-      "context": "Mod Manager"
+      "context": "Mod Manager, Defense Manager"
     },
     "ModManager.PageTexts.Lines.gmLines.cycle": {
       "en": "Needs a mod that needs it back, not loaded",
@@ -10620,7 +10620,7 @@
       "en": "Power",
       "zh": "电力",
       "text": "전력",
-      "context": "More Rewards"
+      "context": "More Rewards, Defense Manager"
     },
     "MoreRewards.Texts.Page.Categories.airdrops": {
       "en": "Airdrops",
@@ -10776,7 +10776,7 @@
       "en": "Cancel",
       "zh": "取消",
       "text": "취소",
-      "context": "Stacking, Floor Plan"
+      "context": "Stacking, Floor Plan, Defense Manager"
     },
     "Stacking.Texts.PickerSplit": {
       "en": "Split",
@@ -11688,13 +11688,13 @@
       "en": "Door",
       "zh": "门",
       "text": "문",
-      "context": "Floor Plan"
+      "context": "Floor Plan, Defense Manager"
     },
     "FloorPlan.Texts.SlotTypeNames.9": {
       "en": "Window",
       "zh": "窗",
       "text": "창문",
-      "context": "Floor Plan"
+      "context": "Floor Plan, Defense Manager"
     },
     "FloorPlan.Texts.SlotTypeNames.10": {
       "en": "Tower Defense Device",
@@ -11925,7 +11925,7 @@
       "en": "Locked",
       "zh": "未解锁",
       "text": "잠김",
-      "context": "Floor Plan"
+      "context": "Floor Plan, Cooking Hub, Crafting Hub"
     },
     "FloorPlan.Texts.LockedNotForSale": {
       "en": "Locked. No talent opens this spot. If the Layout screen shows a price on it, you can buy it there with Survival Points. If not, it opens when this part of your home opens up.",
@@ -11985,7 +11985,7 @@
       "en": "Load",
       "zh": "载入",
       "text": "세팅",
-      "context": "Floor Plan"
+      "context": "Floor Plan, Cooking Hub"
     },
     "FloorPlan.Texts.UpdatePreset": {
       "en": "Update",
@@ -12223,6 +12223,3723 @@
       "zh": "移除户型规划模组之前请先打开此项，然后读取存档。家里会恢复成游戏原本的家具槽位。被移动过的家具槽位上的家具会跟着回到原位；放在户型规划新增的家具槽位上、或已放不下的家具，会像删除家具槽位时一样被打包拿走。用 MoveFixtures 移动过的物件会回到最初的位置，没有对应槽位类型的灯具、水槽等也一样。此项打开期间家具槽位编辑器会隐藏，AnySpot 也不起作用。然后存档。每个还要继续玩的存档都要这样做一次，之后退出游戏，再删除 FloorPlan.dll。再关掉此项会恢复你的布局，但家具不会搬回来。移动了哪些家具写在 floor-plan.log 里。",
       "text": "평면도를 제거하기 전에 이것을 켜고 세이브를 불러오세요. 집이 기본 가구 자리로 돌아갑니다. 옮긴 자리의 가구는 자리와 함께 돌아가고, 평면도가 추가한 자리나 더 이상 맞지 않는 자리의 가구는 자리를 삭제할 때처럼 포장되어 치워집니다. MoveFixtures로 옮긴 물건은 처음 있던 곳으로 돌아가며, 정해진 자리 종류가 없는 램프, 싱크대 등도 마찬가지입니다. 이것이 켜져 있는 동안 자리 편집기는 숨겨지고 AnySpot은 꺼집니다. 그다음 게임을 저장하세요. 계속 플레이할 세이브마다 이렇게 한 뒤 게임을 끄고 FloorPlan.dll을 삭제하세요. 다시 끄면 배치는 돌아오지만 가구는 옮겨진 곳에 남습니다. 옮긴 것은 floor-plan.log에 나옵니다.",
       "context": "Floor Plan"
+    },
+    "ActionSpeed.about.Name": {
+      "en": "Action Speed",
+      "zh": "动作加速",
+      "text": "Action Speed",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.about.Description": {
+      "en": "Makes everyday actions like eating, sleeping and using furniture take less game time while still giving their full benefit. You, the robot and your survivors can also walk and work faster, and crafting and expedition travel can be sped up.",
+      "zh": "让吃饭、睡觉、使用家具等日常动作花更少的游戏时间，效果却不减。你、机器人和幸存者还能走得更快、干活更快，制造和外出路程也能加快。",
+      "text": "먹기, 잠자기, 가구 사용 같은 일상 행동에 드는 게임 시간을 줄이고 효과는 그대로 유지합니다. 나와 로봇, 생존자가 더 빨리 걷고 일하게 할 수 있고, 제작과 탐색 이동 시간도 줄일 수 있습니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Actions.Everything": {
+      "en": "Speed of every action, unless a section's All or a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less counts as 1.",
+      "zh": "所有动作的速度，除非某个分类的 All 或下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小按 1 计算。",
+      "text": "모든 행동의 속도입니다. 섹션의 All이나 아래의 개별 설정이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하는 1로 칩니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Actions.Other": {
+      "en": "Every action no other setting covers, such as Talk, Stroke Pet and switching electronics on and off. What a pet does by itself is here too. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything.",
+      "zh": "其他设置都不包含的动作，例如交谈、抚摸宠物、开关电器。宠物自己做的事也在这里。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随Everything。",
+      "text": "다른 설정에 들어가지 않는 모든 행동입니다. 대화, 반려동물 쓰다듬기, 전자 기기 켜고 끄기 등이 있습니다. 반려동물이 스스로 하는 행동도 여기에 들어갑니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Actions.FullBenefits": {
+      "en": "When true, a sped-up action still gives its full effect: a faster sleep rests you as much as a normal one. When false, a sped-up action ends early and gives only what it would in that shorter time.",
+      "zh": "设为 true 时，加速的动作仍有完整效果：睡得更快也能休息得和平常一样足。设为 false 时，加速的动作会提前结束，只获得这段较短时间内的效果。",
+      "text": "true면 빨라진 행동도 효과를 모두 줍니다. 빨리 자도 평소처럼 쉰 것이 됩니다. false면 빨라진 행동이 일찍 끝나고 그 짧은 시간만큼의 효과만 줍니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Actions.Overrides": {
+      "en": "Speeds for single actions, written as id:speed and separated by commas. An override beats every other speed setting. For example, 112:4 makes Use Toilet four times as fast. Every action and its id is listed in BepInEx\\action-speed-actions.txt.",
+      "zh": "单独设置某个动作的速度，格式为 id:速度，多个用英文逗号分隔。这里的设置优先于其他所有速度设置。例如 112:4 让上厕所变为四倍速。所有动作及其 id 列在 BepInEx\\action-speed-actions.txt 中。",
+      "text": "개별 행동의 속도입니다. id:속도 형식으로 쓰고 쉼표로 구분합니다. 여기에 쓴 값은 다른 모든 속도 설정보다 우선합니다. 예를 들어 112:4는 화장실 사용을 네 배 빠르게 합니다. 모든 행동과 id는 BepInEx\\action-speed-actions.txt에 있습니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Actions.FreeSecondSearch": {
+      "en": "When true, searching a container you have already searched opens it at once. No game time passes, so it adds no exposure on an expedition. When false, every search takes its usual time, set by its speed setting or override.",
+      "zh": "设为 true 时，搜寻已经搜过的容器会立即打开：不花时间，外出探索时也不会因此增加暴露值。设为 false 时，每次搜寻都按平常的时间进行，也就是它的速度设置或单独设置给出的时间。",
+      "text": "true면 이미 수색한 보관함을 다시 수색할 때 바로 열립니다. 게임 시간이 흐르지 않아 탐색 중에도 노출이 오르지 않습니다. false면 모든 수색에 평소 시간이 걸리며, 속도 설정이나 Overrides를 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Building.All": {
+      "en": "Speed of repairs, reinforcing, furniture, demolishing and building projects, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "修理、加固、家具、拆除和建造项目的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "수리, 보강, 가구, 철거, 건설 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Building.Repairs": {
+      "en": "Repairs, such as Repair, Fix Door, Restore Power and Repair Stairs. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "修理，例如修理设施、修补房门、修复电力、修楼梯。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "수리입니다. 수리, 문 고치기, 전력 복구, 계단 수리 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Building.Reinforcing": {
+      "en": "Reinforcing, such as Reinforce Door, Reinforce Window and Upgrade Gate. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "加固，例如加固房门、加固窗户、升级大门。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "보강입니다. 문 보강, 창문 보강, 대문 업그레이드 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Building.Furnishing": {
+      "en": "Install Furniture and Move Furniture, including moves planned in Overall Layout. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "安装家具、移动家具，也包括在整体布局里安排的移动。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "가구 설치와 가구 이동입니다. 전체 배치에서 계획한 이동도 포함합니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Building.Demolishing": {
+      "en": "Demolish, Dismantle and Scrap. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "拆除设施和回收。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "철거, 해체, 폐기입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Building.Projects": {
+      "en": "Building projects, such as Create Rescue Beacon, Unlock Furniture and studying a build. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "建造项目，例如制作救援信标、解锁家具、研究构造。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "건설 프로젝트입니다. 구조 신호기 만들기, 가구 해금, 건축 연구 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Chores.All": {
+      "en": "Speed of cleaning, organizing, boiling water, power, unpacking and salvaging, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "打扫、整理、烧水、发电、拆封和回收的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "청소, 정리, 물 끓이기, 전력, 포장 풀기, 분해 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Chores.Cleaning": {
+      "en": "Cleaning, such as Clean, Disinfect and Do Laundry. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "打扫，例如打扫卫生、消毒、洗衣服。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "청소입니다. 청소, 소독, 빨래 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Chores.Organizing": {
+      "en": "Organizing, such as Organize Items, Put Away and Check Supplies. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "整理，例如整理物品、收起来、清点物资。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "정리입니다. 물건 정리, 치우기, 물자 확인 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Chores.BoilingWater": {
+      "en": "Boil Water. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "烧水。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "물 끓이기입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Chores.Power": {
+      "en": "Power, such as Manual Power Generation and Turn On Generator. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "电力，例如手动发电、开启发电机。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "전력입니다. 수동 발전, 발전기 켜기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Chores.Unpacking": {
+      "en": "Unpacking furniture packages and opening packs and gift boxes, such as Open Fruit Crate. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "拆封家具包裹，打开物资包和礼盒，例如打开水果箱。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "가구 패키지 풀기와 팩, 선물 상자 열기입니다. 과일 상자 열기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Chores.Salvaging": {
+      "en": "Salvaging collectibles, such as Take Apart Chime, Break Trinket and Flatten Can. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "回收收藏品，例如拆开风铃、敲碎摆件、压扁易拉罐。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "수집품 분해입니다. 풍경 분해, 장식품 부수기, 캔 납작하게 하기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Defense.All": {
+      "en": "Speed of traps, throwing and defensive devices, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "陷阱、投掷和防御装置的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "덫, 던지기, 방어 장치 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Defense.Traps": {
+      "en": "Set Trap, Install Trap, Dismantle Trap and Move Trap. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "设置、安装、拆除和移动陷阱。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "덫 놓기, 설치, 해체, 이동입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Defense.Throwing": {
+      "en": "Throwing, such as Throw Molotov Cocktail, Throw Glow Stick and Fire Flare. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "投掷，例如投掷燃烧瓶、扔荧光棒、发射信号弹。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "던지기입니다. 화염병 던지기, 야광봉 던지기, 신호탄 쏘기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Defense.Defenses": {
+      "en": "Work on defensive devices, such as Load, Reload All, Upgrade Device, Store/Retrieve Ammo and installing or removing mods. Repairing one is under Repairs in [Building]. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "操作防御装置，例如装填、全部装填、升级装置、存取弹药，以及装上或卸下改装件。修理防御装置算在 [Building] 的 Repairs 里。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "방어 장치 작업입니다. 장전, 모두 재장전, 장치 업그레이드, 탄약 넣기와 꺼내기, 개조 부품 설치와 제거 등이 있습니다. 장치 수리는 [Building]의 Repairs에 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Eating.All": {
+      "en": "Speed of eating and drinking, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "吃喝的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "먹기와 마시기 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Eating.Meals": {
+      "en": "Meals and ingredients, such as Eat Crackers, Eat Carrot and Eat Mushroom Soup. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "正餐和食材，例如吃苏打饼干、品尝胡萝卜、吃蘑菇汤。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "식사와 식재료입니다. 크래커, 당근, 버섯 수프 먹기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Eating.Snacks": {
+      "en": "Snacks and fruit, such as Eat Cookies, Eat Candy, Eat Banana and Eat Potato Chips. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "零食和水果，例如吃饼干、吃糖、品尝香蕉、吃薯片。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "간식과 과일입니다. 쿠키, 사탕, 바나나, 감자칩 먹기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Eating.Drinks": {
+      "en": "Drinks, such as Drink Coffee, Drink Cola and Drink Whisky. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "饮品，例如品尝咖啡、品尝可乐、喝威士忌。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "음료입니다. 커피, 콜라, 위스키 마시기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Farming.All": {
+      "en": "Speed of planting, watering, harvesting and tending crops, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "播种、浇水、收获和照料作物的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "심기, 물 주기, 수확, 작물 돌보기 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Farming.Planting": {
+      "en": "Planting seeds and transplanting. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "播种和移植。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "씨앗 심기와 옮겨심기입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Farming.Watering": {
+      "en": "Watering crops. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "浇水。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "작물에 물 주기입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Farming.Harvesting": {
+      "en": "Harvest. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "收获。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "수확입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Farming.Tending": {
+      "en": "Tending crops, such as Remove Weeds, Remove Pests, tilling soil and using fertilizer. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "照料作物，例如除草、除虫、翻土和施肥。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "작물 돌보기입니다. 잡초 뽑기, 해충 제거, 흙 갈기, 비료 주기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Health.All": {
+      "en": "Speed of medicine, sickness and passing moods, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "用药、生病和一时的情绪的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "약, 병, 잠깐의 기분 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Health.Medicine": {
+      "en": "Medicine and first aid, such as Take Meds, Eat Vitamins, Use Bandage and Patch Yourself Up. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "用药和急救，例如吃治疗药、吃维生素、使用绷带、治愈自己。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "약과 응급 처치입니다. 약 먹기, 비타민 먹기, 붕대 사용, 상처 치료 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Health.Sickness": {
+      "en": "Vomiting and Diarrhea. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "呕吐和腹泻。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "구토와 설사입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Health.Moods": {
+      "en": "Short moments like Hungry..., Tired..., Sad... and feeling cold. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "短暂的情绪反应，例如「好饿！」「好困！」「好低落！」和觉得冷。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "배고픔, 피곤함, 슬픔, 추위 같은 짧은 순간입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Hygiene.All": {
+      "en": "Speed of the toilet and washing, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "如厕和洗漱的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "화장실과 씻기 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Hygiene.Toilet": {
+      "en": "Use Toilet and the other toilet actions. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "上厕所（坐下就开始……）和其他如厕动作。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "화장실 사용과 그 밖의 화장실 행동입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Hygiene.Washing": {
+      "en": "Washing up, such as Wash Hands, Take a Bath and Brush Teeth. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "洗漱，例如洗手、洗澡、刷牙。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "씻기입니다. 손 씻기, 목욕, 양치 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Leisure.All": {
+      "en": "Speed of reading, games, music, dancing, quiet time, relaxing and working out, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "阅读、游戏、音乐、跳舞、独处、放松和锻炼的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "독서, 게임, 음악, 춤, 조용한 시간, 휴식, 운동 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Leisure.Reading": {
+      "en": "Reading books, magazines, newspapers, notes and letters. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "阅读书籍、杂志、报纸、笔记和信件。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "책, 잡지, 신문, 메모, 편지 읽기입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Leisure.Games": {
+      "en": "Games, such as Play Video Games, Play Darts, Play foosball, Use Playing Cards, Play Army Chess and trying out electronics. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "游戏，例如玩电视游戏、玩下飞镖、玩桌上足球、使用纸牌、下军棋，以及试玩电器。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "게임입니다. 비디오 게임, 다트, 테이블 축구, 카드, 군기 놀이, 전자 기기 만져 보기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Leisure.Music": {
+      "en": "Music, such as Listen to Music, Listen to Radio and Put on Record. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "音乐，例如听音乐、听收音机、放唱片。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "음악입니다. 음악 듣기, 라디오 듣기, 레코드 틀기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Leisure.Dancing": {
+      "en": "Dance. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "跳舞。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "춤입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Leisure.QuietTime": {
+      "en": "Quiet time, such as Look Outside, Meditate, Journal and Do Yoga. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "独处时光，例如观察窗外、冥想、写日记、瑜伽。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "조용한 시간입니다. 밖 내다보기, 명상, 일기 쓰기, 요가 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Leisure.Relaxing": {
+      "en": "Relaxing, such as Rest, Massage, Look in Mirror, Admire and View Artwork. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "放松，例如休息、按摩、照镜子、鉴赏、欣赏画作。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "휴식입니다. 쉬기, 마사지, 거울 보기, 감상하기, 그림 보기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Leisure.Workouts": {
+      "en": "Exercise, such as Work Out, Running, Do Push-ups, Pull-ups and Use Dumbbells. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "运动，例如锻炼、跑步、做俯卧撑、引体向上、使用哑铃。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "운동입니다. 운동하기, 달리기, 팔굽혀펴기, 턱걸이, 아령 들기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Rest.All": {
+      "en": "Speed of sleeping and napping, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "睡觉和打盹的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "잠과 낮잠 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Rest.Sleep": {
+      "en": "Sleep. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "睡觉。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "잠자기입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Rest.Nap": {
+      "en": "Naps and short rests, such as Snooze..., Nap and resting on the sofa. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "打盹和小憩，例如打盹、小睡一会、在沙发上休息。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "낮잠과 짧은 휴식입니다. 선잠, 낮잠, 소파에서 쉬기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Scavenging.All": {
+      "en": "Speed of searching, breaking in, inspecting and drones, unless a single setting below says otherwise. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows Everything in [Actions].",
+      "zh": "搜索、破门开锁、查看和无人机的速度，除非下面的单项另有设置。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随 [Actions] 的 Everything。",
+      "text": "수색, 침입, 살펴보기, 드론 속도입니다. 아래에 따로 설정한 값이 있으면 그 값을 씁니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 [Actions]의 Everything을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Scavenging.Searching": {
+      "en": "Search and taking supplies. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "搜索和拿取物资。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "수색과 물자 가져가기입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Scavenging.BreakingIn": {
+      "en": "Getting through locks and doors, such as Unlock, Pry Open, Pick Lock, Force Open and Cut open. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "开锁破门，例如解锁、强行撬开、撬锁、强行打开、剪开。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "자물쇠와 문 뚫기입니다. 열기, 비틀어 열기, 자물쇠 따기, 강제로 열기, 잘라 열기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Scavenging.Inspecting": {
+      "en": "Looking things over, such as View, Look Closely and Leaf Through. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "查看物品，例如查看、仔细看看、翻阅。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "살펴보기입니다. 보기, 자세히 보기, 넘겨 보기 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Scavenging.Drones": {
+      "en": "Drone work, such as Drone Patrol and Drone Scavenging. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less follows All in this section.",
+      "zh": "无人机任务，例如无人机巡逻、无人机搜刮。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小表示跟随本分类的 All。",
+      "text": "드론 작업입니다. 드론 순찰, 드론 채집 등이 있습니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하면 이 섹션의 All을 따릅니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Speed.Crafting": {
+      "en": "Speed of crafting at a workbench. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less counts as 1.",
+      "zh": "工作台手工制作的速度。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小按 1 计算。",
+      "text": "작업대 제작 속도입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하는 1로 칩니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Speed.Travel": {
+      "en": "Speed of the trip between home and an expedition place, going out and coming home. The map shows the new time. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less counts as 1.",
+      "zh": "往返家与外出地点的路程速度，去程和回程都算。地图上会显示新的时间。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小按 1 计算。",
+      "text": "집과 탐색 장소 사이를 오갈 때의 속도입니다. 갈 때와 돌아올 때 모두 적용됩니다. 지도에 바뀐 시간이 표시됩니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하는 1로 칩니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Walking.Speed": {
+      "en": "How fast the character you control walks. From 0.25 to 5: 1 is the game's speed, 2 is twice as fast.",
+      "zh": "你操控的角色的行走速度。范围 0.25 到 5：1 为游戏原速，2 为两倍速。",
+      "text": "조작 중인 캐릭터가 걷는 속도입니다. 범위는 0.25부터 5까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Walking.RobotSpeed": {
+      "en": "How fast robots move. From 0.25 to 5: 1 is the game's speed, 2 is twice as fast.",
+      "zh": "机器人的移动速度。范围 0.25 到 5：1 为游戏原速，2 为两倍速。",
+      "text": "로봇이 움직이는 속도입니다. 범위는 0.25부터 5까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Walking.SurvivorSpeed": {
+      "en": "How fast other people at your base walk. Enemies always keep the game's speed. From 0.25 to 5: 1 is the game's speed, 2 is twice as fast.",
+      "zh": "基地里其他人的行走速度。敌人始终保持游戏原速。范围 0.25 到 5：1 为游戏原速，2 为两倍速。",
+      "text": "기지에 있는 다른 사람들이 걷는 속도입니다. 적은 항상 게임 기본 속도입니다. 범위는 0.25부터 5까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Work.Speed": {
+      "en": "How fast the character you control does every action, on top of each action's own speed. The action still gives its full effect. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less counts as 1.",
+      "zh": "你操控的角色做每个动作的速度，叠加在各动作自己的速度之上。动作仍有完整效果。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小按 1 计算。",
+      "text": "조작 중인 캐릭터가 모든 행동을 하는 속도입니다. 각 행동의 속도에 곱해집니다. 행동의 효과는 그대로입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하는 1로 칩니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Work.RobotSpeed": {
+      "en": "How fast robots do every action, on top of each action's own speed. The action still gives its full effect. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less counts as 1.",
+      "zh": "机器人做每个动作的速度，叠加在各动作自己的速度之上。动作仍有完整效果。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小按 1 计算。",
+      "text": "로봇이 모든 행동을 하는 속도입니다. 각 행동의 속도에 곱해집니다. 행동의 효과는 그대로입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하는 1로 칩니다.",
+      "context": "Action Speed"
+    },
+    "ActionSpeed.config.Work.SurvivorSpeed": {
+      "en": "How fast other people at your base do every action, on top of each action's own speed. The action still gives its full effect. From 0.25 to 20: 1 is the game's pace, 2 is twice as fast. 0 or less counts as 1.",
+      "zh": "基地里其他人做每个动作的速度，叠加在各动作自己的速度之上。动作仍有完整效果。范围 0.25 到 20：1 为游戏原速，2 为两倍速。0 或更小按 1 计算。",
+      "text": "기지에 있는 다른 사람들이 모든 행동을 하는 속도입니다. 각 행동의 속도에 곱해집니다. 행동의 효과는 그대로입니다. 범위는 0.25부터 20까지이며, 1은 게임 기본 속도, 2는 두 배 속도입니다. 0 이하는 1로 칩니다.",
+      "context": "Action Speed"
+    },
+    "CookingHub.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "먼저 게임을 불러오세요.",
+      "context": "Cooking Hub, Defense Manager"
+    },
+    "CookingHub.Texts.NotReady": {
+      "en": "Can't cook right now: {0}.",
+      "zh": "现在无法烹饪：{0}。",
+      "text": "지금은 요리할 수 없습니다: {0}.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Away": {
+      "en": "you are away from home",
+      "zh": "你不在家中",
+      "text": "집에 있지 않습니다",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.ReadFailed": {
+      "en": "your food could not be read, see BepInEx/LogOutput.log",
+      "zh": "无法读取食材，详见 BepInEx/LogOutput.log",
+      "text": "음식을 읽을 수 없습니다. BepInEx/LogOutput.log를 확인하세요",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Loading": {
+      "en": "the recipes are still loading",
+      "zh": "菜谱还在加载",
+      "text": "레시피를 아직 불러오는 중입니다",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Failed": {
+      "en": "Something went wrong in Cooking Hub. See BepInEx/LogOutput.log.",
+      "zh": "Cooking Hub 出错了，详见 BepInEx/LogOutput.log。",
+      "text": "Cooking Hub에 문제가 생겼습니다. BepInEx/LogOutput.log를 확인하세요.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.NoStove": {
+      "en": "Open a stove's cooking screen first.",
+      "zh": "请先打开灶具的烹饪界面。",
+      "text": "먼저 화로의 요리 화면을 여세요.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Cooking": {
+      "en": "This stove is already cooking.",
+      "zh": "这个灶具正在烹饪。",
+      "text": "이 화로는 이미 요리 중입니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.NoRecipe": {
+      "en": "Cooking Hub can't find that recipe.",
+      "zh": "找不到这个菜谱。",
+      "text": "Cooking Hub가 그 레시피를 찾을 수 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.EmptyRefused": {
+      "en": "The food in the pot could not be put back, so nothing was loaded.",
+      "zh": "锅里的食材放不回去，所以没有放入新食材。",
+      "text": "냄비에 있던 음식을 되돌릴 수 없어 아무것도 넣지 않았습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.AddedDish": {
+      "en": "Added {0} to the pot as one more dish.",
+      "zh": "已把{0}作为又一道菜放进锅里。",
+      "text": "{0}을(를) 냄비에 요리 하나로 더 넣었습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.PotFull": {
+      "en": "The pot is full.",
+      "zh": "锅已经满了。",
+      "text": "냄비가 가득 찼습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.StoveRefuses": {
+      "en": "This stove can't cook {0}.",
+      "zh": "这个灶具不能做{0}。",
+      "text": "이 화로로는 {0}을(를) 만들 수 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.TooBig": {
+      "en": "{0} needs {1} slots and this stove has {2}.",
+      "zh": "{0}需要 {1} 格，这个灶具只有 {2} 格。",
+      "text": "{0}에는 {1}칸이 필요한데 이 화로는 {2}칸입니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.NotEnough": {
+      "en": "Not enough fresh food for {0}.",
+      "zh": "新鲜食材不够做{0}。",
+      "text": "{0}을(를) 만들 신선한 음식이 부족합니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Filled": {
+      "en": "Loaded the ingredients for {0}.",
+      "zh": "已为{0}放好食材。",
+      "text": "{0} 재료를 넣었습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.MovedSome": {
+      "en": "Moved {0} of {1}. The game wouldn't take the rest.",
+      "zh": "已放入 {0}/{1} 份，其余的放不进去。",
+      "text": "{1}개 중 {0}개를 옮겼습니다. 나머지는 게임이 받지 않았습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.NoneLeft": {
+      "en": "No fresh {0} left.",
+      "zh": "没有新鲜的{0}了。",
+      "text": "신선한 {0}이(가) 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Added": {
+      "en": "Added {0}.",
+      "zh": "已加入{0}。",
+      "text": "{0}을(를) 넣었습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.MoveRefused": {
+      "en": "The game wouldn't move that.",
+      "zh": "没能移动这份食材。",
+      "text": "게임이 그것을 옮기지 못하게 합니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.NothingSpoiled": {
+      "en": "No spoiled {0} in the pot.",
+      "zh": "锅里没有变质的{0}。",
+      "text": "냄비에 상한 {0}이(가) 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Swapped": {
+      "en": "Swapped the spoiled {0} for a fresh one.",
+      "zh": "已把变质的{0}换成新鲜的。",
+      "text": "상한 {0}을(를) 신선한 것으로 바꿨습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.NoFuelStove": {
+      "en": "This stove does not burn fuel.",
+      "zh": "这个灶具不用燃料。",
+      "text": "이 화로는 연료를 쓰지 않습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.FuelFull": {
+      "en": "The fuel slots are full.",
+      "zh": "燃料格已满。",
+      "text": "연료 칸이 가득 찼습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.FuelByHand": {
+      "en": "Put one fuel in by hand first. Top up adds more of the same kind.",
+      "zh": "请先手动放入一份燃料，补充时会加入同一种燃料。",
+      "text": "먼저 연료를 하나 직접 넣으세요. 그러면 같은 종류로 채웁니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.NoFuelLeft": {
+      "en": "No more of this stove's fuel in your bag or storage.",
+      "zh": "背包和储物中没有这个灶具用的燃料了。",
+      "text": "이 화로에 쓰는 연료가 가방과 보관함에 더 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.FuelAdded": {
+      "en": "Added {0} fuel.",
+      "zh": "已加入 {0} 份燃料。",
+      "text": "연료 {0}개를 넣었습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.FuelRefused": {
+      "en": "The game wouldn't take the fuel.",
+      "zh": "燃料放不进去。",
+      "text": "게임이 연료를 받지 않았습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.NoLast": {
+      "en": "Nothing has been cooked on this stove since the game started.",
+      "zh": "本次启动游戏后，这个灶具还没有做过菜。",
+      "text": "게임을 켠 뒤로 이 화로에서 요리한 것이 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.ToastSource": {
+      "en": "Cooking Hub",
+      "zh": "烹饪中心",
+      "text": "Cooking Hub",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.DishStored": {
+      "en": "Put {0} away in {1}.",
+      "zh": "已把{0}放进{1}。",
+      "text": "{0}을(를) {1}에 넣었습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.DishStays": {
+      "en": "{0} stays in the stove because no storage is tagged for it.",
+      "zh": "{0}留在灶具里：没有带相应标签的储物。",
+      "text": "{0}은(는) 태그가 맞는 보관함이 없어 화로에 남습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.DishStaysFull": {
+      "en": "{0} stays in the stove because {1} is full.",
+      "zh": "{0}留在灶具里：{1}已满。",
+      "text": "{1}이(가) 가득 차서 {0}은(는) 화로에 남습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.DishStaysAllFull": {
+      "en": "{0} stays in the stove because {1} and every other storage that takes it are full.",
+      "zh": "{0}留在灶具里：{1}和其他能放它的储物都满了。",
+      "text": "{1}과(와) 이 요리를 받는 다른 보관함이 모두 가득 차서 {0}은(는) 화로에 남습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.DishStaysQueue": {
+      "en": " The stove's queue waits until the dish is out. Cooking Hub tries again every {0} seconds.",
+      "zh": "这个灶具的队列要等这道菜取出后才继续，每 {0} 秒会再试一次。",
+      "text": " 요리를 꺼낼 때까지 이 화로의 대기열은 멈춥니다. Cooking Hub가 {0}초마다 다시 시도합니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Queued": {
+      "en": "Queued {0}.",
+      "zh": "已将{0}加入队列。",
+      "text": "{0}을(를) 대기열에 넣었습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.QueueFull": {
+      "en": "The queue is full.",
+      "zh": "队列已满。",
+      "text": "대기열이 가득 찼습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.SetAside": {
+      "en": "The ingredients for {0} are reserved for queued dishes.",
+      "zh": "做{0}的食材已留给排队的菜。",
+      "text": "{0}에 쓸 재료는 대기열의 요리용으로 남겨 두었습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Unqueued": {
+      "en": "Removed {0} from the queue.",
+      "zh": "已将{0}移出队列。",
+      "text": "{0}을(를) 대기열에서 뺐습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.QueueStarted": {
+      "en": "Started {0} from the queue on {1}.",
+      "zh": "已从队列开始在{1}做{0}。",
+      "text": "대기열의 {0}을(를) {1}에서 요리하기 시작했습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.QueueNotStarted": {
+      "en": "Loaded {1} for {0} from the queue, but it didn't start cooking. Press Start Cooking yourself.",
+      "zh": "已从队列为{0}在{1}放好食材，但没有开始烹饪。请手动点击「开始烹饪」。",
+      "text": "대기열의 {0} 재료를 {1}에 넣었지만 요리가 시작되지 않았습니다. 요리 시작을 직접 누르세요.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.QueueNoHeat": {
+      "en": "{0} has dishes queued but no fuel or power.",
+      "zh": "{0}有排队的菜，但没有燃料或电力。",
+      "text": "{0}에 대기 중인 요리가 있지만 연료나 전력이 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.QueueShort": {
+      "en": "{0} has dishes queued but not enough fresh food for any of them.",
+      "zh": "{0}有排队的菜，但新鲜食材不够做其中任何一道。",
+      "text": "{0}에 대기 중인 요리가 있지만 어느 것도 만들 만큼 신선한 음식이 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Starting": {
+      "en": "Loaded the ingredients for {0}. Starting to cook.",
+      "zh": "已为{0}放好食材，正在开始烹饪。",
+      "text": "{0} 재료를 넣었습니다. 요리를 시작합니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Bag": {
+      "en": "Bag",
+      "zh": "背包",
+      "text": "가방",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Pot": {
+      "en": "Pot",
+      "zh": "锅中",
+      "text": "냄비",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.tabPantry": {
+      "en": "Pantry",
+      "zh": "食材库存",
+      "text": "식재료",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.sortBy": {
+      "en": "Sort:",
+      "zh": "排序：",
+      "text": "정렬:",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.sNone": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "기본",
+      "context": "Cooking Hub, Defense Manager"
+    },
+    "CookingHub.Texts.Page.sHealth": {
+      "en": "Fitness",
+      "zh": "健康",
+      "text": "체력",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.sQuality": {
+      "en": "Quality",
+      "zh": "品质",
+      "text": "품질",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.anyType": {
+      "en": "any {0}",
+      "zh": "任意{0}",
+      "text": "아무 {0}",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.pSpoiled": {
+      "en": "{0} spoiled",
+      "zh": "{0} 份已变质",
+      "text": "{0}개 상함",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.pKeeps": {
+      "en": "Keeps",
+      "zh": "不会变质",
+      "text": "상하지 않음",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.pEmpty": {
+      "en": "You have no food to cook with.",
+      "zh": "你没有可用于烹饪的食材。",
+      "text": "요리할 음식이 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.hours": {
+      "en": "{0} h",
+      "zh": "{0} 小时",
+      "text": "{0}시간",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.days": {
+      "en": "{0} d",
+      "zh": "{0} 天",
+      "text": "{0}일",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.tPerfect": {
+      "en": "Perfect",
+      "zh": "完美",
+      "text": "완벽",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.tGood": {
+      "en": "Good",
+      "zh": "优良",
+      "text": "좋음",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.tNormal": {
+      "en": "Average",
+      "zh": "普通",
+      "text": "보통",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.tFail": {
+      "en": "Failed",
+      "zh": "失败",
+      "text": "실패",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.partFresh": {
+      "en": "All ingredients fresh",
+      "zh": "食材全部新鲜",
+      "text": "모든 재료가 신선함",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.partRotten": {
+      "en": "Spoiled ingredient",
+      "zh": "有变质食材",
+      "text": "상한 재료",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.partExact": {
+      "en": "Exact recipe",
+      "zh": "精确配方",
+      "text": "레시피와 일치",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.partStove": {
+      "en": "Stove quality",
+      "zh": "灶具品质",
+      "text": "화로 품질",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.partDifficulty": {
+      "en": "Difficulty",
+      "zh": "难度",
+      "text": "난이도",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.nSeason": {
+      "en": "Add {0}",
+      "zh": "加入{0}",
+      "text": "{0} 넣기",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.nSwap": {
+      "en": "Swap the spoiled {0} for fresh",
+      "zh": "把变质的{0}换成新鲜的",
+      "text": "상한 {0}을(를) 신선한 것으로 바꾸기",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.nGain": {
+      "en": "about +{0} Perfect",
+      "zh": "完美约 +{0}",
+      "text": "완벽 확률 약 +{0}",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.tabBook": {
+      "en": "Recipe Book",
+      "zh": "菜谱",
+      "text": "레시피 책",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.tabNow": {
+      "en": "Cook now",
+      "zh": "现在能做",
+      "text": "지금 요리",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.searchFood": {
+      "en": "Search dishes or food",
+      "zh": "搜索菜品或食材",
+      "text": "요리나 음식 검색",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.fCanLoad": {
+      "en": "Can load",
+      "zh": "可以放入",
+      "text": "넣을 수 있음",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.fNew": {
+      "en": "New",
+      "zh": "新菜",
+      "text": "새 요리",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.missing": {
+      "en": "Missing: {0}",
+      "zh": "缺少：{0}",
+      "text": "부족: {0}",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.queue": {
+      "en": "Queue",
+      "zh": "排队",
+      "text": "대기열에 넣기",
+      "context": "Cooking Hub, Crafting Hub"
+    },
+    "CookingHub.Texts.Page.tabQueue": {
+      "en": "Queued",
+      "zh": "队列",
+      "text": "대기열",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.waiting": {
+      "en": "waiting",
+      "zh": "等待中",
+      "text": "대기 중",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.queueShortChip": {
+      "en": "short of food",
+      "zh": "食材不足",
+      "text": "음식 부족",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.queueNote": {
+      "en": "This stove cooks these in order once you take its finished dishes out. Each dish's ingredients are reserved, so Load and other stoves won't use them. A dish that's short of food waits while the next one cooks.",
+      "zh": "取走这个灶具里做好的菜后，它会按顺序做这些菜。每道菜的食材都已留好，「放入」和其他灶具不会用掉。食材不够的菜会等着，先做下一道。",
+      "text": "완성된 요리를 꺼내면 이 화로가 순서대로 요리합니다. 각 요리의 재료는 따로 남겨 두므로 '세팅' 버튼이나 다른 화로가 쓰지 않습니다. 음식이 부족한 요리는 기다리고 다음 요리를 먼저 만듭니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.queueNone": {
+      "en": "Nothing is queued for this stove. Press Queue on a dish to add it. If the stove is empty and not cooking, it starts right away.",
+      "zh": "这个灶具没有排队的菜。点击菜品的「排队」即可加入。灶具空着又没在烹饪时，会马上开始做。",
+      "text": "이 화로에는 대기 중인 요리가 없습니다. 요리에서 '대기열에 넣기'를 누르면 추가됩니다. 화로가 비어 있고 요리 중이 아니면 바로 시작합니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.spoiledWord": {
+      "en": "spoiled",
+      "zh": "已变质",
+      "text": "상함",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.nowNote": {
+      "en": "Made from your bag and every storage. Dishes whose food spoils soonest come first.",
+      "zh": "用背包和所有储物里的食材。食材最快变质的菜排在前面。",
+      "text": "가방과 모든 보관함의 음식으로 만듭니다. 음식이 가장 빨리 상하는 요리가 먼저 나옵니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.nowNone": {
+      "en": "Your food can't make anything on this stove right now.",
+      "zh": "你现在的食材在这个灶具上什么都做不了。",
+      "text": "지금 가진 음식으로는 이 화로에서 만들 수 있는 것이 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.tabUnlearned": {
+      "en": "Not learned",
+      "zh": "未学会",
+      "text": "안 배움",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.unlearnedNote": {
+      "en": "Recipes this stove can cook that your recipe book does not show yet. Cooking one teaches it.",
+      "zh": "这个灶具能做、但菜谱里还没显示的菜。做过一次就会学会。",
+      "text": "이 화로로 만들 수 있지만 레시피 책에 아직 없는 레시피입니다. 한 번 요리하면 배웁니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.unlearnedNone": {
+      "en": "This stove has no recipes left to learn.",
+      "zh": "这个灶具没有要学的菜谱了。",
+      "text": "이 화로로 더 배울 레시피가 없습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.unlearnedChip": {
+      "en": "not learned",
+      "zh": "未学会",
+      "text": "안 배움",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.showsAt": {
+      "en": "cooking level {0}",
+      "zh": "烹饪等级 {0}",
+      "text": "요리 레벨 {0}",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.pantryNote": {
+      "en": "Click a food to put one in the pot from your bag or storage.",
+      "zh": "点击食材，从背包或储物放一份到锅里。",
+      "text": "음식을 누르면 가방이나 보관함에서 하나를 냄비에 넣습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.speed": {
+      "en": "x{0} speed",
+      "zh": "{0} 倍速度",
+      "text": "속도 x{0}",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.quality": {
+      "en": "+{0} quality",
+      "zh": "品质 +{0}",
+      "text": "품질 +{0}",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.cookTime": {
+      "en": "Cook time {0}",
+      "zh": "烹饪时间 {0}",
+      "text": "요리 시간 {0}",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.hm": {
+      "en": "{0}h {1}m",
+      "zh": "{0}小时{1}分",
+      "text": "{0}시간 {1}분",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.mins": {
+      "en": "{0}m",
+      "zh": "{0}分",
+      "text": "{0}분",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.repeat": {
+      "en": "Repeat last: {0}",
+      "zh": "重做上一道：{0}",
+      "text": "마지막 요리 다시: {0}",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.topUp": {
+      "en": "Top up from storage ({0})",
+      "zh": "从储物补充（{0}）",
+      "text": "보관함에서 채우기 ({0})",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.Page.whyLevel": {
+      "en": "Cooking level {0}: rolls {1}-100",
+      "zh": "烹饪等级 {0}：掷点 {1}-100",
+      "text": "요리 레벨 {0}: 주사위 {1}-100",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.PageCounts.partSeason.One": {
+      "en": "{0} seasoning",
+      "zh": "{0} 种调味料",
+      "text": "양념 {0}개",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.Texts.PageCounts.partSeason.Many": {
+      "en": "{0} seasonings",
+      "zh": "{0} 种调味料",
+      "text": "양념 {0}개",
+      "counts": {
+        "other": "양념 {0}개"
+      },
+      "context": "Cooking Hub"
+    },
+    "CookingHub.about.Description": {
+      "en": "A better stove screen with tabs, a searchable recipe book with odds, Load from storage, a cooking queue, Repeat last and fuel top up. The cooking screen shows the chance of each quality, why, and what would raise it, and you can add a seasoning or swap a spoiled ingredient in one click. Cook now lists every dish the stove can make from your bag and home storage. Queued dishes start on their own once you take a stove's finished dishes out. Pantry shows all your food and what spoils soonest. You can also have finished dishes put away by storage tag.",
+      "zh": "更好的灶具界面：标签页、可搜索并显示概率的菜谱、从储物放入、烹饪队列、重做上一道和补充燃料。烹饪界面会显示各品质的概率、原因和提高方法，一键就能加入调味料或换掉变质食材。「现在能做」列出这个灶具用背包和家中储物能做的每道菜。取走灶具里做好的菜后，排队的菜会自动开始烹饪。「食材库存」显示你所有的食材以及最快变质的。还可以打开按储物标签自动收菜。",
+      "text": "더 나은 화로 화면입니다. 탭, 확률을 보여 주는 검색 가능한 레시피 책, 보관함에서 재료 넣기, 요리 대기열, 마지막 요리 다시 하기, 연료 채우기가 있습니다. 요리 화면은 각 품질의 확률과 이유, 높이는 방법을 보여 주고, 클릭 한 번으로 양념을 넣거나 상한 재료를 바꿀 수 있습니다. '지금 요리'는 가방과 집 보관함의 음식으로 이 화로가 만들 수 있는 모든 요리를 보여 줍니다. 화로에서 완성된 요리를 꺼내면 대기 중인 요리가 저절로 시작됩니다. '식재료'는 가진 음식 전부와 가장 빨리 상하는 것을 보여 줍니다. 완성된 요리를 보관함 태그에 따라 넣어 두게 할 수도 있습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.config.Diagnostics.LogToFile": {
+      "en": "When true, what Cooking Hub does is also written to BepInEx\\cooking-hub.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，Cooking Hub 的操作也会写入 BepInEx\\cooking-hub.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "true면 Cooking Hub가 하는 일을 BepInEx\\cooking-hub.log에도 기록합니다. 이 파일은 게임을 다시 켜도 남습니다. 문제를 알릴 때 켜세요.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.config.General.FillSpoilingFirst": {
+      "en": "When true, Load and Repeat last fill the pot with the food closest to spoiling first. When false, they use the freshest food first.",
+      "zh": "设为 true 时，「放入」和「重做上一道」会优先使用快变质的食材。设为 false 时，优先使用最新鲜的食材。",
+      "text": "true면 재료 넣기와 마지막 요리 다시 하기가 가장 빨리 상할 음식부터 냄비에 넣습니다. false면 가장 신선한 음식부터 씁니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.config.General.ShowOdds": {
+      "en": "When true, the cooking screen shows the chance of each quality under every dish it says the pot will make, with the reasons and what would raise it.",
+      "zh": "设为 true 时，烹饪界面会在锅里将做出的每道菜下方显示各品质的概率、原因，以及怎样提高。",
+      "text": "true면 요리 화면에서 냄비로 만들 수 있다고 나오는 모든 요리 아래에 각 품질의 확률과 이유, 높이는 방법이 표시됩니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.config.General.PutDishesAway": {
+      "en": "When true, a finished dish is moved out of the stove into the home storage whose tags want it, the way Storage Hub puts items away. If no tagged storage takes it, it goes to a storage that already holds that dish. If no storage has room, the dish stays in the stove.",
+      "zh": "设为 true 时，做好的菜会从灶具移到标签需要它的家中储物里，方式与 Storage Hub 收纳物品相同。没有带标签的储物能放时，会放进已有这道菜的储物。都放不下时，菜会留在灶具里。",
+      "text": "true면 완성된 요리를 화로에서 꺼내 태그가 맞는 집 보관함으로 옮깁니다. Storage Hub가 물건을 넣는 방식과 같습니다. 태그가 맞는 보관함이 받지 못하면 그 요리가 이미 들어 있는 보관함으로 갑니다. 자리가 있는 보관함이 없으면 화로에 남습니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.config.General.ShowUnlearnedRecipes": {
+      "en": "When true, the cooking screen gets a Not learned tab listing the recipes this stove can cook that the recipe book does not show yet, with the food you have for each. When false, only the recipes the game shows are listed.",
+      "zh": "设为 true 时，烹饪界面会多一个「未学会」标签页，列出这个灶具能做、但菜谱里还没显示的菜，以及你有的食材。设为 false 时，只列出游戏显示的菜谱。",
+      "text": "true면 요리 화면에 '안 배움' 탭이 생깁니다. 이 화로로 만들 수 있지만 레시피 책에 아직 없는 레시피와 각각에 쓸 음식을 얼마나 가졌는지 보여 줍니다. false면 게임이 보여 주는 레시피만 나옵니다.",
+      "context": "Cooking Hub"
+    },
+    "CookingHub.config.Interface.UiScale": {
+      "en": "The size of Cooking Hub's tabs and recipe book on the cooking screen, in percent, from 75 to 200. At 0 they use the UI size set in Exiled's Toolkit (its UiScale). If the cooking screen wouldn't fit in the window at this size, the book shrinks until it does.",
+      "zh": "烹饪界面上 Cooking Hub 的标签页和菜谱的大小（百分比），范围 75 到 200。设为 0 时跟随 Exiled's Toolkit 的界面大小（它的 UiScale）。按这个大小烹饪界面放不进窗口时，菜谱会缩小到刚好放得下。",
+      "text": "요리 화면에 있는 Cooking Hub 탭과 레시피 책의 크기입니다. 퍼센트이며 75부터 200까지입니다. 0이면 Exiled's Toolkit의 UI 크기(UiScale)를 씁니다. 이 크기로 요리 화면이 창에 들어가지 않으면 들어갈 때까지 책이 작아집니다.",
+      "context": "Cooking Hub"
+    },
+    "CraftingHub.Texts.Source": {
+      "en": "Crafting Hub",
+      "zh": "制作中心",
+      "text": "Crafting Hub",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Closed": {
+      "en": "The workbench was closed, so the queue stopped. Press Craft queue to carry on.",
+      "zh": "工作台已关闭，队列已停止。点「制作队列」继续。",
+      "text": "작업대가 닫혀 대기열을 멈췄습니다. 계속하려면 '대기열 제작'을 누르세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Paused": {
+      "en": "The workbench was closed. The queue carries on when you open it again.",
+      "zh": "工作台已关闭。再次打开它时，队列会继续。",
+      "text": "작업대가 닫혔습니다. 다시 열면 대기열이 이어집니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.PausedAnyBench": {
+      "en": "The workbench was closed. The queue carries on when you open any workbench.",
+      "zh": "工作台已关闭。打开任意工作台时，队列会继续。",
+      "text": "작업대가 닫혔습니다. 아무 작업대나 열면 대기열이 이어집니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Resumed": {
+      "en": "The workbench is open again. Carrying on with the queue.",
+      "zh": "工作台已重新打开，继续制作队列。",
+      "text": "작업대가 다시 열렸습니다. 대기열을 이어갑니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.ResumedAnyBench": {
+      "en": "A workbench is open. Carrying on with the queue here.",
+      "zh": "已打开工作台，在这里继续制作队列。",
+      "text": "작업대가 열렸습니다. 여기서 대기열을 이어갑니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Elsewhere": {
+      "en": "The queue carries on at the workbench it was running on. To run it here, press Stop, then Craft queue.",
+      "zh": "队列会在原来的工作台继续。想在这里制作，先点「停止」，再点「制作队列」。",
+      "text": "대기열은 원래 돌던 작업대에서 이어집니다. 여기서 돌리려면 '중지'를 누른 다음 '대기열 제작'을 누르세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.StaleBatch": {
+      "en": "The workbench shows a batch in progress, but nothing is being made. Moving on to the next craft.",
+      "zh": "工作台显示有一批正在制作，但实际没有在做。继续下一次制作。",
+      "text": "작업대에는 제작 중이라고 나오지만 실제로는 아무것도 만들고 있지 않습니다. 다음 제작으로 넘어갑니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Busy": {
+      "en": "Waiting for the workbench. It has shown a craft in progress for a while with no change.",
+      "zh": "正在等待工作台。它显示制作中已经有一段时间了，没有变化。",
+      "text": "작업대를 기다리는 중입니다. 한동안 변화 없이 제작 중으로 나옵니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.StuckPaused": {
+      "en": "The workbench got stuck after the last craft. Close it and open it again to carry on with the queue.",
+      "zh": "上一次制作后工作台卡住了。关掉再打开，队列就会继续。",
+      "text": "마지막 제작 뒤 작업대가 멈췄습니다. 닫았다가 다시 열면 대기열이 이어집니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.StuckStopped": {
+      "en": "The workbench got stuck after the last craft. Close it and open it again, then press Craft queue.",
+      "zh": "上一次制作后工作台卡住了。关掉再打开，然后点「制作队列」。",
+      "text": "마지막 제작 뒤 작업대가 멈췄습니다. 닫았다가 다시 연 다음 '대기열 제작'을 누르세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.QueueFinished": {
+      "en": "Queue finished",
+      "zh": "队列已完成",
+      "text": "대기열 완료",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.TooManyIntermediates": {
+      "en": "Stopped after {0} intermediate crafts without finishing the recipe they were for",
+      "zh": "已制作 {0} 次中间材料，仍没有做出要做的配方，已停止",
+      "text": "중간 재료를 {0}번 만들었지만 원래 레시피를 끝내지 못해 멈췄습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NothingToCraft": {
+      "en": "Nothing to craft",
+      "zh": "没有可制作的东西",
+      "text": "제작할 것이 없음",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.LockedBecause": {
+      "en": "{0} is locked: {1}",
+      "zh": "{0}已锁定：{1}",
+      "text": "{0} 잠김: {1}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Locked": {
+      "en": "{0} is locked",
+      "zh": "{0}已锁定",
+      "text": "{0} 잠김",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.OutOfStaminaCost": {
+      "en": "Out of stamina: {0} needs {1} per craft, you have {2}",
+      "zh": "精力不足：{0}每次制作需要 {1}，你现在有 {2}",
+      "text": "스태미나 부족: {0}은(는) 한 번에 {1} 필요, 현재 {2}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.OutOfStamina": {
+      "en": "Out of stamina: not enough to craft {0} once",
+      "zh": "精力不足：不够制作一次{0}",
+      "text": "스태미나 부족: {0}을(를) 한 번도 만들 수 없음",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NotLaidOut": {
+      "en": "The game did not lay out the materials for {0}",
+      "zh": "游戏没有摆好{0}的材料",
+      "text": "게임이 {0}의 재료를 올려놓지 않았습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NoCraftAllowed": {
+      "en": "The materials for {0} are laid out, but the game won't craft it",
+      "zh": "{0}的材料已摆好，但游戏不让制作",
+      "text": "{0}의 재료는 올려놓았지만 게임이 제작하지 못하게 합니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.TooMuchOnBench": {
+      "en": "The workbench has more than one craft's worth of materials for {0}. The game only crafts from exactly one craft's worth, so take the extra off the workbench.",
+      "zh": "工作台上{0}的材料超过一次制作的量。游戏只用正好一次的量制作，请把多余的从工作台上拿走。",
+      "text": "작업대에 {0} 한 번분보다 많은 재료가 있습니다. 게임은 정확히 한 번분만 있을 때 제작하니, 남는 것을 작업대에서 치우세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.DidNotStart": {
+      "en": "The craft of {0} did not start",
+      "zh": "{0}的制作没有开始",
+      "text": "{0} 제작이 시작되지 않았습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.ResultStuck": {
+      "en": "The result screen did not close",
+      "zh": "结果界面没有关闭",
+      "text": "결과 화면이 닫히지 않았습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NothingMadeTwice": {
+      "en": "The game made nothing from {0} twice in a row. Press Craft queue to try again.",
+      "zh": "游戏连续两次没有做出{0}。点「制作队列」重试。",
+      "text": "{0} 제작에서 두 번 연속 아무것도 나오지 않았습니다. 다시 하려면 '대기열 제작'을 누르세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NothingMadeOnce": {
+      "en": "The game made nothing from the last {0} craft. Trying again.",
+      "zh": "刚才的{0}制作没有做出东西，正在重试。",
+      "text": "마지막 {0} 제작에서 아무것도 나오지 않았습니다. 다시 시도합니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NotListed": {
+      "en": "{0} is not in your recipe list yet",
+      "zh": "{0}还不在你的配方列表里",
+      "text": "{0}은(는) 아직 레시피 목록에 없습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NotUnlocked": {
+      "en": "{0} is not unlocked yet",
+      "zh": "{0}还没有解锁",
+      "text": "{0}은(는) 아직 잠겨 있습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.CannotMake": {
+      "en": "Can't make {0} ×{1}: short of {2}",
+      "zh": "无法制作{0} ×{1}：缺少{2}",
+      "text": "{0} ×{1} 제작 불가: {2} 부족",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NoPlan": {
+      "en": "Can't work out how to make {0}",
+      "zh": "无法安排{0}的制作",
+      "text": "{0}을(를) 만들 방법을 찾지 못했습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.CouldNotReadBench": {
+      "en": "Could not read the workbench",
+      "zh": "无法读取工作台",
+      "text": "작업대를 읽을 수 없습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.HeadsUpShort": {
+      "en": "Heads up: {0} is short of {1}. The queue will stop there.",
+      "zh": "注意：{0}缺少{1}。队列会在这里停下。",
+      "text": "주의: {0}에 {1}이(가) 부족합니다. 대기열이 거기서 멈춥니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.HeadsUpLocked": {
+      "en": "Heads up: {0} is not unlocked yet. The queue will stop there.",
+      "zh": "注意：{0}还没有解锁。队列会在这里停下。",
+      "text": "주의: {0}은(는) 아직 잠겨 있습니다. 대기열이 거기서 멈춥니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.HeadsUpNotListed": {
+      "en": "Heads up: {0} is not in your recipe list yet. The queue will stop there.",
+      "zh": "注意：{0}还不在你的配方列表里。队列会在这里停下。",
+      "text": "주의: {0}은(는) 아직 레시피 목록에 없습니다. 대기열이 거기서 멈춥니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NoteNotListed": {
+      "en": "Not in your recipe list yet",
+      "zh": "还不在你的配方列表里",
+      "text": "아직 레시피 목록에 없음",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NoteLocked": {
+      "en": "Not unlocked yet",
+      "zh": "还没有解锁",
+      "text": "아직 잠겨 있음",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NoteShort": {
+      "en": "Short: {0}",
+      "zh": "缺少：{0}",
+      "text": "부족: {0}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.MakesFirst": {
+      "en": "Makes first: {0}",
+      "zh": "先制作：{0}",
+      "text": "먼저 만듦: {0}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Ready": {
+      "en": "Ready",
+      "zh": "就绪",
+      "text": "준비됨",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.WaitsCannotMake": {
+      "en": "the queue holds {0}, which this workbench cannot make",
+      "zh": "队列里有{0}，这个工作台做不了",
+      "text": "대기열에 이 작업대로 만들 수 없는 {0}이(가) 있습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.WaitsLocked": {
+      "en": "the queue holds {0}, which is not unlocked yet",
+      "zh": "队列里有{0}，它还没有解锁",
+      "text": "대기열에 아직 잠긴 {0}이(가) 있습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.KeepWaits": {
+      "en": "Keep stocked is waiting: {0}",
+      "zh": "保持库存暂缓：{0}",
+      "text": "재고 유지 대기 중: {0}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.KeepQueued": {
+      "en": "Keep stocked: queued {0}",
+      "zh": "保持库存：已加入队列 {0}",
+      "text": "재고 유지: 대기열에 {0} 추가",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.KeepShort": {
+      "en": "Keep stocked: not enough materials for {0}",
+      "zh": "保持库存：材料不够制作{0}",
+      "text": "재고 유지: {0} 재료 부족",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.KeepQueuedAndShort": {
+      "en": "Keep stocked: queued {0}. Not enough materials for {1}.",
+      "zh": "保持库存：已加入队列 {0}。材料不够制作{1}。",
+      "text": "재고 유지: 대기열에 {0} 추가. {1} 재료 부족.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Keeping": {
+      "en": "Keeping {0} {1} in stock",
+      "zh": "保持{1}库存 {0} 个",
+      "text": "{1} 재고를 {0}개로 유지합니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NoLongerKeeping": {
+      "en": "No longer keeping {0} in stock",
+      "zh": "不再保持{0}的库存",
+      "text": "{0} 재고를 더 이상 유지하지 않습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NoSaveLoaded": {
+      "en": "No save is loaded, so this can't be kept in stock",
+      "zh": "没有载入存档，所以无法保持这个物品的库存",
+      "text": "세이브를 불러오지 않아 재고를 유지할 수 없습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.TargetsUnreadable": {
+      "en": "The keep stocked file could not be read, so nothing was changed (see the log)",
+      "zh": "无法读取保持库存文件，所以没有做任何修改（详见日志）",
+      "text": "재고 유지 파일을 읽을 수 없어 아무것도 바꾸지 않았습니다(로그 참고)",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NotSaved": {
+      "en": "{0} (could not save it to the keep stocked file, see the log)",
+      "zh": "{0}（无法保存到保持库存文件，详见日志）",
+      "text": "{0}(재고 유지 파일에 저장하지 못했습니다. 로그 참고)",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.TargetsFileUnreadable": {
+      "en": "The keep stocked file could not be read (see the log)",
+      "zh": "无法读取保持库存文件（详见日志）",
+      "text": "재고 유지 파일을 읽을 수 없습니다(로그 참고)",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.NotListedRecipe": {
+      "en": "That recipe is not in your recipe list yet",
+      "zh": "这个配方还不在你的配方列表里",
+      "text": "그 레시피는 아직 레시피 목록에 없습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.RepeatedErrors": {
+      "en": "The craft queue stopped after repeated errors. Details are in BepInEx/crafting-hub.log",
+      "zh": "制作队列多次出错后已停止。详情见 BepInEx/crafting-hub.log",
+      "text": "오류가 반복되어 제작 대기열을 멈췄습니다. 자세한 내용은 BepInEx/crafting-hub.log에 있습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Queued": {
+      "en": "Queued {0} ×{1}",
+      "zh": "已加入队列：{0} ×{1}",
+      "text": "대기열에 추가: {0} ×{1}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.QueueEmpty": {
+      "en": "The queue is empty",
+      "zh": "队列是空的",
+      "text": "대기열이 비어 있습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Running": {
+      "en": "Running the queue",
+      "zh": "正在运行队列",
+      "text": "대기열 실행 중",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.RefusedHere": {
+      "en": "The queue is paused and carries on here in a moment. To craft this now, press Stop first.",
+      "zh": "队列已暂停，稍后会在这里继续。想现在制作这个，请先点「停止」。",
+      "text": "대기열이 일시정지되어 있으며 곧 여기서 이어집니다. 이것을 지금 만들려면 먼저 '중지'를 누르세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.RefusedElsewhere": {
+      "en": "The queue is paused and carries on at the workbench it was running on. To craft this now, press Stop first.",
+      "zh": "队列已暂停，会在原来的工作台继续。想现在制作这个，请先点「停止」。",
+      "text": "대기열이 일시정지되어 있으며 원래 돌던 작업대에서 이어집니다. 이것을 지금 만들려면 먼저 '중지'를 누르세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.MakingNext": {
+      "en": "Making {0} x{1} next, once the craft in progress is done",
+      "zh": "当前制作完成后，接着制作{0} x{1}",
+      "text": "지금 제작이 끝나면 다음으로 {0} x{1} 제작",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.MakingNow": {
+      "en": "Making {0} ×{1} with its intermediates",
+      "zh": "正在制作{0} ×{1}，包括它的中间材料",
+      "text": "{0} ×{1} 제작 중, 중간 재료 포함",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.OrderRemoved": {
+      "en": "Stopped because the order being crafted was removed",
+      "zh": "正在制作的订单被移除了，已停止",
+      "text": "제작 중이던 주문이 삭제되어 멈췄습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Crafting": {
+      "en": "Crafting {0} ×{1}{2}",
+      "zh": "正在制作{0} ×{1}{2}",
+      "text": "{0} ×{1}{2} 제작 중",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.ForOrder": {
+      "en": " for {0}",
+      "zh": "（为{0}）",
+      "text": " ({0}용)",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Stopped": {
+      "en": "Stopped",
+      "zh": "已停止",
+      "text": "멈춤",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.QueueCleared": {
+      "en": "Queue cleared",
+      "zh": "队列已清空",
+      "text": "대기열을 비웠습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.AnotherSave": {
+      "en": "Another save was loaded",
+      "zh": "载入了另一个存档",
+      "text": "다른 세이브를 불러왔습니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.filterUnlocked": {
+      "en": "Unlocked",
+      "zh": "已解锁",
+      "text": "해금됨",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.filterNow": {
+      "en": "Can make",
+      "zh": "能做",
+      "text": "제작 가능",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.filterVia": {
+      "en": "Parts first",
+      "zh": "先做材料",
+      "text": "재료 먼저",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.filterShort": {
+      "en": "Short",
+      "zh": "材料不足",
+      "text": "부족",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.filterKept": {
+      "en": "Kept",
+      "zh": "保持中",
+      "text": "유지 중",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.oneLess": {
+      "en": "One less",
+      "zh": "少一个",
+      "text": "하나 줄이기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.oneMore": {
+      "en": "One more",
+      "zh": "多一个",
+      "text": "하나 늘리기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.canMakeNow": {
+      "en": "Can make now",
+      "zh": "现在能做",
+      "text": "지금 제작 가능",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.cannotMake": {
+      "en": "Cannot make now",
+      "zh": "现在做不了",
+      "text": "지금 제작 불가",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.search": {
+      "en": "Search recipes or materials",
+      "zh": "搜索配方或材料",
+      "text": "레시피나 재료 검색",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.outOfStamina": {
+      "en": "Stamina too low to craft. Rest, then press \"Craft queue\" to carry on.",
+      "zh": "精力不足，无法制作。休息后按「制作队列」继续。",
+      "text": "스태미나가 부족해 제작할 수 없습니다. 쉰 다음 '대기열 제작'을 누르면 이어집니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.keepInStock": {
+      "en": "Keep in stock",
+      "zh": "保持库存",
+      "text": "재고 유지",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.keepInStockAside": {
+      "en": "topped up when you open a workbench",
+      "zh": "打开工作台时补充",
+      "text": "작업대를 열 때 채움",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.craftQueue": {
+      "en": "Craft queue",
+      "zh": "制作队列",
+      "text": "대기열 제작",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.materialsAside": {
+      "en": "need / you have",
+      "zh": "需要 / 拥有",
+      "text": "필요 / 보유",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.countOf": {
+      "en": "{0} of {1}",
+      "zh": "{0} / {1}",
+      "text": "{1} 중 {0}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.noMatch": {
+      "en": "No recipes match \"{0}\".",
+      "zh": "没有符合「{0}」的配方。",
+      "text": "'{0}'에 맞는 레시피가 없습니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.noRecipes": {
+      "en": "No recipes match this filter.",
+      "zh": "没有符合这个筛选的配方。",
+      "text": "이 필터에 맞는 레시피가 없습니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.allGroups": {
+      "en": "All groups",
+      "zh": "全部分组",
+      "text": "모든 그룹",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.canMakeCount": {
+      "en": "{0} / {1} can make",
+      "zh": "{0} / {1} 可制作",
+      "text": "{1}개 중 {0}개 제작 가능",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.staminaCost": {
+      "en": "{0} stamina",
+      "zh": "精力 {0}",
+      "text": "스태미나 {0}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.add": {
+      "en": "Add",
+      "zh": "添加",
+      "text": "추가",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.addTip": {
+      "en": "Add this many crafts to the queue",
+      "zh": "把这么多次制作加入队列",
+      "text": "이 횟수만큼 제작을 대기열에 추가",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.keepTip": {
+      "en": "Keep {0} of this in your home. Opening any workbench queues the crafts to top it back up.",
+      "zh": "在家里保持 {0} 个。打开任意工作台时，会把补回数量所需的制作加入队列。",
+      "text": "집에 이것을 {0}개 유지합니다. 아무 작업대나 열면 모자란 만큼 제작이 대기열에 들어갑니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.keepStopTip": {
+      "en": "Stop keeping this in stock",
+      "zh": "不再保持这个的库存",
+      "text": "이것의 재고 유지 중단",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.queueEmptyHint": {
+      "en": "The queue is empty. Use Add on any recipe.",
+      "zh": "队列是空的。在任意配方上点「添加」。",
+      "text": "대기열이 비어 있습니다. 아무 레시피에서나 '추가'를 누르세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.idle": {
+      "en": "Idle",
+      "zh": "空闲",
+      "text": "대기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.paused": {
+      "en": "Paused",
+      "zh": "已暂停",
+      "text": "일시정지",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.staminaHave": {
+      "en": "Stamina {0}",
+      "zh": "精力 {0}",
+      "text": "스태미나 {0}",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.staminaOut": {
+      "en": "{0} (out)",
+      "zh": "{0}（不足）",
+      "text": "{0} (부족)",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.dragTip": {
+      "en": "Drag to change the order",
+      "zh": "拖动可调整顺序",
+      "text": "끌어서 순서 바꾸기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.removeTip": {
+      "en": "Remove from the queue",
+      "zh": "从队列移除",
+      "text": "대기열에서 삭제",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.workbench": {
+      "en": "Workbench",
+      "zh": "工作台",
+      "text": "작업대",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.topUp": {
+      "en": "Top-up",
+      "zh": "补充",
+      "text": "재고 채우기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.noMaterials": {
+      "en": "No materials to show.",
+      "zh": "没有要显示的材料。",
+      "text": "표시할 재료가 없습니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.nothingQueued": {
+      "en": "Nothing queued.",
+      "zh": "队列里没有东西。",
+      "text": "대기 중인 것이 없습니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.shortN": {
+      "en": "short {0}",
+      "zh": "缺 {0}",
+      "text": "{0} 부족",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.shortItem": {
+      "en": "{0} short {1}",
+      "zh": "{0}缺 {1}",
+      "text": "{0} {1} 부족",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.enough": {
+      "en": "ok",
+      "zh": "足够",
+      "text": "충분",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.craftingNow": {
+      "en": "Crafting...",
+      "zh": "制作中…",
+      "text": "제작 중...",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "停止",
+      "text": "중지",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.stopTip": {
+      "en": "Stop the queue. Nothing more is started, and the queue is kept.",
+      "zh": "停止队列。不再开始新的制作，队列会保留。",
+      "text": "대기열을 멈춥니다. 새로 시작하지 않으며 대기열은 그대로 남습니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.clear": {
+      "en": "Clear",
+      "zh": "清空",
+      "text": "비우기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.clearTip": {
+      "en": "Empty the queue",
+      "zh": "清空队列",
+      "text": "대기열 비우기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.queueIsEmpty": {
+      "en": "Queue is empty",
+      "zh": "队列是空的",
+      "text": "대기열이 비어 있음",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.craftQueueTip": {
+      "en": "Craft everything in the queue, making intermediates as needed",
+      "zh": "制作队列里的所有物品，需要时先做中间材料",
+      "text": "대기열의 모든 것을 제작하고 필요하면 중간 재료도 만듭니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.nothingKept": {
+      "en": "Nothing kept in stock. Use the bell on any recipe.",
+      "zh": "还没有保持库存的物品。在任意配方上点铃铛。",
+      "text": "재고를 유지하는 것이 없습니다. 아무 레시피에서나 종 아이콘을 누르세요.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.unkeepTip": {
+      "en": "Stop keeping {0} in stock",
+      "zh": "不再保持{0}的库存",
+      "text": "{0} 재고 유지 중단",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.craftChain": {
+      "en": "Craft with intermediates",
+      "zh": "连同中间材料一起制作",
+      "text": "중간 재료까지 제작",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.craftChainTip": {
+      "en": "Make the missing intermediates first, then this, using the amount set on its recipe card",
+      "zh": "先做缺少的中间材料，再按配方卡上设定的数量制作这个",
+      "text": "부족한 중간 재료를 먼저 만들고, 레시피 카드에 정한 수량만큼 이것을 만듭니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.queueNeeds": {
+      "en": "queue needs {0}",
+      "zh": "队列需要 {0}",
+      "text": "대기열에 {0} 필요",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.queueNeedsTip": {
+      "en": "Stamina the queued orders take, not counting the intermediates made on the way",
+      "zh": "队列中订单所需的精力，不含途中制作的中间材料",
+      "text": "대기열의 주문에 드는 스태미나. 도중에 만드는 중간 재료는 빼고 계산합니다",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.shortCount": {
+      "en": "{0} short",
+      "zh": "{0} 种不足",
+      "text": "{0}종 부족",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.allCovered": {
+      "en": "Nothing missing",
+      "zh": "不缺材料",
+      "text": "부족한 것 없음",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.showAll": {
+      "en": "show all {0}",
+      "zh": "显示全部 {0}",
+      "text": "{0}개 모두 보기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.materialsTip": {
+      "en": "Show or hide every material the queue uses",
+      "zh": "显示或隐藏队列用到的所有材料",
+      "text": "대기열이 쓰는 모든 재료 보이기/숨기기",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.amountTip": {
+      "en": "How many crafts Add puts in the queue",
+      "zh": "点「添加」时加入队列的制作次数",
+      "text": "'추가'가 대기열에 넣는 제작 횟수",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.plainTip": {
+      "en": "Plain, no dye",
+      "zh": "原色，不染色",
+      "text": "기본색, 염료 없음",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.Page.dyeTip": {
+      "en": "{0}: takes {1} dye per craft, you have {2}",
+      "zh": "{0}：每次制作用 {1} 份染料，你有 {2} 份",
+      "text": "{0}: 한 번에 염료 {1}개, 현재 {2}개",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.PageCounts.craft.One": {
+      "en": "{0} craft",
+      "zh": "{0} 次制作",
+      "text": "제작 {0}회",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.PageCounts.craft.Many": {
+      "en": "{0} crafts",
+      "zh": "{0} 次制作",
+      "text": "제작 {0}회",
+      "counts": {
+        "other": "제작 {0}회"
+      },
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.PageCounts.craftMakes.One": {
+      "en": "{0} craft, makes {1}",
+      "zh": "{0} 次制作，产出 {1}",
+      "text": "제작 {0}회, {1}개 완성",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.PageCounts.craftMakes.Many": {
+      "en": "{0} crafts, makes {1}",
+      "zh": "{0} 次制作，产出 {1}",
+      "text": "제작 {0}회, {1}개 완성",
+      "counts": {
+        "other": "제작 {0}회, {1}개 완성"
+      },
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.PageCounts.order.One": {
+      "en": "{0} order",
+      "zh": "{0} 个订单",
+      "text": "주문 {0}건",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.Texts.PageCounts.order.Many": {
+      "en": "{0} orders",
+      "zh": "{0} 个订单",
+      "text": "주문 {0}건",
+      "counts": {
+        "other": "주문 {0}건"
+      },
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.about.Description": {
+      "en": "Workbenches use materials from every storage in your home and make the planks and parts a recipe needs for you. A wider workbench screen adds search and a queue that crafts different recipes one after another.",
+      "zh": "工作台可以使用家里所有储物家具里的材料，并替你先做好配方需要的木板和零件。更宽的工作台界面带搜索，还有能依次制作不同配方的队列。",
+      "text": "작업대가 집 안의 모든 보관함에 있는 재료를 쓰고, 레시피에 필요한 판자와 부품을 대신 만들어 줍니다. 더 넓은 작업대 화면에는 검색과, 서로 다른 레시피를 차례로 제작하는 대기열이 있습니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.config.Chain.MaxDepth": {
+      "en": "How many layers of intermediates can be crafted for one recipe. Making planks for a crate is one layer, and 0 turns intermediates off.",
+      "zh": "做一个配方时，最多可以先做几层中间材料（先做出来、再拿去做成品的材料）。0 表示不做中间材料。",
+      "text": "레시피 하나를 위해 중간 재료를 몇 단계까지 만들 수 있는지입니다. 상자에 쓸 판자를 만드는 것이 한 단계이며, 0이면 중간 재료를 만들지 않습니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.config.Chain.ShowMarks": {
+      "en": "Mark recipes you can make once their intermediates are crafted: they show \"Makes first\" in amber and get a \"Craft with intermediates\" button. Off hides both, and queued orders still make intermediates.",
+      "zh": "给先做中间材料就能做的配方加上标记：以琥珀色显示「先制作」，并提供「连同中间材料一起制作」按钮。关闭后两者都不显示，队列里的订单仍会先做中间材料。",
+      "text": "중간 재료를 만들면 제작할 수 있는 레시피를 표시합니다. 주황색으로 '먼저 만듦'이 나오고 '중간 재료까지 제작' 버튼이 생깁니다. 끄면 둘 다 숨기며, 대기열의 주문은 그래도 중간 재료를 만듭니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.config.Interface.UiScale": {
+      "en": "How big Crafting Hub's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Crafting Hub 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Crafting Hub의 창, 패널, 메시지 크기입니다. 퍼센트이며 75부터 200까지입니다. 0이면 Exiled's Toolkit의 UiScale 설정을 씁니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.config.Queue.ResumeOnReopen": {
+      "en": "Closing a workbench pauses a running queue, and it carries on when you open a workbench again. Off: closing stops the queue, and you press \"Craft queue\" to carry on.",
+      "zh": "关掉工作台时，正在制作的队列会暂停，再次打开工作台后自动继续。关闭本选项后，关掉工作台会停止队列，要点「制作队列」才会继续。",
+      "text": "작업대를 닫으면 돌던 대기열이 일시정지되고, 작업대를 다시 열면 이어집니다. 끄면 닫을 때 대기열이 멈추며, '대기열 제작'을 눌러야 이어집니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.config.Queue.OtherBenches": {
+      "en": "A paused queue carries on at whichever workbench you open next. Off: it waits for the workbench it was running on. Only matters when ResumeOnReopen is on.",
+      "zh": "暂停的队列会在你下一个打开的工作台继续，不一定是原来那台。关闭本选项后，只会在原来那台工作台继续。只在 ResumeOnReopen 开启时有用。",
+      "text": "일시정지된 대기열이 다음에 여는 아무 작업대에서나 이어집니다. 끄면 원래 돌던 작업대를 기다립니다. ResumeOnReopen이 켜져 있을 때만 쓰입니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.config.Storage.UseAllHomeStorages": {
+      "en": "Workbenches use materials from every storage in your home, not only the storages linked to them. Off: only the linked storages, like without the mod.",
+      "zh": "工作台可以使用家里所有储物家具中的材料，不只是接入它的那几个。关闭后只用接入的储物家具，和没装模组时一样。",
+      "text": "작업대가 연결된 보관함뿐 아니라 집 안의 모든 보관함에 있는 재료를 씁니다. 끄면 모드가 없을 때처럼 연결된 보관함만 씁니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.config.Targets.KeepStocked": {
+      "en": "Adds a bell to every recipe card and a \"Keep in stock\" tab beside the queue. Each time you open a workbench, crafts are queued to bring kept items back up to their counts.",
+      "zh": "在每张配方卡上加一个铃铛，并在队列旁边加「保持库存」标签页。每次打开工作台，都会把需要的制作加入队列，让这些物品补回你设定的数量。",
+      "text": "모든 레시피 카드에 종 아이콘을, 대기열 옆에 '재고 유지' 탭을 추가합니다. 작업대를 열 때마다 정한 수량으로 채울 만큼 제작이 대기열에 들어갑니다.",
+      "context": "Crafting Hub"
+    },
+    "CraftingHub.config.Targets.AutoStart": {
+      "en": "After kept items are topped up, start the queue by itself if nothing else was in it. Off: the crafts are only queued, and you press \"Craft queue\" yourself.",
+      "zh": "补充库存后，如果队列里原本没有别的订单，就自动开始制作。关闭后只加入队列，需要你自己点「制作队列」。",
+      "text": "재고를 채운 뒤 대기열에 다른 것이 없었다면 저절로 시작합니다. 끄면 대기열에 넣기만 하며 '대기열 제작'을 직접 눌러야 합니다.",
+      "context": "Crafting Hub"
+    },
+    "DefenseManager.Texts.NotReady": {
+      "en": "Can't manage defenses right now: {0}.",
+      "zh": "现在无法管理防御设施：{0}。",
+      "text": "지금은 방어 시설을 관리할 수 없습니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.WaveLocked": {
+      "en": "A zombie wave is on, so defenses can't be repaired or removed until it ends. Turn on Work during waves in Settings to change that.",
+      "zh": "尸潮正在进行，结束前无法修理或拆除防御设施。在设置中开启「尸潮期间操作」即可。",
+      "text": "좀비 웨이브 중이라 끝날 때까지 방어 시설을 수리하거나 철거할 수 없습니다. 바꾸려면 설정에서 '웨이브 중 작업'을 켜세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AwayFromHome": {
+      "en": "Go home first: your defenses are there.",
+      "zh": "请先回家：你的防御设施在那里。",
+      "text": "먼저 집으로 가세요. 방어 시설은 집에 있습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.InLayout": {
+      "en": "Work starts when you leave Layout.",
+      "zh": "离开「规划模式」后开始工作。",
+      "text": "배치 화면을 나가면 작업이 시작됩니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.QueueBusy": {
+      "en": "Finish or cancel your queued actions first.",
+      "zh": "请先完成或取消已排队的行动。",
+      "text": "먼저 대기 중인 작업을 끝내거나 취소하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AllRepaired": {
+      "en": "Every defense is fully repaired.",
+      "zh": "所有防御设施都不需要修理。",
+      "text": "모든 방어 시설이 완전히 수리된 상태입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NoneBroken": {
+      "en": "No broken defenses.",
+      "zh": "没有损毁的防御设施。",
+      "text": "파손된 방어 시설이 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Gone": {
+      "en": "That defense is gone.",
+      "zh": "这个防御设施已经不在了。",
+      "text": "그 방어 시설은 이제 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotQueuedRepair": {
+      "en": "The game would not queue the repair of {0}.",
+      "zh": "游戏没有把{0}加入修理队列。",
+      "text": "게임이 {0} 수리를 대기열에 넣지 않았습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotQueuedRemoval": {
+      "en": "The game would not queue the removal of {0}.",
+      "zh": "游戏没有把{0}加入拆除队列。",
+      "text": "게임이 {0} 철거를 대기열에 넣지 않았습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.StartRepairFailed.One": {
+      "en": "Could not start the repair, see BepInEx/defense-manager.log.",
+      "zh": "无法开始修理，详见 BepInEx/defense-manager.log。",
+      "text": "수리를 시작하지 못했습니다. BepInEx/defense-manager.log를 확인하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.StartRepairFailed.Many": {
+      "en": "Could not start the repairs, see BepInEx/defense-manager.log.",
+      "zh": "无法开始修理工作，详见 BepInEx/defense-manager.log。",
+      "text": "수리를 시작하지 못했습니다. BepInEx/defense-manager.log를 확인하세요.",
+      "counts": {
+        "other": "수리를 시작하지 못했습니다. BepInEx/defense-manager.log를 확인하세요."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.StartRemovalFailed.One": {
+      "en": "Could not start the removal, see BepInEx/defense-manager.log.",
+      "zh": "无法开始拆除，详见 BepInEx/defense-manager.log。",
+      "text": "철거를 시작하지 못했습니다. BepInEx/defense-manager.log를 확인하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.StartRemovalFailed.Many": {
+      "en": "Could not start the removals, see BepInEx/defense-manager.log.",
+      "zh": "无法开始拆除工作，详见 BepInEx/defense-manager.log。",
+      "text": "철거를 시작하지 못했습니다. BepInEx/defense-manager.log를 확인하세요.",
+      "counts": {
+        "other": "철거를 시작하지 못했습니다. BepInEx/defense-manager.log를 확인하세요."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.QueuedRepair": {
+      "en": "Repairing {0}.",
+      "zh": "正在修理{0}。",
+      "text": "수리 중: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.QueuedRemoval": {
+      "en": "Removing {0}.",
+      "zh": "正在拆除{0}。",
+      "text": "철거 중: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.SquareTaken": {
+      "en": "That square is not free any more.",
+      "zh": "这个格子已经不是空格了。",
+      "text": "그 칸은 이제 비어 있지 않습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NoPackage": {
+      "en": "No package of that defense in the yard or in Package Bank.",
+      "zh": "院子里和 Package Bank 中都没有这个防御设施的包裹。",
+      "text": "마당과 Package Bank에 그 방어 시설의 꾸러미가 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.InstallBusy": {
+      "en": "Already installing something: let it finish first.",
+      "zh": "正在安装别的东西：请等它完成。",
+      "text": "이미 다른 것을 설치 중입니다. 먼저 끝날 때까지 기다리세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NoFreeSpot": {
+      "en": "{0} is in Package Bank, but every yard package spot is full.",
+      "zh": "{0}在 Package Bank 中，但院子里的包裹位都满了。",
+      "text": "Package Bank에 있습니다: {0}. 하지만 마당의 꾸러미 자리가 모두 찼습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.BankFailed": {
+      "en": "Package Bank would not give {0} back, see BepInEx/defense-manager.log.",
+      "zh": "Package Bank 没能取出{0}，详见 BepInEx/defense-manager.log。",
+      "text": "Package Bank에서 꺼내지 못했습니다: {0}. BepInEx/defense-manager.log를 확인하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotInstalled": {
+      "en": "The game would not install {0} there.",
+      "zh": "游戏无法在这里安装{0}。",
+      "text": "게임이 그곳에 설치하지 않았습니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Installing": {
+      "en": "Installing {0}.",
+      "zh": "正在安装{0}。",
+      "text": "설치 중: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.TakenOutOfBank": {
+      "en": "Took it out of Package Bank and put it in the yard.",
+      "zh": "已从 Package Bank 取出，放到了院子里。",
+      "text": "Package Bank에서 꺼내 마당에 두었습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.ActionsOff": {
+      "en": "Turn on \"Buy and move from the panel\" in Settings first.",
+      "zh": "请先在设置中开启「在面板中购买和移动」。",
+      "text": "먼저 설정에서 '패널에서 구매 및 이동'을 켜세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AlreadyYours": {
+      "en": "That square is already yours.",
+      "zh": "这个格子已经属于你了。",
+      "text": "이미 소유한 칸입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.CantBuy": {
+      "en": "Can't buy that square. {0}.",
+      "zh": "无法购买这个格子。{0}。",
+      "text": "그 칸을 살 수 없습니다. {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Bought.One": {
+      "en": "Square bought for {0} Survival Point.",
+      "zh": "已花费 {0} 生存点购买这个格子。",
+      "text": "생존 포인트 {0}점으로 칸을 샀습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Bought.Many": {
+      "en": "Square bought for {0} Survival Points.",
+      "zh": "已花费 {0} 生存点购买这个格子。",
+      "text": "생존 포인트 {0}점으로 칸을 샀습니다.",
+      "counts": {
+        "other": "생존 포인트 {0}점으로 칸을 샀습니다."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotBought": {
+      "en": "The game would not sell that square.",
+      "zh": "游戏没有卖出这个格子。",
+      "text": "게임이 그 칸을 팔지 않았습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotOwned": {
+      "en": "That square is not yours yet.",
+      "zh": "这个格子还不属于你。",
+      "text": "아직 소유하지 않은 칸입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.SameSquare": {
+      "en": "{0} is already on that square.",
+      "zh": "{0}已经在这个格子上了。",
+      "text": "이미 그 칸에 있습니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.MoveQueued": {
+      "en": "{0} has a move planned already. Cancel it in the Planned list first.",
+      "zh": "{0}已经计划了移动。请先在「计划」列表中取消。",
+      "text": "이미 이동이 계획되어 있습니다: {0}. 먼저 '계획됨' 목록에서 취소하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotMoved": {
+      "en": "The game would not move {0} there.",
+      "zh": "游戏无法把{0}移动到这里。",
+      "text": "게임이 그곳으로 옮기지 않았습니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Moving": {
+      "en": "Moving {0}.",
+      "zh": "正在移动{0}。",
+      "text": "이동 중: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PlanGone": {
+      "en": "That plan is not queued any more.",
+      "zh": "这个计划已经不在队列中了。",
+      "text": "그 계획은 이제 대기열에 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotCancelled": {
+      "en": "Could not cancel the plan for {0}, see BepInEx/defense-manager.log.",
+      "zh": "无法取消{0}的计划，详见 BepInEx/defense-manager.log。",
+      "text": "계획을 취소하지 못했습니다: {0}. BepInEx/defense-manager.log를 확인하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Cancelled": {
+      "en": "Cancelled the plan for {0}.",
+      "zh": "已取消{0}的计划。",
+      "text": "계획을 취소했습니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.BuyWaveLocked": {
+      "en": "Squares can't be bought during a zombie wave",
+      "zh": "尸潮期间无法购买格子",
+      "text": "좀비 웨이브 중에는 칸을 살 수 없습니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PointsUnreadable": {
+      "en": "Your Survival Points or Defense level could not be read",
+      "zh": "无法读取你的生存点或防御等级",
+      "text": "생존 포인트나 방어 레벨을 읽을 수 없습니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.BuyHidden": {
+      "en": "It doesn't show on the Layout screen yet. It unlocks at Defense level {0}",
+      "zh": "「规划模式」中还不显示，防御等级达到 {0} 级后解锁",
+      "text": "아직 배치 화면에 나오지 않습니다. 방어 레벨 {0}에 해금됩니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.BuyNeedsLevel": {
+      "en": "Unlocks at Defense level {0}",
+      "zh": "防御等级达到 {0} 级后解锁",
+      "text": "방어 레벨 {0}에 해금됩니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.BuyNotNextToOwned": {
+      "en": "It has to be next to a square you own",
+      "zh": "需与你已拥有的格子相邻",
+      "text": "소유한 칸 바로 옆이어야 합니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.BuyShort": {
+      "en": "Not enough Survival Points, you have {0}",
+      "zh": "生存点不足，你有 {0} 点",
+      "text": "생존 포인트가 부족합니다. 현재 {0}점입니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NothingRepaired": {
+      "en": "Nothing repaired.",
+      "zh": "没有修理任何防御设施。",
+      "text": "수리한 것이 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AlreadyRepairing.One": {
+      "en": "Already repairing: {0} repair still queued.",
+      "zh": "已在修理：还有 {0} 项修理在排队。",
+      "text": "이미 수리 중입니다. 대기 중인 수리: {0}건.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AlreadyRepairing.Many": {
+      "en": "Already repairing: {0} repairs still queued.",
+      "zh": "已在修理：还有 {0} 项修理在排队。",
+      "text": "이미 수리 중입니다. 대기 중인 수리: {0}건.",
+      "counts": {
+        "other": "이미 수리 중입니다. 대기 중인 수리: {0}건."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Repairing.One": {
+      "en": "Repairing {0} defense.",
+      "zh": "正在修理 {0} 个防御设施。",
+      "text": "방어 시설 {0}개를 수리합니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Repairing.Many": {
+      "en": "Repairing {0} defenses.",
+      "zh": "正在修理 {0} 个防御设施。",
+      "text": "방어 시설 {0}개를 수리합니다.",
+      "counts": {
+        "other": "방어 시설 {0}개를 수리합니다."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.RepairingMore.One": {
+      "en": "Repairing {0} defense, {1} more already queued.",
+      "zh": "正在修理 {0} 个防御设施，另有 {1} 个已在队列中。",
+      "text": "방어 시설 {0}개를 수리합니다. {1}개는 이미 대기 중입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.RepairingMore.Many": {
+      "en": "Repairing {0} defenses, {1} more already queued.",
+      "zh": "正在修理 {0} 个防御设施，另有 {1} 个已在队列中。",
+      "text": "방어 시설 {0}개를 수리합니다. {1}개는 이미 대기 중입니다.",
+      "counts": {
+        "other": "방어 시설 {0}개를 수리합니다. {1}개는 이미 대기 중입니다."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NothingCleared": {
+      "en": "Nothing cleared.",
+      "zh": "没有清除任何防御设施。",
+      "text": "치운 것이 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AlreadyClearing.One": {
+      "en": "Already clearing: {0} removal still queued.",
+      "zh": "已在清除：还有 {0} 项拆除在排队。",
+      "text": "이미 치우는 중입니다. 대기 중인 철거: {0}건.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AlreadyClearing.Many": {
+      "en": "Already clearing: {0} removals still queued.",
+      "zh": "已在清除：还有 {0} 项拆除在排队。",
+      "text": "이미 치우는 중입니다. 대기 중인 철거: {0}건.",
+      "counts": {
+        "other": "이미 치우는 중입니다. 대기 중인 철거: {0}건."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Removing.One": {
+      "en": "Removing {0} broken defense.",
+      "zh": "正在拆除 {0} 个损毁的防御设施。",
+      "text": "파손된 방어 시설 {0}개를 철거합니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Removing.Many": {
+      "en": "Removing {0} broken defenses.",
+      "zh": "正在拆除 {0} 个损毁的防御设施。",
+      "text": "파손된 방어 시설 {0}개를 철거합니다.",
+      "counts": {
+        "other": "파손된 방어 시설 {0}개를 철거합니다."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.RemovingMore.One": {
+      "en": "Removing {0} broken defense, {1} more already queued.",
+      "zh": "正在拆除 {0} 个损毁的防御设施，另有 {1} 个已在队列中。",
+      "text": "파손된 방어 시설 {0}개를 철거합니다. {1}개는 이미 대기 중입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.RemovingMore.Many": {
+      "en": "Removing {0} broken defenses, {1} more already queued.",
+      "zh": "正在拆除 {0} 个损毁的防御设施，另有 {1} 个已在队列中。",
+      "text": "파손된 방어 시설 {0}개를 철거합니다. {1}개는 이미 대기 중입니다.",
+      "counts": {
+        "other": "파손된 방어 시설 {0}개를 철거합니다. {1}개는 이미 대기 중입니다."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.BeingRemoved": {
+      "en": "Skipped {0} already queued for removal.",
+      "zh": "{0} 个已排队拆除，因此未修理。",
+      "text": "이미 철거 대기 중인 {0}개는 건너뛰었습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.BeingRepaired": {
+      "en": "Kept {0} already queued for repair.",
+      "zh": "{0} 个已排队修理，因此保留。",
+      "text": "이미 수리 대기 중인 {0}개는 남겨 두었습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.RefusedByQueue": {
+      "en": "The game's queue refused {0}.",
+      "zh": "{0} 个被游戏的队列拒绝。",
+      "text": "게임의 대기열이 {0}개를 받지 않았습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.ShortOfMaterials": {
+      "en": "Not enough materials for {0} more: {1}.",
+      "zh": "{0} 个因材料不足未修理：{1}。",
+      "text": "{0}개는 재료가 부족합니다: {1}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.ShortfallNamed": {
+      "en": "{0} needs {1}",
+      "zh": "{0}还差{1}",
+      "text": "{0}에 필요: {1}",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.CantRepairCount": {
+      "en": "{0} can't be repaired right now.",
+      "zh": "{0} 个现在无法修理。",
+      "text": "{0}개는 지금 수리할 수 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.CantRepairCountWhy": {
+      "en": "{0} can't be repaired right now: {1}.",
+      "zh": "{0} 个现在无法修理：{1}。",
+      "text": "{0}개는 지금 수리할 수 없습니다: {1}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AlreadyQueuedRepair": {
+      "en": "{0} is already queued for repair.",
+      "zh": "{0}已在修理队列中。",
+      "text": "이미 수리 대기 중입니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.QueuedForRemoval": {
+      "en": "{0} is queued for removal.",
+      "zh": "{0}已排队等待拆除。",
+      "text": "철거 대기 중입니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NeedsNoRepair": {
+      "en": "{0} needs no repair.",
+      "zh": "{0}不需要修理。",
+      "text": "수리할 필요가 없습니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.CantRepairWhy": {
+      "en": "Can't repair {0}: {1}.",
+      "zh": "无法修理{0}：{1}。",
+      "text": "{0} 수리 불가: {1}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.CantRepair": {
+      "en": "Can't repair {0} right now.",
+      "zh": "现在无法修理{0}。",
+      "text": "지금은 수리할 수 없습니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.CantRepairShort": {
+      "en": "Can't repair {0}: needs {1}.",
+      "zh": "无法修理{0}：还差{1}。",
+      "text": "{0} 수리 불가. 필요: {1}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AlreadyQueuedRemoval": {
+      "en": "{0} is already queued for removal.",
+      "zh": "{0}已在拆除队列中。",
+      "text": "이미 철거 대기 중입니다: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.QueuedForRepair": {
+      "en": "{0} is queued for repair: let it finish or cancel it first.",
+      "zh": "{0}已排队修理：请等它完成或先取消。",
+      "text": "수리 대기 중입니다: {0}. 먼저 끝날 때까지 기다리거나 취소하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotAllowed": {
+      "en": "The game would not allow it",
+      "zh": "游戏不允许",
+      "text": "게임이 허용하지 않습니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.RepairQueuedFirst": {
+      "en": "Repair queued: let it finish or cancel it first",
+      "zh": "已排队修理：请等它完成或先取消",
+      "text": "수리 대기 중: 먼저 끝날 때까지 기다리거나 취소하세요",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NeedItem": {
+      "en": "{0} more {1}",
+      "zh": "{0} 个{1}",
+      "text": "{1} {0}개 더",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.OutOfStamina": {
+      "en": "Not enough stamina to start a repair (needs {0})",
+      "zh": "精力不足，无法开始修理（需要 {0}）",
+      "text": "수리를 시작할 스태미나가 부족합니다({0} 필요)",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.UnnamedItem": {
+      "en": "Item {0}",
+      "zh": "物品 {0}",
+      "text": "아이템 {0}",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NoWorld": {
+      "en": "the game world is not loaded",
+      "zh": "游戏世界尚未载入",
+      "text": "게임 세계를 아직 불러오지 않았습니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.ReadFailed": {
+      "en": "the game could not be read, see BepInEx/defense-manager.log",
+      "zh": "无法读取游戏，详见 BepInEx/defense-manager.log",
+      "text": "게임을 읽을 수 없습니다. BepInEx/defense-manager.log를 확인하세요",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NoRepair": {
+      "en": "it has no repair",
+      "zh": "它无法修理",
+      "text": "수리 방법이 없습니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.CostUnreadable": {
+      "en": "its repair cost could not be read",
+      "zh": "无法读取它的修理费用",
+      "text": "수리 비용을 읽을 수 없습니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.CheckFailed": {
+      "en": "the game's repair check failed, see BepInEx/defense-manager.log",
+      "zh": "游戏的修理检查出错，详见 BepInEx/defense-manager.log",
+      "text": "게임의 수리 확인에 실패했습니다. BepInEx/defense-manager.log를 확인하세요",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Source": {
+      "en": "Defense Manager",
+      "zh": "防御管理",
+      "text": "Defense Manager",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Failed": {
+      "en": "Defense Manager failed, see BepInEx/defense-manager.log.",
+      "zh": "Defense Manager 出错，详见 BepInEx/defense-manager.log。",
+      "text": "Defense Manager에 오류가 생겼습니다. BepInEx/defense-manager.log를 확인하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NoSave": {
+      "en": "Power settings are kept per save, and this game has no save yet. Save the game first.",
+      "zh": "供电设置按存档保存，而这局游戏还没有存档。请先保存游戏。",
+      "text": "전력 설정은 세이브마다 따로 저장되는데, 이 게임에는 아직 세이브가 없습니다. 먼저 게임을 저장하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Unreadable": {
+      "en": "The power settings file could not be read, so nothing was changed. See BepInEx/defense-manager.log.",
+      "zh": "无法读取供电设置文件，因此没有做任何更改。详见 BepInEx/defense-manager.log。",
+      "text": "전력 설정 파일을 읽을 수 없어 아무것도 바꾸지 않았습니다. BepInEx/defense-manager.log를 확인하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NoSwitch": {
+      "en": "That defense has no power switch.",
+      "zh": "这个防御设施没有电源开关。",
+      "text": "그 방어 시설에는 전원 스위치가 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.NotSaved": {
+      "en": "The setting couldn't be saved to the file, so it only lasts until you close the game.",
+      "zh": "设置无法写入文件，关闭游戏后就会失效。",
+      "text": "설정을 파일에 저장하지 못해 게임을 끌 때까지만 유지됩니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.DefenseSet": {
+      "en": "{0} set to {1}.",
+      "zh": "{0}已设为{1}。",
+      "text": "{0} 설정: {1}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.DefenseFollowsType": {
+      "en": "{0} now follows its type setting ({1}).",
+      "zh": "{0}现在跟随类型设置（{1}）。",
+      "text": "{0}: 이제 종류 설정을 따릅니다({1}).",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.TypeSet": {
+      "en": "Every {0} set to {1}.",
+      "zh": "所有{0}已设为{1}。",
+      "text": "모든 {0} 설정: {1}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.TypeFollowsGlobal": {
+      "en": "Every {0} now follows the global setting ({1}).",
+      "zh": "所有{0}现在跟随全局设置（{1}）。",
+      "text": "모든 {0}: 이제 전체 설정을 따릅니다({1}).",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.AlwaysOn": {
+      "en": "Always on",
+      "zh": "常开",
+      "text": "항상 켬",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.WaveOnly": {
+      "en": "Wave only",
+      "zh": "仅尸潮",
+      "text": "웨이브만",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Proximity": {
+      "en": "Proximity",
+      "zh": "丧尸靠近",
+      "text": "접근 시",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Saved": {
+      "en": "Setting saved.",
+      "zh": "设置已保存。",
+      "text": "설정을 저장했습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.broken": {
+      "en": "Broken",
+      "zh": "损毁",
+      "text": "파손됨",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.damaged": {
+      "en": "Damaged",
+      "zh": "受损",
+      "text": "손상됨",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.intact": {
+      "en": "Intact",
+      "zh": "完好",
+      "text": "온전함",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.repairQueued": {
+      "en": "Repair queued",
+      "zh": "已排队修理",
+      "text": "수리 대기 중",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.removeQueued": {
+      "en": "Removal queued",
+      "zh": "已排队拆除",
+      "text": "철거 대기 중",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.repairAll": {
+      "en": "Repair all ({0})",
+      "zh": "全部修理（{0}）",
+      "text": "모두 수리({0})",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.clearAll": {
+      "en": "Clear all broken ({0})",
+      "zh": "清除全部损毁（{0}）",
+      "text": "파손된 것 모두 치우기({0})",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.empty": {
+      "en": "No traps or barricades outside your home yet.",
+      "zh": "家外面还没有陷阱或路障。",
+      "text": "아직 집 밖에 덫이나 바리케이드가 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.unmanaged": {
+      "en": "Not switched while broken or not working",
+      "zh": "损毁或不工作时不切换",
+      "text": "파손되었거나 작동하지 않는 동안에는 전환하지 않음",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.repair": {
+      "en": "Repair",
+      "zh": "修理",
+      "text": "수리",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.escClose": {
+      "en": "Esc to close",
+      "zh": "按 Esc 关闭",
+      "text": "Esc로 닫기",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.tip": {
+      "en": "Repair or remove your outdoor defenses",
+      "zh": "修理或拆除你的室外防御设施",
+      "text": "집 밖의 방어 시설을 수리하거나 철거합니다",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.defenseList": {
+      "en": "Defense list",
+      "zh": "防御列表",
+      "text": "방어 시설 목록",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.defenseListKey": {
+      "en": "Defense list ({0})",
+      "zh": "防御列表（{0}）",
+      "text": "방어 시설 목록({0})",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.title": {
+      "en": "DEFENSES",
+      "zh": "防御设施",
+      "text": "방어 시설",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.placed": {
+      "en": "{0} placed, {1} of {2} squares are yours",
+      "zh": "已放置 {0} 个，{2} 格中 {1} 格属于你",
+      "text": "설치됨 {0}개, 소유한 칸 {1}/{2}",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.placedOnly": {
+      "en": "{0} placed",
+      "zh": "已放置 {0} 个",
+      "text": "설치됨 {0}개",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.tabYard": {
+      "en": "Yard",
+      "zh": "空地",
+      "text": "마당",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.house": {
+      "en": "House",
+      "zh": "房屋",
+      "text": "집",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.hint": {
+      "en": "Click a defense, a row number or a square",
+      "zh": "点击防御设施、行号或格子",
+      "text": "방어 시설, 줄 번호 또는 칸을 클릭하세요",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.road": {
+      "en": "Road side",
+      "zh": "道路一侧",
+      "text": "도로 쪽",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.offGridLabel": {
+      "en": "Not on the grid",
+      "zh": "不在格子上",
+      "text": "격자 밖",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.legEmpty": {
+      "en": "Yours, empty",
+      "zh": "你的空格",
+      "text": "소유, 비어 있음",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.legBuy": {
+      "en": "Not yours yet (Survival Points)",
+      "zh": "尚未解锁（生存点）",
+      "text": "미소유(생존 포인트)",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.needsRepair": {
+      "en": "Needs repair",
+      "zh": "需要修理",
+      "text": "수리 필요",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.shortOf": {
+      "en": "Not enough for every repair: {0}",
+      "zh": "材料不够全部修理：{0}",
+      "text": "모두 수리하기에는 부족합니다: {0}",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.queuedCount": {
+      "en": "{0} queued",
+      "zh": "{0} 个已排队",
+      "text": "대기 중 {0}개",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.allGood": {
+      "en": "All good",
+      "zh": "一切正常",
+      "text": "모두 정상",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.nothingNeeds": {
+      "en": "Nothing needs repair.",
+      "zh": "没有需要修理的防御设施。",
+      "text": "수리할 것이 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.back": {
+      "en": "< Back to repairs",
+      "zh": "< 返回修理列表",
+      "text": "< 수리로 돌아가기",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.where": {
+      "en": "Row {0}, square {1}",
+      "zh": "第 {0} 行，第 {1} 格",
+      "text": "{0}번 줄, {1}번 칸",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.offGrid": {
+      "en": "Not on the yard grid",
+      "zh": "不在空地格子上",
+      "text": "마당 격자 밖에 있음",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.condition": {
+      "en": "Condition",
+      "zh": "耐久",
+      "text": "상태",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.nothingToRepair": {
+      "en": "Nothing to repair",
+      "zh": "无需修理",
+      "text": "수리할 것 없음",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.onNow": {
+      "en": "On now",
+      "zh": "当前通电",
+      "text": "지금 켜짐",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.offNow": {
+      "en": "Off now",
+      "zh": "当前断电",
+      "text": "지금 꺼짐",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.sameAsType": {
+      "en": "Same as every {0} ({1})",
+      "zh": "与所有{0}相同（{1}）",
+      "text": "모든 {0}: 같은 설정({1})",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.row": {
+      "en": "Row {0}",
+      "zh": "第 {0} 行",
+      "text": "{0}번 줄",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.againstHouse": {
+      "en": "Against the house",
+      "zh": "紧贴房屋",
+      "text": "집에 붙어 있음",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.rowInfo": {
+      "en": "Defenses: {0}. Your squares: {1} of {2}.",
+      "zh": "防御设施：{0} 个。属于你的格子：{2} 格中 {1} 格。",
+      "text": "방어 시설: {0}. 소유한 칸: {1}/{2}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.rowPrices": {
+      "en": "The other squares cost {0} Survival Points each.",
+      "zh": "其余格子每格需要 {0} 生存点。",
+      "text": "나머지 칸은 하나에 생존 포인트 {0}점입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.repairRow": {
+      "en": "Repair row {0} ({1})",
+      "zh": "修理第 {0} 行（{1}）",
+      "text": "{0}번 줄 수리({1})",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.emptySquare": {
+      "en": "Empty square",
+      "zh": "空格",
+      "text": "빈 칸",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.notYours": {
+      "en": "Not yours yet",
+      "zh": "尚未解锁",
+      "text": "아직 소유하지 않음",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.buildHere": {
+      "en": "Build a defense here from the Layout screen.",
+      "zh": "可在「规划模式」中在这里建造防御设施。",
+      "text": "배치 화면에서 이곳에 방어 시설을 지으세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.installHere": {
+      "en": "Install a packed defense here:",
+      "zh": "在这里安装已打包的防御设施：",
+      "text": "꾸러미에 든 방어 시설을 이곳에 설치:",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.install": {
+      "en": "Install",
+      "zh": "安装",
+      "text": "설치",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.inYard": {
+      "en": "{0} in the yard",
+      "zh": "院子里 {0} 个",
+      "text": "마당에 {0}개",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.inBank": {
+      "en": "{0} in Package Bank",
+      "zh": "Package Bank 中 {0} 个",
+      "text": "Package Bank에 {0}개",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.noPackages": {
+      "en": "No defense packages in the yard or in Package Bank.",
+      "zh": "院子里和 Package Bank 中都没有防御设施包裹。",
+      "text": "마당과 Package Bank에 방어 시설 꾸러미가 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.unlockIt": {
+      "en": "Unlock it from the Layout screen.",
+      "zh": "可在「规划模式」中解锁。",
+      "text": "배치 화면에서 해금하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.buy": {
+      "en": "Buy",
+      "zh": "购买",
+      "text": "구매",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.move": {
+      "en": "Move",
+      "zh": "移动",
+      "text": "이동",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.moveHint": {
+      "en": "Click one of your squares to move {0} there.",
+      "zh": "点击一个属于你的格子，把{0}移动到那里。",
+      "text": "옮길 칸을 소유한 칸 중에서 클릭하세요: {0}.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.stopMoving": {
+      "en": "Stop moving",
+      "zh": "停止移动",
+      "text": "이동 그만두기",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.movePlanned": {
+      "en": "A move is planned already. Cancel it under Planned to pick a new square.",
+      "zh": "已经计划了移动。在「计划」中取消后可以重新选择格子。",
+      "text": "이미 이동이 계획되어 있습니다. 새 칸을 고르려면 '계획됨'에서 취소하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.planned": {
+      "en": "Planned",
+      "zh": "计划",
+      "text": "계획됨",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.planInstall": {
+      "en": "Install {0} on row {1}, square {2}",
+      "zh": "在第 {1} 行第 {2} 格安装{0}",
+      "text": "{0} 설치: {1}번 줄, {2}번 칸",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.planMove": {
+      "en": "Move {0} to row {1}, square {2}",
+      "zh": "把{0}移动到第 {1} 行第 {2} 格",
+      "text": "{0} 이동: {1}번 줄, {2}번 칸",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.legPlan": {
+      "en": "Planned install or move",
+      "zh": "计划安装或移动",
+      "text": "계획된 설치 또는 이동",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.everyType": {
+      "en": "Every {0}",
+      "zh": "所有{0}",
+      "text": "모든 {0}",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.global": {
+      "en": "Global ({0})",
+      "zh": "全局（{0}）",
+      "text": "전체 설정({0})",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.ownList": {
+      "en": "Set on their own",
+      "zh": "单独设置",
+      "text": "따로 설정한 것",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.followType": {
+      "en": "Follow the type",
+      "zh": "跟随类型",
+      "text": "종류 설정 따르기",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.noneOwn": {
+      "en": "None. Click a defense on the Yard tab to give it its own mode.",
+      "zh": "无。在「空地」标签中点击防御设施即可单独设置模式。",
+      "text": "없습니다. 마당 탭에서 방어 시설을 클릭하면 따로 모드를 정할 수 있습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.noPower": {
+      "en": "No powered defenses yet.",
+      "zh": "还没有用电的防御设施。",
+      "text": "아직 전기 방어 시설이 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.powerNote": {
+      "en": "Wave only: on during waves and while zombies are at the base. Proximity: on while a zombie is in range. Always on: never turns off. Default: the mod leaves it alone.",
+      "zh": "仅尸潮：尸潮期间以及基地有丧尸时开启。丧尸靠近：有丧尸在范围内时开启。常开：始终开启。默认：本模组不管它。",
+      "text": "웨이브만: 웨이브 중이거나 좀비가 기지에 있을 때 켜집니다. 접근 시: 좀비가 범위 안에 있을 때 켜집니다. 항상 켬: 절대 꺼지지 않습니다. 기본값: 모드가 건드리지 않습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setControls": {
+      "en": "Controls",
+      "zh": "控制",
+      "text": "조작",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setCombat": {
+      "en": "Combat",
+      "zh": "战斗",
+      "text": "전투",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setKey": {
+      "en": "Open the panel",
+      "zh": "打开面板",
+      "text": "패널 열기",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setKeyDesc": {
+      "en": "Key that opens and closes this window.",
+      "zh": "打开和关闭此窗口的按键。",
+      "text": "이 창을 열고 닫는 키입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setLayout": {
+      "en": "Layout screen buttons",
+      "zh": "「规划模式」按钮",
+      "text": "배치 화면 버튼",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setLayoutDesc": {
+      "en": "Show Repair all, Clear all broken and Defense list on the Layout screen.",
+      "zh": "在「规划模式」界面显示「全部修理」「清除全部损毁」「防御列表」按钮。",
+      "text": "배치 화면에 '모두 수리', '파손된 것 모두 치우기', '방어 시설 목록' 버튼을 표시합니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setActions": {
+      "en": "Buy and move from the panel",
+      "zh": "在面板中购买和移动",
+      "text": "패널에서 구매 및 이동",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setActionsDesc": {
+      "en": "Buy yard squares, move defenses and cancel planned installs and moves from the Yard tab. Installs and moves go in the same plan queue as on the Layout screen.",
+      "zh": "在「空地」标签中购买格子、移动防御设施，以及取消计划中的安装和移动。安装和移动与「规划模式」使用同一个计划队列。",
+      "text": "마당 탭에서 칸을 사고, 방어 시설을 옮기고, 계획된 설치와 이동을 취소합니다. 설치와 이동은 배치 화면과 같은 계획 대기열에 들어갑니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setMode": {
+      "en": "Default power mode",
+      "zh": "默认供电模式",
+      "text": "기본 전력 모드",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setModeDesc": {
+      "en": "The mode for powered defenses that have no setting of their own.",
+      "zh": "没有单独设置的用电防御设施所用的模式。",
+      "text": "따로 설정하지 않은 전기 방어 시설의 모드입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setRange": {
+      "en": "Proximity range",
+      "zh": "靠近范围",
+      "text": "접근 범위",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setRangeDesc": {
+      "en": "How close a zombie must come to turn a Proximity defense on, 1 to 100 meters.",
+      "zh": "丧尸进入多少米内时开启设为「丧尸靠近」的防御设施，1 到 100 米。",
+      "text": "'접근 시' 방어 시설이 켜지려면 좀비가 얼마나 가까이 와야 하는지입니다. 1~100미터.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.meters": {
+      "en": "{0} m",
+      "zh": "{0} 米",
+      "text": "{0}m",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setCrawler": {
+      "en": "Crawler dodge chance",
+      "zh": "「爬行者丧尸」闪避概率",
+      "text": "기어다니는 좀비 회피 확률",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setCrawlerDesc": {
+      "en": "Chance a Crawler Zombie dodges a hit from the Mechanical Chainsaw or the High-Speed Chainsaw. In the base game it's 100%.",
+      "zh": "「爬行者丧尸」闪避「机械电锯」和「高速电锯」攻击的概率。不装模组时为 100%。",
+      "text": "기어다니는 좀비가 기계식 전기톱이나 고속 전기톱의 공격을 피할 확률입니다. 기본 게임에서는 100%입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setArmored": {
+      "en": "Armored crawler dodge chance",
+      "zh": "「重甲爬行者丧尸」闪避概率",
+      "text": "중장갑 기어다니는 좀비 회피 확률",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setArmoredDesc": {
+      "en": "Chance an Armored Crawler Zombie dodges a hit from the Mechanical Chainsaw or the High-Speed Chainsaw. In the base game it's 100%.",
+      "zh": "「重甲爬行者丧尸」闪避「机械电锯」和「高速电锯」攻击的概率。不装模组时为 100%。",
+      "text": "중장갑 기어다니는 좀비가 기계식 전기톱이나 고속 전기톱의 공격을 피할 확률입니다. 기본 게임에서는 100%입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setRate": {
+      "en": "Device attack rate",
+      "zh": "防御设施攻击频率",
+      "text": "장치 공격 속도",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setRateDesc": {
+      "en": "How often defense devices strike, 0.25 to 10.",
+      "zh": "防御设施攻击的频率，0.25 到 10。",
+      "text": "방어 장치가 공격하는 빈도입니다. 0.25~10.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setWaves": {
+      "en": "Work during waves",
+      "zh": "尸潮期间操作",
+      "text": "웨이브 중 작업",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setWavesDesc": {
+      "en": "Repair, remove, install and move defenses while a zombie wave is on. Without this, they wait until the wave ends.",
+      "zh": "尸潮进行时也可修理、拆除、安装和移动防御设施。不开启时要等尸潮结束才能操作。",
+      "text": "좀비 웨이브 중에도 방어 시설을 수리, 철거, 설치, 이동합니다. 꺼져 있으면 웨이브가 끝날 때까지 기다립니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setUnlocks": {
+      "en": "Unlocks",
+      "zh": "提前解锁",
+      "text": "해금",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setDoors": {
+      "en": "Door upgrades from day one",
+      "zh": "第一天起解锁门的升级",
+      "text": "첫날부터 문 업그레이드",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setDoorsDesc": {
+      "en": "Advanced Repair and Advanced Reinforce on doors, with their recipes, from the first day of a story run. The base game gives them on days 2 and 5.",
+      "zh": "剧情模式第一天起即可对门使用「高级修理」「高级加固」，并获得对应配方。游戏本来在第 2 天和第 5 天提供。",
+      "text": "스토리 모드 첫날부터 문의 고급 수리와 고급 강화를 레시피와 함께 쓸 수 있습니다. 기본 게임에서는 2일차와 5일차에 얻습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setWindows": {
+      "en": "Window upgrades from day one",
+      "zh": "第一天起解锁窗户的升级",
+      "text": "첫날부터 창문 업그레이드",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setWindowsDesc": {
+      "en": "Advanced Repair, Advanced Reinforce and Reinforce Window on windows, with their recipes, from the first day of a story run. The base game gives them on days 13 and 14.",
+      "zh": "剧情模式第一天起即可对窗户使用「高级修理」「高级加固」「加固窗户」，并获得对应配方。游戏本来在第 13 天和第 14 天提供。",
+      "text": "스토리 모드 첫날부터 창문의 고급 수리, 고급 강화, 창문 강화를 레시피와 함께 쓸 수 있습니다. 기본 게임에서는 13일차와 14일차에 얻습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setForts": {
+      "en": "Reinforce Fortifications from day one",
+      "zh": "第一天起解锁「强化加固」",
+      "text": "첫날부터 방어 시설 보강",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.setFortsDesc": {
+      "en": "Reinforce Fortifications on doors and windows, with its recipe, from the first day of a story run. The base game gives it on day 54.",
+      "zh": "剧情模式第一天起即可对门窗使用「强化加固」，并获得对应配方。游戏本来在第 54 天提供。",
+      "text": "스토리 모드 첫날부터 문과 창문의 방어 시설 보강을 레시피와 함께 쓸 수 있습니다. 기본 게임에서는 54일차에 얻습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.keyClose": {
+      "en": "{0} or Esc to close",
+      "zh": "按 {0} 或 Esc 关闭",
+      "text": "{0} 또는 Esc로 닫기",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.Page.noSettings": {
+      "en": "Settings are not available right now.",
+      "zh": "现在无法读取设置。",
+      "text": "지금은 설정을 쓸 수 없습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.rowsOut.One": {
+      "en": "{0} row out from the house",
+      "zh": "离房屋 {0} 行",
+      "text": "집에서 {0}줄 떨어짐",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.rowsOut.Many": {
+      "en": "{0} rows out from the house",
+      "zh": "离房屋 {0} 行",
+      "text": "집에서 {0}줄 떨어짐",
+      "counts": {
+        "other": "집에서 {0}줄 떨어짐"
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.rowPrice.One": {
+      "en": "The other squares cost {0} Survival Point each.",
+      "zh": "其余格子每格需要 {0} 生存点。",
+      "text": "나머지 칸은 하나에 생존 포인트 {0}점입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.unlockFor.One": {
+      "en": "Unlock it from the Layout screen for {0} Survival Point.",
+      "zh": "可在「规划模式」中花费 {0} 生存点解锁。",
+      "text": "배치 화면에서 생존 포인트 {0}점으로 해금하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.unlockFor.Many": {
+      "en": "Unlock it from the Layout screen for {0} Survival Points.",
+      "zh": "可在「规划模式」中花费 {0} 生存点解锁。",
+      "text": "배치 화면에서 생존 포인트 {0}점으로 해금하세요.",
+      "counts": {
+        "other": "배치 화면에서 생존 포인트 {0}점으로 해금하세요."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.costs.One": {
+      "en": "It costs {0} Survival Point.",
+      "zh": "需要 {0} 生存点。",
+      "text": "비용은 생존 포인트 {0}점입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.costs.Many": {
+      "en": "It costs {0} Survival Points.",
+      "zh": "需要 {0} 生存点。",
+      "text": "비용은 생존 포인트 {0}점입니다.",
+      "counts": {
+        "other": "비용은 생존 포인트 {0}점입니다."
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.buyAsk.One": {
+      "en": "Spend {0} Survival Point on this square?",
+      "zh": "花费 {0} 生存点购买这个格子？",
+      "text": "이 칸에 생존 포인트 {0}점을 쓸까요?",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.Texts.PageCounts.buyAsk.Many": {
+      "en": "Spend {0} Survival Points on this square?",
+      "zh": "花费 {0} 生存点购买这个格子？",
+      "text": "이 칸에 생존 포인트 {0}점을 쓸까요?",
+      "counts": {
+        "other": "이 칸에 생존 포인트 {0}점을 쓸까요?"
+      },
+      "context": "Defense Manager"
+    },
+    "DefenseManager.about.Description": {
+      "en": "One panel for the traps and barricades outside your home. Repair all damaged defenses in one press, clear the broken ones, or repair and remove them one by one. Opens from a HUD button, with Repair all and Clear all broken also on the game's Layout screen. Switches electrical defenses on only while zombies are at the base, only when zombies come near, or always. Can let the chainsaw hit crawler zombies. Can give the door, window and Reinforce Fortifications upgrades from day one.",
+      "zh": "一个面板管理家外面的所有陷阱和路障：一键修理全部受损的防御设施、清除损毁的防御设施，或逐个修理和拆除。用 HUD 按钮打开，游戏的「规划模式」界面上也有「全部修理」和「清除全部损毁」按钮。电力防御设施可以设为只在丧尸到达基地时、只在丧尸靠近时或一直开启。还能让电锯打到爬行者丧尸，并可从第一天起提供门、窗户和「强化加固」的升级。",
+      "text": "집 밖의 덫과 바리케이드를 한 패널에서 관리합니다. 버튼 한 번으로 손상된 방어 시설을 모두 수리하고, 파손된 것을 치우고, 하나씩 수리하거나 철거할 수 있습니다. HUD 버튼으로 열며, 게임의 배치 화면에도 '모두 수리'와 '파손된 것 모두 치우기'가 있습니다. 전기 방어 시설을 좀비가 기지에 있을 때만, 좀비가 가까이 올 때만, 또는 항상 켭니다. 전기톱이 기어다니는 좀비를 맞히게 할 수 있습니다. 문, 창문, 방어 시설 보강 업그레이드를 첫날부터 줄 수 있습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Combat.CrawlerDodgeChance": {
+      "en": "Chance that a Crawler Zombie dodges a hit from the Mechanical Chainsaw or the High-Speed Chainsaw, from 0 (every hit lands) to 1 (never hit). In the base game it is 1, so those blades never hit crawlers. The default is 1, which changes nothing. At 0.25, 3 hits in 4 land.",
+      "zh": "「爬行者丧尸」闪避「机械电锯」和「高速电锯」攻击的概率，0（每次都命中）到 1（永远打不到）。不装模组时为 1，这两种电锯完全打不到爬行者。默认 1，即不做改动。设为 0.25 则 4 次攻击有 3 次命中。",
+      "text": "기어다니는 좀비가 기계식 전기톱이나 고속 전기톱의 공격을 피할 확률입니다. 0(모두 맞음)부터 1(절대 맞지 않음)까지입니다. 기본 게임에서는 1이라서 이 톱날은 기어다니는 좀비를 맞히지 못합니다. 기본값은 1이며 아무것도 바꾸지 않습니다. 0.25면 네 번 중 세 번 맞습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Combat.ArmoredCrawlerDodgeChance": {
+      "en": "Chance that an Armored Crawler Zombie dodges a hit from the Mechanical Chainsaw or the High-Speed Chainsaw, from 0 (every hit lands) to 1 (never hit). In the base game it is 1. The default is 1, which changes nothing.",
+      "zh": "「重甲爬行者丧尸」闪避「机械电锯」和「高速电锯」攻击的概率，0（每次都命中）到 1（永远打不到）。不装模组时为 1。默认 1，即不做改动。",
+      "text": "중장갑 기어다니는 좀비가 기계식 전기톱이나 고속 전기톱의 공격을 피할 확률입니다. 0(모두 맞음)부터 1(절대 맞지 않음)까지입니다. 기본 게임에서는 1입니다. 기본값은 1이며 아무것도 바꾸지 않습니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Combat.DeviceAttackRate": {
+      "en": "How often defense devices strike: 2 strikes twice as often, 0.5 half as often, 1 is the normal rate. Each strike of a powered device uses power, so a higher rate also uses more power. 1 by default, from 0.25 to 10.",
+      "zh": "防御设施攻击的频率：2 为两倍频率，0.5 为一半，1 为正常速度。用电的防御设施每次攻击都耗电，所以频率越高耗电越多。默认 1，可设为 0.25 到 10。",
+      "text": "방어 장치가 공격하는 빈도입니다. 2면 두 배로 자주, 0.5면 절반만큼 공격하고, 1이 보통 속도입니다. 전기 장치는 공격할 때마다 전력을 쓰므로 속도를 높이면 전력도 더 씁니다. 기본값은 1, 범위는 0.25부터 10까지입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Combat.AllowDuringWaves": {
+      "en": "Let defenses be repaired, removed, installed and moved while a zombie wave is on. The base game locks all of these until the wave ends. Off by default. Robot repairs and expeditions still wait for the wave to end.",
+      "zh": "允许在尸潮进行时修理、拆除、安装和移动防御设施。不装模组时要等尸潮结束才能进行这些操作。默认关闭。机器人修理和外出探索仍需等尸潮结束。",
+      "text": "좀비 웨이브 중에도 방어 시설을 수리, 철거, 설치, 이동할 수 있게 합니다. 기본 게임은 웨이브가 끝날 때까지 이 모두를 막습니다. 기본값은 꺼짐입니다. 로봇 수리와 탐색은 여전히 웨이브가 끝나기를 기다립니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Controls.PanelKey": {
+      "en": "Key that opens and closes the Defense Manager panel. Unbound by default: the shield button in the bottom-left corner of the screen opens the panel. Set a key here to open it from the keyboard too.",
+      "zh": "打开和关闭 Defense Manager 面板的按键。默认不绑定：屏幕左下角的盾牌按钮可以打开面板。在这里设置按键后，也可以用键盘打开。",
+      "text": "Defense Manager 패널을 열고 닫는 키입니다. 기본값은 지정 안 됨이며, 화면 왼쪽 아래의 방패 버튼으로 패널을 엽니다. 키보드로도 열려면 여기에 키를 지정하세요.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Controls.LayoutControls": {
+      "en": "Show Repair all, Clear all broken and Defense list buttons at the top middle of the game's Layout screen. Set to false to hide them. The shield button and the panel key, if one is set, still work.",
+      "zh": "在游戏「规划模式」界面的顶部中间显示「全部修理」「清除全部损毁」「防御列表」三个按钮。设为 false 则隐藏这些按钮，盾牌按钮和面板按键（如已设置）照常可用。",
+      "text": "게임의 배치 화면 위쪽 가운데에 '모두 수리', '파손된 것 모두 치우기', '방어 시설 목록' 버튼을 표시합니다. false면 숨깁니다. 방패 버튼과 지정한 패널 키는 그대로 작동합니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Interface.UiScale": {
+      "en": "How big Defense Manager's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Defense Manager 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Defense Manager의 창, 패널, 메시지 크기입니다. 퍼센트이며 75부터 200까지입니다. 0이면 Exiled's Toolkit의 UiScale 설정을 씁니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Panel.LayoutActions": {
+      "en": "Let the panel's Yard tab buy squares with Survival Points, move defenses to other squares and cancel planned installs and moves. These go in the same plan queue as the game's Layout screen, so it shows them too. The game's checks still apply: the Defense level a square needs, the Survival Points it costs, and no buying or moving during a zombie wave unless AllowDuringWaves is on. Off by default.",
+      "zh": "允许在面板的「空地」标签中用生存点购买格子、把防御设施移动到别的格子，以及取消计划中的安装和移动。这些和游戏的「规划模式」使用同一个计划队列，所以「规划模式」里也会显示。游戏的检查照常生效：格子需要的防御等级、所需的生存点，以及尸潮期间不能购买或移动（开启 AllowDuringWaves 后可以）。默认关闭。",
+      "text": "패널의 마당 탭에서 생존 포인트로 칸을 사고, 방어 시설을 다른 칸으로 옮기고, 계획된 설치와 이동을 취소할 수 있게 합니다. 게임의 배치 화면과 같은 계획 대기열에 들어가므로 그 화면에도 나옵니다. 게임의 조건은 그대로입니다. 칸에 필요한 방어 레벨과 생존 포인트가 있어야 하고, AllowDuringWaves를 켜지 않으면 좀비 웨이브 중에는 사거나 옮길 수 없습니다. 기본값은 꺼짐입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Power.DefaultMode": {
+      "en": "How electrical defenses are powered when neither the defense nor its type has a setting of its own in the Defense Manager panel. WaveOnly: on during waves and while zombies are at the base, off otherwise. AlwaysOn: always on. Proximity: on while a living zombie is within ProximityRange, off once none has been in range for 10 game minutes. Default: the mod leaves the defense alone and the game's power switch decides.",
+      "zh": "电力防御设施在该设施及其类型都没有单独设置（在 Defense Manager 面板中设置）时的供电方式。WaveOnly：尸潮期间以及基地有丧尸时开启，其余时间关闭。AlwaysOn：始终开启。Proximity：有活着的丧尸进入 ProximityRange 范围内时开启，范围内连续 10 分钟游戏时间没有丧尸后关闭。Default：本模组不干预，由游戏的电源开关决定。",
+      "text": "방어 시설과 그 종류 모두 Defense Manager 패널에 따로 설정이 없을 때 전기 방어 시설에 전원을 넣는 방식입니다. WaveOnly: 웨이브 중이거나 좀비가 기지에 있을 때 켜지고 그 외에는 꺼집니다. AlwaysOn: 항상 켜집니다. Proximity: 살아 있는 좀비가 ProximityRange 안에 있으면 켜지고, 게임 시간으로 10분 동안 범위 안에 없으면 꺼집니다. Default: 모드가 건드리지 않으며 게임의 전원 스위치를 따릅니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Power.ProximityRange": {
+      "en": "How close, in meters, a living zombie must come to turn on a defense set to Proximity. Measured along the ground, so height does not count. 15 by default, from 1 to 100.",
+      "zh": "设为 Proximity 的防御设施在活着的丧尸进入多少米范围内时开启。按地面水平距离计算，不计高度。默认 15，可设为 1 到 100。",
+      "text": "Proximity로 설정한 방어 시설이 켜지려면 살아 있는 좀비가 얼마나 가까이 와야 하는지입니다. 단위는 미터입니다. 지면을 따라 재므로 높이는 상관없습니다. 기본값은 15, 범위는 1부터 100까지입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Unlocks.DoorUpgradesFromDayOne": {
+      "en": "Give the door's Advanced Repair and Advanced Reinforce options, with the Door Repair Kit and All-Purpose Strengthener recipes, from the first day of a story run. The base game gives them on days 2 and 5. Off by default. Turning it off takes back what the mod gave, unless the game has given it by then.",
+      "zh": "在剧情模式开局第一天就提供门的「高级修理」「高级加固」选项，以及「门板修补材料」「万能加固件」配方。游戏本来在第 2 天和第 5 天提供。默认关闭。关闭后会收回本模组提供的内容，游戏已经提供的除外。",
+      "text": "스토리 모드 첫날부터 문의 고급 수리와 고급 강화를 문 수리 키트, 만능 강화재 레시피와 함께 줍니다. 기본 게임에서는 2일차와 5일차에 줍니다. 기본값은 꺼짐입니다. 끄면 그사이 게임이 준 것을 빼고 모드가 준 것을 거둬들입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Unlocks.WindowUpgradesFromDayOne": {
+      "en": "Give the window's Advanced Repair, Advanced Reinforce and Reinforce Window options, with the Window Repair Kit and All-Purpose Strengthener recipes, from the first day of a story run. The base game gives them on days 13 and 14. Off by default. Turning it off takes back what the mod gave, unless the game has given it by then.",
+      "zh": "在剧情模式开局第一天就提供窗户的「高级修理」「高级加固」「加固窗户」选项，以及「窗户修补材料」「万能加固件」配方。游戏本来在第 13 天和第 14 天提供。默认关闭。关闭后会收回本模组提供的内容，游戏已经提供的除外。",
+      "text": "스토리 모드 첫날부터 창문의 고급 수리, 고급 강화, 창문 강화를 창문 수리 키트, 만능 강화재 레시피와 함께 줍니다. 기본 게임에서는 13일차와 14일차에 줍니다. 기본값은 꺼짐입니다. 끄면 그사이 게임이 준 것을 빼고 모드가 준 것을 거둬들입니다.",
+      "context": "Defense Manager"
+    },
+    "DefenseManager.config.Unlocks.FortificationsFromDayOne": {
+      "en": "Give the Reinforce Fortifications option on doors and windows, with the Fortification Reinforcement Components recipe, from the first day of a story run. The base game gives it on day 54. Off by default. Turning it off takes back what the mod gave, unless the game has given it by then.",
+      "zh": "在剧情模式开局第一天就提供门窗的「强化加固」选项，以及「强化加固件」配方。游戏本来在第 54 天提供。默认关闭。关闭后会收回本模组提供的内容，游戏已经提供的除外。",
+      "text": "스토리 모드 첫날부터 문과 창문의 방어 시설 보강을 보강 부품 레시피와 함께 줍니다. 기본 게임에서는 54일차에 줍니다. 기본값은 꺼짐입니다. 끄면 그사이 게임이 준 것을 빼고 모드가 준 것을 거둬들입니다.",
+      "context": "Defense Manager"
+    },
+    "WindPower.Texts.Unpack": {
+      "en": "Unpack {0}",
+      "zh": "拆封 {0}",
+      "text": "{0} 풀기",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Unpacking": {
+      "en": "Unpacking {0}...",
+      "zh": "拆封 {0}中…",
+      "text": "{0} 푸는 중...",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.WindNote": {
+      "en": "{0}, wind {1}",
+      "zh": "{0}风力 {1}",
+      "text": "{0}, 바람 {1}",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.TerraceNote": {
+      "en": "2F terrace +{0}%",
+      "zh": "二楼露台 +{0}%",
+      "text": "2층 테라스 +{0}%",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.WindLabel": {
+      "en": "Turbine Wind",
+      "zh": "风机风力",
+      "text": "터빈 바람",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Medium.Package": {
+      "en": "Medium Drum Turbine Package",
+      "zh": "中型筒式风机包裹",
+      "text": "중형 드럼 터빈 패키지",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Medium.Name": {
+      "en": "Medium Drum Turbine",
+      "zh": "中型筒式风机",
+      "text": "중형 드럼 터빈",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Medium.Description": {
+      "en": "Medium drum turbine. Its two half drums catch wind from any side, so it turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+      "zh": "中型筒式风机，两片半圆筒四面来风都能接住，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。",
+      "text": "중형 드럼 터빈입니다. 반으로 자른 드럼 두 개가 어느 쪽 바람이든 받아 밤낮으로 돌고, 바람이 강할수록 전력을 더 많이 만듭니다. 야외인 마당이나 2층 테라스에만 설치할 수 있습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Medium.DyedPackage": {
+      "en": "{0} Medium Drum Turbine Package",
+      "zh": "{0}中型筒式风机包裹",
+      "text": "{0} 중형 드럼 터빈 패키지",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Medium.QuestLine": {
+      "en": "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day and night. A Medium Drum Turbine might be worth building too.",
+      "zh": "铁皮也能用来接风：弯成两个半圆筒装在转轴上，风一吹就能日夜转个不停。做一台中型筒式风机，应该也值得。",
+      "text": "고철로 바람도 받을 수 있겠다. 반원통 두 개로 구부려 축에 달면 밤낮으로 돌 것이다. 중형 드럼 터빈도 만들어 볼 만하다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Large.Package": {
+      "en": "Large Mast Turbine Package",
+      "zh": "大型桅杆风机包裹",
+      "text": "대형 마스트 터빈 패키지",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Large.Name": {
+      "en": "Large Mast Turbine",
+      "zh": "大型桅杆风机",
+      "text": "대형 마스트 터빈",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Large.Description": {
+      "en": "Large mast turbine. It turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+      "zh": "大型桅杆风机，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。",
+      "text": "대형 마스트 터빈입니다. 밤낮으로 돌고, 바람이 강할수록 전력을 더 많이 만듭니다. 야외인 마당이나 2층 테라스에만 설치할 수 있습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Large.DyedPackage": {
+      "en": "{0} Large Mast Turbine Package",
+      "zh": "{0}大型桅杆风机包裹",
+      "text": "{0} 대형 마스트 터빈 패키지",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Large.QuestLine": {
+      "en": "And the wind keeps blowing after dark, when the panels go quiet. With somewhere to store the power, a Large Mast Turbine would keep it coming all night.",
+      "zh": "天黑后太阳能板歇了，风却还在吹。有了存电的地方，再造一台大型桅杆风机，整夜都能有电进来。",
+      "text": "해가 지고 태양광 패널이 멈춰도 바람은 계속 분다. 전기를 저장할 곳만 있으면 대형 마스트 터빈이 밤새 전기를 만들어 줄 것이다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Small.Package": {
+      "en": "Small Pole Turbine Package",
+      "zh": "小型立杆风机包裹",
+      "text": "소형 기둥 터빈 패키지",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Small.Name": {
+      "en": "Small Pole Turbine",
+      "zh": "小型立杆风机",
+      "text": "소형 기둥 터빈",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Small.Description": {
+      "en": "Small pole turbine. Its tail keeps it facing the wind, so it turns day and night and makes more power the stronger the wind blows. It can only be installed in a small spot in the yard outside.",
+      "zh": "小型立杆风机，尾翼让它始终迎着风，昼夜都能转动，风越大发电越多。只能装在屋外空地的小型位置上。",
+      "text": "소형 기둥 터빈입니다. 꼬리날개가 늘 바람 쪽을 향하게 해 밤낮으로 돌고, 바람이 강할수록 전력을 더 많이 만듭니다. 마당의 작은 자리에만 설치할 수 있습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Small.DyedPackage": {
+      "en": "{0} Small Pole Turbine Package",
+      "zh": "{0}小型立杆风机包裹",
+      "text": "{0} 소형 기둥 터빈 패키지",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Small.QuestLine": {
+      "en": "A smaller one would do for the yard's small spots: three blades and a tail on a pole, a Small Pole Turbine.",
+      "zh": "屋外空地的小位置也能用上：杆子上装三片叶片和一个尾翼，就是一台小型立杆风机。",
+      "text": "마당의 작은 자리에는 더 작은 것이 맞다. 기둥 위에 날개 세 개와 꼬리날개를 단 소형 기둥 터빈이다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.DyeColors.SageGreen": {
+      "en": "Sage Green",
+      "zh": "鼠尾草绿",
+      "text": "세이지 그린",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.DyeColors.Terracotta": {
+      "en": "Terracotta",
+      "zh": "陶土橙",
+      "text": "테라코타",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.DyeColors.CreamYellow": {
+      "en": "Cream Yellow",
+      "zh": "奶油黄",
+      "text": "크림 옐로",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.DyeColors.DuskBlue": {
+      "en": "Dusk Blue",
+      "zh": "暮蓝",
+      "text": "더스크 블루",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.DyeColors.CherryBlossom": {
+      "en": "Cherry Blossom",
+      "zh": "樱花粉",
+      "text": "벚꽃색",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.DyeColors.OatWhite": {
+      "en": "Oat White",
+      "zh": "燕麦白",
+      "text": "오트 화이트",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.DyeColors.MistPurple": {
+      "en": "Mist Purple",
+      "zh": "雾紫",
+      "text": "미스트 퍼플",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.DyeColors.OchreRed": {
+      "en": "Ochre Red",
+      "zh": "赭红",
+      "text": "오커 레드",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Winds.Calm": {
+      "en": "Calm",
+      "zh": "无风",
+      "text": "바람 없음",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Winds.Light": {
+      "en": "Light",
+      "zh": "微风",
+      "text": "약함",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Winds.Moderate": {
+      "en": "Moderate",
+      "zh": "和风",
+      "text": "보통",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Winds.Strong": {
+      "en": "Strong",
+      "zh": "强风",
+      "text": "강함",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.Winds.Gale": {
+      "en": "Gale",
+      "zh": "大风",
+      "text": "강풍",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.ListProblems.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "목록에 재료가 없습니다",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.ListProblems.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "'{0}'은(는) 아이템 id:개수 형식이 아닙니다",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.ListProblems.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "'{0}'의 아이템 id는 0보다 크고 개수는 1부터 {1}까지여야 합니다",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.ListProblems.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "아이템 {0}이(가) {1}개 들어 있어 최대 {2}개를 넘습니다",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.ListProblems.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "재료 종류가 {0}가지라 레시피에 표시할 수 있는 {1}가지를 넘습니다",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.MaterialsNotes.Empty": {
+      "en": "The list is empty, so the turbine keeps its default materials.",
+      "zh": "材料清单是空的，风机会改用默认材料。",
+      "text": "목록이 비어 있습니다. 그래서 터빈은 기본 재료를 그대로 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.MaterialsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so the turbine keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），风机会改用默认材料。",
+      "text": "목록을 읽을 수 없습니다({0}). 그래서 터빈은 기본 재료를 그대로 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.MaterialsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so the turbine keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，风机会改用默认材料。",
+      "text": "게임에 아이템 {0}이(가) 없습니다. 그래서 터빈은 기본 재료를 그대로 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.MaterialsNotes.Dye": {
+      "en": "A dye cannot be one of the materials: picking a color adds one when crafting, so the turbine keeps its default materials.",
+      "zh": "染料不能作为材料：制作时选颜色会自动加上一份。风机会改用默认材料。",
+      "text": "염료는 재료로 쓸 수 없습니다. 제작할 때 색을 고르면 염료가 하나 추가됩니다. 그래서 터빈은 기본 재료를 그대로 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.MaterialsNotes.GameRecipe": {
+      "en": "The game's {0} recipe takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "游戏里{0}的配方用的正是这些材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "게임의 {0} 레시피가 정확히 이 재료를 씁니다. 두 레시피가 같은 재료를 쓸 수 없습니다. 그래서 터빈은 기본 재료를 그대로 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.MaterialsNotes.SomeGameRecipe": {
+      "en": "A recipe the game already has takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "游戏里已有配方用的正是这些材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "게임에 이미 있는 레시피가 정확히 이 재료를 씁니다. 두 레시피가 같은 재료를 쓸 수 없습니다. 그래서 터빈은 기본 재료를 그대로 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.MaterialsNotes.OthersDefault": {
+      "en": "These are the {0}'s default materials, which it keeps in case its own list cannot be used. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "这是{0}的默认材料，要留给它备用。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "이것은 {0}의 기본 재료입니다. 그 터빈의 목록을 쓸 수 없을 때를 위해 남겨 둡니다. 두 레시피가 같은 재료를 쓸 수 없습니다. 그래서 터빈은 기본 재료를 그대로 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.MaterialsNotes.OtherUses": {
+      "en": "The {0} already takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "{0}已经用了完全相同的材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "{0}이(가) 이미 정확히 이 재료를 씁니다. 두 레시피가 같은 재료를 쓸 수 없습니다. 그래서 터빈은 기본 재료를 그대로 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.ReturnsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so taking the turbine down gives back its Return percent share.",
+      "zh": "这份清单无法读取（{0}），拆除时改按「Return percent」返还。",
+      "text": "목록을 읽을 수 없습니다({0}). 그래서 터빈을 해체하면 Return percent 비율만큼 돌려줍니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.ReturnsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so taking the turbine down gives back its Return percent share.",
+      "zh": "游戏里没有物品 {0}，拆除时改按「Return percent」返还。",
+      "text": "게임에 아이템 {0}이(가) 없습니다. 그래서 터빈을 해체하면 Return percent 비율만큼 돌려줍니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.Texts.ReturnsNotes.Blank": {
+      "en": "Follows Return percent: {0}% of the materials.",
+      "zh": "按「Return percent」返还材料的 {0}%。",
+      "text": "Return percent를 따름: 재료의 {0}%.",
+      "context": "Wind Power"
+    },
+    "WindPower.about.Name": {
+      "en": "Wind Power",
+      "zh": "风力发电",
+      "text": "Wind Power",
+      "context": "Wind Power"
+    },
+    "WindPower.about.Description": {
+      "en": "Adds three craftable wind turbines, a small, a medium and a large, that make power outdoors, day and night.",
+      "zh": "新增三种可制作的风机，有小型、中型和大型，装在户外，昼夜发电。",
+      "text": "제작할 수 있는 풍력 터빈 세 가지(소형, 중형, 대형)를 추가합니다. 야외에서 밤낮으로 전력을 만듭니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Dismantle.ReturnPercent": {
+      "en": "How much of a turbine's materials taking it down gives back, as a percent of its recipe. 50 is about half, like the game's furniture. 0 gives nothing back and 100 gives back everything. A turbine whose Returns list is filled in gives back that list instead.",
+      "zh": "拆除风机时返还多少材料，按配方的百分比计。50 约为一半，和游戏里的家具一样。0 什么都不返还，100 全部返还。填了 Returns 清单的风机按清单返还。",
+      "text": "터빈을 해체할 때 돌려받는 재료의 비율(퍼센트)입니다. 50이면 게임 가구처럼 절반 정도입니다. 0이면 아무것도 돌려받지 않고 100이면 전부 돌려받습니다. Returns 목록을 채운 터빈은 대신 그 목록을 돌려줍니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.LargeTurbine.RatedPower": {
+      "en": "The power the Large Mast Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours.",
+      "zh": "大型桅杆风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。",
+      "text": "대형 마스트 터빈이 최대 바람(100%, 극심한 한파 때의 바람)에서 평균적으로 만드는 전력입니다. 바람이 약하면 그 비율만큼만 만듭니다. Variation에 따라 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.LargeTurbine.Materials": {
+      "en": "What crafting a Large Mast Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作大型桅杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "대형 마스트 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 전선, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.LargeTurbine.Returns": {
+      "en": "What taking a Large Mast Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除大型桅杆风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "대형 마스트 터빈을 해체할 때 돌려받는 것입니다. Materials와 같은 형식으로 씁니다. 비워 두면 재료를 ReturnPercent(Dismantle 섹션) 비율만큼 돌려주고, none이라고 쓰면 아무것도 돌려주지 않습니다. 목록을 쓰면 정확히 그 아이템을 돌려주며, 게임의 어떤 아이템이든 됩니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템)이면 ReturnPercent 비율로 돌려주고, 이유는 LogOutput.log에 나옵니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.LargeTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Large Mast Turbine before the disaster. The Large Solar Panel costs 80 there.",
+      "zh": "灾难前「经典家具综合」商店卖大型桅杆风机的价格。大型太阳能发电板在那里卖 80。",
+      "text": "재난 전 클래식 가구 상점에서 대형 마스트 터빈을 파는 가격입니다. 그곳의 대형 태양광 패널은 80입니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.LargeTurbine.ShopStock": {
+      "en": "How many Large Mast Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台大型桅杆风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "재난 전 클래식 가구 상점에서 파는 대형 마스트 터빈의 수입니다. 0이면 진열하지 않습니다. 상점에 이미 이보다 많으면 이 수로 줄어듭니다. 이미 산 터빈은 그대로 남습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.LargeTurbine.Enabled": {
+      "en": "Whether the Large Mast Turbine can be crafted and bought. The game has no wind generator this big. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买大型桅杆风机。游戏里没有这么大的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "대형 마스트 터빈을 제작하고 살 수 있는지 정합니다. 게임에는 이렇게 큰 풍력 발전기가 없습니다. 끄면 레시피가 숨겨지고 상점에서 팔지 않습니다. 이미 설치했거나 포장한 터빈은 계속 작동합니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.MediumTurbine.RatedPower": {
+      "en": "The power the Medium Drum Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours. The game's Medium Wind Generator makes 20 in the same wind.",
+      "zh": "中型筒式风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。游戏的「中型风力发电机」在同样的风里发 20。",
+      "text": "중형 드럼 터빈이 최대 바람(100%, 극심한 한파 때의 바람)에서 평균적으로 만드는 전력입니다. 바람이 약하면 그 비율만큼만 만듭니다. Variation에 따라 몇 시간에 걸쳐 오르내립니다. 게임의 중형 풍력 발전기는 같은 바람에서 20을 만듭니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.MediumTurbine.Materials": {
+      "en": "What crafting a Medium Drum Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作中型筒式风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "중형 드럼 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 전선, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.MediumTurbine.Returns": {
+      "en": "What taking a Medium Drum Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除中型筒式风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "중형 드럼 터빈을 해체할 때 돌려받는 것입니다. Materials와 같은 형식으로 씁니다. 비워 두면 재료를 ReturnPercent(Dismantle 섹션) 비율만큼 돌려주고, none이라고 쓰면 아무것도 돌려주지 않습니다. 목록을 쓰면 정확히 그 아이템을 돌려주며, 게임의 어떤 아이템이든 됩니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템)이면 ReturnPercent 비율로 돌려주고, 이유는 LogOutput.log에 나옵니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.MediumTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Medium Drum Turbine before the disaster. The Medium Solar Panel costs 40 there.",
+      "zh": "灾难前「经典家具综合」商店卖中型筒式风机的价格。中型太阳能发电板在那里卖 40。",
+      "text": "재난 전 클래식 가구 상점에서 중형 드럼 터빈을 파는 가격입니다. 그곳의 중형 태양광 패널은 40입니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.MediumTurbine.ShopStock": {
+      "en": "How many Medium Drum Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台中型筒式风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "재난 전 클래식 가구 상점에서 파는 중형 드럼 터빈의 수입니다. 0이면 진열하지 않습니다. 상점에 이미 이보다 많으면 이 수로 줄어듭니다. 이미 산 터빈은 그대로 남습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.MediumTurbine.Enabled": {
+      "en": "Whether the Medium Drum Turbine can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买中型筒式风机。默认关闭，因为游戏现在有同尺寸的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "중형 드럼 터빈을 제작하고 살 수 있는지 정합니다. 이제 게임에 이 크기의 풍력 발전기가 있어서 처음에는 꺼져 있습니다. 끄면 레시피가 숨겨지고 상점에서 팔지 않습니다. 이미 설치했거나 포장한 터빈은 계속 작동합니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.SmallTurbine.RatedPower": {
+      "en": "The power the Small Pole Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours. The game's Small Wind Generator makes 10 in the same wind.",
+      "zh": "小型立杆风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。游戏的「小型风力发电机」在同样的风里发 10。",
+      "text": "소형 기둥 터빈이 최대 바람(100%, 극심한 한파 때의 바람)에서 평균적으로 만드는 전력입니다. 바람이 약하면 그 비율만큼만 만듭니다. Variation에 따라 몇 시간에 걸쳐 오르내립니다. 게임의 소형 풍력 발전기는 같은 바람에서 10을 만듭니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.SmallTurbine.Materials": {
+      "en": "What crafting a Small Pole Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作小型立杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "소형 기둥 터빈 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 20004는 고철, 20104는 전선, 20210은 전자 부품, 20373은 스테인리스강판입니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.SmallTurbine.Returns": {
+      "en": "What taking a Small Pole Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除小型立杆风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "소형 기둥 터빈을 해체할 때 돌려받는 것입니다. Materials와 같은 형식으로 씁니다. 비워 두면 재료를 ReturnPercent(Dismantle 섹션) 비율만큼 돌려주고, none이라고 쓰면 아무것도 돌려주지 않습니다. 목록을 쓰면 정확히 그 아이템을 돌려주며, 게임의 어떤 아이템이든 됩니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템)이면 ReturnPercent 비율로 돌려주고, 이유는 LogOutput.log에 나옵니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.SmallTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Small Pole Turbine before the disaster. The Small Solar Panel costs 20 there.",
+      "zh": "灾难前「经典家具综合」商店卖小型立杆风机的价格。小型太阳能电板在那里卖 20。",
+      "text": "재난 전 클래식 가구 상점에서 소형 기둥 터빈을 파는 가격입니다. 그곳의 소형 태양광 패널은 20입니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.SmallTurbine.ShopStock": {
+      "en": "How many Small Pole Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台小型立杆风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "재난 전 클래식 가구 상점에서 파는 소형 기둥 터빈의 수입니다. 0이면 진열하지 않습니다. 상점에 이미 이보다 많으면 이 수로 줄어듭니다. 이미 산 터빈은 그대로 남습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.SmallTurbine.Enabled": {
+      "en": "Whether the Small Pole Turbine can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买小型立杆风机。默认关闭，因为游戏现在有同尺寸的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "소형 기둥 터빈을 제작하고 살 수 있는지 정합니다. 이제 게임에 이 크기의 풍력 발전기가 있어서 처음에는 꺼져 있습니다. 끄면 레시피가 숨겨지고 상점에서 팔지 않습니다. 이미 설치했거나 포장한 터빈은 계속 작동합니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.",
+      "zh": "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Wind Power를 제거하기 전에 켜고 세이브를 불러오세요. 세이브에 있는 모든 터빈 패키지가 가방, 보관함, 바닥 어디에 있든 같은 크기와 색의 태양광 패널 패키지로 바뀌고, 상점은 터빈을 팔지 않습니다. 설치한 터빈과 그 자리에서 다시 포장한 터빈은 이미 태양광 패널로 저장되므로 할 일이 없습니다. 그다음 게임을 저장하고 종료한 뒤 WindPower.dll을 삭제하세요. 바뀐 내용은 LogOutput.log에 나옵니다. 다시 꺼도 패키지는 되돌아오지 않습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.HeavySmog": {
+      "en": "How hard the wind blows in Heavy Smog, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours. While this is 0, Power Manager's SmogOutput setting can give Heavy Smog some of Clear's wind.",
+      "zh": "「大雾霾天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。此项为 0 时，Power Manager 的「SmogOutput」设置可以让「大雾霾天」有一部分「Clear」的风力。",
+      "text": "날씨별 바람 세기: 짙은 스모그. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다. 이 값이 0이면 Power Manager의 SmogOutput 설정이 짙은 스모그에 맑은 날 바람의 일부를 줄 수 있습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.ColdClear": {
+      "en": "How hard the wind blows in Frosty/Clear, Cold/Clear and Chilly/Clear, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「霜晴」「寒晴」和「凛晴」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "날씨별 바람 세기: 몹시 추움/맑음, 추움/맑음, 쌀쌀함/맑음. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.Clear": {
+      "en": "How hard the wind blows in Clear, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「晴天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "날씨별 바람 세기: 맑음. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.Cloudy": {
+      "en": "How hard the wind blows in Cloudy, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours. Any weather a game update adds uses this too.",
+      "zh": "「阴天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。游戏更新新增的天气也使用此项。",
+      "text": "날씨별 바람 세기: 흐림. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다. 게임 업데이트로 새로 생기는 날씨도 이 값을 씁니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.Rainy": {
+      "en": "How hard the wind blows in Rainy, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「雨天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "날씨별 바람 세기: 비. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.ContinuousRain": {
+      "en": "How hard the wind blows in Continuous Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「持续阴雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "날씨별 바람 세기: 계속되는 비. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.MildCold": {
+      "en": "How hard the wind blows in Mild Cold and Mild Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「轻度寒潮」和「轻度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "날씨별 바람 세기: 약한 한파와 약한 한파 비. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.HeavyRain": {
+      "en": "How hard the wind blows in Heavy Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「暴雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "날씨별 바람 세기: 폭우. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.ModerateCold": {
+      "en": "How hard the wind blows in Moderate Cold and Moderate Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「中度寒潮」和「中度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "날씨별 바람 세기: 중간 한파와 중간 한파 비. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Weather.SevereCold": {
+      "en": "How hard the wind blows in Severe Cold and Severe Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「重度寒潮」和「重度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "날씨별 바람 세기: 극심한 한파와 극심한 한파 비. 최대 바람에 대한 퍼센트입니다. UseGameWind(Wind 섹션)가 꺼져 있을 때만 씁니다. 터빈은 RatedPower에 이 값을 곱한 만큼 만듭니다. 100은 최대 바람이고 0은 바람이 없어 터빈이 멈춥니다. Variation에 따라 바람이 몇 시간에 걸쳐 오르내립니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Wind.Variation": {
+      "en": "How far the wind rises and falls within one weather, as a percent of that weather's average. The wind picks up and dies down over the hours, the same for every turbine, and over a few days it averages out to that weather's setting. 0 keeps the wind steady for as long as the weather lasts.",
+      "zh": "同一种天气里风力上下起伏的幅度，按该天气平均风力的百分比计。风会随时间时强时弱，所有风机都一样，几天下来平均仍是该天气设置的风力。0 表示天气不变时风力也不变。",
+      "text": "한 날씨 안에서 바람이 얼마나 오르내리는지를 그 날씨 평균의 퍼센트로 정합니다. 바람은 몇 시간에 걸쳐 세졌다 약해지며 모든 터빈에 똑같이 붑니다. 며칠 평균은 그 날씨의 설정값과 같습니다. 0이면 날씨가 이어지는 동안 바람이 일정합니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Wind.UseGameWind": {
+      "en": "Turbines feel the same wind as the game's Wind Generators: still on clear days and in Heavy Smog, 50% when it's cloudy, 75% in rain and the milder cold snaps, and 100% in Severe Cold and Heavy Rain. Turn this off to set each weather's wind yourself under Weather.",
+      "zh": "风机和游戏的风力发电机吹同样的风：晴天和「大雾霾天」无风，「阴天」50%，下雨和较轻的寒潮 75%，「重度寒潮」和「暴雨」100%。关掉此项后，可以在 Weather 下自己设置每种天气的风力。",
+      "text": "터빈이 게임의 풍력 발전기와 같은 바람을 받습니다. 맑은 날과 짙은 스모그에는 멈추고, 흐리면 50%, 비와 약한 한파에는 75%, 극심한 한파와 폭우에는 100%입니다. 끄면 Weather에서 날씨별 바람을 직접 정할 수 있습니다.",
+      "context": "Wind Power"
+    },
+    "WindPower.config.Wind.TerraceBonus": {
+      "en": "How much more power a turbine makes when it stands on the 2F terrace, in percent. 0 means the terrace is no different from the yard. Up to 100.",
+      "zh": "风机装在二楼露台时多发多少电，按百分比计。0 表示露台和屋外空地一样。最多 100。",
+      "text": "터빈이 2층 테라스에 있을 때 전력을 몇 퍼센트 더 만드는지 정합니다. 0이면 테라스와 마당이 똑같습니다. 최대 100입니다.",
+      "context": "Wind Power"
     }
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.46.0
+
+- Made for Survival Log 1.2.24510.
+- Action Speed, Cooking Hub, Crafting Hub, Defense Manager and Wind Power now come in Korean, Japanese, Russian and French too. These are machine translations, so some lines may read a little off.
+- Wind Power's turbine names and descriptions follow the game's language pack. The game has no French pack, so in French only Wind Power's settings and Mod Manager notes are translated.
+- In Korean, Japanese and French, Mod Manager's line for the version you have is reworded, since Defense Manager uses the same line for Survival Points.
+
 ## 0.45.0
 
 - Made for Survival Log 1.2.24510.
