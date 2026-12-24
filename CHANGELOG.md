@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.0
+
+- Made for Survival Log 1.2.24806.
+- For mod authors: more of what upgradable furniture needs is now in the Toolkit. It shows the parts of a placed piece, makes the settings for what each upgrade costs, and works out what a piece gives back when it is taken down. The steps are in the README.
+
 ## 0.48.0
 
 - Made for Survival Log 1.2.24806.

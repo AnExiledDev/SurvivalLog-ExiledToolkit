@@ -3803,6 +3803,48 @@
       "zh": "预览：{0}",
       "text": "Предпросмотр: {0}",
       "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "в списке нет материалов",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "«{0}» не в виде id предмета:количество",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "в «{0}» id предмета должен быть больше 0, а количество от 1 до {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "предмет {0} указан {1} раз, а можно не больше {2}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "в списке разных материалов: {0}, а рецепт может показать не больше {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Unreadable": {
+      "en": "The list cannot be read ({0}), so this upgrade keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），这项升级会改用默认材料。",
+      "text": "Список не удаётся прочитать ({0}), поэтому у этого улучшения остаются материалы по умолчанию.",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.NoSuchItem": {
+      "en": "The game has no item {0}, so this upgrade keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，这项升级会改用默认材料。",
+      "text": "В игре нет предмета {0}, поэтому у этого улучшения остаются материалы по умолчанию.",
+      "context": "Exiled's Toolkit"
     }
   }
 }

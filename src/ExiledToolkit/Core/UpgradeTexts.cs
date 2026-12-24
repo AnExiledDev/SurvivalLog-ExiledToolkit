@@ -24,6 +24,12 @@ internal static class UpgradeTexts
     public static readonly Phrase Paid = new("Uses materials from your backpack and storage.", "使用背包和仓库中的材料。");
     public static readonly Phrase Preview = new("Preview: {0}", "预览：{0}");
 
+    /// <summary>Under an upgrade's materials setting when the list can't be used. {0} is why, from <see cref="ItemListTexts"/>.</summary>
+    public static readonly Phrase Unreadable = new("The list cannot be read ({0}), so this upgrade keeps its default materials.", "这份清单无法读取（{0}），这项升级会改用默认材料。");
+
+    /// <summary>{0} is the item id.</summary>
+    public static readonly Phrase NoSuchItem = new("The game has no item {0}, so this upgrade keeps its default materials.", "游戏里没有物品 {0}，这项升级会改用默认材料。");
+
     /// <summary>The words upgrades.js reads, by the name it uses for each.</summary>
     public static IReadOnlyList<(string Name, Phrase Phrase)> Page { get; } = new[]
     {

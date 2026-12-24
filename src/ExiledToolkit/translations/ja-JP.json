@@ -3797,6 +3797,48 @@
       "zh": "预览：{0}",
       "text": "プレビュー: {0}",
       "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "リストに材料がありません",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "「{0}」はアイテムid:個数の形ではありません",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "「{0}」のアイテムidは0より大きく、個数は1から{1}までにしてください",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "アイテム{0}が{1}個あり、上限の{2}個を超えています",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "材料が{0}種類あり、レシピに表示できる{1}種類を超えています",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Unreadable": {
+      "en": "The list cannot be read ({0}), so this upgrade keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），这项升级会改用默认材料。",
+      "text": "リストを読み取れないため（{0}）、このアップグレードはデフォルトの素材のままです。",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.NoSuchItem": {
+      "en": "The game has no item {0}, so this upgrade keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，这项升级会改用默认材料。",
+      "text": "ゲームにアイテム{0}がないため、このアップグレードはデフォルトの素材のままです。",
+      "context": "Exiled's Toolkit"
     }
   }
 }

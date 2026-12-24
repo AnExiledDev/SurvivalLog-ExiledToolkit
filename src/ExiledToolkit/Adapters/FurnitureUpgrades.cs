@@ -96,6 +96,27 @@ public static class FurnitureUpgrades
     public static bool Give(long instanceId, UpgradeLevels levels) => Runner?.Give(instanceId, levels) == true;
 
     /// <summary>
+    /// Gives every placed piece of a furniture all its upgrades for free, for a mod's cheat. Returns how many got some
+    /// and how many stand in the world, or null when no save is loaded. Toolkit 0.49.0 and newer.
+    /// </summary>
+    public static (int Upgraded, int Placed)? GiveAll(string setId)
+    {
+        var furnitures = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAllFurnitures();
+
+        if (furnitures == null || Find(setId) is not { } set) return null;
+
+        var full = set.With(set.Tracks.Select(track => new KeyValuePair<string, int>(track.Id, track.Steps.Count)));
+        var placed = new List<long>();
+
+        for (var at = 0; at < furnitures.Count; at++)
+        {
+            if (furnitures[at] is { } furniture && set.LevelsOf(furniture._AgentConfigId_k__BackingField) != null) placed.Add(furniture.InstanceId);
+        }
+
+        return (placed.Count(id => Give(id, full)), placed.Count);
+    }
+
+    /// <summary>
     /// Writes the button and its action into the game's tables. Call it with the mod's own rows, each time they are
     /// written. False when the game lacks the rows it copies or another mod holds the id, and then leave the button off.
     /// </summary>

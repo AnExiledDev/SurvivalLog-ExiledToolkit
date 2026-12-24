@@ -3799,6 +3799,48 @@
       "zh": "预览：{0}",
       "text": "Aperçu : {0}",
       "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "elle ne contient aucun matériau",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "« {0} » n'est pas écrit id d'objet:nombre",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "« {0} » demande un id d'objet au-dessus de 0 et un nombre de 1 à {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "l'objet {0} y est {1} fois, plus que {2}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "elle contient {0} matériaux différents, plus que les {1} qu'une recette peut afficher",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Unreadable": {
+      "en": "The list cannot be read ({0}), so this upgrade keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），这项升级会改用默认材料。",
+      "text": "La liste est illisible ({0}), donc cette amélioration garde ses matériaux par défaut.",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.NoSuchItem": {
+      "en": "The game has no item {0}, so this upgrade keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，这项升级会改用默认材料。",
+      "text": "Le jeu n'a pas d'objet {0}, donc cette amélioration garde ses matériaux par défaut.",
+      "context": "Exiled's Toolkit"
     }
   }
 }

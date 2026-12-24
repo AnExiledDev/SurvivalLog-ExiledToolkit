@@ -606,12 +606,40 @@ FurnitureUpgrades.Register(new UpgradeSet
 - **The button**: call `FurnitureUpgrades.WriteButton(config)` each time you write your rows. When it returns true, add `FurnitureUpgrades.ButtonId` to the row's `FurnitureFunc` list.
 - **Never change** the set's `Id`, a track's `Id` or the order of a track's steps after a release, since saves hold them. Add new steps at the end of a track.
 - **Settings**: call `Register` again with the new materials or levels. It replaces the old set, and an open screen shows the change.
+- **Costs the player can change** (0.49.0 and newer): list the upgrades as `UpgradeOption`s and make an `UpgradeCostSettings` when your mod loads. It adds a materials and a level setting for each one. Pass its `Entries` to `LiveSettings.Watch` and `Read()` them into a new `UpgradeCosts`, whose `Steps(trackId)` go in your tracks. A list that can't be used falls back to the default, and `Problems` holds the reason for your log. Answer Mod Manager's `Problem` question with `UpgradeCostSettings.Problem(section, key)`. If your mod comes with translations, translate the two descriptions too. `UpgradeCostNotes` returns them for a test.
+- **What a piece gives back** (0.49.0 and newer): add `UpgradeCosts.GivenBack(levels, percent)` to the row's `RemoveGet`. `ItemList` reads, writes and shares out item lists for your other settings.
+- **The model** (0.49.0 and newer): `UpgradeModel` shows and hides the parts of each placed piece. See [Models that change with upgrades](#models-that-change-with-upgrades).
 - **Saves**: a piece is saved as `StockFurnitureId` with a mark that holds its upgrades, so a save still loads without your mod. Return true from `SavesAsStock` while your uninstall setting is on, and pieces are saved as plain game furniture.
 - **Multiplayer**: only the host can open the screen and buy. `Changed` runs on every player's game.
 - **The picture** is optional. Give `UpgradePicture` its parts, each with an image and a depth image of the same size, and `Shown` the names of the parts for a mix of upgrades. In a depth image, red * 256 + green is how far away the pixel is.
 - To give a placed piece upgrades for free, such as from a test button, call `FurnitureUpgrades.Give(instanceId, levels)`. Get the levels from `set.With(...)`. It returns false in a friend's game.
+- To give every placed piece all its upgrades, call `FurnitureUpgrades.GiveAll(setId)` (0.49.0 and newer).
 - Every upgrade changes the piece's furniture row. If your mod remembers furniture by row id, remember `FurnitureUpgrades.BaseId(id)`.
 - Everything here is for the game's main thread.
+
+#### Models that change with upgrades
+
+Toolkit 0.49.0 and newer. Build one prefab with every part an upgrade can add, and put your own model under one object with a name no other furniture uses. `UpgradeModel` then takes care of the placed pieces.
+
+```csharp
+private static readonly UpgradeModel Placed = new("MyMod.Bench", "MyBench")
+{
+    Switched = new[] { "Lamp", "Drawer" },
+    IsShown = (part, levels) => part == "Lamp" ? levels["lamp"] > 0 : levels["drawer"] > 0,
+    SizeOf = levels => levels["lamp"] > 0 ? "tall" : "low",
+    InView = "Top",
+    Create = (piece, body) => new PlacedBench(piece, body),
+    Failed = ex => Log.LogError($"the bench's model stopped following its upgrades: {ex}"),
+};
+```
+
+1. When your mod loads, call `Placed.Apply(hooks, "a bench may not show its upgrades")`.
+2. While you build the prefab, call `AddGlow` for each material that should go dark without power.
+3. When the prefab is finished, call `Measure` with one mix of upgrades for each size and the box around the piece. The collider and the head bar then fit every size.
+4. Call `Placed.Refresh(instanceId, after)` from the set's `Changed`.
+5. Call `Placed.Animate()` every frame.
+
+For power and moving parts, make a class from `PlacedUpgrade`. `HasPower` says whether the piece runs. `Move(seconds)` runs every frame while it has power and is in view, and `Stop()` while it has none. `Check` runs each time the game puts the piece up. `Part(name)` finds any object on it. A furniture without power or moving parts needs no class, and can leave out `Create`.
 
 ### Mods menu
 
