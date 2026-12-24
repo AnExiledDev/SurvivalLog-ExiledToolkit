@@ -3745,9 +3745,9 @@
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.UpgradeTexts.Ready": {
-      "en": "Ready",
+      "en": "Can upgrade",
       "zh": "可升级",
-      "text": "가능",
+      "text": "업그레이드 가능",
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.UpgradeTexts.Next": {

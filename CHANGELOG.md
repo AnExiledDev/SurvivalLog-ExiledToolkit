@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.1
+
+- Made for Survival Log 1.2.24806.
+- The upgrade screen now says "Can upgrade" on an upgrade you can build, where it used to say "Ready".
+
 ## 0.49.0
 
 - Made for Survival Log 1.2.24806.

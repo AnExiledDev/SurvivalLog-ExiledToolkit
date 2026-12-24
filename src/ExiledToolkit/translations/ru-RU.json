@@ -3751,7 +3751,7 @@
       "context": "Exiled's Toolkit"
     },
     "ExiledToolkit.UpgradeTexts.Ready": {
-      "en": "Ready",
+      "en": "Can upgrade",
       "zh": "可升级",
       "text": "Доступно",
       "context": "Exiled's Toolkit"

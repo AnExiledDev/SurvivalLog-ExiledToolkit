@@ -40,7 +40,7 @@ Mod authors: see [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#f
 
 On its own, the Toolkit adds nothing to your save, and it does not edit game files. For a mod with furniture you can upgrade, it keeps each piece's upgrades in your save. The save still loads without the mods.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations of the Toolkit, Mod Manager, More Rewards, Stacking, Exposure, Floor Plan, Action Speed, Cooking Hub, Crafting Hub, Defense Manager and Wind Power. My other mods still show English in these languages for now. If the game has no pack for your language, like French, pick it in the Language setting. For other languages, see Translate the mods below.
+Works in English, Chinese, Korean, Japanese, Russian and French. So do the latest versions of my other mods. Korean, Japanese, Russian and French are machine translations. If the game has no pack for your language, like French, pick it in the Language setting. For other languages, see Translate the mods below.
 
 [size=5]Known issues[/size]
 [list]
@@ -123,7 +123,7 @@ Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说�
 
 Toolkit 本身不会往存档里写入任何内容，也不会修改游戏文件。如果某个模组有可升级的家具，它会把每件家具的升级记在存档里。没有这些模组，存档也能正常读取。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是 Toolkit、Mod Manager、More Rewards、Stacking、Exposure、Floor Plan、Action Speed、Cooking Hub、Crafting Hub、Defense Manager 和 Wind Power 的机器翻译。我的其他模组在这些语言下暂时仍显示英文。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。其他语言见下方「翻译模组」。
+支持英文、中文、韩文、日文、俄文和法文。我其他模组的最新版本也支持这些语言。韩文、日文、俄文和法文是机器翻译。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。其他语言见下方「翻译模组」。
 
 [size=5]已知问题[/size]
 [list]

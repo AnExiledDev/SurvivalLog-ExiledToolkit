@@ -28,7 +28,7 @@ Exiled's Toolkit is the shared part of my Survival Log mods. Install it when ano
 [*][b]A new look for the tool buttons:[/b] four styles, and a size from 50% to 150%.[/*]
 [*][b]Typing stays in the box:[/b] typing in a mod's text box doesn't set off the game's hotkeys.[/*]
 [*][b]A pause menu that always fits:[/b] mods' buttons match the game's and shrink when there are many.[/*]
-[*][b]Mods in your language:[/b] the Toolkit, Mod Manager, More Rewards, Stacking, Exposure, Floor Plan, Action Speed, Cooking Hub, Crafting Hub, Defense Manager and Wind Power show English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations. My other mods still show English in these languages for now. If the game has no pack for your language, like French, pick it in the Language setting. For another language, put a translation file for the mods in BepInEx\config\ExiledToolkit\Translations and every mod built on the Toolkit uses it.[/*]
+[*][b]Mods in your language:[/b] the Toolkit and my other mods show English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations. If the game has no pack for your language, like French, pick it in the Language setting. For another language, put a translation file for the mods in BepInEx\config\ExiledToolkit\Translations and every mod built on the Toolkit uses it.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -66,7 +66,7 @@ Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说�
 [*][b]工具按钮的新外观：[/b]四种样式可选，大小可设为 50% 到 150%。[/*]
 [*][b]打字只进文本框：[/b]在模组的文本框里打字不会触发游戏的快捷键。[/*]
 [*][b]暂停菜单总能放下：[/b]模组的按钮与游戏的外观一致，按钮多时会自动缩小。[/*]
-[*][b]用你的语言显示模组：[/b]Toolkit、Mod Manager、More Rewards、Stacking、Exposure、Floor Plan、Action Speed、Cooking Hub、Crafting Hub、Defense Manager 和 Wind Power 支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。我的其他模组在这些语言下暂时仍显示英文。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。想用其他语言，把模组的翻译文件放进 BepInEx\config\ExiledToolkit\Translations，所有基于 Toolkit 的模组都会用它。[/*]
+[*][b]用你的语言显示模组：[/b]Toolkit 和我的其他模组支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。想用其他语言，把模组的翻译文件放进 BepInEx\config\ExiledToolkit\Translations，所有基于 Toolkit 的模组都会用它。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

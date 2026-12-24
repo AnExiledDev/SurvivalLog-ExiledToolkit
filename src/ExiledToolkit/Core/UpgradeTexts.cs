@@ -14,7 +14,7 @@ internal static class UpgradeTexts
     public static readonly Phrase Max = new("Done", "已完成");
     public static readonly Phrase Locked = new("Locked", "未解锁");
     public static readonly Phrase Lack = new("Need materials", "材料不足");
-    public static readonly Phrase Ready = new("Ready", "可升级");
+    public static readonly Phrase Ready = new("Can upgrade", "可升级");
     public static readonly Phrase Next = new("Next: {0}", "下一级：{0}");
     public static readonly Phrase Maxed = new("Fully upgraded", "已满级");
     public static readonly Phrase Step = new("{0} of {1}", "{0} / {1}");
