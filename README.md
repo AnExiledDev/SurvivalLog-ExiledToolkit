@@ -641,6 +641,26 @@ private static readonly UpgradeModel Placed = new("MyMod.Bench", "MyBench")
 
 For power and moving parts, make a class from `PlacedUpgrade`. `HasPower` says whether the piece runs. `Move(seconds)` runs every frame while it has power and is in view, and `Stop()` while it has none. `Check` runs each time the game puts the piece up. `Part(name)` finds any object on it. A furniture without power or moving parts needs no class, and can leave out `Create`.
 
+### Furniture models built while loading
+
+Toolkit 0.50.0 and newer. A mod that builds its own furniture model the first time the game asks for it makes the game stand still while it builds. `ModelBuilds` (in `ExiledToolkit.Game`) builds them while a map loads instead, behind the loading screen.
+
+```csharp
+using ExiledToolkit.Game;
+
+// When your mod loads, once for each model:
+foreach (var look in Looks) look.Build = ModelBuilds.Add("My Mod", look.Name, () => Template(look));
+
+// In your hook on BattleResource.LoadOfficialPrefab:
+__result = look.Build.Get() ?? BattleResource.LoadPrefabWithFallback(look.StockPath);
+```
+
+- **The build function** builds the template and returns it, or returns the one it built before. Return null when it can't be built. It runs after the game has loaded the map's furniture, so `LoadPrefabWithFallback` can give it the stock prefab it copies.
+- **Each model is built once** per launch, in the order you added them. If the game destroys a template, it is built again at the next load.
+- **A model that fails** (the function throws or returns null) is logged and not tried again until the game restarts. The others and the load carry on. `Get()` then returns null, so give the game the stock prefab.
+- **The log** has a line for each model with how long it took, and a total for each load. If `Get()` has to build a model outside loading, its line says so, with the time the game stood still.
+- Everything here is for the game's main thread.
+
 ### Mods menu
 
 `ModsMenu` puts an entry in the inventory toolbar's "Mods" dropdown, between the game's discard and sort buttons. Every mod's entries share the one button, and the button only shows while at least one entry wants to be listed. The same button also sits in the bag panel of the workbench, stove, ration press, greenhouse, drone hub, brewing barrel, dye vat, rat cage, material rack and shop screens (not the shredder or the drone trade), but it lists only the entries that set `Stations = true`. The rest stay on the inventory.

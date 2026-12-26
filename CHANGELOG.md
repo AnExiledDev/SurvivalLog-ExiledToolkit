@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.50.0
+
+- Made for Survival Log 1.2.25264.
+- Mods that add furniture with their own models can now have those models built while a map loads, so placing a piece no longer makes the game stand still for a moment. You won't notice it until those mods are updated to use it.
+- For mod authors: `ModelBuilds` builds your furniture models behind the loading screen and logs how long each one took. The steps are in the README.
+
 ## 0.49.1
 
 - Made for Survival Log 1.2.24806.

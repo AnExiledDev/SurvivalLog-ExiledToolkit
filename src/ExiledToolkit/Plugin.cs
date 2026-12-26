@@ -20,7 +20,7 @@ public sealed class Plugin : BasePlugin
 {
     /// <summary>For <c>[BepInDependency(ExiledToolkit.Plugin.Guid)]</c> in a mod that shows toasts.</summary>
     public const string Guid = "com.dev.survivallog.exiledtoolkit";
-    public const string Version = "0.49.1";
+    public const string Version = "0.50.0";
 
     public override void Load()
     {
@@ -50,6 +50,8 @@ public sealed class Plugin : BasePlugin
         GameKeys.Apply(new PatchKit(harmony, log.Write));
         UpgradeSaves.Apply(new PatchKit(harmony, log.Write));
         UpgradeButton.Apply(new PatchKit(harmony, log.Write));
+        ModelBuilds.Log = log.Write;
+        ModelBuilds.Apply(new PatchKit(harmony, log.Write));
 
         Toasts.Center = center;
         OtherPlayers.Log = log.Write;
