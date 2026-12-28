@@ -314,6 +314,7 @@ public class UpgradePageTests
     public UpgradePageTests()
     {
         _engine.Execute(Resource("ExiledToolkit.Tests.UpgradesFake.js"));
+        _engine.Execute(Resource("ExiledToolkit.look.js"));
         _engine.Execute(Resource("ExiledToolkit.upgrades.js"));
     }
 
@@ -451,13 +452,38 @@ public class UpgradePageTests
     }
 
     [Fact]
+    public void A_track_shows_the_materials_its_next_step_needs()
+    {
+        Open();
+
+        Assert.Equal("2", Text("(html('.xu-list').match(/class=\"needs\"[^]*?<\\/span>/)[0].match(/<img/g) || []).length"));
+
+        Update(_set.Levels(2), hasBought: true);
+
+        Assert.DoesNotContain("needs", Html(".xu-list"));
+    }
+
+    [Fact]
+    public void The_same_data_again_writes_nothing()
+    {
+        Open();
+
+        _engine.Execute("var drawn = screen().querySelector('.xu-list'); drawn.innerHTML = 'left alone'");
+        Update(_set.Base, hasBought: false);
+        Assert.Equal("left alone", Html(".xu-list"));
+
+        Update(_set.Levels(1), hasBought: false);
+        Assert.NotEqual("left alone", Html(".xu-list"));
+    }
+
+    [Fact]
     public void The_screen_shrinks_to_fit_a_small_window_both_ways()
     {
-        _engine.Execute("resizeTo(1600, 470)");
+        _engine.Execute("resizeTo(1600, 408)");
         Open();
         Assert.Equal("0.5", Text("screen().style.zoom"));
 
-        _engine.Execute("resizeTo(400, 940)");
+        _engine.Execute("resizeTo(355, 940)");
         Assert.Equal("0.25", Text("screen().style.zoom"));
     }
 

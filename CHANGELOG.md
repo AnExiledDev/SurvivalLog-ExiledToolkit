@@ -5,6 +5,8 @@
 - Made for Survival Log 1.2.25264.
 - The new look of my mods' windows now lives here, so they all match. You won't notice it until those mods are updated to use it.
 - The reward editor in More Rewards' Rewards tab and New Loop Plus' Talents tab has a new look, and it opens, searches and picks rewards much faster. It shows a long list a few rows at a time and only redraws what changed.
+- Toasts have the new look too. They're still small and still half see-through over an open window. They're also lighter on the game while they count down.
+- The upgrade screen for furniture (the Grow Rack in Hydroponics Expanded uses it) has the new look, and each upgrade in the list now shows pictures of the materials it needs, with a red border on what you're short of.
 - For mod authors: `WebPage.Look` gives a page script the shared styles and helpers that redraw only what changed. The steps are in the README.
 
 ## 0.50.2

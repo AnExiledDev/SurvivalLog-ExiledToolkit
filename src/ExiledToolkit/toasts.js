@@ -31,7 +31,6 @@
   var INSET = 6;
   var PEEK = 8;
   var MAX_PEEKS = 3;
-  var DIM = [1, 0.78, 0.62, 0.5];
   var Z_FRONT = 2000;
   var Z_DECK = 1000;
   // A corner deck sits this far from the screen edges.
@@ -79,24 +78,23 @@
   style.id = 'etk-style';
   style.textContent = [
     '#etk-stack { position: fixed; z-index: 2147483000; width: 0; height: 0; pointer-events: none;',
-    '  font-family: "Segoe UI", "Microsoft YaHei", sans-serif; transition: opacity .15s ease; }',
+    '  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; transition: opacity .15s ease; }',
     '#etk-stack.etk-through { opacity: .5; }',
     '#etk-stack.etk-hidden { opacity: 0; }',
     '#etk-stack.etk-hidden .etk-toast, #etk-stack.etk-through .etk-toast { pointer-events: none; }',
-    '.etk-toast { --etk-accent: #d9bf8a; --etk-tint: rgba(217,191,138,.2); --etk-edge: rgba(217,191,138,.45);',
-    '  position: absolute; box-sizing: border-box; display: flex; align-items: center; gap: 10px;',
-    '  padding: 8px 26px 8px 10px; pointer-events: auto; cursor: default;',
-    '  background: linear-gradient(180deg, rgba(66,54,42,.96), rgba(42,34,26,.96));',
-    '  border: 1px solid rgba(220,188,120,.24); border-left: 3px solid var(--etk-accent); border-radius: 5px;',
-    '  box-shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,230,180,.07); color: #f0e8d8; text-shadow: 0 1px 2px rgba(0,0,0,.5);',
-    '  user-select: none; -webkit-user-select: none; transition: filter .15s ease;',
-    '  animation: etk-in .24s cubic-bezier(.22,1,.36,1) both; }',
-    '.etk-toast.etk-success { --etk-accent: #8cc56a; --etk-tint: rgba(140,197,106,.2); --etk-edge: rgba(140,197,106,.45); }',
-    '.etk-toast.etk-warning { --etk-accent: #FFC83A; --etk-tint: rgba(255,200,58,.2); --etk-edge: rgba(255,200,58,.45); }',
-    '.etk-toast.etk-error { --etk-accent: #e0614f; --etk-tint: rgba(224,97,79,.2); --etk-edge: rgba(224,97,79,.45); }',
+    '.etk-toast { --etk-accent: #c9a46a; position: absolute; box-sizing: border-box; display: flex; align-items: center; gap: 10px;',
+    '  padding: 7px 26px 8px 9px; pointer-events: auto; cursor: default;',
+    '  background: #211b16; border: 1px solid #ffffff1c; border-left: 3px solid var(--etk-accent); border-radius: 9px; color: #ece6da;',
+    '  user-select: none; -webkit-user-select: none; animation: etk-in .24s cubic-bezier(.22,1,.36,1) both; }',
+    '.etk-toast.etk-success { --etk-accent: #74d162; }',
+    '.etk-toast.etk-warning { --etk-accent: #ffb02e; }',
+    '.etk-toast.etk-error { --etk-accent: #ff6b57; }',
     '.etk-toast.etk-clickable { cursor: pointer; }',
-    '.etk-toast.etk-front { border-color: rgba(255,200,58,.45); border-left-color: var(--etk-accent);',
-    '  box-shadow: 0 8px 22px rgba(0,0,0,.6), 0 0 10px rgba(255,200,58,.18), inset 0 1px 0 rgba(255,230,180,.09); }',
+    // The cards behind the newest one are darker, by plain colours: a filter would cost a pass over each card.
+    '.etk-toast.etk-behind { background: #1a1511; }',
+    '.etk-toast.etk-behind .etk-icon, .etk-toast.etk-behind .etk-lines { opacity: .55; }',
+    '.etk-toast.etk-front { background: #2c251e; }',
+    '.etk-toast.etk-front.etk-clickable { background: #40372d; }',
     '.etk-toast.etk-out { animation: etk-out .4s ease both; pointer-events: none; }',
     '.etk-toast.etk-bump { animation: etk-bump .26s ease-out both; }',
     '#etk-stack.etk-hud .etk-toast, #etk-stack.etk-bottom-right .etk-toast, #etk-stack.etk-bottom-left .etk-toast { animation-name: etk-in-up; }',
@@ -108,42 +106,38 @@
     '@keyframes etk-in-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }',
     '@keyframes etk-out-down { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(6px); } }',
     '@keyframes etk-bump { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }',
-    '.etk-icon { width: 30px; height: 30px; flex: none; box-sizing: border-box; border-radius: 6px; overflow: hidden;',
-    '  display: flex; align-items: center; justify-content: center;',
-    '  border: 1px solid var(--etk-edge); background: linear-gradient(135deg, var(--etk-tint), rgba(0,0,0,.12));',
-    '  box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }',
-    '.etk-icon img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }',
+    '.etk-icon { width: 32px; height: 32px; flex: none; box-sizing: border-box; border-radius: 8px; overflow: hidden;',
+    '  display: flex; align-items: center; justify-content: center; background: #0f0c0a; }',
+    '.etk-icon img { width: 28px; height: 28px; object-fit: contain; }',
     '.etk-lines { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }',
-    '.etk-cap { font-size: 9.5px; line-height: 1.2; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700;',
-    '  color: var(--etk-accent); opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
-    '.etk-title { font-size: 13px; font-weight: 600; line-height: 1.3; color: #fff;',
+    '.etk-cap { font-size: 10.5px; line-height: 1.2; color: var(--etk-accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+    '.etk-title { font-size: 13px; font-weight: 700; line-height: 1.3; color: #f4efe6;',
     '  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
-    '.etk-body { font-size: 11.5px; line-height: 1.35; color: #a89a82; white-space: pre-line; overflow-wrap: anywhere;',
+    '.etk-body { font-size: 11.5px; line-height: 1.35; color: #a9a196; white-space: pre-line; overflow-wrap: anywhere;',
     '  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }',
     '.etk-toast.etk-front .etk-title { white-space: normal; overflow-wrap: anywhere;',
     '  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }',
-    '.etk-toast.etk-front .etk-body { -webkit-line-clamp: 6; color: #cbbfa8; }',
+    '.etk-toast.etk-front .etk-body { -webkit-line-clamp: 6; color: #d9cfc0; }',
     '.etk-items { display: none; flex-wrap: wrap; gap: 4px; margin-top: 4px; }',
     '.etk-toast.etk-front .etk-items { display: flex; }',
-    '.etk-itemline { font-size: 11.5px; line-height: 1.35; color: #a89a82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+    '.etk-itemline { font-size: 11.5px; line-height: 1.35; color: #a9a196; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
     '.etk-toast.etk-front .etk-itemline { display: none; }',
-    '.etk-chip { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px 1px 2px; border-radius: 4px;',
-    '  background: rgba(20,14,8,.45); border: 1px solid rgba(220,188,120,.11); font-size: 10.5px; line-height: 17px; color: #cbbfa8; }',
+    '.etk-chip { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px 0 2px; border-radius: 6px;',
+    '  background: #0f0c0a; font-size: 10.5px; line-height: 19px; color: #d9cfc0; }',
     '.etk-chip.etk-noimg { padding-left: 6px; }',
-    '.etk-chip img { width: 15px; height: 15px; object-fit: contain; }',
-    '.etk-chip b { color: #f0e8d8; font-weight: 600; }',
-    '.etk-count { position: absolute; top: -7px; left: -7px; min-width: 18px; height: 15px; padding: 0 5px; box-sizing: border-box;',
-    '  border-radius: 8px; background: #FFC83A; color: #2a1f10; font-size: 10px; font-weight: 700; text-shadow: none;',
-    '  line-height: 15px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.5); pointer-events: none; }',
-    '.etk-close { position: absolute; top: 5px; right: 5px; width: 14px; height: 14px; border-radius: 3px; cursor: pointer; opacity: .45; }',
-    '.etk-close:hover { opacity: .95; background: rgba(255,200,58,.15); }',
-    '.etk-close::before, .etk-close::after { content: ""; position: absolute; left: 3px; top: 6.25px; width: 8px; height: 1.5px;',
-    '  background: #cbbfa8; border-radius: 1px; }',
+    '.etk-chip img { width: 16px; height: 16px; object-fit: contain; }',
+    '.etk-chip b { color: #ffc933; font-weight: 700; }',
+    '.etk-count { position: absolute; top: -7px; left: -7px; min-width: 20px; height: 17px; padding: 0 5px; box-sizing: border-box;',
+    '  border-radius: 9px; background: #ffc933; color: #17130f; font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; pointer-events: none; }',
+    '.etk-close { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 5px; cursor: pointer; opacity: .6; }',
+    '.etk-close:hover { opacity: 1; background: #5a4d3e; }',
+    '.etk-close::before, .etk-close::after { content: ""; position: absolute; left: 4px; top: 8.25px; width: 10px; height: 1.5px;',
+    '  background: #ece6da; border-radius: 1px; }',
     '.etk-close::before { transform: rotate(45deg); }',
     '.etk-close::after { transform: rotate(-45deg); }',
-    '.etk-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; overflow: hidden; border-radius: 0 0 4px 0;',
-    '  background: rgba(255,240,210,.06); pointer-events: none; }',
-    '.etk-bar i { display: block; height: 100%; width: 100%; background: var(--etk-accent); opacity: .7; }',
+    '.etk-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; overflow: hidden; border-radius: 0 0 8px 0; pointer-events: none; }',
+    // Scaled, not resized, so running down never lays the page out.
+    '.etk-bar i { display: block; height: 100%; width: 100%; background: var(--etk-accent); opacity: .8; transform-origin: 0 50%; }',
     '.etk-toast.etk-behind .etk-count, .etk-toast.etk-behind .etk-close, .etk-toast.etk-behind .etk-bar { visibility: hidden; }'
   ].join('\n');
   (document.head || document.documentElement).appendChild(style);
@@ -243,16 +237,20 @@
     });
   }
 
+  function setBar(bar, part) {
+    bar.style.transform = 'scaleX(' + part + ')';
+  }
+
   // The thin bar along the bottom shows the time left: it runs down over the box's time and stands still while held.
   function runBar(box, ms) {
     var bar = box.barEl;
     if (!bar) return;
     var part = box.total > 0 ? Math.min(1, ms / box.total) : 1;
     bar.style.transition = 'none';
-    bar.style.width = (part * 100) + '%';
+    setBar(bar, part);
     void bar.offsetWidth;
-    bar.style.transition = 'width ' + ms + 'ms linear';
-    bar.style.width = '0%';
+    bar.style.transition = 'transform ' + ms + 'ms linear';
+    setBar(bar, 0);
   }
 
   function stopBar(box) {
@@ -260,7 +258,7 @@
     if (!bar) return;
     var part = box.total > 0 ? Math.max(0, Math.min(1, box.remaining / box.total)) : 1;
     bar.style.transition = 'none';
-    bar.style.width = (part * 100) + '%';
+    setBar(bar, part);
   }
 
   function setCount(box, count) {
@@ -537,7 +535,6 @@
       s.left = isLeftHung ? px(inset) : '';
       s.right = isLeftHung ? '' : px(inset);
       s.zIndex = String(box.hovered ? Z_FRONT : Z_DECK - depth);
-      s.filter = box.hovered || depth === 0 ? '' : 'brightness(' + DIM[depth] + ')';
       el.classList.toggle('etk-front', box.hovered);
       el.classList.toggle('etk-behind', depth > 0 && !box.hovered);
 

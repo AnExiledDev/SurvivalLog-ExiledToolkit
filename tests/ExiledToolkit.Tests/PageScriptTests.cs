@@ -700,7 +700,7 @@ public class PageScriptTests
         page.Advance(2_000);
         page.Run("dispatch(boxes()[0], 'mouseenter')");
 
-        Assert.Equal("75%", page.Text("part(boxes()[0], 'etk-bar').children[0].style.width"));
+        Assert.Equal("scaleX(0.75)", page.Text("part(boxes()[0], 'etk-bar').children[0].style.transform"));
         Assert.Equal("none", page.Text("part(boxes()[0], 'etk-bar').children[0].style.transition"));
     }
 }

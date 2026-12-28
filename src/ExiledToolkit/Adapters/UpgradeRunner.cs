@@ -38,7 +38,7 @@ internal sealed class UpgradeRunner
     public UpgradeRunner(Action<string> log)
     {
         _log = log;
-        _page = new WebPage(typeof(Plugin).Assembly, "ExiledToolkit.upgrades.js", UpgradePage.Global, UpgradeCommand.NoScriptMessage, log) { Name = "upgrade screen", CheckOffset = 0.7 };
+        _page = new WebPage(typeof(Plugin).Assembly, "ExiledToolkit.upgrades.js", UpgradePage.Global, UpgradeCommand.NoScriptMessage, log) { Name = "upgrade screen", CheckOffset = 0.7, ToolkitScripts = new[] { WebPage.Look } };
         OtherPlayers.Listen(NewsChannel, HearNews);
     }
 

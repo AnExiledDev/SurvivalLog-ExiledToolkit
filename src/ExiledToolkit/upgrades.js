@@ -15,52 +15,85 @@
   // The game may take a while to answer, or never does when the piece is gone. The button works again after this.
   var ANSWER_MS = 4000;
   // The window size, in page pixels, that the screen fits with a margin around it, and the most it grows on a bigger one.
-  var ROOM = { width: 1600, height: 940 };
+  var ROOM = { width: 1420, height: 816 };
   var BIGGEST = 1.15;
   var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
   var CSS = [
-    '#etk-upgrades{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);user-select:none}',
-    '.xu { --gold:#e8b04b; --ok:#7fae62; --leaf:#8cc45f; --red:#e05555; --txt:#f1ece2; --dim:#b0a794; --dark:#847b6c; --bd:rgba(232,176,75,.18); --cell:rgba(255,255,255,.035); }',
-    '.xu, .xu * { box-sizing: border-box; }',
-    '.xu { width: 1560px; height: 900px; display: flex; flex-direction: column; color: var(--txt); font: 15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif; background: linear-gradient(168deg,rgba(38,30,21,.985),rgba(20,16,11,.99)); border: 1px solid var(--bd); border-radius: 10px; box-shadow: 0 24px 80px rgba(0,0,0,.6); overflow: hidden; }',
-    '.xu button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }',
-    '.xu button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }',
-    '.xu-top { height: 56px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 18px 0 22px; border-bottom: 1px solid var(--bd); position: relative; }',
-    '.xu-top::after { content:""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg,var(--gold),transparent 60%); }',
-    '.xu-top h1 { font-size: 20px; margin: 0; font-weight: 600; } .xu-top .sub { color: var(--dim); }',
-    '.xu-prog { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--dim); }',
-    '.xu-bar { width: 190px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; } .xu-bar i { display: block; height: 100%; background: linear-gradient(90deg,var(--ok),var(--leaf)); transition: width .5s; }',
-    '.xu .xu-x { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; font-size: 20px; color: var(--dim); } .xu .xu-x:hover { background: rgba(224,85,85,.25); color: #fff; }',
-    '.xu-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 540px 1fr 450px; }',
-    '.xu-pic { position: relative; border-right: 1px solid var(--bd); display: flex; flex-direction: column; background: radial-gradient(ellipse 75% 55% at 50% 46%,rgba(232,176,75,.13),transparent 75%); min-height: 0; }',
-    '.xu-pic .stage { position: relative; flex: 1; min-height: 0; }',
-    '.xu-pic canvas { position: absolute; inset: 8px 0 0; width: 100%; height: calc(100% - 12px); object-fit: contain; }',
-    '.xu-pic canvas.next { opacity: 0; } .xu-pic.pv canvas.next { animation: xu-pv 2.6s ease-in-out infinite; }',
-    '@keyframes xu-pv { 0%,18% { opacity: 0; } 45%,82% { opacity: 1; } 100% { opacity: 0; } }',
-    '.xu-pic.done canvas.now { animation: xu-done .9s ease-out; } @keyframes xu-done { 0% { filter: brightness(2.1) saturate(1.3); } 100% { filter: none; } }',
-    '.xu-pic .tag { position: absolute; left: 16px; top: 14px; padding: 4px 11px; border-radius: 13px; font-size: 13px; background: rgba(232,176,75,.16); color: var(--gold); border: 1px solid var(--bd); }',
-    '.xu-stats { flex: none; display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--bd); border-top: 1px solid var(--bd); }',
-    '.xu-stats div { background: #1d1710; padding: 9px 14px; min-width: 0; } .xu-stats span { display: block; color: var(--dim); font-size: 13px; } .xu-stats b { font-size: 16px; font-weight: 600; } .xu-stats .ch b { color: var(--leaf); } .xu-stats .ch.worse b { color: var(--gold); } .xu-stats s { color: var(--dark); text-decoration: none; font-weight: 400; }',
-    '.xu-list { padding: 14px 16px; display: grid; gap: 8px; align-content: start; overflow: auto; }',
-    '.xu .trk { display: grid; grid-template-columns: 50px 1fr auto; gap: 14px; align-items: center; padding: 11px 14px 11px 11px; border-radius: 8px; border: 1px solid transparent; background: var(--cell); width: 100%; min-height: 92px; transition: background .15s, border-color .15s; }',
-    '.xu .trk:hover { background: rgba(255,255,255,.06); } .xu .trk.sel { border-color: var(--gold); background: rgba(232,176,75,.1); }',
-    '.xu .trk .ic { width: 50px; height: 50px; border-radius: 8px; background: rgba(0,0,0,.28); display: grid; place-items: center; color: var(--gold); } .xu .trk .ic svg { width: 30px; height: 30px; }',
-    '.xu .trk .nm { font-size: 17px; font-weight: 600; } .xu .trk .nx { color: var(--dim); font-size: 14px; }',
-    '.xu .trk .pips { display: flex; gap: 5px; margin-top: 7px; } .xu .trk .pips i { width: 34px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.12); } .xu .trk .pips i.on { background: var(--leaf); } .xu .trk .pips i.nxt { background: rgba(232,176,75,.55); }',
-    '.xu .chip { font-size: 13px; padding: 3px 11px; border-radius: 12px; white-space: nowrap; border: 1px solid transparent; }',
-    '.xu .chip.go { background: rgba(127,174,98,.2); color: #b5dc95; border-color: rgba(127,174,98,.45); } .xu .chip.no { color: var(--dim); background: rgba(255,255,255,.05); } .xu .chip.lk { color: #eda0a0; background: rgba(224,85,85,.12); } .xu .chip.mx { color: var(--gold); background: rgba(232,176,75,.12); }',
-    '.xu-det { border-left: 1px solid var(--bd); padding: 20px 22px; display: flex; flex-direction: column; min-height: 0; background: rgba(0,0,0,.16); }',
-    '.xu-det h2 { margin: 0; font-size: 22px; font-weight: 600; } .xu-det .lv { color: var(--gold); font-size: 14px; } .xu-det p { margin: 8px 0 0; color: #d9d2c4; }',
-    '.xu-det h3 { font-size: 13px; font-weight: 600; color: var(--dim); margin: 20px 0 8px; }',
-    '.xu .chg { display: grid; grid-template-columns: 1fr auto; gap: 7px 14px; padding: 11px 14px; border-radius: 8px; background: var(--cell); } .xu .chg em { font-style: normal; color: var(--dim); } .xu .chg b { text-align: right; font-weight: 600; } .xu .chg b u { text-decoration: none; color: var(--leaf); } .xu .chg b u.worse { color: var(--gold); }',
-    '.xu .mats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .xu .mat { display: flex; align-items: center; gap: 9px; padding: 6px 9px 6px 6px; border-radius: 8px; background: var(--cell); border: 1px solid rgba(127,174,98,.35); min-width: 0; } .xu .mat.lack { border-color: rgba(224,85,85,.5); }',
-    '.xu .mat img { width: 46px; height: 46px; object-fit: contain; flex: none; } .xu .mat span { display: block; font-size: 13px; line-height: 1.25; color: #d9d2c4; } .xu .mat b { font-size: 14px; color: #b5dc95; } .xu .mat.lack b { color: #f08c8c; }',
-    '.xu .lock { display: flex; gap: 9px; align-items: center; padding: 8px 12px; border-radius: 8px; background: rgba(224,85,85,.1); color: #f0b0b0; margin-bottom: 6px; } .xu .lock.ok { background: rgba(127,174,98,.1); color: #b5dc95; } .xu .lock svg { width: 17px; height: 17px; flex: none; }',
-    '.xu-foot { margin-top: auto; padding-top: 16px; }',
-    '.xu .gbtn { width: 100%; height: 50px; border-radius: 8px; text-align: center; font-size: 17px; font-weight: 600; background: linear-gradient(180deg,#7fae62,#54793b); color: #fff; } .xu .gbtn:hover { filter: brightness(1.12); } .xu .gbtn:active { transform: translateY(1px); } .xu .gbtn:disabled { background: rgba(255,255,255,.07); color: var(--dark); cursor: default; filter: none; }',
-    '.xu-foot small { display: block; text-align: center; color: var(--dark); margin-top: 8px; font-size: 13px; }',
-    '@media (prefers-reduced-motion: reduce) { .xu-pic.pv canvas.next { animation: none; opacity: 1; } .xu-pic.done canvas.now { animation: none; } }',
+    '#etk-upgrades{z-index:2147483000}',
+    '.xu{width:1380px;height:780px;font-size:14px;line-height:1.4}',
+    '.xu button{font:inherit;color:inherit;border:0;text-align:left;cursor:pointer}',
+    '.xu button:focus-visible{outline:2px solid #ffc933;outline-offset:2px}',
+    '.xu-top{flex:none}',
+    '.xu-prog{display:flex;align-items:center;gap:12px;color:#a9a196}',
+    '.xu-prog .ex-bar{width:190px}',
+    '.xu .xu-x{text-align:center}',
+    '.xu-main{flex:1;min-height:0;display:grid;grid-template-columns:480px minmax(0,1fr) 410px}',
+    '.xu-pic{position:relative;display:flex;flex-direction:column;min-height:0;background:#1b2024;border-right:1px solid #ffffff1c}',
+    '.xu-pic .stage{position:relative;flex:1;min-height:0}',
+    '.xu-pic canvas{position:absolute;inset:8px 0 0;width:100%;height:calc(100% - 12px);object-fit:contain}',
+    // The preview fades in and out a few times and stays: a fade that never ends would redraw the screen all along.
+    '.xu-pic canvas.next{opacity:0}',
+    '.xu-pic.pv canvas.next{animation:xu-pv 2.6s ease-in-out 3,xu-stay .5s ease-out 7.8s forwards}',
+    '@keyframes xu-pv{0%,18%{opacity:0}45%,82%{opacity:1}100%{opacity:0}}',
+    '@keyframes xu-stay{from{opacity:0}to{opacity:1}}',
+    // A lit copy of the picture's box fades away after a purchase.
+    '.xu-pic .lit{position:absolute;inset:0;background:#ffc933;opacity:0;pointer-events:none}',
+    '.xu-pic.done .lit{animation:xu-done .9s ease-out}',
+    '@keyframes xu-done{0%{opacity:.35}100%{opacity:0}}',
+    '.xu-pic .tag{position:absolute;left:14px;top:12px;max-width:calc(100% - 28px);padding:4px 11px;border-radius:13px;font-size:13px;font-weight:700;background:#2c251e;color:#ffc933}',
+    '.xu-stats{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 12px 12px}',
+    '.xu-stats div{padding:7px 10px;border-radius:9px;background:#0f0c0a;min-width:0}',
+    '.xu-stats span{display:block;color:#a9a196;font-size:12px}',
+    '.xu-stats b{font-size:15px}',
+    '.xu-stats .ch b{color:#74d162}',
+    '.xu-stats .ch.worse b{color:#ffb02e}',
+    '.xu-stats s{color:#a9a196;text-decoration:none;font-weight:400}',
+    '.xu-list{padding:12px;display:grid;gap:8px;align-content:start;min-height:0;overflow:auto}',
+    '.xu .trk{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:88px;padding:10px 12px 10px 10px;border:2px solid transparent;border-radius:10px;background:#211b16}',
+    '.xu .trk:hover{background:#2c251e}',
+    '.xu .trk.sel{border-color:#ffc933;background:#51442f}',
+    '.xu .trk .ic{width:50px;height:50px;border-radius:10px;background:#0f0c0a;display:grid;place-items:center;color:#ffc933}',
+    '.xu .trk .ic svg{width:30px;height:30px}',
+    '.xu .trk .nm{display:block;font-size:16px;font-weight:700}',
+    '.xu .trk .nx{display:block;color:#a9a196;font-size:13px}',
+    '.xu .trk.sel .nx{color:#d9cfc0}',
+    '.xu .pips{display:flex;gap:5px;margin-top:7px}',
+    '.xu .pips i{width:32px;height:5px;border-radius:3px;background:#0f0c0a}',
+    '.xu .pips i.on{background:#74d162}',
+    '.xu .pips i.nxt{background:#ffc933}',
+    '.xu .side{display:flex;flex-direction:column;align-items:flex-end;gap:7px}',
+    '.xu .needs{display:flex;gap:4px}',
+    '.xu .needs i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;border:1px solid #74d16266;background:#0f0c0a}',
+    '.xu .needs i.lack{border-color:#ff6b57}',
+    '.xu .needs img{width:26px;height:26px;object-fit:contain}',
+    '.xu-det{display:flex;flex-direction:column;min-height:0;padding:14px 4px 14px 16px;background:#2c251e;border-left:1px solid #ffffff1c}',
+    '.xu-det .body{flex:1;min-height:0;overflow:auto;padding-right:10px}',
+    '.xu-det h2{margin:0;font-size:20px}',
+    '.xu-det .lv{color:#ffc933;font-size:13px;font-weight:700}',
+    '.xu-det p{margin:6px 0 0;color:#d9cfc0}',
+    '.xu-det h3{margin:16px 0 7px;font-size:14px;font-weight:700}',
+    '.xu .chg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:10px 12px;border-radius:8px;background:#1b1612}',
+    '.xu .chg em{font-style:normal;color:#a9a196}',
+    '.xu .chg b{text-align:right}',
+    '.xu .chg b u{text-decoration:none;color:#74d162}',
+    '.xu .chg b u.worse{color:#ffb02e}',
+    '.xu .mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}',
+    '.xu .mat{display:flex;align-items:center;gap:9px;min-width:0;padding:5px 8px 5px 5px;border-radius:8px;background:#1b1612}',
+    '.xu .mat img{width:44px;height:44px;object-fit:contain;flex:none}',
+    '.xu .mat div{min-width:0}',
+    '.xu .mat span{display:block;font-size:13px;line-height:1.25;color:#d9cfc0}',
+    '.xu .mat b{color:#74d162}',
+    '.xu .mat.lack b{color:#ff8a78}',
+    '.xu .lock{display:flex;gap:9px;align-items:center;margin-bottom:6px;padding:8px 12px;border-radius:8px;background:#1b1612;color:#ff8a78}',
+    '.xu .lock.ok{color:#74d162}',
+    '.xu .lock svg{width:17px;height:17px;flex:none}',
+    '.xu-foot{flex:none;padding:12px 12px 0 0}',
+    '.xu .gbtn{width:100%;height:44px;border-radius:9px;text-align:center;font-size:16px;font-weight:700;background:#ffc933;color:#17130f}',
+    '.xu .gbtn:hover{background:#ffd75e}',
+    '.xu .gbtn:disabled{background:#40372d;color:#d9cfc0;opacity:1;cursor:default}',
+    '.xu-foot small{display:block;margin-top:7px;text-align:center;color:#a9a196;font-size:12px}',
+    '@media (prefers-reduced-motion:reduce){.xu-pic.pv canvas.next{animation:none;opacity:1}.xu-pic.done .lit{animation:none}}',
   ].join('\n');
 
   var backdrop = null;
@@ -70,6 +103,8 @@
   var picked = null;
   // Set from the click on Upgrade until the game answers, so a second click can't buy the step after it.
   var waiting = 0;
+  // The track and step in the right column.
+  var shownStep = '';
   // The last picture's parts, kept while the same picture is shown.
   var picture = null;
 
@@ -85,9 +120,10 @@
     picked = null;
     backdrop = document.createElement('div');
     backdrop.id = 'etk-upgrades';
+    backdrop.className = 'ex-mask';
     root = document.createElement('div');
-    root.className = 'xu';
-    root.innerHTML = '<div class="xu-top"></div><div class="xu-main"><section class="xu-pic"><div class="stage"><canvas class="now"></canvas><canvas class="next"></canvas><div class="tag"></div></div><div class="xu-stats"></div></section><section class="xu-list"></section><section class="xu-det"></section></div>';
+    root.className = 'ex-ui ex-win xu';
+    root.innerHTML = '<div class="ex-head xu-top"></div><div class="xu-main"><section class="xu-pic"><div class="stage"><canvas class="now"></canvas><canvas class="next"></canvas><div class="lit"></div><div class="tag"></div></div><div class="xu-stats"></div></section><section class="xu-list ex-scroll"></section><section class="xu-det"></section></div>';
     root.addEventListener('click', onClick);
     fitWindow();
 
@@ -136,13 +172,24 @@
     var done = data.tracks.reduce(function (sum, one) { return sum + one.done; }, 0);
     var all = data.tracks.reduce(function (sum, one) { return sum + one.steps; }, 0);
 
-    part('.xu-top').innerHTML = '<h1>' + esc(data.title) + '</h1><span class="sub">' + esc(data.sub) + '</span><div class="xu-prog"><span>' + esc(fill(words.progress, done, all)) + '</span><div class="xu-bar"><i style="width:' + (done / all * 100) + '%"></i></div></div><button class="xu-x" aria-label="' + esc(words.close) + '">&times;</button>';
-    part('.xu-stats').innerHTML = data.stats.map(function (stat) { return statHtml(stat, step); }).join('');
-    part('.xu-list').innerHTML = data.tracks.map(function (one) { return trackHtml(one, one === track); }).join('');
-    part('.xu-det').innerHTML = step ? stepHtml(track, step) : finishedHtml(track);
+    write('.xu-top', '<span class="ex-title">' + esc(data.title) + '</span><span class="ex-sub">' + esc(data.sub) + '</span><span class="ex-gap"></span><div class="xu-prog"><span>' + esc(fill(words.progress, done, all)) + '</span><div class="ex-bar"><i style="transform:scaleX(' + done / all + ')"></i></div></div><button class="ex-x xu-x">X</button>');
+    write('.xu-stats', data.stats.map(function (stat) { return statHtml(stat, step); }).join(''));
+    write('.xu-list', data.tracks.map(function (one) { return trackHtml(one, one === track); }).join(''));
+    writeDetail(track, step);
     part('.xu-pic').classList.toggle('pv', !!(step && data.picture));
     part('.tag').textContent = step ? fill(words.preview, step.name) : data.yours;
     drawPictures(step);
+  }
+
+  // Keeps the player's place when the same step is drawn again, as after a click on Upgrade.
+  function writeDetail(track, step) {
+    var isSame = shownStep === track.id + ' ' + track.done;
+    var top = isSame && step ? part('.xu-det .body').scrollTop : 0;
+
+    shownStep = track.id + ' ' + track.done;
+    write('.xu-det', step ? stepHtml(track, step) : finishedHtml(track));
+
+    if (top) part('.xu-det .body').scrollTop = top;
   }
 
   function statHtml(stat, step) {
@@ -158,22 +205,32 @@
     var step = track.next;
     var state = stateOf(step);
     var label = { mx: words.max, lk: words.locked, no: words.lack, go: words.ready }[state];
+    var color = { mx: '', lk: ' bad', no: ' warn', go: ' good' }[state];
     var pips = '';
 
     for (var i = 0; i < track.steps; i++) pips += '<i class="' + (i < track.done ? 'on' : i === track.done ? 'nxt' : '') + '"></i>';
 
-    return '<button class="trk' + (isPicked ? ' sel' : '') + '" data-t="' + esc(track.id) + '"><span class="ic">' + track.icon + '</span><span><span class="nm">' + esc(track.name) + '</span><br><span class="nx">' + esc(step ? fill(words.next, step.name) : words.maxed) + '</span><span class="pips">' + pips + '</span></span><span class="chip ' + state + '">' + esc(label) + '</span></button>';
+    return '<button class="trk' + (isPicked ? ' sel' : '') + '" data-t="' + esc(track.id) + '"><span class="ic">' + track.icon + '</span><span><span class="nm">' + esc(track.name) + '</span><span class="nx">' + esc(step ? fill(words.next, step.name) : words.maxed) + '</span><span class="pips">' + pips + '</span></span><span class="side"><span class="ex-pill' + color + '">' + esc(label) + '</span>' + needsHtml(step) + '</span></button>';
+  }
+
+  // The next step's materials as small pictures, red for the ones the player is short of.
+  function needsHtml(step) {
+    if (!step || !step.cost.length) return '';
+
+    return '<span class="needs">' + step.cost.map(function (cost) {
+      return '<i' + (cost.have < cost.need ? ' class="lack"' : '') + '><img src="' + esc(cost.icon) + '" alt=""></i>';
+    }).join('') + '</span>';
   }
 
   function finishedHtml(track) {
-    return '<span class="lv">' + esc(track.name) + '</span><h2>' + esc(data.words.maxed) + '</h2><p>' + esc(track.last) + '</p>';
+    return '<div class="body ex-scroll"><span class="lv">' + esc(track.name) + '</span><h2>' + esc(data.words.maxed) + '</h2><p>' + esc(track.last) + '</p></div>';
   }
 
   function stepHtml(track, step) {
     var words = data.words;
     var state = stateOf(step);
     var changed = data.stats.filter(function (stat) { return step.stats[stat.id]; });
-    var html = '<span class="lv">' + esc(track.name) + ' ' + esc(fill(words.step, track.done + 1, track.steps)) + '</span><h2>' + esc(step.name) + '</h2><p>' + esc(step.text) + '</p>';
+    var html = '<div class="body ex-scroll"><span class="lv">' + esc(track.name) + ' ' + esc(fill(words.step, track.done + 1, track.steps)) + '</span><h2>' + esc(step.name) + '</h2><p>' + esc(step.text) + '</p>';
 
     if (changed.length) {
       html += '<h3>' + esc(words.changes) + '</h3><div class="chg">' + changed.map(function (stat) {
@@ -197,7 +254,7 @@
 
     var label = state === 'lk' ? words.locked : state === 'no' ? words.lack : words.buy;
 
-    return html + '<div class="xu-foot"><button class="gbtn"' + (state !== 'go' || waiting ? ' disabled' : '') + '>' + esc(label) + '</button><small>' + esc(words.paid) + '</small></div>';
+    return html + '</div><div class="xu-foot"><button class="gbtn"' + (state !== 'go' || waiting ? ' disabled' : '') + '>' + esc(label) + '</button><small>' + esc(words.paid) + '</small></div>';
   }
 
   function stateOf(step) {
@@ -392,9 +449,20 @@
     stopWaiting();
     if (backdrop) backdrop.remove();
     backdrop = root = data = picture = null;
+    shownStep = '';
   }
 
   function part(selector) { return root.querySelector(selector); }
+
+  // Leaves a part alone when what it shows hasn't changed.
+  function write(selector, html) {
+    var box = part(selector);
+
+    if (box.__written === html) return;
+
+    box.__written = html;
+    box.innerHTML = html;
+  }
 
   function fill(text) {
     var values = arguments;
@@ -407,6 +475,7 @@
   }
 
   function addStyle() {
+    window.ExiledLook.dress(document);
     if (document.getElementById('etk-upgrades-style')) return;
 
     var style = document.createElement('style');
