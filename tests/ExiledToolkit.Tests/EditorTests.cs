@@ -169,7 +169,7 @@ public sealed class EditorTests : IDisposable
 
         _engine.Execute("var html = tab.ghostHtml(sunlight);");
 
-        Assert.True(Bool("html.indexOf('IN TOTAL') > 0"));
+        Assert.True(Bool("html.indexOf('In total') > 0"));
         Assert.True(Bool("html.indexOf('>+15%<') > 0 && html.indexOf('>+30%<') > 0 && html.indexOf('>+45%<') > 0"));
         Assert.Equal("+45%", _engine.Evaluate("tab.totalText(sunlight, 2, false)").AsString());
     }
@@ -193,9 +193,9 @@ public sealed class EditorTests : IDisposable
 
         _engine.Execute("var html = tab.ghostHtml(sunlight);");
 
-        Assert.False(Bool("html.indexOf('IN TOTAL') >= 0"));
+        Assert.False(Bool("html.indexOf('In total') >= 0"));
         Assert.False(Bool("html.indexOf('+90%') >= 0"));
-        Assert.True(Bool("html.indexOf('WHAT IT DOES') > 0"));
+        Assert.True(Bool("html.indexOf('What it does') > 0"));
     }
 
     [Fact]
@@ -646,7 +646,7 @@ public sealed class EditorTests : IDisposable
             var f = { scripts: ['S'], usedBy: [1, 2, 3, 4], finishes: [] }, html = t.gameCardsHtml(f);
             """);
 
-        Assert.Contains("WHAT THE GAME SAYS", Str("html"));
+        Assert.Contains("What the game says", Str("html"));
         Assert.Contains(">Steady Hands<", Str("html"));
         Assert.Contains(">Work 10% faster.<", Str("html"));
         Assert.Contains("By level: 10% / 20%", Str("html"));

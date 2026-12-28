@@ -4,6 +4,7 @@
 
 - Made for Survival Log 1.2.25264.
 - The new look of my mods' windows now lives here, so they all match. You won't notice it until those mods are updated to use it.
+- The reward editor in More Rewards' Rewards tab and New Loop Plus' Talents tab has a new look, and it opens, searches and picks rewards much faster. It shows a long list a few rows at a time and only redraws what changed.
 - For mod authors: `WebPage.Look` gives a page script the shared styles and helpers that redraw only what changed. The steps are in the README.
 
 ## 0.50.2

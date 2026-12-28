@@ -4,11 +4,13 @@
 // use. T is the tab's side: its state (st), its styles, names and messages, and the parts each tab draws its own way.
 // The tab fills T before anything is drawn, and sets T.levelsAddUp before it calls make, since a few effects are
 // worded differently there. T.words holds the tab's words, which Exiled's Toolkit sends (WebPage.EditorTab).
+// T.listView makes the list draw a page of rows at a time and rewrite only the rows that changed; a tab without it
+// writes its whole list from T.rowsHtml each time.
 // A newer copy of this script replaces an older one; an older one never replaces a newer one.
 (function () {
-  if (window.ExiledEditor && window.ExiledEditor.version >= 3) return;
+  if (window.ExiledEditor && window.ExiledEditor.version >= 4) return;
 
-  window.ExiledEditor = { version: 3, make };
+  window.ExiledEditor = { version: 4, make };
 
   function make(T) {
       const MAX_LEVELS = 10;
@@ -44,7 +46,7 @@
 
       const NO_SCRIPT = ['', 'Buff_Empty'];
 
-      const VARS = '--hl:#FFC83A;--hl-glow:rgba(255,200,58,0.35);--tm:#f0e8d8;--td:#a89a82;--tmeta:#7a6e5a;--bl:rgba(220,188,120,0.16);--bd2:rgba(220,188,120,0.10);';
+      const VARS = '--hl:#ffc933;--hl-glow:#0000;--tm:#ece6da;--td:#a9a196;--tmeta:#8b8276;--bl:#ffffff1c;--bd2:#ffffff12;';
 
       function scopedCss() {
         return T.CSS.map(line => {
@@ -1745,7 +1747,7 @@
 
         if (!cards.length) return '';
 
-        return '<h4>' + L('WHAT THE GAME SAYS') + '</h4>' + cards.map(c => '<div class="fxd-gc">' +
+        return '<h4>' + L('What the game says') + '</h4>' + cards.map(c => '<div class="fxd-gc">' +
           '<div class="n">' + esc(textIn(c.name, lang)) + '</div><div class="d">' + esc(textIn(c.desc, lang)) + '</div>' +
           (extra(c) ? '<div class="m">' + esc(extra(c)) + '</div>' : '') + '</div>').join('');
       }
@@ -2045,11 +2047,26 @@
       const searchWords = () => String(T.st.q || '').toLowerCase().split(/\s+/).filter(w => w);
 
       // A search looks through the reward's number, its name, every level's text and what it gives, in both languages.
+      // An unchanged reward keeps its text, so typing does not put 400 of them together on every key.
+      const searchTexts = new WeakMap();
+
       function searchText(id) {
         const e = entryOrGhost(id);
 
         if (!e) return String(id);
 
+        const kept = searchTexts.get(e);
+
+        if (kept) return kept;
+
+        const text = searchTextOf(id, e);
+
+        if (isGhost(e)) searchTexts.set(e, text);
+
+        return text;
+      }
+
+      function searchTextOf(id, e) {
         const parts = [String(id), nameOf(e, 'en'), nameOf(e, 'zh')];
 
         range(e.levels.length).forEach(i => parts.push(descOf(e, i, 'en'), descOf(e, i, 'zh')));
@@ -2079,7 +2096,7 @@
       // Shown in place of the rows when the search finds nothing.
       function noMatchHtml() {
         const q = esc(T.st.q || '');
-        const all = T.st.view !== 'all' ? '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SEARCH ALL REWARDS') + '</span>' : '';
+        const all = T.st.view !== 'all' ? '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('Search all rewards') + '</span>' : '';
 
         return '<div class="nomatch">' + Lf('Nothing matches "{0}".', '<b>' + q + '</b>') + all + '</div>';
       }
@@ -2094,8 +2111,210 @@
 
         if (!list) return;
 
+        if (T.listView) {
+          // A search shows its first finds, not the reward that is open.
+          drawList(Object.assign(T.listView(), { at: -1 }), true);
+
+          return;
+        }
+
         list.innerHTML = T.rowsHtml();
         list.scrollTop = 0;
+      }
+
+      // ---- Drawing only what changed ----
+
+      const ROWS_AT_ONCE = 40;
+      const ICONS_AT_ONCE = 90;
+      const MORE_WITHIN = 600;
+
+      const setHidden = (el, isHidden) => { if (el.hidden !== isHidden) el.hidden = isHidden; };
+
+      function setHtml(el, html) {
+        if (el.__html === html) return false;
+
+        el.__html = html;
+        el.innerHTML = html;
+
+        return true;
+      }
+
+      // Fills a box with named parts, each in an element of its own. Only a part whose HTML is new is written. A part
+      // that stays the same gets its fields put back, so a number that was typed but not accepted does not stay in the box.
+      function drawParts(host, parts) {
+        const kept = host.__parts || (host.__parts = new Map());
+        const isUsed = new Set();
+        let at = host.firstChild;
+
+        parts.forEach(p => {
+          if (!p.html) return;
+
+          let el = kept.get(p.key);
+
+          if (!el) {
+            el = host.ownerDocument.createElement('div');
+            kept.set(p.key, el);
+          }
+
+          isUsed.add(p.key);
+
+          if (!setHtml(el, p.html)) resetFields(el);
+
+          if (el === at) at = at.nextSibling;
+          else host.insertBefore(el, at);
+        });
+
+        kept.forEach((el, key) => {
+          if (isUsed.has(key)) return;
+
+          host.removeChild(el);
+          kept.delete(key);
+        });
+      }
+
+      function resetFields(el) {
+        el.querySelectorAll('input,select').forEach(f => {
+          if (f.type === 'checkbox') {
+            if (f.checked !== f.defaultChecked) f.checked = f.defaultChecked;
+          } else if (f.tagName === 'SELECT') {
+            const at = Array.prototype.findIndex.call(f.options, o => o.defaultSelected);
+
+            if (f.selectedIndex !== Math.max(0, at)) f.selectedIndex = Math.max(0, at);
+          } else if (f.value !== f.defaultValue) f.value = f.defaultValue;
+        });
+      }
+
+      // Draws the first rows of a long list, and more as it is scrolled. Each row is one element. A redraw writes only
+      // the rows that changed, and a row that is only picked or unpicked gets a new class and nothing else.
+      // options: isNew starts again from the top, upTo is a row that has to be drawn, page is how many come at a time.
+      function drawPaged(el, count, htmlAt, options) {
+        const o = options || {};
+        const old = el.__rows || [];
+        const page = o.page || ROWS_AT_ONCE;
+        const wanted = Math.min(count, Math.max(page, o.isNew ? 0 : old.length, (o.upTo || 0) + 1));
+        const rows = range(wanted).map(htmlAt);
+
+        writeRows(el, old, rows);
+        el.__rows = rows;
+        el.__more = { count, htmlAt, page };
+
+        if (!el.__isPaged) {
+          el.__isPaged = true;
+          el.addEventListener('scroll', onPagedScroll, { passive: true });
+        }
+
+        if (o.isNew && el.__isScrolled) {
+          el.scrollTop = 0;
+          el.__isScrolled = false;
+        }
+      }
+
+      function onPagedScroll(ev) {
+        const el = ev.currentTarget;
+        const more = el.__more;
+        const at = el.__rows.length;
+
+        el.__isScrolled = true;
+
+        if (at >= more.count || el.scrollTop + el.clientHeight < el.scrollHeight - MORE_WITHIN) return;
+
+        const rows = range(Math.min(more.page, more.count - at)).map(i => more.htmlAt(at + i));
+
+        el.insertAdjacentHTML('beforeend', rows.join(''));
+        el.__rows = el.__rows.concat(rows);
+      }
+
+      function writeRows(el, old, rows) {
+        const changed = [];
+
+        if (old.length === rows.length) rows.forEach((r, i) => { if (r !== old[i]) changed.push(i); });
+
+        if (old.length === rows.length && !changed.length) return;
+
+        if (old.length === rows.length && changed.length <= ROWS_AT_ONCE / 4) {
+          const nodes = changed.map(i => el.children[i]);
+
+          changed.forEach((i, n) => patchRow(nodes[n], old[i], rows[i]));
+
+          return;
+        }
+
+        el.innerHTML = rows.join('');
+      }
+
+      function patchRow(node, was, now) {
+        const end = now.indexOf('>');
+        const cls = /class="([^"]*)"/.exec(now.slice(0, end));
+
+        if (cls && was.slice(was.indexOf('>')) === now.slice(end)) node.className = cls[1];
+        else node.outerHTML = now;
+      }
+
+      // The tab's window: a head, the notes under it, the list with its search box on the left and the open reward on
+      // the right. v holds what the tab wants in each: top, notes, wait (in place of the rest while nothing is
+      // read yet), hasSearch, chips, list (as T.listView gives it), ed (parts for drawParts) and edKey, which changes
+      // when something else is opened, so the right side starts at its top again.
+      function drawTab(v) {
+        const root = T.st.root;
+        let box = root.__box;
+
+        if (!box) box = root.__box = buildTab(root);
+
+        setHtml(box.top, v.top);
+        setHtml(box.notes, v.notes || '');
+        setHtml(box.wait, v.wait || '');
+        setHidden(box.wait, !v.wait);
+        setHidden(box.main, !!v.wait);
+
+        if (v.wait) return;
+
+        if (box.lang !== T.st.lang) {
+          box.lang = T.st.lang;
+          box.search.innerHTML = searchHtml();
+        }
+
+        const input = box.search.querySelector('input');
+
+        if (input.value !== T.st.q) input.value = T.st.q;
+
+        box.search.querySelector('.clr').classList.toggle('is-hid', !T.st.q);
+        setHidden(box.search, !v.hasSearch);
+        setHtml(box.chips, v.chips);
+
+        const isNewList = box.listKey !== v.list.key;
+
+        drawList(v.list, isNewList);
+        drawParts(box.ed, v.ed);
+
+        if (isNewList) showSelectedRow();
+
+        if (box.edKey !== v.edKey) {
+          box.edKey = v.edKey;
+          box.ed.scrollTop = 0;
+        }
+      }
+
+      function buildTab(root) {
+        const c = T.cls;
+
+        root.classList.add('is-win');
+        root.innerHTML = '<div class="' + c + '-top"></div><div></div><div class="' + c + '-wait"></div>' +
+          '<div class="' + c + '-main"><div class="' + c + '-side"><div></div><div class="' + c + '-chips"></div><div class="col-h"></div>' +
+          '<div class="' + c + '-list" data-list></div></div><div class="ed"></div></div>';
+
+        const [top, notes, wait, main] = root.children;
+        const [search, chips, head, list] = main.firstChild.children;
+
+        return { top, notes, wait, main, search, chips, head, list, ed: main.lastChild, lang: null };
+      }
+
+      // list: key (changes when the list shows something else), head, count, rowAt and at, the picked row or -1.
+      function drawList(list, isNew) {
+        const box = T.st.root.__box;
+
+        box.listKey = list.key;
+        setHtml(box.head, list.head);
+        drawPaged(box.list, list.count, list.rowAt, { isNew, upTo: list.at });
       }
 
       function clearSearch() {
@@ -2142,9 +2361,21 @@
       // The attributes that tell one field from another, so the cursor can go back to the same one after a redraw.
       const FOCUS_ATTRS = ['data-a', 'data-k', 'data-c', 'data-v'];
 
+      const MIN_WIN_H = 480;
+      const BELOW_WIN = 8;
+
       function fitHeight() {
         const root = T.st.root;
         const pane = root ? root.closest('.pane') : null;
+
+        if (pane && root.classList.contains('is-win')) {
+          const top = root.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop;
+
+          root.style.setProperty('--win-h', Math.max(MIN_WIN_H, Math.floor(pane.clientHeight - top - BELOW_WIN)) + 'px');
+
+          return;
+        }
+
         const ed = root ? root.querySelector('.ed') : null;
 
         if (!pane || !ed) return;
@@ -2281,18 +2512,29 @@
         return '<div class="pv-bar">' + L('As the game shows it') + '<span class="mini">' + mini('en', 'EN') + mini('zh', '中文') + '</span></div>'; // text-rules: the button names the language in that language
       }
 
-      function editorHtml(e) {
+      // The open reward, as the parts drawParts takes.
+      function editorParts(e) {
         const ghost = isGhost(e);
-        let html = pvBarHtml() + T.previewHtml(e) + T.whyHtml(e, ghost);
+        const parts = [
+          { key: 'bar', html: pvBarHtml() },
+          { key: 'pv', html: T.previewHtml(e) },
+          { key: 'why', html: T.whyHtml(e, ghost) }
+        ];
 
-        if (ghost) return html + ghostHtml(e);
+        if (ghost) return parts.concat({ key: 'ghost', html: ghostHtml(e) });
 
-        if (e.frozen) return html + T.actionsHtml(e);
+        if (!e.frozen) {
+          parts.push(
+            { key: 'look', html: e.fresh ? T.lookHtml(e) : '' },
+            { key: 'gives', html: T.givesHtml(e) },
+            ...(T.levelParts ? T.levelParts(e) : [{ key: 'levels', html: T.levelsHtml(e) }]),
+            { key: 'text', html: T.textHtml(e) });
+        }
 
-        if (e.fresh) html += T.lookHtml(e);
-
-        return html + T.givesHtml(e) + T.levelsHtml(e) + T.textHtml(e) + T.actionsHtml(e);
+        return parts.concat({ key: 'acts', html: T.actionsHtml(e) });
       }
+
+      const editorHtml = e => editorParts(e).map(p => p.html).join('');
 
       function hasNoScript(e) {
         const base = e.base;
@@ -2306,8 +2548,8 @@
         return (names ? '<div class="nnote">' + Lf('It gives: {0}', '<b>' + names + '</b>') + '</div>' : '') +
           ghostLevelsHtml(e) +
           '<div class="ed-acts">' +
-          '<span class="gbtn" data-a="edit">' + L('CHANGE THIS REWARD') + '</span>' +
-          '<span class="gbtn dim" data-a="copy">' + L('COPY INTO A NEW REWARD') + '</span>' +
+          '<span class="gbtn" data-a="edit">' + L('Change this reward') + '</span>' +
+          '<span class="gbtn dim" data-a="copy">' + L('Copy into a new reward') + '</span>' +
           '</div>';
       }
 
@@ -2325,10 +2567,10 @@
           (sums ? '<td class="t">' + esc(totalText(e, i, zh)) + '</td>' : '') +
           '<td>' + esc(descOf(e, i, T.st.lang)) + '</td>' +
           '</tr>').join('');
-        const head = '<tr><th>' + L('LEVEL') + '</th><th>' + L('COST') + '</th>' +
-          (sums ? '<th>' + L('IN TOTAL') + '</th><th>' + L('CARD TEXT') + '</th>' : '<th>' + L('WHAT IT DOES') + '</th>') + '</tr>';
+        const head = '<tr><th>' + L('Level') + '</th><th>' + L('Cost') + '</th>' +
+          (sums ? '<th>' + L('In total') + '</th><th>' + L('Card text') + '</th>' : '<th>' + L('What it does') + '</th>') + '</tr>';
 
-        return '<div class="lvs is-ghost"><b>' + L('LEVELS') + '</b>' +
+        return '<div class="lvs is-ghost"><b>' + L('Levels') + '</b>' +
           '<span class="total">' + Ln('To max level: {0} point', 'To max level: {0} points', total, '<b>' + numText(total) + '</b>') + '</span></div>' +
           '<table class="lt glv">' + head + rows + '</table>' + (sums ? totalNoteHtml(e) : '');
       }
@@ -2337,7 +2579,7 @@
       // another way.
       function totalNoteHtml(e) {
         const stacks = e ? e.gives.reduce((all, g) => all.concat(numsOf(g.fx).map(p => p.stack)), []) : [];
-        const lines = [L('Each level adds to the ones below it. IN TOTAL is what the player has from that level and every level before it.')];
+        const lines = [L('Each level adds to the ones below it. In total is what the player has from that level and every level before it.')];
 
         if (stacks.indexOf('times') >= 0) lines.push(L('Discounts multiply: two levels of 10% off make 19% off.'));
 
@@ -2379,7 +2621,10 @@
         const pv = T.st.root ? T.st.root.querySelector('.pv') : null;
         const e = entryOrGhost(T.st.sel);
 
-        if (pv && e) pv.replaceWith(h(T.previewHtml(e)));
+        const isPart = pv && pv.parentNode.__html !== undefined;
+
+        if (isPart && e) setHtml(pv.parentNode, T.previewHtml(e));
+        else if (pv && e) pv.replaceWith(h(T.previewHtml(e)));
 
         T.footer();
       }
@@ -2388,7 +2633,16 @@
 
       const winEl = () => document.querySelector('#slmm .win') || T.st.root;
 
+      // What a search in the picker looks through, kept while the picker is open.
+      let haystacks = new Map();
+
       function haystack(f) {
+        if (!haystacks.has(f)) haystacks.set(f, haystackOf(f));
+
+        return haystacks.get(f);
+      }
+
+      function haystackOf(f) {
         const names = f.usedBy.concat(f.finishes).map(id => T.st.byId[id] ? T.st.byId[id].name.en + ' ' + T.st.byId[id].name.zh : '');
 
         return [f.en, f.zh, f.what[0], f.what[1], f.scripts.join(' ')].concat(names).join(' ').toLowerCase();
@@ -2430,43 +2684,63 @@
 
         if (!el || !e) return;
 
-        if (full) {
-          el.innerHTML = '<div class="fxp-card">' + T.pickerHead(e) + '<div class="fxp-bd"></div><div class="fxp-ft"></div></div>';
+        const isNew = full || !el.__slots;
 
-          const input = el.querySelector('.fxp-q input');
+        if (isNew) buildPicker(el, e);
 
-          if (input) {
-            input.focus();
-            input.setSelectionRange(input.value.length, input.value.length);
-          }
-        }
-
+        const p = T.st.picker;
+        const slots = el.__slots;
         const lists = pickerLists();
-        const listEl = el.querySelector('.fxp-list');
-        const scroll = listEl ? listEl.scrollTop : 0;
+        const shows = [p.q, p.src, p.cat].join('\n');
 
-        if (!lists.shown.some(f => f.id === T.st.picker.selId)) T.st.picker.selId = lists.shown.length ? lists.shown[0].id : '';
+        if (!lists.shown.some(f => f.id === p.selId)) p.selId = lists.shown.length ? lists.shown[0].id : '';
 
-        el.querySelector('.fxp-bd').innerHTML = railHtml(lists.bySrc) + listHtml(e, lists.shown) + T.detailHtml(e, lists.shown);
-        el.querySelector('.fxp-ft').innerHTML = Ln('{0} effect', '{0} effects', lists.shown.length) + '<span class="sp"></span>' + L('Double-click or Enter adds &middot; Esc closes');
+        if (!isNew) slots.src.innerHTML = h(T.pickerHead(e)).querySelector('.fxp-src').innerHTML;
 
-        const newList = el.querySelector('.fxp-list');
+        const items = pickerItems(lists.shown);
+        const at = items.findIndex(f => f.id === p.selId);
 
-        if (newList) newList.scrollTop = scroll;
+        setHtml(slots.rail, h(railHtml(lists.bySrc)).innerHTML);
+        drawPaged(slots.list, items.length || 1, i => items.length ? itemHtml(e, items[i]) : noEffectHtml(), { isNew: slots.shows !== shows, upTo: at });
+
+        if (setHtml(slots.detail, h(T.detailHtml(e, lists.shown)).innerHTML) && !isNew) slots.detail.scrollTop = 0;
+
+        setHtml(slots.foot, Ln('{0} effect', '{0} effects', lists.shown.length) + '<span class="sp"></span>' + L('Double-click or Enter adds &middot; Esc closes'));
+
+        // Opened to replace an effect, the list starts at that one.
+        if (isNew && at > 0) slots.list.children[at].scrollIntoView({ block: 'center' });
+
+        slots.shows = shows;
+      }
+
+      function buildPicker(el, e) {
+        haystacks = new Map();
+        el.innerHTML = '<div class="fxp-card">' + T.pickerHead(e) +
+          '<div class="fxp-bd"><div class="fxp-rail"></div><div class="fxp-list"></div><div class="fxd"></div></div><div class="fxp-ft"></div></div>';
+
+        const body = el.querySelector('.fxp-bd');
+        const input = el.querySelector('.fxp-q input');
+
+        el.__slots = { src: el.querySelector('.fxp-src'), rail: body.children[0], list: body.children[1], detail: body.children[2], foot: el.querySelector('.fxp-ft') };
+
+        if (!input) return;
+
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
       }
 
       function railHtml(bySrc) {
         const p = T.st.picker;
         const item = (v, label, n) => '<div class="ri' + (p.cat === v ? ' is-on' : '') + (n === 0 ? ' is-zero' : '') + '" data-a="cat" data-v="' + v + '"><span>' + label + '</span><b>' + n + '</b></div>';
 
-        return '<div class="fxp-rail"><div class="rh">' + L('KIND') + '</div>' +
+        return '<div class="fxp-rail"><div class="rh">' + L('Kind') + '</div>' +
           item('all', L('Everything'), bySrc.length) +
           CATS.map(c => item(c.id, L(c.en, c.zh), bySrc.filter(f => f.cat === c.id).length)).join('') +
           '</div>';
       }
 
       function cardMeta(e, f) {
-        if (e.gives.some(g => g.fx === f)) return '<span class="tg ex">' + L('ADDED') + '</span>';
+        if (e.gives.some(g => g.fx === f)) return '<span class="tg ex">' + L('Added') + '</span>';
 
         if (f.finishes.length) return Lf('Finishes {0}', esc(talentName(f.finishes[0])));
 
@@ -2477,31 +2751,32 @@
         return f.usedBy.length > 1 ? Lf('Used by {0} +{1}', user, f.usedBy.length - 1) : Lf('Used by {0}', user);
       }
 
-      function listHtml(e, shown) {
-        if (!shown.length) return '<div class="fxp-list"><div class="fxp-none">' + L('Nothing matches. Try fewer words, or another kind on the left.') + '</div></div>';
+      const noEffectHtml = () => '<div class="fxp-none">' + L('Nothing matches. Try fewer words, or another kind on the left.') + '</div>';
 
-        const groups = CATS.map(c => {
-          const mine = shown.filter(f => f.cat === c.id);
+      // The picker's list, with each kind's heading ahead of its effects.
+      const pickerItems = shown => CATS.reduce((all, c) => {
+        const mine = shown.filter(f => f.cat === c.id);
 
-          if (!mine.length) return '';
+        return mine.length ? all.concat({ heading: c }, mine) : all;
+      }, []);
 
-          return '<div class="ch">' + L(c.en, c.zh).toUpperCase() + '</div>' + mine.map(f => {
-            const cls = ['fxc'];
+      function itemHtml(e, f) {
+        if (f.heading) return '<div class="ch">' + L(f.heading.en, f.heading.zh) + '</div>';
 
-            if (f.id === T.st.picker.selId) cls.push('is-sel');
+        const cls = ['fxc'];
 
-            if (e.gives.some(g => g.fx === f)) cls.push('is-added');
+        if (f.id === T.st.picker.selId) cls.push('is-sel');
 
-            return '<div class="' + cls.join(' ') + '" data-a="card" data-v="' + esc(f.id) + '">' +
-              '<img src="' + esc(fxIcon(f)) + '" alt="">' +
-              '<div><div class="fxc-n">' + esc(fxName(f, T.st.lang === 'zh')) + '</div>' +
-              '<div class="fxc-w">' + esc(L(f.what[0], f.what[1])) + '</div>' +
-              '<div class="fxc-m">' + T.srcTag(f) + cardMeta(e, f) + '</div></div></div>';
-          }).join('');
-        }).join('');
+        if (e.gives.some(g => g.fx === f)) cls.push('is-added');
 
-        return '<div class="fxp-list">' + groups + '</div>';
+        return '<div class="' + cls.join(' ') + '" data-a="card" data-v="' + esc(f.id) + '">' +
+          '<img src="' + esc(fxIcon(f)) + '" alt="">' +
+          '<div><div class="fxc-n">' + esc(fxName(f, T.st.lang === 'zh')) + '</div>' +
+          '<div class="fxc-w">' + esc(L(f.what[0], f.what[1])) + '</div>' +
+          '<div class="fxc-m">' + T.srcTag(f) + cardMeta(e, f) + '</div></div></div>';
       }
+
+      const listHtml = (e, shown) => '<div class="fxp-list">' + (shown.length ? pickerItems(shown).map(f => itemHtml(e, f)).join('') : noEffectHtml()) + '</div>';
 
       function paramRow(p, count) {
         if (p.type === 'pick') {
@@ -2541,11 +2816,11 @@
       }
 
       function chooseButton(e, f) {
-        if (isOnOtherGive(e, f)) return '<span class="gbtn is-dis">' + L('ALREADY ON THIS REWARD') + '</span>';
+        if (isOnOtherGive(e, f)) return '<span class="gbtn is-dis">' + L('Already on this reward') + '</span>';
 
-        if (T.st.picker.mode === 'replace') return '<span class="gbtn" data-a="choose">' + L('USE THIS INSTEAD') + '</span>';
+        if (T.st.picker.mode === 'replace') return '<span class="gbtn" data-a="choose">' + L('Use this instead') + '</span>';
 
-        return '<span class="gbtn" data-a="choose">' + Lf('ADD TO {0}', esc(nameOf(e, T.st.lang))) + '</span>';
+        return '<span class="gbtn" data-a="choose">' + Lf('Add to {0}', esc(nameOf(e, T.st.lang))) + '</span>';
       }
 
       function choose() {
@@ -2578,18 +2853,29 @@
         }
       }
 
-      // One group at a time: the game has some 1800 item images, too many to load at once.
-      function iconsHtml() {
+      // One group at a time: the game has some 2300 item images, too many to load at once.
+      function iconChipsHtml() {
         const groups = [];
 
         cat.icons.forEach(ic => { if (groups.indexOf(ic.group) < 0) groups.push(ic.group); });
 
         if (groups.indexOf(T.st.iconGroup) < 0) T.st.iconGroup = groups[0] || REWARD_ICONS;
 
-        const chips = groups.length > 1 ? '<div class="icg">' + groups.map(g => '<span data-a="icg" data-v="' + esc(g) + '"' + (g === T.st.iconGroup ? ' class="is-on"' : '') + '>' + esc(iconGroupName(g)) + '</span>').join('') + '</div>' : '';
-        const imgs = cat.icons.map((ic, i) => ic.group === T.st.iconGroup ? '<img data-a="ic" data-v="' + i + '" src="' + esc(ic.icon) + '" loading="lazy" alt="" onerror="this.style.display=\'none\'">' : '').join('');
+        return groups.length > 1 ? '<div class="icg">' + groups.map(g => '<span data-a="icg" data-v="' + esc(g) + '"' + (g === T.st.iconGroup ? ' class="is-on"' : '') + '>' + esc(iconGroupName(g)) + '</span>').join('') + '</div>' : '';
+      }
 
-        return chips + '<div class="icl">' + imgs + '</div>';
+      const iconHtml = i => '<img data-a="ic" data-v="' + i + '" src="' + esc(cat.icons[i].icon) + '" loading="lazy" alt="" onerror="this.style.display=\'none\'">';
+      const iconsShown = () => range(cat.icons.length).filter(i => cat.icons[i].group === T.st.iconGroup);
+
+      const iconsHtml = () => iconChipsHtml() + '<div class="icl">' + iconsShown().map(iconHtml).join('') + '</div>';
+
+      // The open icon picker: its groups, and a page of images that grows as it is scrolled.
+      function fillIcons(el) {
+        el.innerHTML = iconChipsHtml() + '<div class="icl"></div>';
+
+        const shown = iconsShown();
+
+        drawPaged(el.lastChild, shown.length, i => iconHtml(shown[i]), { page: ICONS_AT_ONCE });
       }
 
       function iconGroupName(group) {
@@ -2602,7 +2888,7 @@
         if (!T.st.iconsEl) return;
 
         T.st.iconGroup = group;
-        T.st.iconsEl.innerHTML = iconsHtml();
+        fillIcons(T.st.iconsEl);
       }
 
       function closeIcons() {
@@ -2732,224 +3018,232 @@
 
     // The styles both tabs use. {c} is the tab's class name, and the tab's own lines go in at '@extra'.
     const CSS_BASE = [
-      'N &{' + VARS + 'position:relative;padding:16px 26px 26px;color:var(--tm);background:radial-gradient(ellipse at 20% 0%,rgba(120,80,30,0.28),transparent 60%),linear-gradient(180deg,#1f1a15,#16120e)}',
-      'N &::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 10%,var(--hl) 50%,transparent 90%);opacity:.5}',
+      'N &{' + VARS + 'position:relative;box-sizing:border-box;overflow:hidden;color:var(--tm);font-size:13px;line-height:1.35;background:#17130f;border:1px solid #ffffff1c;border-radius:14px}',
+      'N &.is-win{display:flex;flex-direction:column;height:var(--win-h,628px)}',
+      'N [hidden]{display:none!important}',
       'B input,textarea,select{user-select:text}',
-      'N .{c}-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}',
-      'N .{c}-head{flex:1;min-width:0}',
-      'N .{c}-title{font-size:1.5rem;font-weight:700;letter-spacing:4px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);white-space:nowrap}',
-      'N .{c}-sub{color:var(--td);font-size:.9rem;line-height:1.4;margin-top:2px}',
-      'N .{c}-top .key-btn.is-due{border-color:var(--hl);color:var(--hl);background:rgba(255,200,58,0.12)}',
-      'N .{c}-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:12px}',
-      'N .srch{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;border:1px solid var(--bl);background:rgba(0,0,0,0.45);padding:0 10px;color:var(--tmeta)}',
-      'N .srch:focus-within{border-color:var(--hl)}',
+      'N .{c}-top{display:flex;align-items:center;gap:8px;min-height:56px;box-sizing:border-box;padding:8px 12px 8px 14px;background:#211b16;border-bottom:1px solid #ffffff1c;flex:none}',
+      'N .{c}-head{flex:1;min-width:0;margin-right:8px}',
+      'N .{c}-title{font-size:17px;font-weight:700;color:#f4efe6}',
+      'N .{c}-sub{color:var(--td);font-size:12px;line-height:1.35}',
+      'N .{c}-top .key-btn{height:32px;box-sizing:border-box;padding:0 14px;display:inline-flex;align-items:center;border:0;border-radius:8px;background:#40372d;color:#f4efe6;font:inherit;font-weight:700;letter-spacing:0;text-shadow:none;box-shadow:none;white-space:nowrap;cursor:pointer}',
+      'N .{c}-top .key-btn:hover{background:#5a4d3e}',
+      'N .{c}-top .key-btn.is-due{background:#ffc933;color:#201a10}',
+      'N .{c}-top .key-btn.is-due:hover{background:#ffd75e}',
+      'N .{c}-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px 0}',
+      'N .srch{flex:1;min-width:180px;height:32px;box-sizing:border-box;display:flex;align-items:center;gap:8px;border:1px solid #ffffff1c;border-radius:8px;background:#0e0b09;padding:0 6px 0 10px;color:var(--tmeta)}',
+      'N .srch:focus-within{border-color:#c9a46a}',
       'N .srch svg{flex:none}',
-      'N .srch input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#fff;font:400 .95rem var(--body);padding:7px 0}',
-      'N .srch input::placeholder{color:#6d6253}',
-      'N .srch .clr{cursor:pointer;padding:0 4px}',
-      'N .srch .clr:hover{color:#fff}',
+      'N .srch input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:#f4efe6;font:inherit;padding:0}',
+      'N .srch input::placeholder{color:#8b8276}',
+      'N .srch .clr{cursor:pointer;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;color:var(--td)}',
+      'N .srch .clr:hover{color:#fff;background:#40372d}',
       'N .srch .clr.is-hid{visibility:hidden}',
       'N .nomatch{padding:24px 16px;text-align:center;color:var(--td);line-height:1.6}',
-      'N .nomatch b{color:#fff}',
-      'N .nomatch .gbtn{display:inline-block;margin-top:10px}',
+      'N .nomatch b{color:#f4efe6}',
+      'N .nomatch .gbtn{margin-top:10px}',
       'B .sp{flex:1}',
-      'N .{c}-chips{display:flex;border:1px solid var(--bl)}',
-      'N .{c}-chips span{padding:6px 14px;font-size:.85rem;color:var(--td);cursor:pointer;letter-spacing:1px;white-space:nowrap}',
-      'N .{c}-chips span.is-on{background:rgba(255,200,58,0.14);color:var(--hl)}',
-      'N .{c}-top .key-btn{white-space:nowrap}',
-      'N .{c}-probs{margin:0 0 12px;padding:8px 14px;border:1px solid rgba(255,82,82,0.4);background:rgba(255,82,82,0.08);color:#e9b;font-size:.85rem;line-height:1.5}',
-      'N .{c}-bad{margin:0 0 12px;padding:10px 14px;border:1px solid rgba(255,82,82,0.5);background:rgba(255,82,82,0.12);color:#fcc;font-size:.92rem}',
+      'N .{c}-chips{display:flex;flex-wrap:wrap;gap:6px}',
+      'N .{c}-chips span{height:30px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:15px;background:#2c333a;color:#d9cfc0;cursor:pointer;white-space:nowrap}',
+      'N .{c}-chips span:hover{background:#3a434c}',
+      'N .{c}-chips span b{color:#f4efe6}',
+      'N .{c}-chips span.is-on,.{c}-chips span.is-on b{background:#ffc933;color:#201a10}',
+      'N .{c}-probs{margin:10px 12px 0;padding:8px 12px;border-radius:8px;background:#3a211c;color:#ffb3a6;font-size:12px;line-height:1.5;flex:none;max-height:110px;overflow-y:auto}',
+      'N .{c}-bad{margin:10px 12px 0;padding:8px 12px;border-radius:8px;background:#3a211c;color:#ffb3a6;line-height:1.45;flex:none}',
       'N .{c}-wait{padding:60px;text-align:center;color:var(--td)}',
-      'N .{c}-main{display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr);gap:20px;align-items:start}',
-      'N .{c}-list{position:relative;height:var(--fit-h,610px);overflow-y:auto;overflow-x:hidden;border:1px solid var(--bd2);background:rgba(0,0,0,0.22)}',
+      'N .{c}-main{display:grid;grid-template-columns:minmax(260px,32%) minmax(0,1fr);gap:12px;align-items:start;padding:10px 0 0 12px}',
+      'N &.is-win .{c}-main{display:flex;flex:1;min-height:0;gap:0;align-items:stretch;padding:0}',
+      'N .{c}-side{width:32%;min-width:264px;max-width:340px;flex:none;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:10px 4px 0 12px;background:#1b2024;border-right:1px solid #ffffff1c}',
+      'N .{c}-side .srch{flex:none;margin-right:8px}',
+      'N .{c}-list{position:relative;height:var(--fit-h,610px);overflow-y:auto;overflow-x:hidden}',
+      'N &.is-win .{c}-list{flex:1;min-height:0;height:auto;padding:0 4px 8px 0;contain:content}',
       'B ::-webkit-scrollbar{width:6px;height:6px}',
       'B ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}',
-      'B ::-webkit-scrollbar-thumb{background:rgba(255,200,58,0.3)}',
-      'N .col-h{position:sticky;top:0;z-index:2;padding:9px 16px;text-align:center;color:var(--hl);font-weight:700;letter-spacing:5px;font-size:.95rem;text-shadow:0 0 12px var(--hl-glow);background:#1d1813;border-bottom:1px solid var(--bl)}',
-      'N .col-h small{position:absolute;right:12px;top:11px;font-family:var(--mono);font-size:.7rem;color:var(--tmeta);letter-spacing:0;text-shadow:none}',
-      'N .ab{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 16px;min-height:66px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.04)}',
-      'N .ab::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px}',
-      'N .ab:hover{background:linear-gradient(90deg,rgba(255,200,58,0.06),transparent)}',
-      'N .ab.is-sel{background:linear-gradient(90deg,rgba(255,200,58,0.13),rgba(255,200,58,0.02) 70%,transparent)}',
-      'N .ab.is-sel::before{background:var(--hl);box-shadow:0 0 10px var(--hl-glow)}',
-      'N .ab img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}',
-      'N .ab .nm{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      'N .ab .ds{margin-top:2px;font-size:.8rem;color:var(--td);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      'N .ab .mt{display:flex;gap:10px;align-items:center;margin-top:3px;font-size:.8rem;color:var(--tmeta)}',
-      'N .ab .lvn{font-family:var(--mono);color:var(--hl)}',
-      'N .ab.is-out{opacity:.5}',
-      'N .ab.is-out:hover,.ab.is-out.is-sel{opacity:.85}',
-      'N .ab.is-off .nm,.ab.is-off img{opacity:.5}',
+      'B ::-webkit-scrollbar-thumb{background:#5a4d3e;border-radius:3px}',
+      'N .col-h{display:flex;align-items:baseline;gap:8px;padding:8px 4px 6px;color:#f4efe6;font-weight:700;font-size:14px}',
+      'N .col-h small{margin-left:auto;font-weight:400;font-size:12px;color:var(--td)}',
+      'N .ab{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:6px;padding:7px 10px 7px 7px;min-height:60px;box-sizing:border-box;border-radius:8px;background:#262d33;border:1px solid transparent;cursor:pointer;contain:content}',
+      'N .ab:hover{background:#303940}',
+      'N .ab.is-sel{background:#51442f;border-color:#ffc933}',
+      'N .ab img{width:46px;height:46px;object-fit:contain}',
+      'N .ab .nm{font-weight:700;color:#f4efe6}',
+      'N .ab .ds{margin-top:1px;font-size:12px;color:#aeb4b8}',
+      'N .ab .mt{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;margin-top:3px;font-size:12px;color:#aeb4b8}',
+      'N .ab .lvn{color:#d9cfc0}',
+      'N .ab.is-out img,.ab.is-off .nm,.ab.is-off img{opacity:.45}',
       'N .ab .setting-toggle{display:block}',
-      'B .tg{white-space:nowrap;font-family:var(--mono);font-size:.66rem;letter-spacing:1px;padding:1px 6px;border:1px solid}',
-      'B .tg.cut{color:#d88;border-color:rgba(255,82,82,0.4)}',
-      'B .tg.fin{color:var(--hl);border-color:rgba(255,200,58,0.45)}',
-      'B .tg.src-game{color:#9ab;border-color:rgba(150,180,200,0.35)}',
-      'B .tg.new{color:#7dd;border-color:rgba(100,220,220,0.4)}',
-      'B .tg.src-{c}{color:var(--hl);border-color:rgba(255,200,58,0.45)}',
-      'B .tg.is-chg{color:#c9a0ff;border-color:rgba(180,140,255,0.45)}',
-      'B .tg.ex{color:var(--tmeta);border-color:rgba(255,255,255,0.15);border-style:dashed}',
-      'N .new-btn{padding:7px 14px;border:1px dashed var(--hl);color:var(--hl);cursor:pointer;letter-spacing:2px;font-size:.85rem;font-weight:700;white-space:nowrap}',
-      'N .new-btn:hover{background:rgba(255,200,58,0.12);color:#fff}',
-      'N .ed{min-width:0;height:var(--fit-h,610px);overflow-y:auto;overflow-x:hidden;padding-right:8px}',
-      'N .pv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:16px 20px;border:1px solid var(--bl);background:linear-gradient(180deg,rgba(40,32,24,0.95),rgba(24,20,16,0.95));box-shadow:0 8px 30px rgba(0,0,0,.5);position:relative}',
-      'N .pv img{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,200,58,0.25))}',
-      'N .pv-name{font-size:1.45rem;font-weight:700;color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;overflow-wrap:break-word}',
-      'N .pv-name .lvb{font-family:var(--mono);font-size:1.1rem;color:var(--hl);text-shadow:0 0 6px var(--hl-glow);white-space:nowrap}',
-      'N .pv-lt{color:var(--hl);font-size:.95rem;margin-top:4px}',
-      'N .pv-lt b{color:#fff;text-decoration:underline;text-decoration-color:var(--hl);text-underline-offset:3px}',
-      'N .pv-desc{color:var(--tm);font-size:1rem;margin-top:10px;line-height:1.5;min-height:48px}',
-      'N .pv-desc.is-empty{color:var(--tmeta);font-style:italic}',
-      'N .pv-cost{margin-top:8px;font-size:.9rem;color:var(--td)}',
-      'N .pv-cost b{color:var(--hl);font-family:var(--mono);font-size:1.05rem}',
-      'N .pv-sub{margin-top:4px;font-size:.85rem;color:var(--td)}',
-      'N .pv-bar{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-bottom:6px;font-size:.75rem;color:var(--tmeta)}',
-      'N .pv-bar .mini{display:flex;border:1px solid var(--bl)}',
-      'N .pv-bar .mini span{padding:2px 8px;cursor:pointer}',
-      'N .pv-bar .mini span.is-on{color:var(--hl);background:rgba(255,200,58,0.12)}',
-      'N .sec-h{display:flex;align-items:center;gap:12px;margin:16px 0 8px;color:var(--hl);letter-spacing:3px;font-size:.8rem;font-weight:700}',
-      'N .sec-h small{color:var(--tmeta);letter-spacing:0;font-weight:400;font-size:.8rem}',
-      'N .look{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 14px;border:1px solid var(--bd2);background:rgba(0,0,0,0.25)}',
-      'N .look-ic{position:relative;width:96px;height:96px;border:1px dashed var(--bl);cursor:pointer;display:flex;align-items:center;justify-content:center}',
-      'N .look-ic img{width:80px;height:80px;object-fit:contain}',
-      'N .look-ic span{position:absolute;bottom:-1px;left:-1px;right:-1px;text-align:center;font-size:.66rem;letter-spacing:1px;background:rgba(0,0,0,0.75);color:var(--hl);padding:2px 0}',
-      'N .look-ic:hover{border-color:var(--hl)}',
-      'N .look-f{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center}',
-      'N .look-f .k,.tx .k{color:var(--td);font-size:.88rem}',
-      'N .look-f input,.tx input{width:100%;box-sizing:border-box;background:rgba(0,0,0,0.4);border:1px solid var(--bd2);color:#fff;padding:6px 9px;font:400 .92rem var(--body);outline:none}',
-      'N .look-f input:focus,.tx input:focus{border-color:var(--hl)}',
-      'N .tx input::placeholder{color:#6d6253}',
-      'N .seg2{display:inline-flex;border:1px solid var(--bl)}',
-      'N .seg2 span{padding:5px 14px;font-size:.82rem;letter-spacing:2px;color:var(--td);cursor:pointer}',
-      'N .seg2 span.is-on{color:#1c1814;background:var(--hl);font-weight:700}',
-      'N .gv{border:1px solid var(--bd2);background:rgba(0,0,0,0.22)}',
-      'N .gv-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04)}',
+      'B .tg{display:inline-block;white-space:nowrap;font-size:11px;font-weight:400;line-height:16px;padding:0 7px;border-radius:8px;background:#ffffff17;color:#d9cfc0}',
+      'B .tg.cut{background:#5a2a22;color:#ffb3a6}',
+      'B .tg.fin,.tg.src-{c}{background:#4d3f1b;color:#ffd75e}',
+      'B .tg.new{background:#27432a;color:#9be38c}',
+      'B .tg.is-chg{background:#ffc933;color:#201a10}',
+      'B .tg.ex{color:var(--td)}',
+      'N .new-btn{height:32px;box-sizing:border-box;padding:0 14px;display:inline-flex;align-items:center;border-radius:8px;background:#40372d;color:#f4efe6;cursor:pointer;font-weight:700;white-space:nowrap}',
+      'N .new-btn:hover{background:#5a4d3e}',
+      'N .ed{min-width:0;height:var(--fit-h,610px);box-sizing:border-box;overflow-y:auto;overflow-x:hidden;padding:0 10px 14px 0}',
+      'N &.is-win .ed{flex:1;height:auto;padding:12px 10px 14px 14px;contain:content}',
+      'N .pv{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px;border-radius:10px;background:#2c251e}',
+      'N .pv>img,.pv>div:first-child>img{width:92px;height:92px;box-sizing:border-box;padding:8px;object-fit:contain;border-radius:10px;background:#0f0c0a}',
+      'N .pv-name{font-size:18px;font-weight:700;color:#f4efe6;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}',
+      'N .pv-name .lvb{font-size:13px;color:#ffc933;white-space:nowrap}',
+      'N .pv-lt{color:#ffc933;margin-top:2px}',
+      'N .pv-lt b{color:#f4efe6}',
+      'N .pv-desc{font-size:14px;margin-top:6px;line-height:1.5;min-height:42px}',
+      'N .pv-desc.is-empty{color:var(--td)}',
+      'N .pv-cost{margin-top:6px;color:var(--td)}',
+      'N .pv-cost b{color:#ffc933;font-size:15px}',
+      'N .pv-sub{margin-top:4px;font-size:12px;color:var(--td)}',
+      'N .pv-bar{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--td)}',
+      'N .pv-bar .mini,.seg2{display:inline-flex;border-radius:8px;background:#0e0b09;padding:2px}',
+      'N .pv-bar .mini span{padding:3px 10px;border-radius:6px;cursor:pointer;color:#d9cfc0}',
+      'N .pv-bar .mini span.is-on,.seg2 span.is-on{background:#ffc933;color:#201a10;font-weight:700}',
+      'N .sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:16px 0 8px;color:#f4efe6;font-size:14px;font-weight:700}',
+      'N .sec-h small{color:var(--td);font-weight:400;font-size:12px}',
+      'N .look{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:10px;border-radius:10px;background:#211b16}',
+      'N .look-ic{width:92px;border-radius:10px;background:#0f0c0a;cursor:pointer;overflow:hidden;text-align:center}',
+      'N .look-ic img{display:block;width:72px;height:72px;margin:6px auto 4px;object-fit:contain}',
+      'N .look-ic span{display:block;padding:4px 2px;font-size:12px;background:#40372d;color:#f4efe6}',
+      'N .look-ic:hover span{background:#5a4d3e}',
+      'N .look-f{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center;align-content:center}',
+      'N .look-f .k,.tx .k{color:var(--td)}',
+      'N .look-f input,.tx input{width:100%;height:30px;box-sizing:border-box;background:#0e0b09;border:1px solid #ffffff1c;border-radius:8px;color:#f4efe6;padding:0 9px;font:inherit;outline:none}',
+      'N .look-f input:focus,.tx input:focus{border-color:#c9a46a}',
+      'N .tx input::placeholder{color:#8b8276}',
+      'N .seg2 span{padding:4px 14px;border-radius:6px;color:#d9cfc0;cursor:pointer}',
+      'N .gv{border-radius:10px;background:#211b16;padding:4px}',
+      'N .gv-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:6px 8px}',
+      'N .gv-row+.gv-row{border-top:1px solid #ffffff12}',
       'N .gv-row img{width:44px;height:44px;object-fit:contain}',
-      'N .gv-n{font-weight:700;color:#fff;display:flex;gap:8px;align-items:center}',
-      'N .gv-w{color:var(--td);font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      'N .gv-picks{display:flex;flex-wrap:wrap;gap:6px}',
-      'N .gv-row a{color:var(--hl);font-size:.8rem;letter-spacing:2px;cursor:pointer}',
-      'N .gv-row a:hover{color:#fff}',
-      'N .gv-row .x{color:var(--tmeta);cursor:pointer;padding:0 4px}',
-      'N .gv-row .x:hover{color:#FF5252}',
-      'N .gv-add{padding:8px 12px;color:var(--hl);font-size:.85rem;letter-spacing:2px;cursor:pointer}',
-      'N .gv-add:hover{background:rgba(255,200,58,0.08)}',
-      'N .gv-empty{padding:18px;text-align:center;color:var(--td)}',
-      'N .gv-empty .gbtn{display:inline-block;margin-top:10px}',
-      'N select.nsel{background:#1d1813;border:1px solid var(--bl);color:#fff;padding:5px 8px;font:400 .88rem var(--body);outline:none}',
-      'N .lvs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px;align-items:center}',
-      'N .lvs span{min-width:46px;text-align:center;padding:6px 0;font-family:var(--mono);font-size:.85rem;color:var(--td);border:1px solid var(--bd2);cursor:pointer}',
-      'N .lvs span.is-on{color:#1c1814;background:var(--hl);border-color:var(--hl);font-weight:700}',
-      'N .lvs span.is-add{color:var(--hl);border-style:dashed;padding:6px 10px}',
-      'N .lvs .total{margin-left:auto;color:var(--td);font-size:.88rem;border:0;cursor:default;font-family:var(--body)}',
-      'N .lvs .total b{color:var(--hl);font-family:var(--mono)}',
-      'N .lt{width:100%;border-collapse:collapse}',
-      'N .lt th{text-align:left;font-weight:400;font-size:.74rem;letter-spacing:2px;color:var(--tmeta);padding:6px 8px;border-bottom:1px solid var(--bl);vertical-align:bottom}',
-      'N .lt th small{display:block;letter-spacing:0;font-size:.7rem;color:#5e5546}',
-      'N .lt td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,0.035)}',
-      'N .lt tr.is-on td{background:rgba(255,200,58,0.06)}',
-      'N .lt td.l{font-family:var(--mono);color:var(--hl);width:54px;cursor:pointer}',
-      'N .lt td.x{width:30px;color:var(--tmeta);cursor:pointer}',
-      'N .lvs.is-ghost>b{font-size:.74rem;letter-spacing:2px;color:var(--tmeta);font-weight:400}',
+      'N .gv-n{font-weight:700;color:#f4efe6;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}',
+      'N .gv-w{color:var(--td);font-size:12px}',
+      'N .gv-picks{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}',
+      'N .gv-row a{padding:5px 10px;border-radius:8px;background:#40372d;color:#f4efe6;cursor:pointer;white-space:nowrap}',
+      'N .gv-row a:hover{background:#5a4d3e}',
+      'N .gv-row .x,.lt td.x{color:var(--td);cursor:pointer;text-align:center}',
+      'N .gv-row .x{width:26px;line-height:26px;border-radius:6px}',
+      'N .gv-row .x:hover,.lt td.x:hover{color:#ff8a78}',
+      'N .gv-add{padding:9px 10px;border-radius:8px;color:#ffc933;cursor:pointer}',
+      'N .gv-row+.gv-add{border-top:1px solid #ffffff12;border-radius:0 0 8px 8px}',
+      'N .gv-add:hover{background:#2c251e}',
+      'N .gv-empty{padding:16px;text-align:center;color:var(--td)}',
+      'N .gv-empty .gbtn{margin-top:10px}',
+      'N select.nsel{max-width:100%;height:30px;background:#0e0b09;border:1px solid #ffffff1c;border-radius:8px;color:#f4efe6;padding:0 6px;font:inherit;outline:none}',
+      'N .lvs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px;align-items:center}',
+      'N .lvs span{min-width:30px;height:30px;box-sizing:border-box;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:15px;background:#40372d;color:#d9cfc0;cursor:pointer}',
+      'N .lvs span:hover{background:#5a4d3e}',
+      'N .lvs span.is-on{background:#ffc933;color:#201a10;font-weight:700}',
+      'N .lvs span.is-add{color:#ffc933;background:#211b16}',
+      'N .lvs span.total,.lvs span.total:hover{margin-left:auto;padding:0;color:var(--td);background:none;cursor:default}',
+      'N .lvs .total b{color:#ffc933;margin:0 3px}',
+      'N .lvs.is-ghost>b{color:#f4efe6;font-size:14px}',
+      'N .lt{width:100%;border-collapse:separate;border-spacing:0;background:#211b16;border-radius:10px;padding:4px}',
+      'N .lt th{text-align:left;font-weight:400;font-size:12px;color:var(--td);padding:6px 8px;vertical-align:bottom}',
+      'N .lt th small{display:block;font-size:11px;color:#8b8276}',
+      'N .lt td{padding:4px 8px;border-top:1px solid #ffffff12}',
+      'N .lt tr.is-on td{background:#33291d}',
+      'N .lt td.l{color:#f4efe6;font-weight:700;width:40px;cursor:pointer}',
+      'N .lt tr.is-on td.l{color:#ffc933}',
+      'N .lt td.x{width:26px}',
+      'N .lt td.t{white-space:nowrap;color:#ffc933}',
       'N .glv tr[data-a]{cursor:pointer}',
-      'N .glv tr[data-a]:hover td{background:rgba(255,200,58,0.04)}',
-      'N .glv td{color:var(--tm);line-height:1.45;padding:7px 8px}',
-      'N .glv td.c{width:54px;font-family:var(--mono);color:#fff}',
-      'N .lt td.t{white-space:nowrap;font-family:var(--mono);color:var(--hl)}',
-      'N .lt td.x:hover{color:#FF5252}',
-      'N .stp{display:inline-flex;align-items:center;border:1px solid var(--bl);background:rgba(0,0,0,0.35)}',
-      'N .stp b{width:30px;text-align:center;color:var(--hl);cursor:pointer;font-size:1.1rem;user-select:none;line-height:32px}',
-      'N .stp b:hover{background:rgba(255,200,58,0.14)}',
-      'N .stp input{width:62px;background:transparent;border:0;color:#fff;text-align:center;font:700 1rem var(--mono);outline:none}',
-      'N .stp i{font-style:normal;color:var(--td);font-size:.82rem;padding-right:10px}',
-      'N .stp.is-ro b{visibility:hidden}',
-      'N .nnote{color:var(--td);font-size:.88rem;margin:10px 0 0;line-height:1.5}',
+      'N .glv tr[data-a]:hover td{background:#2c251e}',
+      'N .glv td{line-height:1.45;padding:7px 8px}',
+      'N .glv td.c{width:54px;color:#ffc933}',
+      'N .stp{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}',
+      'N .stp b{width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;background:#40372d;color:#f4efe6;cursor:pointer;font-size:16px;font-weight:400;user-select:none}',
+      'N .stp b:hover{background:#5a4d3e}',
+      'N .stp input{width:52px;height:28px;box-sizing:border-box;background:#0e0b09;border:1px solid #ffffff1c;border-radius:8px;color:#f4efe6;text-align:center;font:inherit;font-weight:700;outline:none}',
+      'N .stp input:focus{border-color:#c9a46a}',
+      'N .stp i{font-style:normal;color:var(--td);font-size:12px}',
+      'N .stp.is-ro b{display:none}',
+      'N .nnote{color:var(--td);margin:8px 0 0;line-height:1.5}',
       'N .nnote b{color:var(--tm)}',
-      'N .fold{margin-top:14px;border-top:1px solid var(--bd2);padding-top:10px}',
-      'N .fold-t{cursor:pointer;color:var(--hl);letter-spacing:3px;font-size:.8rem}',
+      'N .fold{margin-top:14px;padding:2px 10px 10px;border-radius:10px;background:#211b16}',
+      'N .fold-t{padding:8px 0 0;cursor:pointer;color:#f4efe6;font-size:14px;font-weight:700}',
+      'N .fold-t:hover{color:#ffc933}',
       'N .tx{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:10px}',
       '@extra',
-      'N .tx .auto{color:var(--hl);font-size:.88rem;line-height:1.4}',
-      'N .tx .hd2{color:var(--tmeta);font-size:.74rem;letter-spacing:2px}',
-      'N .chk{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--td);font-size:.88rem;cursor:pointer}',
-      'N .chk input{accent-color:#FFC83A}',
-      'N .ed-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}',
-      'B .gbtn{padding:8px 16px;border:1px solid var(--hl);color:var(--hl);background:rgba(255,200,58,0.08);cursor:pointer;letter-spacing:2px;font-size:.85rem;font-weight:700;white-space:nowrap}',
-      'B .gbtn:hover{background:rgba(255,200,58,0.22);color:#fff}',
-      'B .gbtn.dim{border-color:var(--bl);color:var(--td);background:transparent}',
-      'B .gbtn.is-dis{opacity:.45;pointer-events:none}',
-      'N .add-cta{padding:18px 20px;margin-top:14px;border:1px dashed var(--bl);color:var(--td)}',
-      'N .add-cta .gbtn{display:inline-block;margin:10px 10px 0 0}',
-      'P &{' + VARS + 'position:absolute;inset:0;z-index:50;background:rgba(0,0,0,0.72);display:flex;align-items:center;justify-content:center;color:var(--tm);animation:slmm-pop .18s both}',
-      'P .fxp-card{width:calc(100% - 40px);max-width:1520px;height:calc(100% - 40px);max-height:850px;display:grid;grid-template-rows:auto 1fr auto;border:1px solid rgba(255,200,58,0.35);background:linear-gradient(180deg,#221c16,#15110d);box-shadow:0 30px 90px rgba(0,0,0,0.9)}',
-      'P .fxp-hd{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 20px;border-bottom:1px solid var(--bl)}',
-      'P .fxp-hd .t{font-size:1.25rem;font-weight:700;letter-spacing:4px;color:#fff;white-space:nowrap}',
-      'P .fxp-hd .t small{display:block;font-size:.8rem;letter-spacing:1px;color:var(--td);font-weight:400}',
-      'P .fxp-q{flex:1;min-width:240px;display:flex;align-items:center;gap:8px;border:1px solid var(--bl);background:rgba(0,0,0,0.45);padding:0 12px}',
-      'P .fxp-q:focus-within{border-color:var(--hl)}',
-      'P .fxp-q input{flex:1;background:transparent;border:0;outline:none;color:#fff;font:400 1.05rem var(--body);padding:9px 0}',
-      'P .fxp-q span{color:var(--tmeta)}',
-      'P .fxp-src{display:flex;border:1px solid var(--bl)}',
-      'P .fxp-src span{padding:7px 13px;font-size:.82rem;color:var(--td);cursor:pointer;letter-spacing:1px;white-space:nowrap}',
-      'P .fxp-src span b{font-family:var(--mono);font-weight:400;color:var(--tmeta);margin-left:4px}',
-      'P .fxp-src span.is-on{background:rgba(255,200,58,0.14);color:var(--hl)}',
-      'P .fxp-x{font-size:1.4rem;color:var(--td);cursor:pointer;padding:0 4px}',
-      'P .fxp-x:hover{color:#fff}',
-      'P .fxp-bd{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr) minmax(300px,440px);min-height:0}',
-      'P .fxp-rail{overflow-y:auto;border-right:1px solid var(--bd2);padding:8px 0;background:rgba(0,0,0,0.2)}',
-      'P .fxp-rail .rh{padding:12px 18px 6px;font-size:.7rem;letter-spacing:2px;color:var(--tmeta)}',
-      'P .fxp-rail .ri{display:flex;justify-content:space-between;padding:7px 18px;cursor:pointer;font-size:.92rem;color:var(--td);border-left:3px solid transparent}',
-      'P .fxp-rail .ri:hover{background:rgba(255,200,58,0.05);color:var(--tm)}',
-      'P .fxp-rail .ri.is-on{border-left-color:var(--hl);background:rgba(255,200,58,0.1);color:#fff}',
-      'P .fxp-rail .ri.is-zero{opacity:.35}',
-      'P .fxp-rail .ri b{font-family:var(--mono);font-weight:400;color:var(--tmeta);font-size:.8rem}',
-      'P .fxp-list{overflow-y:auto;padding:4px 14px 14px}',
-      'P .fxp-list .ch{position:sticky;top:0;z-index:1;padding:10px 4px 6px;font-size:.72rem;letter-spacing:3px;color:var(--hl);background:#1d1813;border-bottom:1px solid var(--bd2)}',
-      'P .fxc{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;padding:9px 10px;cursor:pointer;border:1px solid transparent;border-bottom-color:rgba(255,255,255,0.04)}',
-      'P .fxc:hover{background:rgba(255,200,58,0.05)}',
-      'P .fxc.is-sel{border-color:rgba(255,200,58,0.55);background:rgba(255,200,58,0.09)}',
-      'P .fxc.is-added{opacity:.55}',
-      'P .fxc img{width:46px;height:46px;object-fit:contain}',
-      'P .fxc-n{font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      'P .fxc-w{font-size:.84rem;color:var(--td);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      'P .fxc-m{display:flex;gap:8px;align-items:center;margin-top:3px;font-size:.74rem;color:var(--tmeta);white-space:nowrap;overflow:hidden}',
+      'N .tx .auto{color:#d9cfc0;line-height:1.4}',
+      'N .tx .hd2{color:var(--td);font-size:12px}',
+      'N .chk{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--tm);cursor:pointer}',
+      'N .chk input{accent-color:#ffc933}',
+      'N .ed-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}',
+      'B .gbtn{display:inline-flex;align-items:center;min-height:32px;box-sizing:border-box;padding:4px 14px;border-radius:8px;color:#201a10;background:#ffc933;cursor:pointer;font-weight:700}',
+      'B .gbtn:hover{background:#ffd75e}',
+      'B .gbtn.dim{color:#f4efe6;background:#40372d}',
+      'B .gbtn.dim:hover{background:#5a4d3e}',
+      'B .gbtn.is-dis{opacity:.4;pointer-events:none}',
+      'N .add-cta{padding:14px;margin-top:14px;border-radius:10px;background:#211b16;color:var(--td);line-height:1.5}',
+      'N .add-cta .gbtn{margin:10px 8px 0 0}',
+      'P &{' + VARS + 'position:absolute;inset:0;z-index:50;background:#0000008c;display:flex;align-items:center;justify-content:center;color:var(--tm);font-size:13px;line-height:1.35}',
+      'P .fxp-card{width:calc(100% - 40px);max-width:1400px;height:calc(100% - 40px);max-height:820px;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;border:1px solid #ffffff1c;border-radius:14px;background:#17130f}',
+      'P .fxp-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 12px 9px 14px;background:#211b16;border-bottom:1px solid #ffffff1c}',
+      'P .fxp-hd .t{font-size:17px;font-weight:700;color:#f4efe6}',
+      'P .fxp-hd .t small{display:block;font-size:12px;color:var(--td);font-weight:400}',
+      'P .fxp-q{flex:1;min-width:220px;height:34px;box-sizing:border-box;display:flex;align-items:center;gap:8px;border:1px solid #ffffff1c;border-radius:8px;background:#0e0b09;padding:0 10px}',
+      'P .fxp-q:focus-within{border-color:#c9a46a}',
+      'P .fxp-q input{flex:1;min-width:0;background:none;border:0;outline:none;color:#f4efe6;font:inherit;font-size:14px;padding:0}',
+      'P .fxp-q input::placeholder{color:#8b8276}',
+      'P .fxp-q span{color:var(--td)}',
+      'P .fxp-src{display:flex;flex-wrap:wrap;gap:6px}',
+      'P .fxp-src span{height:30px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:15px;background:#40372d;color:#d9cfc0;cursor:pointer;white-space:nowrap}',
+      'P .fxp-src span:hover{background:#5a4d3e}',
+      'P .fxp-src span b{color:#f4efe6}',
+      'P .fxp-src span.is-on,.fxp-src span.is-on b{background:#ffc933;color:#201a10}',
+      'P .fxp-x{width:32px;line-height:32px;border-radius:8px;text-align:center;font-size:15px;background:#40372d;color:#f4efe6;cursor:pointer}',
+      'P .fxp-x:hover{background:#5a4d3e}',
+      'P .fxp-bd{display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr) minmax(290px,400px);min-height:0}',
+      'P .fxp-rail{min-height:0;overflow-y:auto;padding:4px 8px 10px;background:#1b2024;border-right:1px solid #ffffff1c;contain:content}',
+      'P .fxp-rail .rh{padding:12px 8px 6px;font-size:12px;color:#aeb4b8}',
+      'P .fxp-rail .ri{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;box-sizing:border-box;padding:4px 10px;border-radius:8px;cursor:pointer;color:#d9cfc0}',
+      'P .fxp-rail .ri:hover{background:#303940}',
+      'P .fxp-rail .ri.is-on{background:#51442f;color:#ffc933}',
+      'P .fxp-rail .ri.is-zero{opacity:.4}',
+      'P .fxp-rail .ri b{font-weight:400;font-size:12px;color:#aeb4b8}',
+      'P .fxp-list{min-height:0;overflow-y:auto;padding:0 8px 12px 12px;contain:content}',
+      'P .fxp-list .ch{padding:12px 2px 6px;font-size:14px;font-weight:700;color:#f4efe6}',
+      'P .fxc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:5px;padding:6px 10px 6px 7px;border:1px solid transparent;border-radius:8px;background:#211b16;cursor:pointer;contain:content}',
+      'P .fxc:hover{background:#2c251e}',
+      'P .fxc.is-sel{border-color:#ffc933;background:#51442f}',
+      'P .fxc.is-added img,.fxc.is-added .fxc-n{opacity:.5}',
+      'P .fxc img{width:44px;height:44px;object-fit:contain}',
+      'P .fxc-n{font-weight:700;color:#f4efe6}',
+      'P .fxc-w{font-size:12px;color:var(--td)}',
+      'P .fxc-m{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;margin-top:3px;font-size:12px;color:var(--td)}',
       'P .fxp-none{padding:40px;text-align:center;color:var(--td)}',
-      'P .fxd{overflow-y:auto;border-left:1px solid var(--bd2);padding:18px 22px;background:rgba(0,0,0,0.25)}',
-      'P .fxd-top{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}',
-      'P .fxd-top img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,200,58,0.2))}',
-      'P .fxd-n{font-size:1.3rem;font-weight:700;color:#fff}',
-      'P .fxd-s{display:flex;gap:8px;align-items:center;margin-top:4px;flex-wrap:wrap}',
-      'P .fxd-s code{font:.76rem var(--mono);color:var(--tmeta)}',
+      'P .fxd{min-height:0;overflow-y:auto;border-left:1px solid #ffffff1c;padding:14px;background:#2c251e;contain:content}',
+      'P .fxd-top{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}',
+      'P .fxd-top img{width:76px;height:76px;box-sizing:border-box;padding:6px;object-fit:contain;border-radius:10px;background:#0f0c0a}',
+      'P .fxd-n{font-size:16px;font-weight:700;color:#f4efe6}',
+      'P .fxd-s{display:flex;gap:4px 8px;align-items:center;margin-top:4px;flex-wrap:wrap}',
+      'P .fxd-s code{font:11px var(--mono);color:var(--td);overflow-wrap:anywhere}',
       'P .fxd-w{margin-top:12px;line-height:1.5}',
-      'P .fxd h4{margin:18px 0 6px;font-size:.72rem;letter-spacing:3px;color:var(--hl);font-weight:700}',
-      'P .fxd table{width:100%;border-collapse:collapse;font-size:.88rem;margin:0}',
-      'P .fxd td{padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top}',
-      'P .fxd td:first-child{color:var(--td);width:46%}',
-      'P .fxd td:last-child{font-family:var(--mono);color:var(--tm)}',
-      'P .fxd-rd{padding:10px 12px;border:1px solid var(--bl);background:rgba(40,32,24,0.8)}',
-      'P .fxd-rd .l{color:var(--hl);font-size:.9rem}',
-      'P .fxd-rd .d{margin-top:6px;font-size:.92rem;line-height:1.5}',
+      'P .fxd h4{margin:16px 0 6px;font-size:14px;color:#f4efe6;font-weight:700}',
+      'P .fxd table{width:100%;border-collapse:collapse;margin:0}',
+      'P .fxd td{padding:5px 0;border-bottom:1px solid #ffffff12;vertical-align:top}',
+      'P .fxd td:first-child{color:var(--td);width:46%;padding-right:10px}',
+      'P .fxd-rd,.fxd-gc{padding:8px 10px;margin-bottom:6px;border-radius:8px;background:#1b1612}',
+      'P .fxd-rd .l,.fxd-gc .n{color:#ffc933;font-weight:700}',
+      'P .fxd-rd .d,.fxd-gc .d{margin-top:4px;line-height:1.5}',
+      'P .fxd-gc .m{margin-top:4px;font-size:12px;color:var(--td)}',
       'P .fxd .ub{display:flex;flex-wrap:wrap;gap:6px}',
-      'P .fxd .ub span{display:inline-flex;gap:6px;align-items:center;padding:2px 8px 2px 2px;border:1px solid var(--bd2);font-size:.8rem;color:var(--td)}',
+      'P .fxd .ub span{display:inline-flex;gap:6px;align-items:center;padding:2px 8px 2px 3px;border-radius:8px;background:#1b1612;font-size:12px;color:#d9cfc0}',
       'P .fxd .ub img{width:22px;height:22px;object-fit:contain}',
-      'P .fxd .fn{margin-top:6px;font-size:.84rem;color:var(--td);line-height:1.5}',
-      'P .fxd-gc{padding:8px 12px;margin-bottom:6px;border:1px solid var(--bd2);background:rgba(0,0,0,0.2)}',
-      'P .fxd-gc .n{color:var(--hl);font-size:.86rem;font-weight:700}',
-      'P .fxd-gc .d{margin-top:4px;font-size:.9rem;line-height:1.5}',
-      'P .fxd-gc .m{margin-top:4px;font:.8rem var(--mono);color:var(--tm)}',
-      'P .fxd .gbtn{display:inline-block;margin-top:18px}',
-      'P .fxp-ft{display:flex;align-items:center;gap:14px;padding:12px 20px;border-top:1px solid var(--bl);color:var(--tmeta);font-size:.84rem}',
-      'I &{' + VARS + 'position:absolute;z-index:60;width:720px;max-width:calc(100% - 20px);box-sizing:border-box;padding:10px;background:#1a1611;border:1px solid rgba(255,200,58,0.4);box-shadow:0 20px 60px rgba(0,0,0,0.85)}',
-      'I .icg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}',
-      'I .icg span{padding:3px 10px;font-size:.8rem;color:var(--td);border:1px solid var(--bl);cursor:pointer;white-space:nowrap}',
-      'I .icg span.is-on{background:rgba(255,200,58,0.14);color:var(--hl);border-color:var(--hl)}',
+      'P .fxd .fn{margin-top:6px;font-size:12px;color:var(--td);line-height:1.5}',
+      'P .fxd .gbtn{margin-top:16px}',
+      'P .fxp-ft{display:flex;align-items:center;gap:14px;padding:8px 14px;border-top:1px solid #ffffff1c;background:#14100d;color:var(--td);font-size:12px}',
+      'I &{' + VARS + 'position:absolute;z-index:60;width:720px;max-width:calc(100% - 20px);box-sizing:border-box;padding:12px 6px 6px 12px;background:#211b16;border:1px solid #c9a46a;border-radius:12px;font-size:13px}',
+      'I .icg{display:flex;flex-wrap:wrap;gap:5px;margin:0 6px 10px 0}',
+      'I .icg span{padding:5px 11px;border-radius:14px;color:#d9cfc0;background:#40372d;cursor:pointer;white-space:nowrap}',
+      'I .icg span:hover{background:#5a4d3e}',
+      'I .icg span.is-on{background:#ffc933;color:#201a10}',
       'I ::-webkit-scrollbar{width:6px}',
-      'I ::-webkit-scrollbar-thumb{background:rgba(255,200,58,0.3)}',
-      'I .icl{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px;max-height:400px;overflow-y:auto}',
-      'I img{width:58px;height:58px;object-fit:contain;padding:4px;border:1px solid transparent;cursor:pointer}',
-      'I img:hover{border-color:var(--hl);background:rgba(255,200,58,0.1)}',
-      'T &{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);background:#0d1716;border:1px solid var(--teal);color:#cfe;padding:10px 18px;font-size:.95rem;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,0.7);animation:slmm-pin .25s both}',
-      'T b{color:#fff}'
+      'I ::-webkit-scrollbar-thumb{background:#5a4d3e;border-radius:3px}',
+      'I .icl{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;max-height:400px;overflow-y:auto;padding:0 4px 6px 0;contain:content}',
+      'I img{width:100%;height:60px;box-sizing:border-box;object-fit:contain;padding:6px;border:1px solid transparent;border-radius:8px;background:#0f0c0a;cursor:pointer}',
+      'I img:hover{border-color:#ffc933}',
+      'T &{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);background:#211b16;border:1px solid #c9a46a;border-radius:10px;color:#ece6da;padding:10px 18px;font-size:13px;z-index:40}',
+      'T b{color:#ffc933}'
     ];
 
     function editorCss(cls, extra) {
@@ -2958,6 +3252,6 @@
       return CSS_BASE.slice(0, at).concat(extra, CSS_BASE.slice(at + 1)).map(line => line.split('{c}').join(cls));
     }
 
-    return { MAX_LEVELS, MAX_GIVES, GAME_PREFIX, REWARD_ICONS, ICON_GROUPS, TOAST_MS, INT_FIELD, STAT_MAX, NO_SCRIPT, VARS, scopedCss, injectStyle, isObj, isArr, isNum, clone, round2, fmt, range, L, Lf, Ln, listOn, zhOf, both, say, sayList, CHINESE, packWords, ESCAPES, esc, isEmptyVal, zeroOf, allKeys, sameVal, h, normText, textIn, shown, CATS, GROUP_TALENTS, SKILL_TALENTS, XP_SKILLS, WORK, STATS, ROBOTS, robotScript, robotName, named, nameOptions, num, pct, neg, hours, pick, hide, fromTemplate, fill, optionsOf, isOptionOn, availableOptions, groupUnknown, opt, itemCount, plural, numericBuffKeys, FX, fx, FX_BY_ID, picksOf, numsOf, hidesOf, fieldName, display, toRaw, defaultAt, match, rawCache, FIELD_RANK, prettyScript, rawLabel, RAW_NOTE, unitText, cardText, readsAsPercent, rawFx, gameCards, gameCardsHtml, cat, talentIcons, fxIcon, fxName, fromRoot, scriptOfGive, fixedFrom, roundTrips, isEditable, isAutoOn, showsAuto, valsOf, autoLine, autoLevelText, autoDesc, plainDesc, addsUp, totalVals, totalText, totalNoteHtml, baseText, nameOf, descOf, hasLevelDescs, entryOf, entryOrGhost, levelCount, markChanged, givesChanged, adopt, resetOrDelete, nextStep, setGive, setPick, writeText, saved, discard, send, numText, unitOf, tag, isGhost, listIds, searchWords, searchText, matchesSearch, searchHtml, noMatchHtml, refreshList, clearSearch, focusSearch, showSelectedRow, fitHeight, watchHeight, renderAfterChange, watchPresses, onSearchKey, refreshSaved, pvBarHtml, editorHtml, hasNoScript, ghostHtml, ghostLevelsHtml, pickHtml, stepper, descTarget, refreshPreview, talentName, winEl, haystack, matchesQuery, pickerLists, isOnOtherGive, closePicker, renderPicker, railHtml, cardMeta, listHtml, paramRow, readsHtml, readsLine, chooseButton, choose, onPickerDouble, onPickerKey, iconsHtml, iconGroupName, showIconGroup, closeIcons, onDocDown, closeOverlays, closeToast, clampLevel, select, setText, viewIds, keepSelectionInView, afterRemove, onInput, hideTab, escapeTab, editorCss };
+    return { SEARCH_ICON, MAX_LEVELS, MAX_GIVES, GAME_PREFIX, REWARD_ICONS, ICON_GROUPS, TOAST_MS, INT_FIELD, STAT_MAX, NO_SCRIPT, VARS, scopedCss, injectStyle, isObj, isArr, isNum, clone, round2, fmt, range, L, Lf, Ln, listOn, zhOf, both, say, sayList, CHINESE, packWords, ESCAPES, esc, isEmptyVal, zeroOf, allKeys, sameVal, h, normText, textIn, shown, CATS, GROUP_TALENTS, SKILL_TALENTS, XP_SKILLS, WORK, STATS, ROBOTS, robotScript, robotName, named, nameOptions, num, pct, neg, hours, pick, hide, fromTemplate, fill, optionsOf, isOptionOn, availableOptions, groupUnknown, opt, itemCount, plural, numericBuffKeys, FX, fx, FX_BY_ID, picksOf, numsOf, hidesOf, fieldName, display, toRaw, defaultAt, match, rawCache, FIELD_RANK, prettyScript, rawLabel, RAW_NOTE, unitText, cardText, readsAsPercent, rawFx, gameCards, gameCardsHtml, cat, talentIcons, fxIcon, fxName, fromRoot, scriptOfGive, fixedFrom, roundTrips, isEditable, isAutoOn, showsAuto, valsOf, autoLine, autoLevelText, autoDesc, plainDesc, addsUp, totalVals, totalText, totalNoteHtml, baseText, nameOf, descOf, hasLevelDescs, entryOf, entryOrGhost, levelCount, markChanged, givesChanged, adopt, resetOrDelete, nextStep, setGive, setPick, writeText, saved, discard, send, numText, unitOf, tag, isGhost, listIds, searchWords, searchText, matchesSearch, searchHtml, noMatchHtml, refreshList, clearSearch, focusSearch, showSelectedRow, fitHeight, watchHeight, renderAfterChange, watchPresses, onSearchKey, refreshSaved, pvBarHtml, drawTab, drawParts, drawPaged, setHtml, fillIcons, editorParts, editorHtml, hasNoScript, ghostHtml, ghostLevelsHtml, pickHtml, stepper, descTarget, refreshPreview, talentName, winEl, haystack, matchesQuery, pickerLists, isOnOtherGive, closePicker, renderPicker, railHtml, cardMeta, listHtml, paramRow, readsHtml, readsLine, chooseButton, choose, onPickerDouble, onPickerKey, iconsHtml, iconGroupName, showIconGroup, closeIcons, onDocDown, closeOverlays, closeToast, clampLevel, select, setText, viewIds, keepSelectionInView, afterRemove, onInput, hideTab, escapeTab, editorCss };
   }
 })();
