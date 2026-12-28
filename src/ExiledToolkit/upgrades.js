@@ -172,7 +172,7 @@
     var done = data.tracks.reduce(function (sum, one) { return sum + one.done; }, 0);
     var all = data.tracks.reduce(function (sum, one) { return sum + one.steps; }, 0);
 
-    write('.xu-top', '<span class="ex-title">' + esc(data.title) + '</span><span class="ex-sub">' + esc(data.sub) + '</span><span class="ex-gap"></span><div class="xu-prog"><span>' + esc(fill(words.progress, done, all)) + '</span><div class="ex-bar"><i style="transform:scaleX(' + done / all + ')"></i></div></div><button class="ex-x xu-x">X</button>');
+    write('.xu-top', '<span class="ex-title">' + esc(data.title) + '</span><span class="ex-sub">' + esc(data.sub) + '</span><span class="ex-gap"></span><div class="xu-prog"><span>' + esc(fill(words.progress, done, all)) + '</span><div class="ex-bar"><i style="transform:scaleX(' + done / all + ')"></i></div></div><button class="ex-x xu-x" aria-label="' + esc(words.close) + '">X</button>');
     write('.xu-stats', data.stats.map(function (stat) { return statHtml(stat, step); }).join(''));
     write('.xu-list', data.tracks.map(function (one) { return trackHtml(one, one === track); }).join(''));
     writeDetail(track, step);
@@ -283,7 +283,25 @@
     if (!picture || picture.key !== key) picture = makePicture(data.picture, key);
 
     picture.draw(part('canvas.now'), data.show);
-    if (step) picture.draw(part('canvas.next'), step.show);
+    if (!step) return;
+
+    var next = part('canvas.next');
+    var shown = JSON.stringify(step.show);
+
+    if (next.__step !== shown) replay(next);
+
+    next.__step = shown;
+    picture.draw(next, step.show);
+  }
+
+  // Another step's preview fades in and out from the start, as the first one did.
+  function replay(canvas) {
+    if (!canvas.getAnimations) return;
+
+    canvas.getAnimations().forEach(function (animation) {
+      animation.cancel();
+      animation.play();
+    });
   }
 
   // Every part has a depth picture, so any mix of parts stacks correctly.
