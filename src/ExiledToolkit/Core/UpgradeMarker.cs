@@ -107,6 +107,35 @@ internal static class UpgradeMarker
         save.Name = null;
     }
 
+    /// <summary>
+    /// The upgrades of a piece saved with its upgraded id and no name, or null when it is none of these sets'. The swap
+    /// should never let one through. If a write ever misses it, the id has no furniture row in a game that was just
+    /// started, and the game drops the piece. A save with a name is left alone, like <see cref="ToStock"/> does.
+    /// </summary>
+    public static (UpgradeSet Set, UpgradeLevels Levels)? Unmarked(Fields save, IEnumerable<UpgradeSet> sets)
+    {
+        if (!string.IsNullOrEmpty(save.Name)) return null;
+
+        foreach (var set in sets)
+        {
+            if (set.LevelsOf(save.AgentConfigId) is { } placed) return (set, placed);
+
+            if (save.IsBagFurniture && set.LevelsOf(save.BagFurnitureConfigId) is { } packed) return (set, packed);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Turns an unmarked upgraded piece into the game furniture it stands for, with no marker, for when its rows can't be
+    /// written. It loses its upgrades but stays in the home.
+    /// </summary>
+    public static void ToPlainStock(ref Fields save, UpgradeSet set)
+    {
+        ToStock(ref save, new[] { set });
+        save.Name = null;
+    }
+
     /// <summary>Whether this save still carries a marker its mod wants gone, because its uninstall setting is on.</summary>
     public static bool IsLeftOver(string? name, IEnumerable<UpgradeSet> sets) =>
         Read(name) is { } mark && sets.Any(set => set.Id == mark.SetId && set.SavesAsStock?.Invoke() == true);

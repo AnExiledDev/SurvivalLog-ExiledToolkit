@@ -234,6 +234,56 @@ public class UpgradeMarkerTests
         Assert.Equal((id, name), (save.AgentConfigId, save.Name));
     }
 
+    [Fact]
+    public void A_piece_saved_with_its_upgraded_id_and_no_mark_is_found_with_its_upgrades()
+    {
+        var set = Rack.Set();
+        var found = UpgradeMarker.Unmarked(Placed(set.Levels(2, 1)), new[] { set });
+
+        Assert.NotNull(found);
+        Assert.Same(set, found.Value.Set);
+        Assert.Equal(set.Levels(2, 1), found.Value.Levels);
+    }
+
+    [Fact]
+    public void A_packed_piece_saved_with_its_upgraded_id_is_found_too()
+    {
+        var set = Rack.Set();
+        var save = new UpgradeMarker.Fields { AgentConfigId = 42, IsBagFurniture = true, BagFurnitureConfigId = set.Levels(1).FurnitureId };
+
+        Assert.Equal(set.Levels(1), UpgradeMarker.Unmarked(save, new[] { set })?.Levels);
+    }
+
+    [Theory]
+    [InlineData(60009, null)]
+    [InlineData(4999, null)]
+    [InlineData(5001, "Somebody")]
+    public void Game_furniture_other_ids_and_named_saves_are_not_unmarked_pieces(int id, string? name) =>
+        Assert.Null(UpgradeMarker.Unmarked(new UpgradeMarker.Fields { AgentConfigId = id, Name = name }, new[] { Rack.Set() }));
+
+    [Fact]
+    public void A_marked_save_is_left_to_the_marker()
+    {
+        var set = Rack.Set();
+        var save = Placed(set.Levels(1));
+
+        UpgradeMarker.ToStock(ref save, new[] { set });
+
+        Assert.Null(UpgradeMarker.Unmarked(save, new[] { set }));
+    }
+
+    [Fact]
+    public void An_unmarked_piece_whose_rows_cannot_be_written_becomes_plain_game_furniture()
+    {
+        var set = Rack.Set();
+        var save = Placed(set.Levels(2, 1));
+
+        UpgradeMarker.ToPlainStock(ref save, set);
+
+        Assert.Equal((60009, 20), (save.AgentConfigId, save.PlantFurnitureConfigId));
+        Assert.Null(save.Name);
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("HydroponicsExpanded.Station|Small|a")]

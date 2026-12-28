@@ -32,6 +32,9 @@ internal sealed class UpgradeRunner
     private long? _shown;
     private IntPtr _world;
 
+    /// <summary>A piece whose Upgrade button ran while its screen could not open. Its action is ended on the next frame.</summary>
+    private long? _unopened;
+
     public UpgradeRunner(Action<string> log)
     {
         _log = log;
@@ -45,6 +48,12 @@ internal sealed class UpgradeRunner
 
     public void Tick(float now)
     {
+        if (_unopened is { } unopened)
+        {
+            _unopened = null;
+            EndButtonAction(unopened);
+        }
+
         // No page script and no messages in a game with no upgradable furniture.
         if (FurnitureUpgrades.All.Count == 0) return;
 
@@ -70,6 +79,12 @@ internal sealed class UpgradeRunner
 
         return true;
     }
+
+    /// <summary>
+    /// The player's Upgrade action reached this piece but the screen did not open, so the action is ended next frame.
+    /// It isn't ended right away because the game is still running that action's step.
+    /// </summary>
+    public void NotOpened(long instanceId) => _unopened = instanceId;
 
     /// <summary>The mod changed this set, such as its materials, while the screen may be showing it.</summary>
     public void Refresh(string setId)
@@ -250,11 +265,36 @@ internal sealed class UpgradeRunner
         Closed();
     }
 
+    /// <summary>Every way the screen closes ends here: its X, Esc, a load, the piece going away, the page reloading.</summary>
     private void Closed()
     {
+        if (_shown is { } shown) EndButtonAction(shown);
+
         _shown = null;
         InputGate.Closed(Window);
     }
+
+    /// <summary>
+    /// Ends the player's Upgrade action on this piece. The action is a copy of planting, which has no end of its own
+    /// (During -1), and the planting screen ends it when it closes: Reducer_Web_PlantPanel.RA_Close sends BreakCurAction,
+    /// and LeadingRole.CloseBtBag breaks the current action and stops the walk. This does the same for the player's
+    /// character only, and only while the Upgrade action on this piece is still the one running, so anything the player
+    /// started since is left alone.
+    /// </summary>
+    private void EndButtonAction(long instanceId) => Try("ending the Upgrade action", () =>
+    {
+        var world = GameSingleton.Existing<BattleLogicWorld>();
+
+        if (world?._AgentManager is not { } agents) return;
+
+        var roleId = agents.GetLeadingRoleId();
+        var current = world._ActionManager?.GetActionSource(roleId)?.CurrentAction;
+
+        if (current == null || current.ActionId != FurnitureUpgrades.ButtonId || current.TargetId != instanceId || agents.GetAgent(roleId) is not { } role) return;
+
+        AgentTools.GetAgentComponent<ActionComponent>(role)?.BreakCurrentAction();
+        AgentTools.GetAgentComponent<TransformComponent>(role)?.StopMove();
+    });
 
     private void Try(string doing, Action run)
     {

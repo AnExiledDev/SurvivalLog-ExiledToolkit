@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.50.1
+
+- Made for Survival Log 1.2.25264.
+- Closing a furniture upgrade screen now ends your character's Upgrade action, like closing the planting screen does. Before, it stayed in the list at the bottom left until you cancelled it.
+- If an upgraded piece was ever saved without its upgrade info, loading that save now keeps it. Before, the game could drop it from your home.
+
 ## 0.50.0
 
 - Made for Survival Log 1.2.25264.

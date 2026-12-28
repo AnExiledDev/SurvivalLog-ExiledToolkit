@@ -21,6 +21,8 @@ internal static class UpgradeSaves
     private const string Saving = "saving an upgraded furniture";
     private const string Loading = "loading an upgraded furniture";
 
+    private static readonly HashSet<string> MissingSets = new(StringComparer.Ordinal);
+
     private static PatchKit? _hooks;
 
     public static void Apply(PatchKit hooks)
@@ -82,15 +84,49 @@ internal static class UpgradeSaves
         try
         {
             var config = GameSingleton.Existing<ConfigManager>();
+            var unmarked = 0;
 
             for (var i = 0; i < __0.Count; i++)
             {
-                if (__0[i] is { } save && UpgradeMarker.Read(save.Name) is { } mark) Load(config, save, mark);
+                if (__0[i] is not { } save) continue;
+
+                if (UpgradeMarker.Read(save.Name) is { } mark) Load(config, save, mark);
+                else if (LoadUnmarked(config, save)) unmarked++;
             }
+
+            if (unmarked > 0) FurnitureUpgrades.Log($"loading {unmarked} upgraded furniture that had no marker in the save");
         }
         catch (Exception ex)
         {
             _hooks?.Fail(Loading, ex);
+        }
+    }
+
+    /// <summary>
+    /// A piece saved with its upgraded id and no marker gets its rows written, or becomes the game's furniture when they
+    /// can't be, so the game doesn't drop it for an id with no row. True when the save was one of these.
+    /// </summary>
+    private static bool LoadUnmarked(ConfigManager? config, AgentSave save)
+    {
+        try
+        {
+            var fields = Read(save);
+
+            if (UpgradeMarker.Unmarked(fields, FurnitureUpgrades.All) is not { } found) return false;
+
+            if (FurnitureUpgrades.EnsureRows(config, found.Set, found.Levels)) return true;
+
+            FurnitureUpgrades.Log($"{found.Set.Id} could not write the furniture for {found.Levels}, so that piece loads as a normal game one");
+            UpgradeMarker.ToPlainStock(ref fields, found.Set);
+            Write(save, fields);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail(Loading, ex);
+
+            return false;
         }
     }
 
@@ -99,7 +135,12 @@ internal static class UpgradeSaves
         try
         {
             // The mod that made it is gone or could not start. The piece loads as the game's furniture.
-            if (FurnitureUpgrades.Find(mark.SetId) is not { } set) return;
+            if (FurnitureUpgrades.Find(mark.SetId) is not { } set)
+            {
+                if (MissingSets.Add(mark.SetId)) FurnitureUpgrades.Log($"no mod has the upgrades of {mark.SetId}, so its pieces load as normal game ones");
+
+                return;
+            }
 
             var levels = set.With(mark.Steps);
 

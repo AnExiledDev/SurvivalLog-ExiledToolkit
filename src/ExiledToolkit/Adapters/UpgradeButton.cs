@@ -34,7 +34,8 @@ internal static class UpgradeButton
             __result = true;
 
             // A robot, a companion or a friend's character can run the action too. The screen is only for this player.
-            if (run.Item1 is { } character && run.Item2 is { } furniture && character.InstanceId == GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetLeadingRoleId()) FurnitureUpgrades.Open(furniture.InstanceId);
+            // The action has no end of its own, so when the screen can't open, it is ended instead.
+            if (run.Item1 is { } character && run.Item2 is { } furniture && character.InstanceId == GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetLeadingRoleId() && !FurnitureUpgrades.Open(furniture.InstanceId)) FurnitureUpgrades.Runner?.NotOpened(furniture.InstanceId);
 
             return false;
         }
