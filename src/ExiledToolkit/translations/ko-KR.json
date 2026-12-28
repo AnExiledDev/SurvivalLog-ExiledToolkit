@@ -3807,6 +3807,30 @@
       "text": "배낭과 보관함의 재료를 사용합니다.",
       "context": "Exiled's Toolkit"
     },
+    "ExiledToolkit.UpgradeTexts.Make": {
+      "en": "Queue what's missing at the workbench",
+      "zh": "把缺少的材料加入工作台队列",
+      "text": "부족한 재료를 작업대 대기열에 추가",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Making": {
+      "en": "Queued. Craft it at the workbench.",
+      "zh": "已加入队列，请到工作台制作",
+      "text": "대기열에 추가됨. 작업대에서 만드세요.",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Queued": {
+      "en": "Queued",
+      "zh": "已加入队列",
+      "text": "대기 중",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.NotMade": {
+      "en": "The workbench can't make: {0}",
+      "zh": "工作台做不了：{0}",
+      "text": "작업대에서 만들 수 없음: {0}",
+      "context": "Exiled's Toolkit"
+    },
     "ExiledToolkit.UpgradeTexts.Preview": {
       "en": "Preview: {0}",
       "zh": "预览：{0}",

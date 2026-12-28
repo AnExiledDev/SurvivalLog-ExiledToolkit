@@ -22,6 +22,12 @@ internal static class UpgradeTexts
     public static readonly Phrase Materials = new("Materials (you have / needed)", "所需材料（拥有 / 需要）");
     public static readonly Phrase Needs = new("Needs", "前置条件");
     public static readonly Phrase Paid = new("Uses materials from your backpack and storage.", "使用背包和仓库中的材料。");
+    public static readonly Phrase Make = new("Queue what's missing at the workbench", "把缺少的材料加入工作台队列");
+    public static readonly Phrase Making = new("Queued. Craft it at the workbench.", "已加入队列，请到工作台制作");
+    public static readonly Phrase Queued = new("Queued", "已加入队列");
+
+    /// <summary>{0} is the list of missing materials the player has to get another way.</summary>
+    public static readonly Phrase NotMade = new("The workbench can't make: {0}", "工作台做不了：{0}");
     public static readonly Phrase Preview = new("Preview: {0}", "预览：{0}");
 
     /// <summary>Under an upgrade's materials setting when the list can't be used. {0} is why, from <see cref="ItemListTexts"/>.</summary>
@@ -36,5 +42,6 @@ internal static class UpgradeTexts
         ("progress", Progress), ("close", Close), ("max", Max), ("locked", Locked), ("lack", Lack), ("ready", Ready),
         ("next", Next), ("maxed", Maxed), ("step", Step), ("changes", Changes), ("materials", Materials),
         ("needs", Needs), ("buy", Button), ("paid", Paid), ("preview", Preview),
+        ("make", Make), ("making", Making), ("queued", Queued), ("notMade", NotMade),
     };
 }

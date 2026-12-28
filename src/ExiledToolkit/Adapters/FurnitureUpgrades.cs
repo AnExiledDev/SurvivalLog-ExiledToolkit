@@ -29,6 +29,12 @@ public static class FurnitureUpgrades
     private static readonly Dictionary<string, Dictionary<int, UpgradeLevels>> Made = new(StringComparer.Ordinal);
     private static readonly HashSet<IntPtr> OurButtonRows = new();
 
+    /// <summary>
+    /// The mod that crafts what an upgrade is short of, or null, which leaves its button off the upgrade screen. The
+    /// last mod to set it wins. Toolkit 0.52.0 and newer.
+    /// </summary>
+    public static IUpgradeCrafter? Crafter { get; set; }
+
     internal static Action<string> Log { get; set; } = _ => { };
 
     internal static UpgradeRunner? Runner { get; set; }

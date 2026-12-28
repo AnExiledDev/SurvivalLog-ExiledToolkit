@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.52.0
+
+- When you're short of materials for a furniture upgrade, a new button on the upgrade screen adds the ones you can craft to your workbench queue. It needs Crafting Hub 0.12.0 or newer.
+- For mod authors: `FurnitureUpgrades.Crafter` lets your mod craft what an upgrade is short of. It's in the README.
+
 ## 0.51.0
 
 - Made for Survival Log 1.3.25706.

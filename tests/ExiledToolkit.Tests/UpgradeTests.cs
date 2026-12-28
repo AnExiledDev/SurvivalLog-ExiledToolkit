@@ -402,6 +402,76 @@ public class UpgradePageTests
         Assert.Equal(2, Heard().Count);
     }
 
+    private static UpgradeView Crafts(UpgradeView view, bool isQueued, params int[] items) => view with { CanCraft = items.Contains, IsQueued = _ => isQueued };
+
+    [Fact]
+    public void Missing_materials_a_crafting_mod_can_make_are_asked_for_once()
+    {
+        Open(view: Crafts(View(planks: 5), false, Rack.Plank));
+        Heard();
+
+        _engine.Execute("click('.xu-make'); click('.xu-make')");
+
+        Assert.Equal(new UpgradeCommand[] { new UpgradeCommand.Make("layers", 0) }, Heard());
+    }
+
+    [Fact]
+    public void A_queued_step_says_so_and_cannot_be_queued_again()
+    {
+        Open(view: Crafts(View(planks: 5), true, Rack.Plank));
+        Heard();
+        _engine.Execute("click('.xu-make')");
+
+        Assert.Empty(Heard());
+        Assert.Contains("Queued. Craft it at the workbench.", Html(".xu-det"));
+        Assert.Contains(">Queued<", Html(".xu-list"));
+    }
+
+    [Fact]
+    public void The_craft_button_only_shows_when_something_missing_can_be_made()
+    {
+        Open(view: View(planks: 5));
+        Assert.DoesNotContain("xu-make", Html(".xu-det"));
+
+        // The rods can be made, but there are enough of them.
+        Open(view: Crafts(View(planks: 5), false, Rack.Rod));
+        Assert.DoesNotContain("xu-make", Html(".xu-det"));
+
+        Open(view: Crafts(View(planks: 6), false, Rack.Plank, Rack.Rod));
+        Assert.DoesNotContain("xu-make", Html(".xu-det"));
+    }
+
+    [Fact]
+    public void The_crafting_mod_is_only_asked_about_materials_that_are_short()
+    {
+        var asked = new List<int>();
+
+        Open(view: View(planks: 5) with { CanCraft = item => { asked.Add(item); return true; } });
+
+        Assert.Contains(Rack.Plank, asked);
+        Assert.DoesNotContain(Rack.Rod, asked);
+    }
+
+    [Fact]
+    public void Missing_materials_that_cannot_be_made_are_named()
+    {
+        var view = View(planks: 5) with { Have = _ => 0 };
+
+        Open(view: Crafts(view, false, Rack.Rod));
+
+        Assert.Contains("The workbench can't make: Plank &lt;b&gt;<", Html(".xu-det"));
+    }
+
+    [Fact]
+    public void Materials_for_a_locked_step_can_be_crafted_ahead()
+    {
+        Open(view: Crafts(View(planks: 5, level: 1), false, Rack.Plank));
+        Heard();
+        _engine.Execute("click('.xu-make')");
+
+        Assert.Equal(new UpgradeCommand[] { new UpgradeCommand.Make("layers", 0) }, Heard());
+    }
+
     [Fact]
     public void A_step_that_is_locked_or_too_dear_sends_nothing()
     {

@@ -110,6 +110,10 @@ internal sealed class UpgradeRunner
                 if (_shown is { } shown) Buy(shown, buy.Track, buy.StepsShown);
 
                 break;
+            case UpgradeCommand.Make make:
+                if (_shown is { } asked) Make(asked, make.Track, make.StepsShown);
+
+                break;
             case UpgradeCommand.Diagnostic diagnostic:
                 LogOnce("upgrade screen: " + diagnostic.Text);
                 break;
@@ -169,6 +173,27 @@ internal sealed class UpgradeRunner
         ApplyForEveryone(scene, piece, after);
     }
 
+    /// <summary>Hands a step to the crafting mod, then shows the step as queued.</summary>
+    private void Make(long instanceId, string track, int stepsShown)
+    {
+        if (Ready() is not { } scene || Find(scene, instanceId) is not { } piece) return;
+
+        if (FurnitureUpgrades.Crafter is { } crafter && piece.Levels[track] == stepsShown && piece.Levels.Next(track) is { } step)
+        {
+            var isChinese = GameLanguage.IsChinese();
+            var name = piece.Set.Title.Pick(isChinese) + ": " + step.Name.Pick(isChinese);
+
+            Try("handing an upgrade to the crafting mod", () => crafter.Queue(new UpgradeOrder(OrderId(piece, track), name, () => StillNeeds(instanceId, track, stepsShown))));
+        }
+
+        Show(scene, piece, hasBought: false);
+    }
+
+    private static string OrderId(Piece piece, string track) => $"{piece.Furniture.InstanceId}:{track}:{piece.Levels[track]}";
+
+    private static IReadOnlyList<ItemCount>? StillNeeds(long instanceId, string track, int stepsDone) =>
+        Ready() is { } scene && Find(scene, instanceId) is { } piece && piece.Levels[track] == stepsDone ? piece.Levels.Next(track)?.Materials : null;
+
     /// <summary>Applies upgrades nobody pays for. Only the host's game can, like buying.</summary>
     public bool Give(long instanceId, UpgradeLevels levels)
     {
@@ -226,9 +251,23 @@ internal sealed class UpgradeRunner
             item => GameNames.ItemName(scene.Config, item) ?? "#" + item,
             item => Icon(scene.Config, item),
             item => scene.Items.GetCostableItemCount(payer, item),
-            LevelOf(piece.Set));
+            LevelOf(piece.Set))
+        {
+            CanCraft = item => Ask(crafter => crafter.CanCraft(item)),
+            IsQueued = track => Ask(crafter => crafter.IsQueued(OrderId(piece, track))),
+        };
 
         return UpgradePage.Data(piece.Set, piece.Levels, view, GameLanguage.IsChinese());
+    }
+
+    /// <summary>The crafting mod's answer. No when there is no such mod or it fails, so the screen still opens.</summary>
+    private bool Ask(Func<IUpgradeCrafter, bool> question)
+    {
+        var answer = false;
+
+        if (FurnitureUpgrades.Crafter is { } crafter) Try("asking the crafting mod about an upgrade", () => answer = question(crafter));
+
+        return answer;
     }
 
     private static string Icon(ConfigManager config, int item)

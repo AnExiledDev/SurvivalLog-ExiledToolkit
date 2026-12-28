@@ -10,7 +10,14 @@ using ExiledToolkit.Web;
 namespace ExiledToolkit.Core;
 
 /// <summary>What the screen asks the game for: items by id, and the level steps are checked against.</summary>
-internal sealed record UpgradeView(Func<int, string> ItemName, Func<int, string> ItemIcon, Func<int, int> Have, int Level);
+internal sealed record UpgradeView(Func<int, string> ItemName, Func<int, string> ItemIcon, Func<int, int> Have, int Level)
+{
+    /// <summary>Whether a crafting mod can make an item. With no such mod, nothing can be made.</summary>
+    public Func<int, bool> CanCraft { get; init; } = _ => false;
+
+    /// <summary>Whether the next step of a track was handed to the crafting mod.</summary>
+    public Func<string, bool> IsQueued { get; init; } = _ => false;
+}
 
 /// <summary>The scripts sent to upgrades.js, and what the screen shows, written as a JavaScript object.</summary>
 internal static class UpgradePage
@@ -22,7 +29,7 @@ internal static class UpgradePage
     public static string Open(string data) => "open(" + data + ")";
 
     /// <param name="hasBought">True after an upgrade was paid for, which flashes the picture.</param>
-    public static string Update(string data, bool hasBought) => "update(" + data + "," + (hasBought ? "true" : "false") + ")";
+    public static string Update(string data, bool hasBought) => "update(" + data + "," + Flag(hasBought) + ")";
 
     /// <summary>Everything the screen shows for a piece with these upgrades.</summary>
     public static string Data(UpgradeSet set, UpgradeLevels levels, UpgradeView view, bool isChinese)
@@ -63,12 +70,21 @@ internal static class UpgradePage
             ("show", Texts(set.Shown(after))),
             ("stats", "{" + string.Join(",", changed.Select(stat => Text(stat.Id) + ":" + Text(stat.Value.Pick(isChinese)))) + "}"),
             ("worse", Texts(worse)),
-            ("cost", List(step.Materials, material => Fields(
-                ("icon", Text(view.ItemIcon(material.Id))),
-                ("name", Text(view.ItemName(material.Id))),
-                ("need", Number(material.Count)),
-                ("have", Number(view.Have(material.Id)))))),
-            ("rules", List(Rules(set, levels, step, view.Level, isChinese), rule => Fields(("text", Text(rule.Text)), ("met", rule.IsMet ? "true" : "false")))));
+            ("cost", List(step.Materials, material => Cost(material, view))),
+            ("queued", Flag(view.IsQueued(track.Id))),
+            ("rules", List(Rules(set, levels, step, view.Level, isChinese), rule => Fields(("text", Text(rule.Text)), ("met", Flag(rule.IsMet))))));
+    }
+
+    private static string Cost(ItemCount material, UpgradeView view)
+    {
+        var have = view.Have(material.Id);
+
+        return Fields(
+            ("icon", Text(view.ItemIcon(material.Id))),
+            ("name", Text(view.ItemName(material.Id))),
+            ("need", Number(material.Count)),
+            ("have", Number(have)),
+            ("make", Flag(have < material.Count && view.CanCraft(material.Id))));
     }
 
     private static IEnumerable<(string Text, bool IsMet)> Rules(UpgradeSet set, UpgradeLevels levels, UpgradeStep step, int level, bool isChinese)
@@ -93,6 +109,8 @@ internal static class UpgradePage
     private static string Text(string text) => JsText.Literal(text);
 
     private static string Number(int number) => number.ToString(CultureInfo.InvariantCulture);
+
+    private static string Flag(bool isOn) => isOn ? "true" : "false";
 
     private static string Texts(IEnumerable<string> texts) => List(texts, Text);
 
@@ -127,6 +145,9 @@ internal abstract record UpgradeCommand
     /// <summary>The player pressed Upgrade, with this many steps of the track done on the screen.</summary>
     public sealed record Buy(string Track, int StepsShown) : UpgradeCommand;
 
+    /// <summary>The player asked for what this step is short of to be crafted.</summary>
+    public sealed record Make(string Track, int StepsShown) : UpgradeCommand;
+
     /// <summary>The player closed the screen.</summary>
     public sealed record Closed : UpgradeCommand;
 
@@ -148,6 +169,7 @@ internal abstract record UpgradeCommand
             ("noscript", 1) => new NoScript(),
             ("closed", 1) => new Closed(),
             ("buy", 3) when int.TryParse(parts[2], NumberStyles.None, CultureInfo.InvariantCulture, out var steps) => new Buy(parts[1], steps),
+            ("make", 3) when int.TryParse(parts[2], NumberStyles.None, CultureInfo.InvariantCulture, out var steps) => new Make(parts[1], steps),
             ("diag", > 1) => new Diagnostic(body.Substring("diag|".Length)),
             _ => new Unknown(message),
         };

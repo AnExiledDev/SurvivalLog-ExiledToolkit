@@ -614,6 +614,7 @@ FurnitureUpgrades.Register(new UpgradeSet
 - **The picture** is optional. Give `UpgradePicture` its parts, each with an image and a depth image of the same size, and `Shown` the names of the parts for a mix of upgrades. In a depth image, red * 256 + green is how far away the pixel is.
 - To give a placed piece upgrades for free, such as from a test button, call `FurnitureUpgrades.Give(instanceId, levels)`. Get the levels from `set.With(...)`. It returns false in a friend's game.
 - To give every placed piece all its upgrades, call `FurnitureUpgrades.GiveAll(setId)` (0.49.0 and newer).
+- **Crafting what's missing** (0.52.0 and newer): if your mod can craft items, set `FurnitureUpgrades.Crafter` to your own `IUpgradeCrafter`. The screen then gets a button that hands you the upgrade the player is short of materials for. `UpgradeOrder.StillNeeds()` lists what the step costs, and returns null once it was bought or the piece is gone. Crafting Hub uses this to fill its workbench queue.
 - Every upgrade changes the piece's furniture row. If your mod remembers furniture by row id, remember `FurnitureUpgrades.BaseId(id)`.
 - Everything here is for the game's main thread.
 

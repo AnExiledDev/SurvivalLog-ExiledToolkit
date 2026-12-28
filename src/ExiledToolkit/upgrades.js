@@ -3,8 +3,9 @@
 //   data = { title, sub, yours, words, picture: null or { w, h, layers: [{ name, src, depth, x, y, w, h }] },
 //            show: [layer names], stats: [{ id, name, value }],
 //            tracks: [{ id, name, icon, done, steps, last, next: null or step }] }
-//   step = { name, text, show, stats: { id: value }, worse: [stat ids], cost: [{ icon, name, need, have }],
-//            rules: [{ text, met }] }
+//   step = { name, text, show, stats: { id: value }, worse: [stat ids], cost: [{ icon, name, need, have, make }],
+//            queued, rules: [{ text, met }] }
+// make: a crafting mod can make it. queued: that mod was asked for this step's missing materials.
 // It answers through vuplex.postMessage("slmod|toolkitupgrades|<verb>").
 (function () {
   if (window.__exiledtoolkitupgrades) return;
@@ -92,6 +93,9 @@
     '.xu .gbtn{width:100%;height:44px;border-radius:9px;text-align:center;font-size:16px;font-weight:700;background:#ffc933;color:#17130f}',
     '.xu .gbtn:hover{background:#ffd75e}',
     '.xu .gbtn:disabled{background:#40372d;color:#d9cfc0;opacity:1;cursor:default}',
+    '.xu .xu-make{width:100%;min-height:40px;margin-top:8px;padding:6px 10px;border:2px solid #ffc933;border-radius:9px;text-align:center;font-weight:700;background:transparent;color:#ffc933}',
+    '.xu .xu-make:hover{background:#51442f}',
+    '.xu .xu-make:disabled{border-color:#74d16288;background:transparent;color:#74d162;opacity:1;cursor:default}',
     '.xu-foot small{display:block;margin-top:7px;text-align:center;color:#a9a196;font-size:12px}',
     '@media (prefers-reduced-motion:reduce){.xu-pic.pv canvas.next{animation:none;opacity:1}.xu-pic.done .lit{animation:none}}',
   ].join('\n');
@@ -204,7 +208,8 @@
     var words = data.words;
     var step = track.next;
     var state = stateOf(step);
-    var label = { mx: words.max, lk: words.locked, no: words.lack, go: words.ready }[state];
+    var isQueued = state === 'no' && step.queued;
+    var label = isQueued ? words.queued : { mx: words.max, lk: words.locked, no: words.lack, go: words.ready }[state];
     var color = { mx: '', lk: ' bad', no: ' warn', go: ' good' }[state];
     var pips = '';
 
@@ -254,7 +259,20 @@
 
     var label = state === 'lk' ? words.locked : state === 'no' ? words.lack : words.buy;
 
-    return html + '</div><div class="xu-foot"><button class="gbtn"' + (state !== 'go' || waiting ? ' disabled' : '') + '>' + esc(label) + '</button><small>' + esc(words.paid) + '</small></div>';
+    return html + '</div><div class="xu-foot"><button class="gbtn"' + (state !== 'go' || waiting ? ' disabled' : '') + '>' + esc(label) + '</button>' + makeHtml(step) + '<small>' + esc(words.paid) + '</small></div>';
+  }
+
+  // The button that has a crafting mod make what the step is short of, and the materials it can't make.
+  function makeHtml(step) {
+    var words = data.words;
+    var lacking = step.cost.filter(function (cost) { return cost.have < cost.need; });
+    var others = lacking.filter(function (cost) { return !cost.make; });
+
+    if (others.length === lacking.length) return '';
+
+    var note = others.length ? '<small>' + esc(fill(words.notMade, others.map(function (cost) { return cost.name; }).join(', '))) + '</small>' : '';
+
+    return '<button class="xu-make"' + (step.queued || waiting ? ' disabled' : '') + '>' + esc(step.queued ? words.making : words.make) + '</button>' + note;
   }
 
   function stateOf(step) {
@@ -435,17 +453,28 @@
       close();
     } else if (event.target.closest('.gbtn')) {
       buy();
+    } else if (event.target.closest('.xu-make')) {
+      make();
     }
   }
 
   function buy() {
     var track = pickedTrack();
 
-    if (waiting || stateOf(track.next) !== 'go') return;
+    if (!waiting && stateOf(track.next) === 'go') ask('buy', track);
+  }
 
+  function make() {
+    var track = pickedTrack();
+
+    if (!waiting && track.next && !track.next.queued) ask('make', track);
+  }
+
+  // Both buttons stay off until the game answers.
+  function ask(verb, track) {
     waiting = setTimeout(function () { waiting = 0; if (root) render(); }, ANSWER_MS);
     render();
-    post('buy|' + track.id + '|' + track.done);
+    post(verb + '|' + track.id + '|' + track.done);
   }
 
   function stopWaiting() {
