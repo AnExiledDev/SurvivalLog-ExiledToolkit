@@ -5,6 +5,7 @@
 // - addStyle(doc, id, css): one stylesheet per id in a document, kept up to date.
 // - watchPages(pattern, fn, options): fn(doc, frame) for each game page whose address matches, once per document it
 //   loads, from one shared check every quarter of a second.
+// - pageAddress(frame, doc): the address of the page in a frame, even when another mod renamed its file.
 // - addHudButton(options): a button in the HUD's tool column, put back whenever the HUD page is rebuilt.
 //
 // A mod's script can run before this one. It waits with
@@ -27,7 +28,7 @@
     '.' + HUD_CLASS + ' .' + BADGE_CLASS + '{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e53935;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.6)}'
   ].join('\n');
 
-  var api = { version: 1, send: send, addStyle: addStyle, watchPages: watchPages, addHudButton: addHudButton, size: size };
+  var api = { version: 1, send: send, addStyle: addStyle, watchPages: watchPages, pageAddress: pageAddress, addHudButton: addHudButton, size: size };
 
   // ===== UI size =====
 
@@ -174,6 +175,19 @@
     }
   }
 
+  // The game names a page's frame after the page (Root.html), and these pages' files have another name.
+  var FILE_BY_FRAME = { Backpack: 'BackpackUI.html', Trade: 'TradeUI.html' };
+
+  // The address of the page in frame, or with doc the address that document was loaded from. A mod that loads its own
+  // copy of a page can rename the file, as AetherStorage does with the bag and trade screens. The frame keeps its
+  // name, so the game's file name is put back for those two.
+  function pageAddress(frame, doc) {
+    var address = String((doc ? doc.URL : frame.src) || '');
+    var file = FILE_BY_FRAME[frame.id];
+
+    return file ? address.replace(/[^\/?#]+\.html/, file) : address;
+  }
+
   // What the check knows about the document a frame holds now, made again when the frame loads a new one. Null while
   // the frame holds no page: none at all, one from another origin, or the empty one a new frame starts with.
   function pageOf(frame) {
@@ -187,7 +201,7 @@
 
     var page = frame.__etkPage;
 
-    if (!page || page.doc !== doc) page = frame.__etkPage = { frame: frame, doc: doc, src: String(frame.src || ''), matches: {}, done: {} };
+    if (!page || page.doc !== doc) page = frame.__etkPage = { frame: frame, doc: doc, src: pageAddress(frame), matches: {}, done: {} };
 
     return page;
   }

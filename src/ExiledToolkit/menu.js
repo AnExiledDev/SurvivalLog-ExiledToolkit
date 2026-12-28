@@ -213,7 +213,7 @@
         var frames = document.querySelectorAll('iframe');
 
         for (var i = 0; i < frames.length; i++) {
-          var src = frames[i].src || '';
+          var src = addressOf(frames[i]);
           var station = stationFor(src);
 
           if (!station && !INVENTORY_PAGE.test(src)) continue;
@@ -232,6 +232,13 @@
           if (station) placeStation(doc, station);
           else place(doc);
         }
+      }
+
+      // The page API runs as its own script, before or after this one, so it is asked for at each look.
+      function addressOf(frame) {
+        var etk = window.ExiledToolkit;
+
+        return etk ? etk.pageAddress(frame) : frame.src || '';
       }
 
       function stationFor(src) {

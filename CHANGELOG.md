@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.50.2
+
+- Fixed: with AetherStorage installed, the Mods button could go missing from the bag screen. Mods that add something to the bag or trade screen through the Toolkit could miss those screens too, such as Trunk Anywhere's Take All to Trunk button.
+- AetherStorage swaps the game's bag and trade screens for its own copies and changes their file names. It shouldn't do that. Mods often find a screen by its file name, so renaming it can break any mod that works with that screen. The rename wasn't needed either, because AetherStorage's copy of the shop screen keeps its name. The Toolkit now finds these screens even when they have been renamed.
+- For mod authors: `pageAddress` gives you the address of the page in an iframe with the game's file name, even when another mod renamed the file. It's in the README.
+- Made for Survival Log 1.2.25264.
+
 ## 0.50.1
 
 - Made for Survival Log 1.2.25264.

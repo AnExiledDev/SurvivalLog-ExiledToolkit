@@ -55,6 +55,18 @@ public class MenuPollTests
         Assert.True(Is("!!inv.querySelector('.slmm-wrap')"));
     }
 
+    /// <summary>AetherStorage loads its own copy of the bag screen as Backpack.html. The page API script can run after this one.</summary>
+    [Fact]
+    public void A_bag_screen_whose_file_another_mod_renamed_gets_the_button()
+    {
+        Run($"__exiledtoolkitmenu.set({TwoWanted}); var inv = inventory(0); frames[0].id = 'Backpack'; frames[0].src = 'https://game/mods/cache/Backpack.html';");
+        Run("document.getElementsByTagName = function () { return []; };");
+        _engine.Execute(Resource("ExiledToolkit.api.js"));
+        Run("poll();");
+
+        Assert.True(Is("!!inv.querySelector('.slmm-wrap')"));
+    }
+
     [Fact]
     public void Each_poll_asks_the_shared_menu_for_one_look_at_the_pages_however_many_entries_there_are()
     {

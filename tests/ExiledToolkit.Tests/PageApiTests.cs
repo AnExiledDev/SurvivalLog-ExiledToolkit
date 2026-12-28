@@ -180,6 +180,45 @@ public class PageApiTests
         Assert.Equal("", Text("seen.join(',')"));
     }
 
+    /// <summary>AetherStorage loads its own copies of the bag and trade screens, Backpack.html and Trade.html, into the game's frames.</summary>
+    [Theory]
+    [InlineData("Backpack", "/\\/BackpackUI\\.html/")]
+    [InlineData("Trade", "/\\/(ToolTable|TradeUI)\\.html/")]
+    public void A_screen_whose_file_another_mod_renamed_is_still_handed_over(string frameId, string pattern)
+    {
+        LoadApi();
+        Run($"var seen = []; ExiledToolkit.watchPages({pattern}, function (doc, frame) {{ seen.push(frame.id); }});");
+
+        Run($"var frame = openFrame('file:///mods/native-source-cache/{frameId}.html?v=1'); frame.id = '{frameId}'; loadPage(frame); tick(); tick();");
+
+        Assert.Equal(frameId, Text("seen.join(',')"));
+    }
+
+    [Theory]
+    [InlineData("Backpack", "file:///mods/cache/Backpack.html?v=1", "file:///mods/cache/BackpackUI.html?v=1")]
+    [InlineData("Trade", "file:///mods/cache/Trade.html", "file:///mods/cache/TradeUI.html")]
+    [InlineData("Backpack", "file:///WebUI/UI/BackpackUI/BackpackUI.html", "file:///WebUI/UI/BackpackUI/BackpackUI.html")]
+    [InlineData("Backpack", "about:blank", "about:blank")]
+    [InlineData("Backpack", "", "")]
+    [InlineData("Shop", "file:///mods/cache/Other.html", "file:///mods/cache/Other.html")]
+    public void The_page_address_has_the_games_own_file_name_for_the_bag_and_trade_screens(string frameId, string src, string expected)
+    {
+        LoadApi();
+
+        Assert.Equal(expected, Text($"ExiledToolkit.pageAddress({{ id: '{frameId}', src: '{src}' }})"));
+    }
+
+    /// <summary>A frame's src changes before its new page has loaded, so a mod can ask about the document it holds.</summary>
+    [Fact]
+    public void The_page_address_of_a_document_goes_by_what_that_document_loaded()
+    {
+        LoadApi();
+        Run("var frame = { id: 'Backpack', src: 'file:///mods/cache/Backpack.html' };");
+
+        Assert.Equal("about:blank", Text("ExiledToolkit.pageAddress(frame, { URL: 'about:blank' })"));
+        Assert.Equal("file:///mods/cache/BackpackUI.html", Text("ExiledToolkit.pageAddress(frame, { URL: 'file:///mods/cache/Backpack.html' })"));
+    }
+
     [Fact]
     public void A_page_already_shown_when_the_watch_starts_is_handed_over_at_once()
     {

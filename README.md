@@ -820,7 +820,9 @@ watch.stop();
 - Return `false` to be asked again at the next check, say until the game has drawn what you look for. Anything else means done with that document until the frame loads another.
 - `{ everyCheck: true }` hands the page over at every check, for a mod that keeps something in a page the game redraws. Keep `fn` cheap then: keep what you found on the document and check it is still `isConnected` before you search (see perf.md).
 - A `fn` that throws is asked again at the next check and does not stop other mods' watchers.
-- `pattern` is a RegExp tested against the iframe's `src`. Leave off the `g` flag.
+- `pattern` is a RegExp tested against the page's address (`pageAddress` below). Leave off the `g` flag.
+
+`pageAddress(frame, doc)` (Toolkit 0.50.2 and newer) is the address of the page in an iframe, for a script that looks through the iframes itself. Some mods load their own copy of the bag or trade screen under another file name. This gives you the game's file name for those two, so `/BackpackUI\.html/` still finds the bag screen. Without `doc` it reads the iframe's `src`. With `doc` it reads the address that document was loaded from, which is `about:blank` until the page loads.
 
 `addHudButton(options)` puts a button in the HUD's tool column, drawn like the game's bag button (`ui-btn icon-sq`, an `svg.icon-svg`, the hover tip), marked with `data-etk-dock` so the dock places it. The Toolkit puts it back when the HUD page reloads or the game draws its column again, and a check that finds it in place searches nothing.
 
