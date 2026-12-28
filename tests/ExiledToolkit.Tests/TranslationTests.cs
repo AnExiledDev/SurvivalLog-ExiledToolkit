@@ -921,6 +921,13 @@ public sealed class TextsCheckTests
         Assert.Contains(TextsCheck.Problems(new[] { ("Drinks.Xo", new Phrase("XO Cognac", "XO Cognac")) }), p => p.Contains("no Chinese"));
     }
 
+    [Fact]
+    public void A_site_name_passes_on_its_own_but_not_with_english_around_it()
+    {
+        Assert.Empty(TextsCheck.Problems(new[] { ("Links.Site", new Phrase("GitHub", "GitHub")) }));
+        Assert.Contains(TextsCheck.Problems(new[] { ("Links.Site", new Phrase("Open GitHub", "Open GitHub")) }), p => p.Contains("no Chinese"));
+    }
+
     // The reward editor writes "1 hour" or "2 hours" from {0|hour}. Chinese has no plural, so it has a plain {0} there.
     [Fact]
     public void The_reward_editors_count_slot_matches_a_plain_slot_in_chinese()

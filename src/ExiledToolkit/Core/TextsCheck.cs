@@ -19,6 +19,9 @@ public static class TextsCheck
     private static readonly Regex Tag = new(@"</?([A-Za-z][A-Za-z0-9]*)\b[^<>]*>", RegexOptions.Compiled);
     private static readonly Regex Word = new(@"[A-Za-z]{3,}", RegexOptions.Compiled);
 
+    // Chinese writes these names as they are.
+    private static readonly HashSet<string> SiteNames = new(StringComparer.Ordinal) { "Nexus", "GitHub", "Discord", "Steam" };
+
     /// <summary>
     /// Every phrase in these static classes and the classes inside them, keyed "Class.Field", with ".One" and ".Many"
     /// for a count and ".key" for each phrase in a table. In a list, a phrase is keyed by its English, a count by the
@@ -54,7 +57,7 @@ public static class TextsCheck
             if (en.Trim().Length == 0) problems.Add($"{key}: the English is empty");
             if (zh.Trim().Length == 0) problems.Add($"{key}: the Chinese is empty");
             if (HasChinese(en)) problems.Add($"{key}: the English has Chinese in it: {en}");
-            if (zh.Length > 0 && !HasChinese(zh) && Word.IsMatch(Plain(en)) && !IsInCapitals(zh)) problems.Add($"{key}: the Chinese has no Chinese in it: {zh}");
+            if (zh.Length > 0 && !HasChinese(zh) && Word.IsMatch(Plain(en)) && !IsInCapitals(zh) && !SiteNames.Contains(zh)) problems.Add($"{key}: the Chinese has no Chinese in it: {zh}");
             if (!SameItems(Placeholders(en), Placeholders(zh))) problems.Add($"{key}: the English and the Chinese fill in different slots: {en} / {zh}");
             if (!SameItems(Tags(en), Tags(zh))) problems.Add($"{key}: the English and the Chinese use different tags: {en} / {zh}");
 
