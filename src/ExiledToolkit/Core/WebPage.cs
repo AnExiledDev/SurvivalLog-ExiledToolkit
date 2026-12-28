@@ -116,6 +116,11 @@ public sealed class WebPage
     public const string Text = "ExiledToolkit.text.js";
 
     /// <summary>
+    /// The look the mods' windows share and the helpers they draw with, as window.ExiledLook. Toolkit 0.51.0 and newer.
+    /// </summary>
+    public const string Look = "ExiledToolkit.look.js";
+
+    /// <summary>
     /// The reward editor New Loop Plus' Talents tab and More Rewards' Rewards tab share, as window.ExiledEditor: the
     /// effect list, the effect and icon pickers and the level and text editors. Toolkit 0.24.0 and newer.
     /// </summary>

@@ -106,3 +106,13 @@ function modClass(el) {
 function find(doc, cls) {
   return doc.documentElement.querySelector('.' + cls);
 }
+
+Object.defineProperty(Element.prototype, 'nextSibling', {
+  get: function () {
+    if (!this.parentNode || !this.parentNode.children) return null;
+
+    return this.parentNode.children[this.parentNode.children.indexOf(this) + 1] || null;
+  }
+});
+
+Element.prototype.removeAttribute = function (name) { delete this.attributes[name]; this.changed(name); };

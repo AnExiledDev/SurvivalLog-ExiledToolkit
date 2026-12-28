@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.51.0
+
+- Made for Survival Log 1.2.25264.
+- The new look of my mods' windows now lives here, so they all match. You won't notice it until those mods are updated to use it.
+- For mod authors: `WebPage.Look` gives a page script the shared styles and helpers that redraw only what changed. The steps are in the README.
+
 ## 0.50.2
 
 - Fixed: with AetherStorage installed, the Mods button could go missing from the bag screen. Mods that add something to the bag or trade screen through the Toolkit could miss those screens too, such as Trunk Anywhere's Take All to Trunk button.

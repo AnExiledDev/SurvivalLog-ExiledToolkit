@@ -780,6 +780,23 @@ if (Input.GetKeyDown(Key) && !(IsToolkitLoaded && IsTypingUnguarded())) Toggle()
 - A box that is removed or hidden stops counting within a quarter of a second. A click on the world (not on any UI) takes the keyboard from the box.
 - The game's text boxes count too, such as the item search and a storage's name, since they sit in the same pages. A mod needs no hook of its own on `HotKeyManager.Update` to skip its keys there.
 
+### The shared look
+
+Toolkit 0.51.0 and newer. My mods' windows share one look: flat dark panels, item tiles, yellow main buttons. A page script gets it with `ToolkitScripts = new[] { WebPage.Text, WebPage.Look }`, and then draws with `window.ExiledLook`.
+
+```js
+var L = window.ExiledLook;
+
+L.dress(document);                                    // the styles, once per document
+var win = L.el(document, 'div', 'ex-ui ex-win');      // an element with a class, and text if you pass it
+L.list(box, rats, function (rat) { return rat.id; }, makeRow, updateRow);
+```
+
+- `list(parent, items, key, make, update)` keeps one element per item. A redraw makes only the new ones, removes the ones that are gone, and calls `update(node, item, index)` on each. Leave everything else out of `parent`.
+- `text`, `cls`, `show`, `off`, `attr`, `img` and `bar` set one thing on an element, and only when the value is new. Once you set something with them, always use them for it, since they remember what they wrote last.
+- `grow(scroller, onMore)` is for long lists. It calls `onMore` when the end comes near. Call `again()` on what it returns after you add rows, and `stop()` when the list goes away.
+- Put `ex-ui` on your outermost element. The main classes are `ex-win`, `ex-head`, `ex-cols`, `ex-side`, `ex-main`, `ex-det` and `ex-foot` for the window, `ex-cat`, `ex-chip` and `ex-tab` for choosing what to see, `ex-card`, `ex-row` and `ex-ic` (an item tile) for lists, and `ex-go`, `ex-btn`, `ex-in` and `ex-sw` for buttons, text boxes and switches. `good`, `warn` and `bad` colour a tile, a pill or a bar. The rest are in `look.js`.
+
 ### Page API
 
 A page script run in the game's root document (where `vuplex` and every page's iframe are) can use the Toolkit's helpers on `window.ExiledToolkit` instead of carrying its own copies (Toolkit 0.19.0 and newer). The game can run your script before the Toolkit's, so start through the ready queue. The same line works whichever ran first:
