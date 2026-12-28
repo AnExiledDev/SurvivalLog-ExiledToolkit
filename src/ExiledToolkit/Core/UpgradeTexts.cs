@@ -42,6 +42,6 @@ internal static class UpgradeTexts
         ("progress", Progress), ("close", Close), ("max", Max), ("locked", Locked), ("lack", Lack), ("ready", Ready),
         ("next", Next), ("maxed", Maxed), ("step", Step), ("changes", Changes), ("materials", Materials),
         ("needs", Needs), ("buy", Button), ("paid", Paid), ("preview", Preview),
-        ("make", Make), ("making", Making), ("queued", Queued), ("notMade", NotMade),
+        ("make", Make), ("making", Making), ("queued", Queued), ("notMade", NotMade), ("listComma", JoinTexts.ListComma),
     };
 }

@@ -270,7 +270,7 @@
 
     if (others.length === lacking.length) return '';
 
-    var note = others.length ? '<small>' + esc(fill(words.notMade, others.map(function (cost) { return cost.name; }).join(', '))) + '</small>' : '';
+    var note = others.length ? '<small>' + esc(fill(words.notMade, others.map(function (cost) { return cost.name; }).join(words.listComma))) + '</small>' : '';
 
     return '<button class="xu-make"' + (step.queued || waiting ? ' disabled' : '') + '>' + esc(step.queued ? words.making : words.make) + '</button>' + note;
   }

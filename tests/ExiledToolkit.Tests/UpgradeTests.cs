@@ -12,7 +12,7 @@ internal static class Rack
     public const int Plank = 20106;
     public const int Rod = 20361;
 
-    public static UpgradeSet Set(int plank = 6, Func<bool>? savesAsStock = null, UpgradePicture? picture = null) => new()
+    public static UpgradeSet Set(int plank = 6, Func<bool>? savesAsStock = null, UpgradePicture? picture = null, params ItemCount[] more) => new()
     {
         Guid = "com.test.rack",
         Id = "test.rack",
@@ -29,7 +29,7 @@ internal static class Rack
         {
             new UpgradeTrack("layers", new Phrase("Layers", "层数"), "<svg/>", new[]
             {
-                new UpgradeStep(new Phrase("Second layer", "第二层"), new Phrase("More room.", "更多空间。")) { Level = 2, Materials = new[] { new ItemCount(Plank, plank), new ItemCount(Rod, 4) } },
+                new UpgradeStep(new Phrase("Second layer", "第二层"), new Phrase("More room.", "更多空间。")) { Level = 2, Materials = new[] { new ItemCount(Plank, plank), new ItemCount(Rod, 4) }.Concat(more).ToArray() },
                 new UpgradeStep(new Phrase("Third layer", "第三层"), new Phrase("Even more room.", "空间更大。")) { Level = 4 },
             }),
             new UpgradeTrack("soil", new Phrase("Soil", "土壤"), "<svg/>", new[]
@@ -460,6 +460,18 @@ public class UpgradePageTests
         Open(view: Crafts(view, false, Rack.Rod));
 
         Assert.Contains("The workbench can't make: Plank &lt;b&gt;<", Html(".xu-det"));
+    }
+
+    [Fact]
+    public void Several_materials_that_cannot_be_made_are_listed_the_way_the_language_does()
+    {
+        const int Glue = 903;
+        var set = Rack.Set(more: new ItemCount(Glue, 1));
+        var view = View() with { ItemName = item => item == Glue ? "Glue" : "Rod", Have = _ => 0 };
+
+        Open(view: Crafts(view, false, Rack.Plank), isChinese: true, set: set, levels: set.Base);
+
+        Assert.Contains("Rod\u3001Glue", Html(".xu-det"));
     }
 
     [Fact]
