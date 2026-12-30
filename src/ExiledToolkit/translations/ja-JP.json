@@ -3627,9 +3627,9 @@
       "text": "HUD左側のツールボタンの大きさ(パーセント)で、50から150までです。MODがそこに追加したボタンと、ゲームのスマホとバッグのボタンが対象です。100が通常の大きさです。すぐに反映されます。初期値：80。"
     },
     "ExiledToolkit.config.Interface.HudButtonStyle": {
-      "en": "How the tool buttons on the left of the HUD look, including the buttons mods add there and the game's phone and bag buttons. Lamplight: dark brown buttons with each tool's icon in its own colour. FieldKit: olive canvas buttons with stitching that press down like keys. Signal: dark buttons with each tool's icon lit up in its own colour. Classic: the game's normal grey buttons and icons. Changes show right away. Default: Lamplight.",
-      "zh": "HUD 左侧工具按钮的样式，包括模组加在那里的按钮，以及游戏的手机和背包按钮。灯火：深棕色按钮，每个工具的图标各有颜色。野外装备：带缝线的橄榄色帆布按钮，按下时像键盘按键一样下沉。信号灯：深色按钮，每个工具的图标以各自的颜色发光。经典：游戏默认的灰色按钮和图标。改动会立即生效。默认「灯火」。",
-      "text": "HUD左側のツールボタンの見た目です。MODが追加したボタンと、ゲームのスマホとバッグのボタンも含みます。ランプの灯：こげ茶のボタンに、ツールごとの色のアイコン。フィールドキット：ステッチ入りのオリーブ色の帆布ボタンで、キーのように押し込まれます。シグナル：暗いボタンに、ツールごとの色で光るアイコン。クラシック：ゲームの通常の灰色のボタンとアイコン。すぐに反映されます。初期値：ランプの灯。"
+      "en": "How the tool buttons on the left of the HUD look, including the buttons mods add there and the game's phone and bag buttons. Lamplight: dark brown buttons with each tool's icon in its own colour. FieldKit: olive canvas buttons with stitching that press down like keys. Signal: dark buttons with each tool's icon lit up in its own colour. Journal: cream paper buttons with ink icons and red marks. ScrapMetal: steel plates with a rivet and worn orange paint. NightRadio: square black buttons with everything in radio green. ColdSnap: round slate buttons with ice blue edges. Classic: the game's normal grey buttons and icons. Turn on ThemeWindows to give the mods' windows the same look. Changes show right away. Default: Lamplight.",
+      "zh": "HUD 左侧工具按钮的样式，包括模组加在那里的按钮，以及游戏的手机和背包按钮。灯火：深棕色按钮，每个工具的图标各有颜色。野外装备：带缝线的橄榄色帆布按钮，按下时像键盘按键一样下沉。信号灯：深色按钮，每个工具的图标以各自的颜色发光。日记本：米色纸质按钮，墨色图标，红色标记。废铁：带铆钉的钢板按钮，配磨损的橙色油漆。夜间电台：方形黑色按钮，全部使用电台绿色。寒潮：圆角石板色按钮，冰蓝色边框。经典：游戏默认的灰色按钮和图标。开启 ThemeWindows 可让模组窗口使用同样的外观。改动会立即生效。默认「灯火」。",
+      "text": "HUD左側のツールボタンの見た目です。MODが追加したボタンと、ゲームのスマホとバッグのボタンも含みます。ランプの灯：こげ茶のボタンに、ツールごとの色のアイコン。フィールドキット：ステッチ入りのオリーブ色の帆布ボタンで、キーのように押し込まれます。シグナル：暗いボタンに、ツールごとの色で光るアイコン。日誌：クリーム色の紙のボタンに、インク色のアイコンと赤い印。スクラップ：リベット付きの鋼板に、すり減ったオレンジの塗装。夜のラジオ：四角い黒いボタンで、すべてラジオの緑色。寒波：角の丸い青灰色のボタンに、氷のような青い縁。クラシック：ゲームの通常の灰色のボタンとアイコン。ThemeWindowsをオンにすると、MODのウィンドウも同じ見た目になります。すぐに反映されます。初期値：ランプの灯。"
     },
     "ExiledToolkit.config.Interface.HudButtonStyle.Lamplight": {
       "en": "Lamplight",
@@ -3646,15 +3646,35 @@
       "zh": "信号灯",
       "text": "シグナル"
     },
+    "ExiledToolkit.config.Interface.HudButtonStyle.Journal": {
+      "en": "Journal",
+      "zh": "日记本",
+      "text": "日誌"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.ScrapMetal": {
+      "en": "ScrapMetal",
+      "zh": "废铁",
+      "text": "スクラップ"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.NightRadio": {
+      "en": "NightRadio",
+      "zh": "夜间电台",
+      "text": "夜のラジオ"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.ColdSnap": {
+      "en": "ColdSnap",
+      "zh": "寒潮",
+      "text": "寒波"
+    },
     "ExiledToolkit.config.Interface.HudButtonStyle.Classic": {
       "en": "Classic",
       "zh": "经典",
       "text": "クラシック"
     },
     "ExiledToolkit.config.Interface.HudIconColours": {
-      "en": "The colour of the icons on the tool buttons. PerTool: each tool's icon has its own colour, so you can find a tool by its colour. One: every icon is amber in Lamplight and bone white in FieldKit. Signal always gives each tool its own colour, and Classic always shows the game's normal icons. Changes show right away. Default: PerTool.",
-      "zh": "工具按钮上图标的颜色。按工具区分：每个工具的图标各有颜色，可以凭颜色找到工具。统一颜色：「灯火」中所有图标为琥珀色，「野外装备」中为骨白色。「信号灯」始终按工具区分颜色，「经典」始终显示游戏默认的图标。改动会立即生效。默认「按工具区分」。",
-      "text": "ツールボタンのアイコンの色です。ツールごと：ツールごとにアイコンの色が違うので、色でツールを見つけられます。1色：ランプの灯ではすべて琥珀色、フィールドキットでは骨のような白になります。シグナルは常にツールごとの色、クラシックは常にゲームの通常のアイコンです。すぐに反映されます。初期値：ツールごと。"
+      "en": "The colour of the icons on the tool buttons. PerTool: each tool's icon has its own colour, so you can find a tool by its colour. One: every icon has the same colour, amber in Lamplight, bone white in FieldKit and the main colour of the other styles. Signal always gives each tool its own colour, NightRadio is always green, and Classic always shows the game's normal icons. Changes show right away. Default: PerTool.",
+      "zh": "工具按钮上图标的颜色。按工具区分：每个工具的图标各有颜色，可以凭颜色找到工具。统一颜色：所有图标颜色相同，「灯火」中为琥珀色，「野外装备」中为骨白色，其他样式中为该样式的主色。「信号灯」始终按工具区分颜色，「夜间电台」始终为绿色，「经典」始终显示游戏默认的图标。改动会立即生效。默认「按工具区分」。",
+      "text": "ツールボタンのアイコンの色です。ツールごと：ツールごとにアイコンの色が違うので、色でツールを見つけられます。1色：すべてのアイコンが同じ色になります。ランプの灯では琥珀色、フィールドキットでは骨のような白、ほかのスタイルではそのメインの色です。シグナルは常にツールごとの色、夜のラジオは常に緑色、クラシックは常にゲームの通常のアイコンです。すぐに反映されます。初期値：ツールごと。"
     },
     "ExiledToolkit.config.Interface.HudIconColours.PerTool": {
       "en": "PerTool",
@@ -3667,9 +3687,14 @@
       "text": "1色"
     },
     "ExiledToolkit.config.Interface.HudButtonExtras": {
-      "en": "Gives Lamplight and Signal the extra details of the FieldKit style: buttons that press down like keys, a moving striped bar on a button with something new, stamped number badges and tooltips that look like paper tags. FieldKit always has them and Classic never does. Changes show right away. Default: on.",
-      "zh": "为「灯火」和「信号灯」加上「野外装备」样式的细节：按下时像键盘按键一样下沉的按钮、有新内容的按钮底部会动的条纹、盖章样式的数字角标，以及纸签样式的提示。「野外装备」始终带有这些细节，「经典」从不带有。改动会立即生效。默认开启。",
-      "text": "ランプの灯とシグナルに、フィールドキットの追加の装飾を付けます：キーのように押し込まれるボタン、新しいものがあるボタンの動くしま模様のバー、スタンプ風の数字バッジ、紙の荷札のようなツールチップ。フィールドキットには常にあり、クラシックには付きません。すぐに反映されます。初期値：オン。"
+      "en": "Gives Lamplight and Signal the extra details of the FieldKit style: buttons that press down like keys, a moving striped bar on a button with something new, stamped number badges and tooltips that look like paper tags. FieldKit always has them and the other styles never do. Changes show right away. Default: on.",
+      "zh": "为「灯火」和「信号灯」加上「野外装备」样式的细节：按下时像键盘按键一样下沉的按钮、有新内容的按钮底部会动的条纹、盖章样式的数字角标，以及纸签样式的提示。「野外装备」始终带有这些细节，其他样式从不带有。改动会立即生效。默认开启。",
+      "text": "ランプの灯とシグナルに、フィールドキットの追加の装飾を付けます：キーのように押し込まれるボタン、新しいものがあるボタンの動くしま模様のバー、スタンプ風の数字バッジ、紙の荷札のようなツールチップ。フィールドキットには常にあり、ほかのスタイルには付きません。すぐに反映されます。初期値：オン。"
+    },
+    "ExiledToolkit.config.Interface.ThemeWindows": {
+      "en": "Draws the mods' windows, panels and pop-up messages in the colours of the style picked in HudButtonStyle, so everything matches the buttons. Off, or with Classic picked, every mod keeps its own colours. The game's windows are not changed. Changes show right away. Default: off.",
+      "zh": "用「HudButtonStyle」所选样式的颜色绘制模组的窗口、面板和弹出消息，使其与按钮一致。关闭时，或选择「经典」时，每个模组保持自己的颜色。游戏的窗口不会改变。改动会立即生效。默认关闭。",
+      "text": "MODのウィンドウ、パネル、通知を、HudButtonStyleで選んだスタイルの色で表示し、ボタンとそろえます。オフのとき、またはクラシックを選んだときは、各MODが元の色のままです。ゲームのウィンドウは変わりません。すぐに反映されます。初期値：オフ。"
     },
     "ExiledToolkit.config.Translations.WriteTranslationFiles": {
       "en": "For translators. Writes _template.json to BepInEx/config/ExiledToolkit/Translations with every line the mods show, ready to translate. For each translation file already there, and each one that comes with the Toolkit or a mod, it also writes a copy starting with _update_ that marks the lines that are new or changed since it was made. Written when you turn this on and each time the game starts while it is on. Default: off.",

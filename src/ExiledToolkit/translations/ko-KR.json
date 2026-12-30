@@ -3627,9 +3627,9 @@
       "text": "HUD 왼쪽 도구 버튼의 크기(퍼센트)이며 50에서 150까지입니다. 모드가 그곳에 추가한 버튼과 게임의 휴대폰, 가방 버튼이 해당됩니다. 100이 보통 크기입니다. 바로 반영됩니다. 기본값: 80."
     },
     "ExiledToolkit.config.Interface.HudButtonStyle": {
-      "en": "How the tool buttons on the left of the HUD look, including the buttons mods add there and the game's phone and bag buttons. Lamplight: dark brown buttons with each tool's icon in its own colour. FieldKit: olive canvas buttons with stitching that press down like keys. Signal: dark buttons with each tool's icon lit up in its own colour. Classic: the game's normal grey buttons and icons. Changes show right away. Default: Lamplight.",
-      "zh": "HUD 左侧工具按钮的样式，包括模组加在那里的按钮，以及游戏的手机和背包按钮。灯火：深棕色按钮，每个工具的图标各有颜色。野外装备：带缝线的橄榄色帆布按钮，按下时像键盘按键一样下沉。信号灯：深色按钮，每个工具的图标以各自的颜色发光。经典：游戏默认的灰色按钮和图标。改动会立即生效。默认「灯火」。",
-      "text": "HUD 왼쪽 도구 버튼의 모양입니다. 모드가 추가한 버튼과 게임의 휴대폰, 가방 버튼도 포함됩니다. 램프빛: 어두운 갈색 버튼에 도구마다 다른 색 아이콘. 야전 장비: 바느질 자국이 있는 올리브색 캔버스 버튼으로, 키처럼 눌립니다. 신호: 어두운 버튼에 도구마다 다른 색으로 빛나는 아이콘. 클래식: 게임의 기본 회색 버튼과 아이콘. 바로 반영됩니다. 기본값: 램프빛."
+      "en": "How the tool buttons on the left of the HUD look, including the buttons mods add there and the game's phone and bag buttons. Lamplight: dark brown buttons with each tool's icon in its own colour. FieldKit: olive canvas buttons with stitching that press down like keys. Signal: dark buttons with each tool's icon lit up in its own colour. Journal: cream paper buttons with ink icons and red marks. ScrapMetal: steel plates with a rivet and worn orange paint. NightRadio: square black buttons with everything in radio green. ColdSnap: round slate buttons with ice blue edges. Classic: the game's normal grey buttons and icons. Turn on ThemeWindows to give the mods' windows the same look. Changes show right away. Default: Lamplight.",
+      "zh": "HUD 左侧工具按钮的样式，包括模组加在那里的按钮，以及游戏的手机和背包按钮。灯火：深棕色按钮，每个工具的图标各有颜色。野外装备：带缝线的橄榄色帆布按钮，按下时像键盘按键一样下沉。信号灯：深色按钮，每个工具的图标以各自的颜色发光。日记本：米色纸质按钮，墨色图标，红色标记。废铁：带铆钉的钢板按钮，配磨损的橙色油漆。夜间电台：方形黑色按钮，全部使用电台绿色。寒潮：圆角石板色按钮，冰蓝色边框。经典：游戏默认的灰色按钮和图标。开启 ThemeWindows 可让模组窗口使用同样的外观。改动会立即生效。默认「灯火」。",
+      "text": "HUD 왼쪽 도구 버튼의 모양입니다. 모드가 추가한 버튼과 게임의 휴대폰, 가방 버튼도 포함됩니다. 램프빛: 어두운 갈색 버튼에 도구마다 다른 색 아이콘. 야전 장비: 바느질 자국이 있는 올리브색 캔버스 버튼으로, 키처럼 눌립니다. 신호: 어두운 버튼에 도구마다 다른 색으로 빛나는 아이콘. 일지: 크림색 종이 버튼에 잉크색 아이콘과 빨간 표시. 고철: 리벳이 박힌 강판에 닳은 주황색 페인트. 심야 라디오: 네모난 검은 버튼에 모두 라디오 초록색. 한파: 모서리가 둥근 청회색 버튼에 얼음빛 파란 테두리. 클래식: 게임의 기본 회색 버튼과 아이콘. ThemeWindows를 켜면 모드 창도 같은 모양이 됩니다. 바로 반영됩니다. 기본값: 램프빛."
     },
     "ExiledToolkit.config.Interface.HudButtonStyle.Lamplight": {
       "en": "Lamplight",
@@ -3646,15 +3646,35 @@
       "zh": "信号灯",
       "text": "신호"
     },
+    "ExiledToolkit.config.Interface.HudButtonStyle.Journal": {
+      "en": "Journal",
+      "zh": "日记本",
+      "text": "일지"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.ScrapMetal": {
+      "en": "ScrapMetal",
+      "zh": "废铁",
+      "text": "고철"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.NightRadio": {
+      "en": "NightRadio",
+      "zh": "夜间电台",
+      "text": "심야 라디오"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.ColdSnap": {
+      "en": "ColdSnap",
+      "zh": "寒潮",
+      "text": "한파"
+    },
     "ExiledToolkit.config.Interface.HudButtonStyle.Classic": {
       "en": "Classic",
       "zh": "经典",
       "text": "클래식"
     },
     "ExiledToolkit.config.Interface.HudIconColours": {
-      "en": "The colour of the icons on the tool buttons. PerTool: each tool's icon has its own colour, so you can find a tool by its colour. One: every icon is amber in Lamplight and bone white in FieldKit. Signal always gives each tool its own colour, and Classic always shows the game's normal icons. Changes show right away. Default: PerTool.",
-      "zh": "工具按钮上图标的颜色。按工具区分：每个工具的图标各有颜色，可以凭颜色找到工具。统一颜色：「灯火」中所有图标为琥珀色，「野外装备」中为骨白色。「信号灯」始终按工具区分颜色，「经典」始终显示游戏默认的图标。改动会立即生效。默认「按工具区分」。",
-      "text": "도구 버튼 아이콘의 색입니다. 도구별: 도구마다 아이콘 색이 달라 색으로 도구를 찾을 수 있습니다. 단일: 램프빛에서는 모든 아이콘이 호박색, 야전 장비에서는 상아색입니다. 신호는 항상 도구마다 다른 색을 쓰고, 클래식은 항상 게임의 기본 아이콘을 보여 줍니다. 바로 반영됩니다. 기본값: 도구별."
+      "en": "The colour of the icons on the tool buttons. PerTool: each tool's icon has its own colour, so you can find a tool by its colour. One: every icon has the same colour, amber in Lamplight, bone white in FieldKit and the main colour of the other styles. Signal always gives each tool its own colour, NightRadio is always green, and Classic always shows the game's normal icons. Changes show right away. Default: PerTool.",
+      "zh": "工具按钮上图标的颜色。按工具区分：每个工具的图标各有颜色，可以凭颜色找到工具。统一颜色：所有图标颜色相同，「灯火」中为琥珀色，「野外装备」中为骨白色，其他样式中为该样式的主色。「信号灯」始终按工具区分颜色，「夜间电台」始终为绿色，「经典」始终显示游戏默认的图标。改动会立即生效。默认「按工具区分」。",
+      "text": "도구 버튼 아이콘의 색입니다. 도구별: 도구마다 아이콘 색이 달라 색으로 도구를 찾을 수 있습니다. 단일: 모든 아이콘이 같은 색입니다. 램프빛에서는 호박색, 야전 장비에서는 상아색, 다른 스타일에서는 그 스타일의 주된 색입니다. 신호는 항상 도구마다 다른 색을 쓰고, 심야 라디오는 항상 초록색이며, 클래식은 항상 게임의 기본 아이콘을 보여 줍니다. 바로 반영됩니다. 기본값: 도구별."
     },
     "ExiledToolkit.config.Interface.HudIconColours.PerTool": {
       "en": "PerTool",
@@ -3667,9 +3687,14 @@
       "text": "단일"
     },
     "ExiledToolkit.config.Interface.HudButtonExtras": {
-      "en": "Gives Lamplight and Signal the extra details of the FieldKit style: buttons that press down like keys, a moving striped bar on a button with something new, stamped number badges and tooltips that look like paper tags. FieldKit always has them and Classic never does. Changes show right away. Default: on.",
-      "zh": "为「灯火」和「信号灯」加上「野外装备」样式的细节：按下时像键盘按键一样下沉的按钮、有新内容的按钮底部会动的条纹、盖章样式的数字角标，以及纸签样式的提示。「野外装备」始终带有这些细节，「经典」从不带有。改动会立即生效。默认开启。",
-      "text": "램프빛과 신호에 야전 장비 스타일의 추가 장식을 더합니다: 키처럼 눌리는 버튼, 새 소식이 있는 버튼의 움직이는 줄무늬 막대, 도장 찍힌 숫자 배지, 종이 꼬리표 같은 툴팁. 야전 장비에는 항상 있고 클래식에는 없습니다. 바로 반영됩니다. 기본값: 켬."
+      "en": "Gives Lamplight and Signal the extra details of the FieldKit style: buttons that press down like keys, a moving striped bar on a button with something new, stamped number badges and tooltips that look like paper tags. FieldKit always has them and the other styles never do. Changes show right away. Default: on.",
+      "zh": "为「灯火」和「信号灯」加上「野外装备」样式的细节：按下时像键盘按键一样下沉的按钮、有新内容的按钮底部会动的条纹、盖章样式的数字角标，以及纸签样式的提示。「野外装备」始终带有这些细节，其他样式从不带有。改动会立即生效。默认开启。",
+      "text": "램프빛과 신호에 야전 장비 스타일의 추가 장식을 더합니다: 키처럼 눌리는 버튼, 새 소식이 있는 버튼의 움직이는 줄무늬 막대, 도장 찍힌 숫자 배지, 종이 꼬리표 같은 툴팁. 야전 장비에는 항상 있고 다른 스타일에는 없습니다. 바로 반영됩니다. 기본값: 켬."
+    },
+    "ExiledToolkit.config.Interface.ThemeWindows": {
+      "en": "Draws the mods' windows, panels and pop-up messages in the colours of the style picked in HudButtonStyle, so everything matches the buttons. Off, or with Classic picked, every mod keeps its own colours. The game's windows are not changed. Changes show right away. Default: off.",
+      "zh": "用「HudButtonStyle」所选样式的颜色绘制模组的窗口、面板和弹出消息，使其与按钮一致。关闭时，或选择「经典」时，每个模组保持自己的颜色。游戏的窗口不会改变。改动会立即生效。默认关闭。",
+      "text": "모드의 창, 패널, 알림을 HudButtonStyle에서 고른 스타일의 색으로 그려 버튼과 어울리게 합니다. 끄거나 클래식을 고르면 모드마다 원래 색을 유지합니다. 게임의 창은 바뀌지 않습니다. 바로 반영됩니다. 기본값: 끔."
     },
     "ExiledToolkit.config.Translations.WriteTranslationFiles": {
       "en": "For translators. Writes _template.json to BepInEx/config/ExiledToolkit/Translations with every line the mods show, ready to translate. For each translation file already there, and each one that comes with the Toolkit or a mod, it also writes a copy starting with _update_ that marks the lines that are new or changed since it was made. Written when you turn this on and each time the game starts while it is on. Default: off.",

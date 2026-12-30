@@ -22,6 +22,7 @@ public sealed class ToastTicker : MonoBehaviour
 
     /// <summary>The HUD dock lives in the same root document as the toasts, so it is put back whenever they are.</summary>
     internal static DockPage? Dock;
+    internal static ThemePage? Theme;
 
     /// <summary>The phone app layout also runs in the root document, so it is put back with the toasts too.</summary>
     internal static WebPage? Phone;
@@ -194,6 +195,7 @@ public sealed class ToastTicker : MonoBehaviour
                 Ui?.Install();
                 page.Install();
                 Dock?.Install();
+                Theme?.Install();
                 Phone?.Install();
                 Typing?.Install();
                 TypingGate.Set(false);

@@ -29,7 +29,7 @@ Right now the Toolkit gives mods ten things:
 - **Tidy phone apps**: apps that mods add to the phone go into the dock at the bottom, after the game's apps, in rows of four. Without the Toolkit they stack up in the middle of the home screen.
 - **Bigger or smaller mod windows**: `UiScale` makes mod windows, panels and toasts anywhere from 75% to 200% of their normal size. Changes show right away, without a restart. A window only grows as far as it still fits on the screen. A mod with its own UI size setting uses that setting instead, unless it is set to 0.
 - **Bigger or smaller tool buttons**: `HudButtonSize` makes the HUD's tool buttons anywhere from 50% to 150% of their normal size. It starts at 80%.
-- **A new look for the tool buttons**: `HudButtonStyle` changes how the HUD's tool buttons look, including the buttons mods add and the game's phone and bag. Pick Lamplight (dark brown, each tool's icon in its own colour), FieldKit (olive canvas that presses down like a key), Signal (each tool lit up in its own colour) or Classic (the game's normal look). The phone, the bag and the buttons of Trap Hub, Package Bank, Field Guide, Farm Hub, Defense Manager, Machines, Power Manager and Storage Hub get new icons. `HudIconColours` and `HudButtonExtras` let you adjust the look further. Changes show right away.
+- **A new look for the tool buttons**: `HudButtonStyle` changes how the HUD's tool buttons look, including the buttons mods add and the game's phone and bag. Pick Lamplight (dark brown, each tool's icon in its own colour), FieldKit (olive canvas that presses down like a key), Signal (each tool lit up in its own colour), Journal (cream paper and ink), ScrapMetal (steel and orange paint), NightRadio (black and radio green), ColdSnap (slate and ice blue) or Classic (the game's normal look). The phone, the bag and the buttons of Trap Hub, Package Bank, Field Guide, Farm Hub, Defense Manager, Machines, Power Manager and Storage Hub get new icons. `HudIconColours` and `HudButtonExtras` let you adjust the look further. Turn on `ThemeWindows` and the mods' windows, panels and pop-up messages take the same colours. Changes show right away.
 - **Typing stays in the box**: while a text box in any mod's window has the keyboard, the game's hotkeys and camera keys are off. Typing "p" in a search box doesn't take a photo, and WASD doesn't move the camera. Click the world, or anywhere outside the box, to give the keys back to the game.
 - **Pause menu that always fits**: buttons that mods add to the pause (Esc) menu and the title screen look like the game's buttons. When there are more than the screen has room for, the menu's buttons, gaps and text shrink just enough to keep Save & Exit on screen, down to half size. Past that, the button list scrolls. A menu that already fits stays at its normal size.
 - **Kept through reloads**: if the game's web interface reloads, the toasts on screen come back with the time they had left.
@@ -865,6 +865,7 @@ hud.remove();
 | --- | --- |
 | `id` | The button's class, unique across mods. It is a class name. Adding a button with an id in use replaces it, and a button with that class an older copy of your script left in the page is taken out. Keep the class the dock knows (`th-hud-btn`, `fh-hud-btn`, ...) so the button keeps its styled icon. |
 | `order` | Its `data-etk-dock` order (see HUD buttons). |
+| `group` | Which group the button goes in when a mod draws the buttons in groups: `items`, `home`, `defense`, `people` or `screen`. Leave it out and the buttons the Toolkit already knows go where they belong, and any other goes in `screen`. |
 | `icon` | The `d` of an svg path on a 24-unit grid. `evenOdd: true` fills it even-odd. |
 | `title`, `tip` | The tip's title and text. |
 | `key` | Shown as a keycap after the title. Leave it empty for none. |
@@ -876,6 +877,8 @@ hud.remove();
 
 - `update(fields)` takes any of `title`, `tip`, `key`, `badge`, `shown` and `onClick`, and writes them into every button shown, in place: only the parts that changed, never a new button.
 - `remove()` takes the button out of every page for good.
+
+`window.__exiledtoolkitdock.arrange(fn)` lets one mod lay the tool buttons out itself. `fn(column)` runs each time the buttons change. Return `true` if you placed them, or anything else to leave that page to the dock. `arrange(null)` gives the buttons back to the dock, `refresh()` asks for a new layout and `group(button)` names a button's group.
 
 ## Build
 

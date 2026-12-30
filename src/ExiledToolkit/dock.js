@@ -95,10 +95,16 @@
   }
 
   function layout(column) {
-    var buttons = dockOrder(column);
-
     setStyle(column, 'zoom', buttonZoom === 1 ? '' : String(buttonZoom));
     setStyle(column, 'bottom', Math.round(BOTTOM_PX / buttonZoom * 100) / 100 + 'px');
+
+    if (isArranged(column)) {
+      release(column);
+
+      return;
+    }
+
+    var buttons = dockOrder(column);
 
     if (buttons.length <= ROWS) {
       release(column);
@@ -118,6 +124,53 @@
     }
   }
 
+  // ===== A mod that lays the buttons out itself =====
+
+  // Called with the column on every layout. True means the mod placed the buttons, so the dock leaves them alone.
+  var arranger = null;
+
+  // An arranger that throws, or one that passes on this page, gets the dock's own columns back.
+  function isArranged(column) {
+    if (!arranger) return false;
+
+    try {
+      return arranger(column) === true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Sets the arranger, or takes it away with null, and lays every column out again.
+  function arrange(fn) {
+    arranger = typeof fn === 'function' ? fn : null;
+    passAll();
+  }
+
+  function passAll() {
+    var frames = document.getElementsByTagName('iframe');
+
+    for (var i = 0; i < frames.length; i++) {
+      var column = frames[i].etkDockColumn;
+
+      if (column && column.isConnected) pass(column);
+    }
+  }
+
+  // The group a button belongs in: the one its mod named, else the one for its kind, else ''.
+  function groupOf(button) {
+    var named = button.getAttribute(GROUP_ATTR);
+
+    if (named) return named;
+
+    for (var name in MOD_GROUPS) {
+      if (button.classList.contains(name)) return MOD_GROUPS[name];
+    }
+
+    var kind = kindOf(button);
+
+    return kind === 'phone' ? 'people' : kind === 'bag' ? 'items' : '';
+  }
+
   function addStyle(doc) {
     if (doc.getElementById(STYLE_ID)) return;
 
@@ -135,9 +188,15 @@
   var MONO_CLASS = 'etk-mono';
   var EXTRAS_CLASS = 'etk-x';
   // The column class of each style the C# side can name. Classic, or any name not here, is the game's look: no class.
-  var STYLE_CLASSES = { Lamplight: 'etk-st-lamplight', FieldKit: 'etk-st-fieldkit', Signal: 'etk-st-signal' };
+  var STYLE_CLASSES = { Lamplight: 'etk-st-lamplight', FieldKit: 'etk-st-fieldkit', Signal: 'etk-st-signal',
+    Journal: 'etk-st-journal', ScrapMetal: 'etk-st-scrap', NightRadio: 'etk-st-radio', ColdSnap: 'etk-st-frost' };
   // The look as last sent: the style's column class ('' for Classic), one icon colour, Field kit's extras.
   var look = { cls: '', mono: false, extras: true };
+
+  // The group each of our mods' buttons belongs in, for a button that does not name its own.
+  var GROUP_ATTR = 'data-etk-group';
+  var MOD_GROUPS = { 'sh-hud-btn': 'items', 'pb-hud-btn': 'items', 'fh-hud-btn': 'home', 'rh-hud-btn': 'home', 'mso-hud-btn': 'home',
+    'pm-hud-btn': 'home', 'dm-hud-btn': 'defense', 'th-hud-btn': 'defense', 'cmp-hud-btn': 'people', 'fg-hud-btn': 'people', 'me-hud-btn': 'screen' };
 
   // The mods' HUD buttons by the class each gives its button.
   var MOD_KINDS = [
@@ -227,7 +286,13 @@
   var TONES = {
     lamplight: function (hue) { return [hue, mix(hue, 0.52, '#1c1510'), hue]; },
     signal: function (hue) { return [hue, mix(hue, 0.58, '#15120e'), hue]; },
-    fieldkit: function (hue) { return [hue, mix(hue, 0.4, '#8c875c'), mix(hue, 0.62, '#f3ebd1')]; }
+    fieldkit: function (hue) { return [hue, mix(hue, 0.4, '#8c875c'), mix(hue, 0.62, '#f3ebd1')]; },
+    // Dark ink with a little of the tool's colour in it, since bright icons vanish on paper.
+    journal: function (hue) { return [mix(hue, 0.5, '#2a261a'), mix(hue, 0.35, '#b5a679'), mix(hue, 0.42, '#1d1a11')]; },
+    scrap: function (hue) { return [hue, mix(hue, 0.35, '#596264'), mix(hue, 0.7, '#eef0ea')]; },
+    // One screen, one colour: every icon is the radio's green.
+    radio: function () { return ['#5df08c', '#25804a', '#8dffb0']; },
+    frost: function (hue) { return [hue, mix(hue, 0.35, '#3c6178'), mix(hue, 0.55, '#e8f3fa')]; }
   };
 
   function tones(style, hue) {
@@ -363,11 +428,53 @@
   // (an empty bar), --etk-radius, and --etk-tip-bg, --etk-tip-edge, --etk-tip-text, --etk-tip-muted for tips.
   var LOOK_ATTR = 'data-etk-look';
   var TIPS_ATTR = 'data-etk-tips';
-  var LOOK_NAMES = { 'etk-st-lamplight': 'lamplight', 'etk-st-fieldkit': 'fieldkit', 'etk-st-signal': 'signal' };
+  var LOOK_NAMES = { 'etk-st-lamplight': 'lamplight', 'etk-st-fieldkit': 'fieldkit', 'etk-st-signal': 'signal',
+    'etk-st-journal': 'journal', 'etk-st-scrap': 'scrap', 'etk-st-radio': 'radio', 'etk-st-frost': 'frost' };
+  // The four plainer styles. top, bottom: the button's face; over: under the mouse; edge, lit: its border, and that border
+  // under the mouse; r: its corners; accent: the button with something new and the badge, ink: the badge's number;
+  // tip: background, text and small text of the tooltips; face: anything else on the button.
+  var PLATES = {
+    Journal: { top: '#f4ecd4', bottom: '#dccfa6', over: '#fffaf0', edge: '#a8986a', lit: '#a3281a', r: 3, accent: '#a3281a', ink: '#fff6e2',
+      tip: ['#f4ecd4', '#2a261a', '#5b5239'], face: 'box-shadow:0 2px 0 #8f8055,0 3px 6px rgba(0,0,0,.4)' },
+    ScrapMetal: { top: '#4a5253', bottom: '#2a3031', over: '#5b6566', edge: '#15191a', lit: '#f08a35', r: 2, accent: '#f08a35', ink: '#1c1208',
+      tip: ['#363c3d', '#eef0ea', '#b9c0bb'], face: 'box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 5px rgba(0,0,0,.55)',
+      extra: '::before{content:"";position:absolute;left:4px;top:4px;width:3px;height:3px;border-radius:50%;background:#8b9696;pointer-events:none}' },
+    NightRadio: { top: '#082015', bottom: '#04120b', over: '#0f3a24', edge: '#2f8f57', lit: '#5df08c', r: 0, accent: '#5df08c', ink: '#03140a',
+      tip: ['#04120b', '#a6f7c0', '#62bd85'], face: 'box-shadow:none' },
+    ColdSnap: { top: '#24394a', bottom: '#16232e', over: '#335566', edge: 'rgba(143,200,230,.38)', lit: '#8fd6f7', r: 14, accent: '#8fd6f7', ink: '#0b1a24',
+      tip: ['#16232e', '#e8f3fa', '#a3bccc'], face: 'box-shadow:0 2px 8px rgba(0,0,0,.4)' }
+  };
+
+  function plateCss(name) {
+    var o = PLATES[name];
+    var cls = STYLE_CLASSES[name];
+    var p = '.vertical-tools.' + cls;
+    var b = p + ' .ui-btn';
+
+    return [
+      sharedCss(cls.slice('etk-st-'.length), p, o.accent),
+      b + '{border-radius:' + o.r + 'px;background:linear-gradient(180deg,' + o.top + ',' + o.bottom + ');border:1px solid ' + o.edge + ';' + o.face + ';color:var(--etk-f)}',
+      b + ':hover{border-color:' + o.lit + ';background:' + o.over + ';transform:translateY(-1px);filter:none}',
+      b + ':active{transform:translateY(1px);background:' + o.bottom + ';filter:none}',
+      b + '.has-unread::after{inset:-4px;border-radius:' + (o.r + 3) + 'px;border:2px solid ' + o.accent + ';box-shadow:none;transform:none;animation:etk-breath 2.4s ease-in-out infinite}',
+      each(p + ' ', BADGES) + '{border-radius:' + Math.min(9, o.r + 1) + 'px;background:' + o.accent + ';color:' + o.ink + ';border:1px solid ' + o.bottom + '}',
+      p + ' .phone-badge.is-dot{border-radius:50%}',
+      each(p + ' ', TIPS) + '{background:' + o.tip[0] + ';border:1px solid ' + o.edge + ';border-left:3px solid var(--etk-hue);border-radius:' + Math.min(8, o.r) + 'px;color:' + o.tip[1] + '}',
+      each(p + ' ', TIP_TITLES) + '{color:' + o.tip[1] + '}',
+      each(p + ' ', TIP_KEYS) + '{border:1px solid ' + o.accent + ';color:' + o.accent + '}',
+      each(p + ' ', TIP_BODIES) + '{color:' + o.tip[2] + '}',
+      o.extra ? b + o.extra : ''
+    ].join('\n');
+  }
+
   var PAGE_COLOURS = {
     lamplight: ['#f5b82e', '#221a13', 'rgba(245,184,46,.4)', '#ece3d2', '#bfb29b', '#120d08', '7px'],
     fieldkit: ['#f2c230', '#3e3d28', '#1f1e15', '#f1e9cf', '#c9c1a3', '#1a1910', '4px'],
-    signal: ['#f5b82e', 'rgba(18,15,12,.97)', 'rgba(255,255,255,.12)', '#eeeeee', '#bdb4a6', '#110e0b', '9px']
+    signal: ['#f5b82e', 'rgba(18,15,12,.97)', 'rgba(255,255,255,.12)', '#eeeeee', '#bdb4a6', '#110e0b', '9px'],
+    journal: ['#a3281a', '#e8dcbb', '#a8986a', '#2a261a', '#5b5239', '#cfc096', '3px'],
+    scrap: ['#f08a35', '#363c3d', '#15191a', '#eef0ea', '#b9c0bb', '#171b1c', '2px'],
+    radio: ['#5df08c', '#04120b', '#2f8f57', '#a6f7c0', '#62bd85', '#020905', '0px'],
+    frost: ['#8fd6f7', '#16232e', 'rgba(143,200,230,.38)', '#e8f3fa', '#a3bccc', '#0c151c', '14px']
   };
 
   function pageColoursCss() {
@@ -394,7 +501,7 @@
     if (!root || !root.setAttribute) return;
 
     var name = LOOK_NAMES[look.cls] || 'classic';
-    var tips = name === 'fieldkit' || (name !== 'classic' && look.extras) ? 'paper' : 'dark';
+    var tips = name === 'fieldkit' || ((name === 'lamplight' || name === 'signal') && look.extras) ? 'paper' : 'dark';
 
     if (root.getAttribute(LOOK_ATTR) !== name) root.setAttribute(LOOK_ATTR, name);
     if (root.getAttribute(TIPS_ATTR) !== tips) root.setAttribute(TIPS_ATTR, tips);
@@ -410,6 +517,7 @@
         '@keyframes etk-stripes{to{background-position:16px 0}}',
         lamplightCss(),
         fieldKitCss(),
+        Object.keys(PLATES).map(plateCss).join('\n'),
         signalCss(),
         pageColoursCss(),
         // The game stills its own ring on low quality; the styles' rings and tape do the same.
@@ -659,13 +767,7 @@
 
     buttonZoom = next;
 
-    var frames = document.getElementsByTagName('iframe');
-
-    for (var i = 0; i < frames.length; i++) {
-      var column = frames[i].etkDockColumn;
-
-      if (column && column.isConnected) pass(column);
-    }
+    passAll();
   }
 
   // A new button look, drawn at once on every column found so far. style is HudButtonStyle's value; mono draws every
@@ -677,17 +779,11 @@
 
     look = next;
 
-    var frames = document.getElementsByTagName('iframe');
-
-    for (var i = 0; i < frames.length; i++) {
-      var column = frames[i].etkDockColumn;
-
-      if (column && column.isConnected) pass(column);
-    }
+    passAll();
   }
 
   setInterval(poll, POLL_MS);
   poll();
 
-  window.__exiledtoolkitdock = { slots: slots, layout: layout, size: size, look: setLook };
+  window.__exiledtoolkitdock = { slots: slots, layout: layout, size: size, look: setLook, arrange: arrange, group: groupOf, refresh: passAll };
 })();

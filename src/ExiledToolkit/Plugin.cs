@@ -20,7 +20,7 @@ public sealed class Plugin : BasePlugin
 {
     /// <summary>For <c>[BepInDependency(ExiledToolkit.Plugin.Guid)]</c> in a mod that shows toasts.</summary>
     public const string Guid = "com.dev.survivallog.exiledtoolkit";
-    public const string Version = "0.52.0";
+    public const string Version = "0.53.0";
 
     public override void Load()
     {
@@ -59,6 +59,7 @@ public sealed class Plugin : BasePlugin
         Toasts.Relay.Listen();
         ToastTicker.Page = new WebPage(log.Write, "ExiledToolkit.toasts.js", ToastScript.Probe, "toast");
         ToastTicker.Dock = new DockPage(new WebPage(log.Write, "ExiledToolkit.dock.js", "", "HUD dock"));
+        ToastTicker.Theme = new ThemePage(new WebPage(log.Write, "ExiledToolkit.theme.js", "", "themes"));
         ToastTicker.Phone = new WebPage(log.Write, "ExiledToolkit.phone.js", "", "phone apps");
         ToastTicker.Ui = new UiSizePage(new WebPage(log.Write, "ExiledToolkit.ui.js", "", "UI size"));
         ToastTicker.Typing = new WebPage(log.Write, "ExiledToolkit.typing.js", "", "typing watch");
@@ -73,7 +74,7 @@ public sealed class Plugin : BasePlugin
         LiveSettings.Watch(() => ApplyToastSettings(center, entries.Read(), log.Write), entries.All);
         LiveSettings.Watch(uiScale, percent => ApplyUiScale(percent, log.Write));
         LiveSettings.Watch(buttonSize, percent => ApplyButtonSize(percent, log.Write));
-        LiveSettings.Watch(() => ApplyLook(look, log.Write), look.Style, look.IconColours, look.Extras);
+        LiveSettings.Watch(() => ApplyLook(look, log.Write), look.Style, look.IconColours, look.Extras, look.ThemeWindows);
         LiveSettings.Watch(language, choice => ApplyLanguage(choice, log.Write));
 
         // The mods' translations are in their DLLs and the template needs every mod's text, so both wait until every plugin has loaded.
@@ -120,7 +121,8 @@ public sealed class Plugin : BasePlugin
         var iconColours = HudStyle.KnownIconColours(look.IconColours.Value);
 
         ToastTicker.Dock?.SetLook(style, iconColours, look.Extras.Value);
-        log($"HUD buttons in the {style} style, icon colours {iconColours}, extras {look.Extras.Value}");
+        ToastTicker.Theme?.Set(style, look.ThemeWindows.Value);
+        log($"HUD buttons in the {style} style, icon colours {iconColours}, extras {look.Extras.Value}, windows themed {look.ThemeWindows.Value}");
     }
 
     private static void ApplyButtonSize(int percent, Action<string> log)
@@ -141,14 +143,15 @@ public sealed class Plugin : BasePlugin
             "HUD 左侧工具按钮的大小（百分比），范围 " + ButtonSize.Min + " 到 " + ButtonSize.Max + "。包括模组加在那里的按钮，以及游戏的手机和背包按钮。100 为正常大小。改动会立即生效。默认 " + ButtonSize.Default + "。",
             new AcceptableValueRange<int>(ButtonSize.Min, ButtonSize.Max)));
 
-    private sealed record LookEntries(ConfigEntry<string> Style, ConfigEntry<string> IconColours, ConfigEntry<bool> Extras);
+    private sealed record LookEntries(ConfigEntry<string> Style, ConfigEntry<string> IconColours, ConfigEntry<bool> Extras, ConfigEntry<bool> ThemeWindows);
 
     private LookEntries BindLook() => new(
         Config.Bind("Interface", "HudButtonStyle", HudStyle.DefaultStyle, new ConfigDescription(
             HudStyle.StyleDescription, new AcceptableValueList<string>(HudStyle.Styles), HudStyle.StyleTags())),
         Config.Bind("Interface", "HudIconColours", HudStyle.DefaultIconColours, new ConfigDescription(
             HudStyle.IconColoursDescription, new AcceptableValueList<string>(HudStyle.IconColourChoices), HudStyle.IconColourTags)),
-        Config.Bind("Interface", "HudButtonExtras", HudStyle.DefaultExtras, HudStyle.ExtrasDescription));
+        Config.Bind("Interface", "HudButtonExtras", HudStyle.DefaultExtras, HudStyle.ExtrasDescription),
+        Config.Bind("Interface", "ThemeWindows", HudStyle.DefaultThemeWindows, HudStyle.ThemeWindowsDescription));
 
     private ConfigEntry<int> BindUiScale() =>
         Config.Bind("Interface", "UiScale", UiSize.Default, new ConfigDescription(

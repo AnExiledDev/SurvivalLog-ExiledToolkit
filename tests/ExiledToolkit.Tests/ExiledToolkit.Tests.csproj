@@ -26,6 +26,8 @@
     <EmbeddedResource Include="..\..\src\ExiledToolkit\editor.js" LogicalName="ExiledToolkit.editor.js" Link="editor.js" />
     <EmbeddedResource Include="..\..\src\ExiledToolkit\text.js" LogicalName="ExiledToolkit.text.js" Link="text.js" />
     <EmbeddedResource Include="..\..\src\ExiledToolkit\look.js" LogicalName="ExiledToolkit.look.js" Link="look.js" />
+    <EmbeddedResource Include="..\..\src\ExiledToolkit\theme.js" LogicalName="ExiledToolkit.theme.js" Link="theme.js" />
+    <EmbeddedResource Include="ThemeFake.js" LogicalName="ExiledToolkit.Tests.ThemeFake.js" />
     <EmbeddedResource Include="UiFake.js" LogicalName="ExiledToolkit.Tests.UiFake.js" />
     <EmbeddedResource Include="..\..\src\ExiledToolkit\menu.js" LogicalName="ExiledToolkit.menu.js" Link="menu.js" />
     <EmbeddedResource Include="..\..\src\ExiledToolkit\upgrades.js" LogicalName="ExiledToolkit.upgrades.js" Link="upgrades.js" />

@@ -15,7 +15,11 @@ internal static class HudStyle
     public const string FieldKit = "FieldKit";
     public const string Signal = "Signal";
     public const string Classic = "Classic";
-    public static readonly string[] Styles = { Lamplight, FieldKit, Signal, Classic };
+    public const string Journal = "Journal";
+    public const string ScrapMetal = "ScrapMetal";
+    public const string NightRadio = "NightRadio";
+    public const string ColdSnap = "ColdSnap";
+    public static readonly string[] Styles = { Lamplight, FieldKit, Signal, Journal, ScrapMetal, NightRadio, ColdSnap, Classic };
     public const string DefaultStyle = Lamplight;
 
     public const string PerTool = "PerTool";
@@ -24,34 +28,49 @@ internal static class HudStyle
     public const string DefaultIconColours = PerTool;
 
     public const bool DefaultExtras = true;
+    public const bool DefaultThemeWindows = false;
 
     public const string StyleDescription =
         "How the tool buttons on the left of the HUD look, including the buttons mods add there and the game's phone and bag buttons. " +
         "Lamplight: dark brown buttons with each tool's icon in its own colour. " +
         "FieldKit: olive canvas buttons with stitching that press down like keys. " +
         "Signal: dark buttons with each tool's icon lit up in its own colour. " +
-        "Classic: the game's normal grey buttons and icons. Changes show right away. Default: Lamplight.\n" +
+        "Journal: cream paper buttons with ink icons and red marks. " +
+        "ScrapMetal: steel plates with a rivet and worn orange paint. " +
+        "NightRadio: square black buttons with everything in radio green. " +
+        "ColdSnap: round slate buttons with ice blue edges. " +
+        "Classic: the game's normal grey buttons and icons. Turn on ThemeWindows to give the mods' windows the same look. Changes show right away. Default: Lamplight.\n" +
         "HUD 左侧工具按钮的样式，包括模组加在那里的按钮，以及游戏的手机和背包按钮。" +
         "灯火：深棕色按钮，每个工具的图标各有颜色。" +
         "野外装备：带缝线的橄榄色帆布按钮，按下时像键盘按键一样下沉。" +
         "信号灯：深色按钮，每个工具的图标以各自的颜色发光。" +
-        "经典：游戏默认的灰色按钮和图标。改动会立即生效。默认「灯火」。";
+        "日记本：米色纸质按钮，墨色图标，红色标记。" +
+        "废铁：带铆钉的钢板按钮，配磨损的橙色油漆。" +
+        "夜间电台：方形黑色按钮，全部使用电台绿色。" +
+        "寒潮：圆角石板色按钮，冰蓝色边框。" +
+        "经典：游戏默认的灰色按钮和图标。开启 ThemeWindows 可让模组窗口使用同样的外观。改动会立即生效。默认「灯火」。";
 
     public const string IconColoursDescription =
         "The colour of the icons on the tool buttons. " +
         "PerTool: each tool's icon has its own colour, so you can find a tool by its colour. " +
-        "One: every icon is amber in Lamplight and bone white in FieldKit. " +
-        "Signal always gives each tool its own colour, and Classic always shows the game's normal icons. Changes show right away. Default: PerTool.\n" +
+        "One: every icon has the same colour, amber in Lamplight, bone white in FieldKit and the main colour of the other styles. " +
+        "Signal always gives each tool its own colour, NightRadio is always green, and Classic always shows the game's normal icons. Changes show right away. Default: PerTool.\n" +
         "工具按钮上图标的颜色。" +
         "按工具区分：每个工具的图标各有颜色，可以凭颜色找到工具。" +
-        "统一颜色：「灯火」中所有图标为琥珀色，「野外装备」中为骨白色。" +
-        "「信号灯」始终按工具区分颜色，「经典」始终显示游戏默认的图标。改动会立即生效。默认「按工具区分」。";
+        "统一颜色：所有图标颜色相同，「灯火」中为琥珀色，「野外装备」中为骨白色，其他样式中为该样式的主色。" +
+        "「信号灯」始终按工具区分颜色，「夜间电台」始终为绿色，「经典」始终显示游戏默认的图标。改动会立即生效。默认「按工具区分」。";
 
     public const string ExtrasDescription =
         "Gives Lamplight and Signal the extra details of the FieldKit style: buttons that press down like keys, a moving striped bar on a button with something new, stamped number badges and tooltips that look like paper tags. " +
-        "FieldKit always has them and Classic never does. Changes show right away. Default: on.\n" +
+        "FieldKit always has them and the other styles never do. Changes show right away. Default: on.\n" +
         "为「灯火」和「信号灯」加上「野外装备」样式的细节：按下时像键盘按键一样下沉的按钮、有新内容的按钮底部会动的条纹、盖章样式的数字角标，以及纸签样式的提示。" +
-        "「野外装备」始终带有这些细节，「经典」从不带有。改动会立即生效。默认开启。";
+        "「野外装备」始终带有这些细节，其他样式从不带有。改动会立即生效。默认开启。";
+
+    public const string ThemeWindowsDescription =
+        "Draws the mods' windows, panels and pop-up messages in the colours of the style picked in HudButtonStyle, so everything matches the buttons. " +
+        "Off, or with Classic picked, every mod keeps its own colours. The game's windows are not changed. Changes show right away. Default: off.\n" +
+        "用「HudButtonStyle」所选样式的颜色绘制模组的窗口、面板和弹出消息，使其与按钮一致。" +
+        "关闭时，或选择「经典」时，每个模组保持自己的颜色。游戏的窗口不会改变。改动会立即生效。默认关闭。";
 
     public static readonly object[] IconColourTags =
     {
@@ -66,10 +85,18 @@ internal static class HudStyle
             "ModManager.ChoiceZh=Lamplight=灯火",
             "ModManager.ChoiceZh=FieldKit=野外装备",
             "ModManager.ChoiceZh=Signal=信号灯",
+            "ModManager.ChoiceZh=Journal=日记本",
+            "ModManager.ChoiceZh=ScrapMetal=废铁",
+            "ModManager.ChoiceZh=NightRadio=夜间电台",
+            "ModManager.ChoiceZh=ColdSnap=寒潮",
             "ModManager.ChoiceZh=Classic=经典",
             "ModManager.ChoicePreview=Lamplight=" + Preview(Lamplight),
             "ModManager.ChoicePreview=FieldKit=" + Preview(FieldKit),
             "ModManager.ChoicePreview=Signal=" + Preview(Signal),
+            "ModManager.ChoicePreview=Journal=" + Preview(Journal),
+            "ModManager.ChoicePreview=ScrapMetal=" + Preview(ScrapMetal),
+            "ModManager.ChoicePreview=NightRadio=" + Preview(NightRadio),
+            "ModManager.ChoicePreview=ColdSnap=" + Preview(ColdSnap),
             "ModManager.ChoicePreview=Classic=" + Preview(Classic),
         };
     }
@@ -93,6 +120,14 @@ internal static class HudStyle
     public static string SetScript(string style, string iconColours, bool extras) =>
         "window.__exiledtoolkitdock&&window.__exiledtoolkitdock.look&&window.__exiledtoolkitdock.look('" +
         KnownStyle(style) + "'," + (KnownIconColours(iconColours) == One ? "true" : "false") + "," + (extras ? "true" : "false") + ")";
+
+    /// <summary>Sets the colours of the mods' windows; an empty name gives every mod its own back.</summary>
+    public static string WindowsScript(string style, bool themeWindows)
+    {
+        var known = KnownStyle(style);
+
+        return "window.__exiledtoolkittheme&&window.__exiledtoolkittheme.set('" + (themeWindows && known != Classic ? known : "") + "')";
+    }
 
     // The three preview buttons: the icon in each style (dim and lit layers, the game's icon for Classic) and the
     // tool's colour.
@@ -155,6 +190,10 @@ internal static class HudStyle
         Lamplight => "border-radius:5px;background:linear-gradient(#34291c,#1c1510);border:1px solid #6b5020",
         FieldKit => "border-radius:3px;background:linear-gradient(#5b5a3c,#3e3d28);border:1px solid #1f1e15;outline:1px dashed #a5a088;outline-offset:-4px",
         Signal => "border-radius:6px;background:linear-gradient(#24201b,#15120e);border:1px solid #2c2925;box-shadow:inset 0 2px 0 " + hue,
+        Journal => "border-radius:3px;background:linear-gradient(#f4ecd4,#dccfa6);border:1px solid #a8986a",
+        ScrapMetal => "border-radius:2px;background:linear-gradient(#4a5253,#2a3031);border:1px solid #15191a",
+        NightRadio => "border-radius:0;background:linear-gradient(#082015,#04120b);border:1px solid #2f8f57",
+        ColdSnap => "border-radius:11px;background:linear-gradient(#24394a,#16232e);border:1px solid #4b6d80",
         _ => "border-radius:4px;background:#3c3c3c;border:1px solid #5d5d5d",
     };
 
@@ -162,10 +201,22 @@ internal static class HudStyle
     {
         Lamplight => Mix(hue, 0.52, "#1c1510"),
         FieldKit => Mix(hue, 0.40, "#8c875c"),
+        Journal => Mix(hue, 0.35, "#b5a679"),
+        ScrapMetal => Mix(hue, 0.35, "#596264"),
+        NightRadio => "#25804a",
+        ColdSnap => Mix(hue, 0.35, "#3c6178"),
         _ => Mix(hue, 0.58, "#15120e"),
     };
 
-    private static string Lit(string style, string hue) => style == FieldKit ? Mix(hue, 0.62, "#f3ebd1") : hue;
+    private static string Lit(string style, string hue) => style switch
+    {
+        FieldKit => Mix(hue, 0.62, "#f3ebd1"),
+        Journal => Mix(hue, 0.42, "#1d1a11"),
+        ScrapMetal => Mix(hue, 0.7, "#eef0ea"),
+        NightRadio => "#8dffb0",
+        ColdSnap => Mix(hue, 0.55, "#e8f3fa"),
+        _ => hue,
+    };
 
     /// <summary>share of a with the rest of b, both "#rrggbb", as dock.js mixes the icon colours.</summary>
     public static string Mix(string a, double share, string b)

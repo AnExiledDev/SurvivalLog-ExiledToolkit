@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.53.0
+
+- Four new styles for the tool buttons: Journal (cream paper and ink), ScrapMetal (steel and orange paint), NightRadio (black and radio green) and ColdSnap (slate and ice blue). Pick one in `HudButtonStyle`.
+- New setting `ThemeWindows`: the mods' windows, panels and pop-up messages take the colours of the style you picked for the buttons. It's off until you turn it on, and it changes right away.
+- For mod makers: a tool button can name the group it belongs in, and a mod can lay the tool buttons out itself (`arrange` in the README).
+
 ## 0.52.0
 
 - When you're short of materials for a furniture upgrade, a new button on the upgrade screen adds the ones you can craft to your workbench queue. It needs Crafting Hub 0.12.0 or newer.

@@ -21,6 +21,7 @@
   var HUD_CLASS = 'etk-hud-btn';
   var BADGE_CLASS = 'etk-hud-badge';
   var ORDER_ATTR = 'data-etk-dock';
+  var GROUP_ATTR = 'data-etk-group';
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var CLASS_NAME = /^[A-Za-z_][\w-]*$/;
   var HUD_CSS = [
@@ -275,6 +276,7 @@
   function hudState(options) {
     return {
       order: options.order === undefined || options.order === null ? '0' : String(options.order),
+      group: String(options.group || ''),
       icon: String(options.icon || ''),
       isEvenOdd: !!options.evenOdd,
       title: String(options.title || ''),
@@ -433,6 +435,7 @@
     at.button = button;
     at.badge = make(doc, 'span', BADGE_CLASS + ' ' + state.badgeClass);
     at.node.setAttribute(ORDER_ATTR, state.order);
+    if (state.group) at.node.setAttribute(GROUP_ATTR, state.group);
     at.drawn = { title: null, tip: null, key: null, badge: null };
     draw(at, state);
   }

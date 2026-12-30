@@ -57,6 +57,45 @@ public class DockTests
     }
 
     [Fact]
+    public void A_mod_that_arranges_the_buttons_gets_every_layout_and_the_dock_takes_them_back_after()
+    {
+        AddModButtons();
+        Run("column.isConnected = true; var seen = []; __exiledtoolkitdock.arrange(function (c) { seen.push(c === column); return true; });");
+
+        Assert.False(IsDocked());
+        Assert.Equal("-", Place("trap"));
+        Assert.Equal("true", _engine.Evaluate("seen.join()").AsString());
+
+        Run("__exiledtoolkitdock.refresh();");
+        Assert.Equal("true,true", _engine.Evaluate("seen.join()").AsString());
+
+        Run("__exiledtoolkitdock.arrange(null);");
+        Assert.True(IsDocked());
+        Assert.Equal("2:1", Place("trap"));
+    }
+
+    [Theory]
+    [InlineData("function () { asked++; return false; }")]
+    [InlineData("function () { asked++; throw new Error('broken'); }")]
+    public void The_dock_lays_out_a_page_the_arranger_passes_on_or_fails_on(string arranger)
+    {
+        AddModButtons();
+        Run($"column.isConnected = true; var asked = 0; __exiledtoolkitdock.arrange({arranger});");
+
+        Assert.Equal(1, _engine.Evaluate("asked").AsNumber());
+        Assert.True(IsDocked());
+        Assert.Equal("2:1", Place("trap"));
+    }
+
+    [Fact]
+    public void A_button_goes_in_the_group_it_names_else_the_one_for_its_mod()
+    {
+        Run("var own = button('own'); own.setAttribute('data-etk-group', 'people'); var trap = button('trap'); trap.classList.add('th-hud-btn'); trap.etkKind = 'trap'; var odd = button('odd'); odd.etkKind = '';");
+
+        Assert.Equal("people|defense|", _engine.Evaluate("[own, trap, odd].map(__exiledtoolkitdock.group).join('|')").AsString());
+    }
+
+    [Fact]
     public void A_ninth_button_starts_a_third_column()
     {
         AddModButtons();

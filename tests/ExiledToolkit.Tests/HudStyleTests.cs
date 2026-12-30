@@ -238,6 +238,10 @@ public class HudStyleTests
     [InlineData("Lamplight", true, "lamplight", "paper")]
     [InlineData("Signal", false, "signal", "dark")]
     [InlineData("FieldKit", false, "fieldkit", "paper")]
+    [InlineData("Journal", true, "journal", "dark")]
+    [InlineData("ScrapMetal", true, "scrap", "dark")]
+    [InlineData("NightRadio", true, "radio", "dark")]
+    [InlineData("ColdSnap", true, "frost", "dark")]
     [InlineData("Classic", true, "classic", "dark")]
     public void The_page_root_names_the_look_and_whether_tips_are_paper(string style, bool extras, string name, string tips)
     {
@@ -312,7 +316,8 @@ public class HudStyleTests
         Assert.Equal("Lamplight", HudStyle.DefaultStyle);
         Assert.Equal("PerTool", HudStyle.DefaultIconColours);
         Assert.True(HudStyle.DefaultExtras);
-        Assert.Equal(new[] { "Lamplight", "FieldKit", "Signal", "Classic" }, HudStyle.Styles);
+        Assert.False(HudStyle.DefaultThemeWindows);
+        Assert.Equal(new[] { "Lamplight", "FieldKit", "Signal", "Journal", "ScrapMetal", "NightRadio", "ColdSnap", "Classic" }, HudStyle.Styles);
         Assert.Equal(new[] { "PerTool", "One" }, HudStyle.IconColourChoices);
     }
 
@@ -343,6 +348,15 @@ public class HudStyleTests
         Assert.True(ColumnHas("etk-mono"));
     }
 
+    [Theory]
+    [InlineData("Journal", true, "Journal")]
+    [InlineData("Journal", false, "")]
+    [InlineData("Classic", true, "")]
+    public void The_windows_follow_the_style_only_when_asked_to(string style, bool themeWindows, string sent)
+    {
+        Assert.Equal($"window.__exiledtoolkittheme&&window.__exiledtoolkittheme.set('{sent}')", HudStyle.WindowsScript(style, themeWindows));
+    }
+
     [Fact]
     public void Every_style_has_a_Chinese_name_and_one_preview()
     {
@@ -362,6 +376,10 @@ public class HudStyleTests
     [InlineData("Lamplight")]
     [InlineData("FieldKit")]
     [InlineData("Signal")]
+    [InlineData("Journal")]
+    [InlineData("ScrapMetal")]
+    [InlineData("NightRadio")]
+    [InlineData("ColdSnap")]
     [InlineData("Classic")]
     public void A_preview_is_three_small_buttons_drawn_with_inline_styles_only(string style)
     {
@@ -382,13 +400,13 @@ public class HudStyleTests
         Assert.Contains("M13.8 3.4L6.6 13.4", HudStyle.Preview(HudStyle.Lamplight));
         Assert.Contains("outline:1px dashed", HudStyle.Preview(HudStyle.FieldKit));
         Assert.Contains("inset 0 2px 0 #52cdb9", HudStyle.Preview(HudStyle.Signal));
-        Assert.Equal(4, HudStyle.Styles.Select(HudStyle.Preview).Distinct().Count());
+        Assert.Equal(HudStyle.Styles.Length, HudStyle.Styles.Select(HudStyle.Preview).Distinct().Count());
     }
 
     [Fact]
     public void Each_description_is_English_then_Chinese_and_names_its_default()
     {
-        foreach (var description in new[] { HudStyle.StyleDescription, HudStyle.IconColoursDescription, HudStyle.ExtrasDescription })
+        foreach (var description in new[] { HudStyle.StyleDescription, HudStyle.IconColoursDescription, HudStyle.ExtrasDescription, HudStyle.ThemeWindowsDescription })
         {
             var parts = description.Split('\n');
 
