@@ -688,6 +688,23 @@ __result = look.Build.Get() ?? BattleResource.LoadPrefabWithFallback(look.StockP
 - **The log** has a line for each model with how long it took, and a total for each load. If `Get()` has to build a model outside loading, its line says so, with the time the game stood still.
 - Everything here is for the game's main thread.
 
+### Christmas looks
+
+Toolkit 0.55.0 and newer. `ChristmasLooks` (in `ExiledToolkit.Game`) gives furniture with its own model a Christmas look. It works like the game's looks: the player needs the free Christmas DLC, claims its furniture bundle once per save, and picks the look in the Renovation tab of Planning Mode.
+
+```csharp
+using ExiledToolkit.Game;
+
+// When your mod loads, once for each model:
+ChristmasLooks.Add("My Mod", "Log Sofa", furnitureId, "Mod_LogSofa", () => Resource("LogSofa_Xmas.glb"));
+```
+
+- `"Mod_LogSofa"` is the `ResName` on your furniture row. Your hook on `BattleResource.LoadOfficialPrefab` gives the normal model for it, and the look is made from that. Rows that share a `ResName` need one call.
+- **The file** is a `.glb` with one node for each part of your model, placed at the part's pivot. Its `extras` say which of your meshes to take off (`replaces`) and which to repaint (`repaints`), each with the mesh's name and number of triangles. Meshes are named `Body_0`, `Body_1` or `Body_mesh0`, `Body_mesh1`.
+- Lights, colliders, moving parts and everything else on your model stay as they are.
+- **It is built** while a map loads if a piece on the map wears it, and otherwise the first time the player picks it. If that fails, the piece keeps its normal model and the log says why.
+- Call `ChristmasLooks.Refresh()` when you change the `ResName` on a row while the game runs.
+
 ### Mods menu
 
 `ModsMenu` puts an entry in the inventory toolbar's "Mods" dropdown, between the game's discard and sort buttons. Every mod's entries share the one button, and the button only shows while at least one entry wants to be listed. The same button also sits in the bag panel of the workbench, stove, ration press, greenhouse, drone hub, brewing barrel, dye vat, rat cage, material rack and shop screens (not the shredder or the drone trade), but it lists only the entries that set `Stations = true`. The rest stay on the inventory.

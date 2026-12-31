@@ -35,8 +35,11 @@ internal sealed class ModelBook<T> where T : class
         return model;
     }
 
-    /// <summary>For the loading screen: builds every model that isn't built yet and hasn't failed, then logs the total.</summary>
-    public void BuildAll()
+    /// <summary>
+    /// For the loading screen: builds every model that isn't built yet and hasn't failed, then logs the total. Given
+    /// <paramref name="isWanted"/>, it builds only the ones that asks for.
+    /// </summary>
+    public void BuildAll(Func<ModelEntry<T>, bool>? isWanted = null)
     {
         var start = _seconds();
         var built = 0;
@@ -44,7 +47,7 @@ internal sealed class ModelBook<T> where T : class
 
         foreach (var model in _models)
         {
-            if (IsBuilt(model) || model.HasFailed) continue;
+            if (IsBuilt(model) || model.HasFailed || isWanted?.Invoke(model) == false) continue;
 
             if (Build(model, "while loading")) built++;
             else failed++;

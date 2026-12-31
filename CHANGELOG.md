@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.54.0
+## 0.55.0
 
+- My furniture mods can now have Christmas looks, picked in the Renovation tab like the ones in the game. Each mod gets its looks with its next update. You need the game's free Christmas DLC.
 - Mods can now let you color their furniture. Click a placed piece, press **Colors**, and pick a color for each part and for its lights, with patterns, speed and brightness. The first mod to use it is Mood Lighting. You won't see it on anything until you have a mod that uses it.
+- For mod makers: `ChristmasLooks` adds a Christmas look to furniture with its own model. It's in the README.
 - For mod makers: `FurnitureColors` adds the Colors button to your furniture, and `ColorPicker` opens the picker for anything else. Both are in the README.
 
 ## 0.53.1

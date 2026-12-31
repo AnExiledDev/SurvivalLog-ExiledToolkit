@@ -49,6 +49,20 @@ public class ModelBookTests
     }
 
     [Fact]
+    public void Only_the_models_a_map_needs_are_built_when_it_asks_for_some()
+    {
+        var sofa = new FakeBuild(this, 1);
+        var rug = new FakeBuild(this, 1);
+        var wanted = _book.Add("Cozy Cabin", "Log Sofa", sofa.Build);
+        _book.Add("Cozy Cabin", "Fur Rug", rug.Build);
+
+        _book.BuildAll(model => model == wanted);
+
+        Assert.Equal(1, sofa.Builds);
+        Assert.Equal(0, rug.Builds);
+    }
+
+    [Fact]
     public void Every_model_is_built_while_loading_in_the_order_the_mods_added_them()
     {
         var order = new List<string>();
