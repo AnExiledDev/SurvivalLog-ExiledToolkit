@@ -17,6 +17,8 @@ Exiled's Toolkit is the shared part of my Survival Log mods. Install it when ano
 [*]The reward editor that New Loop Plus' Talents tab and More Rewards' Rewards tab share, with search and a table of each reward's levels.[/*]
 [*]Change reports. Mods can tell the Mod Manager what they change in the game, so it can show when two mods change the same thing.[/*]
 [*]Upgradable furniture. Mods can add furniture you improve with materials, and they all use the same upgrade screen.[/*]
+[*]Christmas looks. Mods can give their furniture a Christmas look, and you pick it in the Renovation tab like the ones in the game. You need the game's free Christmas DLC.[/*]
+[*]Colors for furniture. Mods can let you pick the colors of their furniture and its lights, all with the same color picker.[/*]
 [/list]
 Mod authors: see [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#for-mod-authors]For mod authors[/url] in the README.
 
@@ -54,7 +56,7 @@ Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. So do 
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.3.25706. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.3.26018. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][b]Using Mod Manager?[/b] Update it to 0.14.1 or newer together with this Toolkit. Older Mod Manager versions lose their Mods screen with Toolkit 0.19.0 and newer.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -100,6 +102,8 @@ Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说�
 [*]New Loop Plus 的天赋页和 More Rewards 的奖励页共用的奖励编辑器，可以搜索，还有每个奖励各等级的表格。[/*]
 [*]改动报告。模组可以告诉 Mod Manager 它们改了游戏里的什么，这样它能提示两个模组改了同一样东西。[/*]
 [*]可升级的家具。模组可以加入能用材料升级的家具，并共用同一个升级界面。[/*]
+[*]圣诞外观。模组可以给自己的家具加上圣诞外观，和游戏里的圣诞外观一样在「装修」页签里选择。需要游戏的免费圣诞 DLC。[/*]
+[*]家具颜色。模组可以让你选择家具和灯光的颜色，并共用同一个取色界面。[/*]
 [/list]
 模组作者请看 README 中的 [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#for-mod-authors]For mod authors[/url] 一节（英文）。
 
@@ -136,7 +140,7 @@ Toolkit 本身不会往存档里写入任何内容，也不会修改游戏文件
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.3.25706。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.3.26018。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][b]用了 Mod Manager？[/b]请把它和本 Toolkit 一起更新到 0.14.1 或更新版本。旧版 Mod Manager 配合 Toolkit 0.19.0 及更新版本时，「模组」界面无法打开。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
