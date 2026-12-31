@@ -4,7 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>ExiledToolkit</AssemblyName>
     <RootNamespace>ExiledToolkit</RootNamespace>
-    <Version>0.55.0</Version>
+    <Version>0.56.0</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -32,6 +32,7 @@
     <Reference Include="$(Interop)\UnityEngine.UIModule.dll" Private="false" />
     <Reference Include="$(Interop)\UnityEngine.UI.dll" Private="false" />
     <Reference Include="$(Interop)\Vuplex.WebView.dll" Private="false" />
+    <Reference Include="$(Interop)\FMODUnity.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -66,5 +67,14 @@
     <AssemblyMetadata Include="ModManager.GitHub" Value="AnExiledDev/SurvivalLog-ExiledToolkit" />
     <AssemblyMetadata Include="ModManager.Changelog" Value="https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit/blob/main/CHANGELOG.md" />
   </ItemGroup>
+
+  <!-- The game's libraries have their own UnmanagedCallersOnly, so .NET's one gets a name of its own (GameSound). -->
+  <Target Name="NameDotnetInterop" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <ReferencePath Condition="'%(Filename)' == 'System.Runtime.InteropServices'">
+        <Aliases>global,dotnet</Aliases>
+      </ReferencePath>
+    </ItemGroup>
+  </Target>
 
 </Project>

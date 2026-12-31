@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.56.0
+
+- For mod makers: `GameSound` plays sound your mod makes itself, and it follows the game's volume sliders. It's in the README. You won't hear anything new until you have a mod that uses it.
+
 ## 0.55.0
 
 - My furniture mods can now have Christmas looks, picked in the Renovation tab like the ones in the game. Each mod gets its looks with its next update. You need the game's free Christmas DLC.

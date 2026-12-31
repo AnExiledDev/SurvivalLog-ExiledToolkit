@@ -706,6 +706,24 @@ ChristmasLooks.Add("My Mod", "Log Sofa", furnitureId, "Mod_LogSofa", () => Resou
 - **It is built** while a map loads if a piece on the map wears it, and otherwise the first time the player picks it. If that fails, the piece keeps its normal model and the log says why.
 - Call `ChristmasLooks.Refresh()` when you change the `ResName` on a row while the game runs.
 
+### Your own sounds
+
+Toolkit 0.56.0 and newer. `GameSound` (in `ExiledToolkit.Game`) plays sound your mod makes in code. It goes through the game's sound system, so it follows the player's volume slider.
+
+```csharp
+using ExiledToolkit.Game;
+
+var sound = new GameSound(GameSoundBus.Effects, Fill, message => Log.LogError(message));
+
+sound.Play();     // then sound.Update() once a frame, and sound.Stop() when there is nothing left to play
+
+static void Fill(Span<float> samples) { /* left and right by turns, 48,000 of each a second, from -1 to 1 */ }
+```
+
+- **The fill runs on the game's sound thread.** Don't touch the game in it, and write the whole buffer every time.
+- `GameSoundBus.Music` follows the music slider instead.
+- If the sound can't start, the log gets one line and `HasFailed` is true.
+
 ### Mods menu
 
 `ModsMenu` puts an entry in the inventory toolbar's "Mods" dropdown, between the game's discard and sort buttons. Every mod's entries share the one button, and the button only shows while at least one entry wants to be listed. The same button also sits in the bag panel of the workbench, stove, ration press, greenhouse, drone hub, brewing barrel, dye vat, rat cage, material rack and shop screens (not the shredder or the drone trade), but it lists only the entries that set `Stations = true`. The rest stay on the inventory.
