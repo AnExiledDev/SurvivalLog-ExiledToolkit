@@ -602,6 +602,7 @@ FurnitureUpgrades.Register(new UpgradeSet
 ```
 
 - **Every mix of upgrades is a furniture row of its own.** The rows start at `FirstFurnitureId`, and there are `Combinations` of them, so keep all those ids free. `WriteRows` writes one row when a piece first needs it, and the game then reads its power, stats and anything else from that row. A furniture that grows plants gets plant rows the same way, from `FirstPlantId`.
+- **Furniture that already has a row** (0.53.0 and newer): set `BaseFurnitureId` to that row to upgrade a furniture from the game, or one your mod already saves its own way. `FirstFurnitureId` still says where the upgraded rows start, and the row at that id itself stays unused. A piece without upgrades keeps its row and is never touched in a save. `WriteRows` can be called for that row too, so just return true when you have nothing to write there.
 - **Write the rows again** for everything in `RowsInUse(setId)` when the game loads its tables afresh, and when a setting changes your numbers. The base row is always in that list.
 - **The button**: call `FurnitureUpgrades.WriteButton(config)` each time you write your rows. When it returns true, add `FurnitureUpgrades.ButtonId` to the row's `FurnitureFunc` list.
 - **Never change** the set's `Id`, a track's `Id` or the order of a track's steps after a release, since saves hold them. Add new steps at the end of a track.

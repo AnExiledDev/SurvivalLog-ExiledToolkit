@@ -68,6 +68,13 @@ public sealed class UpgradeSet
     /// </summary>
     public int FirstFurnitureId { get; init; }
 
+    /// <summary>
+    /// The furniture row with no upgrades when it isn't at <see cref="FirstFurnitureId"/>, such as a furniture the game
+    /// already has, or 0. A piece without upgrades is then never touched in a save, and nothing uses the row at
+    /// <see cref="FirstFurnitureId"/>. Toolkit 0.53.0 and newer.
+    /// </summary>
+    public int BaseFurnitureId { get; init; }
+
     /// <summary>The same for the plant rows of a furniture that grows plants, or 0 when it has none.</summary>
     public int FirstPlantId { get; init; }
 
@@ -117,10 +124,25 @@ public sealed class UpgradeSet
     /// <summary>The upgrades of a furniture row, or null when the row is not one of this set's.</summary>
     public UpgradeLevels? LevelsOf(int furnitureId)
     {
+        if (BaseFurnitureId > 0 && furnitureId == BaseFurnitureId) return Base;
+
         var code = furnitureId - FirstFurnitureId;
 
-        return code < 0 || code >= Combinations ? null : FromCode(code);
+        return code < (BaseFurnitureId > 0 ? 1 : 0) || code >= Combinations ? null : FromCode(code);
     }
+
+    /// <summary>The upgrades of a row the Toolkit saves, or null. A piece still on a separate base row saves itself.</summary>
+    internal UpgradeLevels? SavedLevelsOf(int furnitureId) => BaseFurnitureId > 0 && furnitureId == BaseFurnitureId ? null : LevelsOf(furnitureId);
+
+    /// <summary>The furniture row with no upgrades.</summary>
+    internal int BaseRow => BaseFurnitureId > 0 ? BaseFurnitureId : FirstFurnitureId;
+
+    /// <summary>Whether the two sets would both claim a furniture row.</summary>
+    internal bool Overlaps(UpgradeSet other) =>
+        FirstFurnitureId < other.FirstFurnitureId + other.Combinations && other.FirstFurnitureId < FirstFurnitureId + Combinations ||
+        other.IsInRange(BaseRow) || IsInRange(other.BaseRow) || BaseRow == other.BaseRow;
+
+    private bool IsInRange(int furnitureId) => furnitureId >= FirstFurnitureId && furnitureId < FirstFurnitureId + Combinations;
 
     /// <summary>Steps done on each named track. Names it doesn't know are skipped, and a number too high counts as all of them.</summary>
     public UpgradeLevels With(IEnumerable<KeyValuePair<string, int>> steps)
@@ -177,6 +199,10 @@ public sealed class UpgradeSet
 
         if (Tracks.Aggregate(1L, (product, track) => Math.Min(int.MaxValue, product * (track.Steps.Count + 1))) > MostCombinations) return $"it has more than {MostCombinations} mixes of upgrades";
 
+        if (BaseFurnitureId < 0 || BaseFurnitureId > 0 && IsInRange(BaseFurnitureId)) return "its base furniture id is one of the ids kept for its upgrades";
+
+        if (BaseFurnitureId > 0 && FirstPlantId > 0) return "a furniture that grows plants can't have a separate base furniture id";
+
         foreach (var track in Tracks)
         {
             if (!IsId(track.Id, allowDots: false)) return $"the track id \"{track.Id}\" can only have letters, digits and hyphens";
@@ -198,7 +224,7 @@ public sealed class UpgradeSet
 
     /// <summary>Whether a set registered again still means the same ids, so pieces already in the world stay right.</summary>
     internal bool HasSameRows(UpgradeSet other) =>
-        FirstFurnitureId == other.FirstFurnitureId && FirstPlantId == other.FirstPlantId &&
+        FirstFurnitureId == other.FirstFurnitureId && BaseFurnitureId == other.BaseFurnitureId && FirstPlantId == other.FirstPlantId &&
         Tracks.Select(track => (track.Id, track.Steps.Count)).SequenceEqual(other.Tracks.Select(track => (track.Id, track.Steps.Count)));
 
     internal const int MostCombinations = 5000;
@@ -223,7 +249,7 @@ public sealed class UpgradeLevels : IEquatable<UpgradeLevels>
     public int this[string track] => _set.IndexOf(track) is >= 0 and var at ? _done[at] : 0;
 
     /// <summary>The furniture row for this mix.</summary>
-    public int FurnitureId => _set.FirstFurnitureId + Code;
+    public int FurnitureId => Code is var code && code == 0 ? _set.BaseRow : _set.FirstFurnitureId + code;
 
     /// <summary>The plant row for this mix, or 0 when the furniture grows nothing.</summary>
     public int PlantId => _set.FirstPlantId == 0 ? 0 : _set.FirstPlantId + Code;

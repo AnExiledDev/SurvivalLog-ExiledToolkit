@@ -53,7 +53,7 @@ public static class FurnitureUpgrades
 
         if (problem == null && Sets.TryGetValue(set.Id, out var old) && !old.HasSameRows(set)) problem = "its ids or tracks changed while the game runs";
 
-        if (problem == null && Sets.Values.Any(other => other.Id != set.Id && Overlaps(other, set))) problem = "its furniture ids belong to another mod's upgrades";
+        if (problem == null && Sets.Values.Any(other => other.Id != set.Id && other.Overlaps(set))) problem = "its furniture ids belong to another mod's upgrades";
 
         if (problem != null)
         {
@@ -70,7 +70,8 @@ public static class FurnitureUpgrades
 
     /// <summary>
     /// The mixes of upgrades that need a row, no upgrades first. A mod writes the rows of all of them again when the
-    /// game loads its tables afresh or a setting changes their numbers.
+    /// game loads its tables afresh or a setting changes their numbers. With a <see cref="UpgradeSet.BaseFurnitureId"/>
+    /// the first one is that furniture's row, which the mod may not be the one to write.
     /// </summary>
     public static IReadOnlyList<UpgradeLevels> RowsInUse(string setId)
     {
@@ -90,7 +91,7 @@ public static class FurnitureUpgrades
     /// The row the furniture had with no upgrades, or the id it was handed for any other furniture. A mod that
     /// remembers furniture by its row should remember this one, since every upgrade changes the row.
     /// </summary>
-    public static int BaseId(int furnitureId) => SetOf(furnitureId)?.FirstFurnitureId ?? furnitureId;
+    public static int BaseId(int furnitureId) => SetOf(furnitureId)?.BaseRow ?? furnitureId;
 
     /// <summary>Shows the upgrade screen for a placed piece. False when it isn't one that can be upgraded.</summary>
     public static bool Open(long instanceId) => Runner?.Open(instanceId) == true;
@@ -185,7 +186,7 @@ public static class FurnitureUpgrades
     {
         foreach (var set in Sets.Values)
         {
-            if (furnitureId >= set.FirstFurnitureId && furnitureId < set.FirstFurnitureId + set.Combinations) return set;
+            if (set.LevelsOf(furnitureId) != null) return set;
         }
 
         return null;
@@ -217,9 +218,6 @@ public static class FurnitureUpgrades
     }
 
     private static string Key(string part) => "ExiledToolkit_Upgrade_" + part;
-
-    private static bool Overlaps(UpgradeSet one, UpgradeSet other) =>
-        one.FirstFurnitureId < other.FirstFurnitureId + other.Combinations && other.FirstFurnitureId < one.FirstFurnitureId + one.Combinations;
 
     private static void CopyAll(object from, object to)
     {

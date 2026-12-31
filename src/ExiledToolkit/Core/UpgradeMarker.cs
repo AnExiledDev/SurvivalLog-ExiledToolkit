@@ -41,14 +41,14 @@ internal static class UpgradeMarker
             var swapped = "";
             UpgradeLevels? levels = null;
 
-            if (set.LevelsOf(save.AgentConfigId) is { } placed)
+            if (set.SavedLevelsOf(save.AgentConfigId) is { } placed)
             {
                 levels = placed;
                 save.AgentConfigId = set.StockFurnitureId;
                 swapped += Placed;
             }
 
-            if (save.IsBagFurniture && set.LevelsOf(save.BagFurnitureConfigId) is { } packed)
+            if (save.IsBagFurniture && set.SavedLevelsOf(save.BagFurnitureConfigId) is { } packed)
             {
                 levels = packed;
                 save.BagFurnitureConfigId = set.StockFurnitureId;
@@ -118,9 +118,9 @@ internal static class UpgradeMarker
 
         foreach (var set in sets)
         {
-            if (set.LevelsOf(save.AgentConfigId) is { } placed) return (set, placed);
+            if (set.SavedLevelsOf(save.AgentConfigId) is { } placed) return (set, placed);
 
-            if (save.IsBagFurniture && set.LevelsOf(save.BagFurnitureConfigId) is { } packed) return (set, packed);
+            if (save.IsBagFurniture && set.SavedLevelsOf(save.BagFurnitureConfigId) is { } packed) return (set, packed);
         }
 
         return null;

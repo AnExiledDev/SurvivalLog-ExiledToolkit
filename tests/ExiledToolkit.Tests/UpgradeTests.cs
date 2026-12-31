@@ -49,6 +49,119 @@ internal static class Rack
         set.With(new Dictionary<string, int> { ["layers"] = layers, ["soil"] = soil });
 }
 
+/// <summary>A furniture the game already has, whose upgraded rows sit somewhere else.</summary>
+internal static class Generator
+{
+    public const int Row = 40004;
+
+    public static UpgradeSet Set(int row = Row, int first = 6000, string id = "test.generator", int firstPlant = 0, Func<bool>? savesAsStock = null) => new()
+    {
+        Guid = "com.test.generator",
+        Id = id,
+        Title = new Phrase("Generator", "发电机"),
+        FirstFurnitureId = first,
+        BaseFurnitureId = row,
+        FirstPlantId = firstPlant,
+        StockFurnitureId = row,
+        StockPlantId = firstPlant > 0 ? 20 : 0,
+        SavesAsStock = savesAsStock,
+        Tracks = new[]
+        {
+            new UpgradeTrack("power", new Phrase("Power", "功率"), "<svg/>", new[]
+            {
+                new UpgradeStep(new Phrase("Blades", "叶片"), new Phrase("More power.", "更多电力。")),
+                new UpgradeStep(new Phrase("Gearbox", "齿轮箱"), new Phrase("More power.", "更多电力。")),
+            }),
+        },
+    };
+
+    public static UpgradeLevels At(UpgradeSet set, int power) => set.With(new Dictionary<string, int> { ["power"] = power });
+}
+
+public class SeparateBaseRowTests
+{
+    [Fact]
+    public void Without_upgrades_it_is_the_games_row_and_with_them_a_row_of_its_own()
+    {
+        var set = Generator.Set();
+
+        Assert.Null(set.Problem());
+        Assert.Equal(new[] { Generator.Row, 6001, 6002 }, Enumerable.Range(0, 3).Select(power => Generator.At(set, power).FurnitureId));
+        Assert.Equal(new[] { 0, 1, 2 }, new[] { Generator.Row, 6001, 6002 }.Select(id => set.LevelsOf(id)!["power"]));
+    }
+
+    [Theory]
+    [InlineData(Generator.Row - 1)]
+    [InlineData(Generator.Row + 1)]
+    [InlineData(6000)]
+    [InlineData(6003)]
+    public void Its_neighbours_and_the_unused_first_row_are_not_its_furniture(int id) => Assert.Null(Generator.Set().LevelsOf(id));
+
+    [Fact]
+    public void A_piece_without_upgrades_is_never_touched_in_a_save()
+    {
+        var sets = new[] { Generator.Set() };
+        var placed = new UpgradeMarker.Fields { AgentConfigId = Generator.Row };
+        var packed = new UpgradeMarker.Fields { AgentConfigId = 1, IsBagFurniture = true, BagFurnitureConfigId = Generator.Row };
+
+        Assert.False(UpgradeMarker.ToStock(ref placed, sets));
+        Assert.False(UpgradeMarker.ToStock(ref packed, sets));
+        Assert.Null(placed.Name);
+        Assert.Null(packed.Name);
+        Assert.Null(UpgradeMarker.Unmarked(placed, sets));
+        Assert.Null(UpgradeMarker.Unmarked(packed, sets));
+    }
+
+    [Fact]
+    public void An_upgraded_piece_is_saved_as_the_games_and_comes_back_upgraded()
+    {
+        var set = Generator.Set();
+        var save = new UpgradeMarker.Fields { AgentConfigId = 6002 };
+
+        Assert.True(UpgradeMarker.ToStock(ref save, new[] { set }));
+        Assert.Equal(Generator.Row, save.AgentConfigId);
+
+        var mark = UpgradeMarker.Read(save.Name)!;
+
+        UpgradeMarker.FromStock(ref save, set, set.With(mark.Steps), mark.Swapped);
+        Assert.Equal(6002, save.AgentConfigId);
+        Assert.Null(save.Name);
+    }
+
+    [Fact]
+    public void Uninstalling_saves_an_upgraded_piece_as_the_games_with_no_mark()
+    {
+        var save = new UpgradeMarker.Fields { AgentConfigId = 6001 };
+
+        Assert.True(UpgradeMarker.ToStock(ref save, new[] { Generator.Set(savesAsStock: () => true) }));
+        Assert.Equal(Generator.Row, save.AgentConfigId);
+        Assert.Null(save.Name);
+    }
+
+    [Fact]
+    public void Neighbouring_game_rows_can_both_have_upgrades_but_no_row_can_have_two_sets()
+    {
+        var set = Generator.Set();
+
+        Assert.False(set.Overlaps(Generator.Set(row: Generator.Row - 1, first: 6100, id: "other")));
+        Assert.True(set.Overlaps(Generator.Set(row: Generator.Row, first: 6100, id: "other")));
+        Assert.True(set.Overlaps(Generator.Set(row: 6001, first: 6100, id: "other")));
+        Assert.True(Generator.Set(row: 6001, first: 6100, id: "other").Overlaps(set));
+        Assert.True(set.Overlaps(Generator.Set(row: 1, first: 6002, id: "other")));
+    }
+
+    [Fact]
+    public void A_base_row_among_the_upgraded_ones_or_with_plants_is_a_problem()
+    {
+        Assert.NotNull(Generator.Set(row: 6001).Problem());
+        Assert.NotNull(Generator.Set(firstPlant: 7000).Problem());
+    }
+
+    [Fact]
+    public void Moving_the_base_row_while_the_game_runs_is_not_the_same_set() =>
+        Assert.False(Generator.Set().HasSameRows(Generator.Set(row: Generator.Row - 1)));
+}
+
 public class UpgradeSetTests
 {
     [Fact]
