@@ -40,7 +40,7 @@ Mod authors: see [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#f
 
 On its own, the Toolkit adds nothing to your save, and it does not edit game files. For a mod with furniture you can upgrade, it keeps each piece's upgrades in your save. The save still loads without the mods.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. So do the latest versions of my other mods. Korean, Japanese, Russian and French are machine translations. If the game has no pack for your language, like French, pick it in the Language setting. For other languages, see Translate the mods below.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. So do the latest versions of my other mods. Korean, Japanese, Russian, French and Spanish are machine translations. If the game has no pack for your language, like French, pick it in the Language setting. For other languages, see Translate the mods below.
 
 [size=5]Known issues[/size]
 [list]
@@ -75,7 +75,7 @@ Remove every mod that needs the Toolkit first, because they won't load without i
 To make mod windows bigger or smaller, move the toasts, change how long they stay or how many show, or turn them off, use the Mod Manager's Mods screen in game, where changes take effect right away. You can also edit [font=Courier New]BepInEx\config\com.dev.survivallog.exiledtoolkit.cfg[/font] while the game is closed. The cfg file explains each setting in English and Chinese, and [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit/blob/main/CONFIG.md]CONFIG.md[/url] lists them all.
 
 [size=5]Translate the mods[/size]
-The game's language packs only translate the game. My mods need a separate translation, made once for each language. If you'd like to make one, turn on [font=Courier New]WriteTranslationFiles[/font] in the Toolkit's settings. It writes a template with every line the mods show. The steps are in the [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#translating-the-mods]README[/url]. Send me the finished file on Discord ([b]exiled.dev[/b]) and I'll add it to the mods with your name in the changelog, so everyone who plays in your language gets it. Fixes to the Korean, Japanese, Russian or French lines are welcome too.
+The game's language packs only translate the game. My mods need a separate translation, made once for each language. If you'd like to make one, turn on [font=Courier New]WriteTranslationFiles[/font] in the Toolkit's settings. It writes a template with every line the mods show. The steps are in the [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#translating-the-mods]README[/url]. Send me the finished file on Discord ([b]exiled.dev[/b]) and I'll add it to the mods with your name in the changelog, so everyone who plays in your language gets it. Fixes to the Korean, Japanese, Russian, French or Spanish lines are welcome too.
 
 [size=5]Feedback[/size]
 Found a bug or have an idea? Come say hi in the [url=https://discord.gg/pDrQtqbZgb]unofficial modding Discord for Survival Log[/url], or leave a comment here. For bugs, please include [font=Courier New]BepInEx\LogOutput.log[/font] and [font=Courier New]BepInEx\exiled-toolkit.log[/font].
@@ -123,7 +123,7 @@ Exiled's Toolkit 是我的 Survival Log 模组共用的部分。其他模组说�
 
 Toolkit 本身不会往存档里写入任何内容，也不会修改游戏文件。如果某个模组有可升级的家具，它会把每件家具的升级记在存档里。没有这些模组，存档也能正常读取。
 
-支持英文、中文、韩文、日文、俄文和法文。我其他模组的最新版本也支持这些语言。韩文、日文、俄文和法文是机器翻译。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。其他语言见下方「翻译模组」。
+支持英文、中文、韩文、日文、俄文、法文和西班牙文。我其他模组的最新版本也支持这些语言。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有该语言的翻译包时（比如法语），可以在「Language」设置中选择。其他语言见下方「翻译模组」。
 
 [size=5]已知问题[/size]
 [list]
@@ -157,7 +157,7 @@ Toolkit 本身不会往存档里写入任何内容，也不会修改游戏文件
 如需放大或缩小模组窗口、移动通知、修改停留时间或显示数量，或关闭通知，可以在游戏内 Mod Manager 的「模组」界面修改，改动立即生效。也可以在游戏关闭时编辑 [font=Courier New]BepInEx\config\com.dev.survivallog.exiledtoolkit.cfg[/font]。配置文件中每项设置都有中文说明，完整说明见 [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit/blob/main/CONFIG.md]CONFIG.md[/url]（英文）。
 
 [size=5]翻译模组[/size]
-游戏的语言包只翻译游戏，我的模组需要另外翻译，每种语言翻译一次即可。如果你愿意帮忙，在 Toolkit 的设置中打开 [font=Courier New]WriteTranslationFiles[/font]，它会写出一个模板，包含模组显示的每一行文字。具体步骤见 [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#translating-the-mods]README[/url]（英文）。完成后在 Discord 上把文件发给我（[b]exiled.dev[/b]），我会把它加进各个模组，并在更新日志里写上你的名字，让所有用你的语言玩的玩家都能用上。也欢迎修正韩文、日文、俄文或法文的翻译。
+游戏的语言包只翻译游戏，我的模组需要另外翻译，每种语言翻译一次即可。如果你愿意帮忙，在 Toolkit 的设置中打开 [font=Courier New]WriteTranslationFiles[/font]，它会写出一个模板，包含模组显示的每一行文字。具体步骤见 [url=https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit#translating-the-mods]README[/url]（英文）。完成后在 Discord 上把文件发给我（[b]exiled.dev[/b]），我会把它加进各个模组，并在更新日志里写上你的名字，让所有用你的语言玩的玩家都能用上。也欢迎修正韩文、日文、俄文、法文或西班牙文的翻译。
 
 [size=5]反馈[/size]
 发现 bug 或有好点子？欢迎来 [url=https://discord.gg/pDrQtqbZgb]Survival Log 非官方模组 Discord[/url] 打个招呼，或在这里留言。报告 bug 时，请附上 [font=Courier New]BepInEx\LogOutput.log[/font] 和 [font=Courier New]BepInEx\exiled-toolkit.log[/font]。

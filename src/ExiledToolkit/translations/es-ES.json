@@ -1,0 +1,3910 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "ExiledToolkit.EditorTexts.ToMaxLevel.One": {
+      "en": "To max level: {0} point",
+      "zh": "升满共需 {0} 点",
+      "text": "Hasta el nivel máximo: {0} punto"
+    },
+    "ExiledToolkit.EditorTexts.ToMaxLevel.Many": {
+      "en": "To max level: {0} points",
+      "zh": "升满共需 {0} 点",
+      "text": "Hasta el nivel máximo: {0} puntos",
+      "counts": {
+        "one": "Hasta el nivel máximo: {0} punto",
+        "other": "Hasta el nivel máximo: {0} puntos"
+      }
+    },
+    "ExiledToolkit.EditorTexts.Effects.One": {
+      "en": "{0} effect",
+      "zh": "{0} 个效果",
+      "text": "{0} efecto"
+    },
+    "ExiledToolkit.EditorTexts.Effects.Many": {
+      "en": "{0} effects",
+      "zh": "{0} 个效果",
+      "text": "{0} efectos",
+      "counts": {
+        "one": "{0} efecto",
+        "other": "{0} efectos"
+      }
+    },
+    "ExiledToolkit.EditorTexts.Names.Slower Morale drop": {
+      "en": "Slower Morale drop",
+      "zh": "心态下降减慢",
+      "text": "La moral baja más despacio"
+    },
+    "ExiledToolkit.EditorTexts.Names.Better liquor from the same brew": {
+      "en": "Better liquor from the same brew",
+      "zh": "更易酿出好酒",
+      "text": "Mejor licor con la misma mezcla"
+    },
+    "ExiledToolkit.EditorTexts.Names.Cold storage keeps food longer": {
+      "en": "Cold storage keeps food longer",
+      "zh": "冷库保鲜",
+      "text": "La cámara frigorífica conserva más la comida"
+    },
+    "ExiledToolkit.EditorTexts.Names.Your dishes restore more": {
+      "en": "Your dishes restore more",
+      "zh": "料理更养人",
+      "text": "Tus platos recuperan más"
+    },
+    "ExiledToolkit.EditorTexts.Names.Morale from Perfect dishes": {
+      "en": "Morale from Perfect dishes",
+      "zh": "完美料理回复心态",
+      "text": "Moral por platos perfectos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Smaller penalty for spoiled ingredients": {
+      "en": "Smaller penalty for spoiled ingredients",
+      "zh": "变质食材惩罚减免",
+      "text": "Menos penalización por ingredientes podridos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Better creative dishes": {
+      "en": "Better creative dishes",
+      "zh": "创意料理品质提升",
+      "text": "Mejores platos creativos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lowest tier for creative dishes": {
+      "en": "Lowest tier for creative dishes",
+      "zh": "创意料理保底",
+      "text": "Calidad mínima de platos creativos"
+    },
+    "ExiledToolkit.EditorTexts.Names.More Perfect dishes": {
+      "en": "More Perfect dishes",
+      "zh": "完美料理概率",
+      "text": "Más platos perfectos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stoves burn less fuel": {
+      "en": "Stoves burn less fuel",
+      "zh": "燃料炉省燃料",
+      "text": "Las cocinas gastan menos combustible"
+    },
+    "ExiledToolkit.EditorTexts.Names.Eat a food more before tiring of it": {
+      "en": "Eat a food more before tiring of it",
+      "zh": "同种食物多吃几次",
+      "text": "Come más veces lo mismo sin cansarte"
+    },
+    "ExiledToolkit.EditorTexts.Names.Shorter sickness from expired food": {
+      "en": "Shorter sickness from expired food",
+      "zh": "过期食物病程缩短",
+      "text": "Enfermas menos tiempo por comida caducada"
+    },
+    "ExiledToolkit.EditorTexts.Names.Food keeps longer": {
+      "en": "Food keeps longer",
+      "zh": "食物保质期延长",
+      "text": "La comida dura más"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stamina from non-staple food": {
+      "en": "Stamina from non-staple food",
+      "zh": "非主食回复精力",
+      "text": "Energía por alimentos no básicos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Morale from Delicacy food": {
+      "en": "Morale from Delicacy food",
+      "zh": "特色风味回复心态",
+      "text": "Moral por comida «Especialidades»"
+    },
+    "ExiledToolkit.EditorTexts.Names.Health from All-Natural food": {
+      "en": "Health from All-Natural food",
+      "zh": "绿色食品回复健康",
+      "text": "Salud por comida «Alimentos ecológicos»"
+    },
+    "ExiledToolkit.EditorTexts.Names.Life from fruit, vegetables and fish": {
+      "en": "Life from fruit, vegetables and fish",
+      "zh": "蔬果鱼类回复生命",
+      "text": "Vida por fruta, verdura y pescado"
+    },
+    "ExiledToolkit.EditorTexts.Names.Shorter Appetite Loss from disliked food": {
+      "en": "Shorter Appetite Loss from disliked food",
+      "zh": "厌食时间缩短",
+      "text": "Menos pérdida de apetito por comida que no gusta"
+    },
+    "ExiledToolkit.EditorTexts.Names.More Satiety for 3 days": {
+      "en": "More Satiety for 3 days",
+      "zh": "三天进食饱腹加成",
+      "text": "Más saciedad durante 3 días"
+    },
+    "ExiledToolkit.EditorTexts.Names.More from one food type": {
+      "en": "More from one food type",
+      "zh": "某类食物加成",
+      "text": "Un tipo de comida da más"
+    },
+    "ExiledToolkit.EditorTexts.Names.Learn a cooking recipe": {
+      "en": "Learn a cooking recipe",
+      "zh": "解锁烹饪配方",
+      "text": "Aprende una receta de cocina"
+    },
+    "ExiledToolkit.EditorTexts.Names.Learn crafting recipes": {
+      "en": "Learn crafting recipes",
+      "zh": "解锁制作配方",
+      "text": "Aprende recetas de fabricación"
+    },
+    "ExiledToolkit.EditorTexts.Names.Carry more weight": {
+      "en": "Carry more weight",
+      "zh": "负重上限提升",
+      "text": "Lleva más peso"
+    },
+    "ExiledToolkit.EditorTexts.Names.Carry more weight (percent)": {
+      "en": "Carry more weight (percent)",
+      "zh": "负重上限按比例提升",
+      "text": "Lleva más peso (porcentaje)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Move faster when overloaded": {
+      "en": "Move faster when overloaded",
+      "zh": "超重减速减少",
+      "text": "Más rápido con sobrecarga"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stronger fertilizer": {
+      "en": "Stronger fertilizer",
+      "zh": "肥料增效",
+      "text": "Abono más eficaz"
+    },
+    "ExiledToolkit.EditorTexts.Names.Flowers grow faster": {
+      "en": "Flowers grow faster",
+      "zh": "花卉生长加速",
+      "text": "Las flores crecen más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Names.Find flower seeds": {
+      "en": "Find flower seeds",
+      "zh": "发现花朵种子",
+      "text": "Encuentra semillas de flores"
+    },
+    "ExiledToolkit.EditorTexts.Names.Find Boston ivy seeds": {
+      "en": "Find Boston ivy seeds",
+      "zh": "发现爬山虎种子",
+      "text": "Encuentra semillas de parra virgen"
+    },
+    "ExiledToolkit.EditorTexts.Names.Plants handle cold better": {
+      "en": "Plants handle cold better",
+      "zh": "植物更耐寒",
+      "text": "Las plantas aguantan mejor el frío"
+    },
+    "ExiledToolkit.EditorTexts.Names.Plants need less light": {
+      "en": "Plants need less light",
+      "zh": "植物更耐弱光",
+      "text": "Las plantas necesitan menos luz"
+    },
+    "ExiledToolkit.EditorTexts.Names.Fewer dry crops": {
+      "en": "Fewer dry crops",
+      "zh": "作物少干旱",
+      "text": "Menos cultivos secos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Fewer pests": {
+      "en": "Fewer pests",
+      "zh": "作物少虫害",
+      "text": "Menos plagas"
+    },
+    "ExiledToolkit.EditorTexts.Names.Fewer weeds": {
+      "en": "Fewer weeds",
+      "zh": "作物少长草",
+      "text": "Menos maleza"
+    },
+    "ExiledToolkit.EditorTexts.Names.Extra seed from harvests": {
+      "en": "Extra seed from harvests",
+      "zh": "收获额外种子",
+      "text": "Semilla extra al cosechar"
+    },
+    "ExiledToolkit.EditorTexts.Names.Bigger harvests": {
+      "en": "Bigger harvests",
+      "zh": "丰收概率",
+      "text": "Cosechas más grandes"
+    },
+    "ExiledToolkit.EditorTexts.Names.More seeds": {
+      "en": "More seeds",
+      "zh": "种子更多",
+      "text": "Más semillas"
+    },
+    "ExiledToolkit.EditorTexts.Names.Slow growth, big harvest": {
+      "en": "Slow growth, big harvest",
+      "zh": "慢长多收",
+      "text": "Crecimiento lento, gran cosecha"
+    },
+    "ExiledToolkit.EditorTexts.Names.Fertilizer from withered plants": {
+      "en": "Fertilizer from withered plants",
+      "zh": "枯萎堆肥",
+      "text": "Abono de plantas marchitas"
+    },
+    "ExiledToolkit.EditorTexts.Names.Vase flowers last longer": {
+      "en": "Vase flowers last longer",
+      "zh": "花瓶保鲜",
+      "text": "Las flores del florero duran más"
+    },
+    "ExiledToolkit.EditorTexts.Names.More Morale from vase flowers": {
+      "en": "More Morale from vase flowers",
+      "zh": "插花心态加成",
+      "text": "Más moral por flores en florero"
+    },
+    "ExiledToolkit.EditorTexts.Names.Heaters warm more": {
+      "en": "Heaters warm more",
+      "zh": "暖气增温",
+      "text": "La calefacción calienta más"
+    },
+    "ExiledToolkit.EditorTexts.Names.Generators burn less fuel": {
+      "en": "Generators burn less fuel",
+      "zh": "发电机省燃料",
+      "text": "Los generadores gastan menos combustible"
+    },
+    "ExiledToolkit.EditorTexts.Names.More generator fuel slots": {
+      "en": "More generator fuel slots",
+      "zh": "发电机燃料槽",
+      "text": "Más espacios de combustible en generadores"
+    },
+    "ExiledToolkit.EditorTexts.Names.Furniture uses less power while running": {
+      "en": "Furniture uses less power while running",
+      "zh": "家具用电降低",
+      "text": "Los muebles en uso gastan menos electricidad"
+    },
+    "ExiledToolkit.EditorTexts.Names.Diesel generators make more power": {
+      "en": "Diesel generators make more power",
+      "zh": "柴油发电增效",
+      "text": "Los generadores diésel dan más electricidad"
+    },
+    "ExiledToolkit.EditorTexts.Names.Store more power": {
+      "en": "Store more power",
+      "zh": "储电上限提升",
+      "text": "Almacena más electricidad"
+    },
+    "ExiledToolkit.EditorTexts.Names.Some devices use more power": {
+      "en": "Some devices use more power",
+      "zh": "部分设备耗电增加",
+      "text": "Algunos aparatos gastan más electricidad"
+    },
+    "ExiledToolkit.EditorTexts.Names.More furniture packages at the entryway": {
+      "en": "More furniture packages at the entryway",
+      "zh": "玄关包裹上限",
+      "text": "Más paquetes de muebles en la entrada"
+    },
+    "ExiledToolkit.EditorTexts.Names.Feel warmer": {
+      "en": "Feel warmer",
+      "zh": "体感温度提升",
+      "text": "Siente más calor"
+    },
+    "ExiledToolkit.EditorTexts.Names.Warmer basement": {
+      "en": "Warmer basement",
+      "zh": "地下室升温",
+      "text": "Sótano más cálido"
+    },
+    "ExiledToolkit.EditorTexts.Names.Warmer indoors": {
+      "en": "Warmer indoors",
+      "zh": "室内升温",
+      "text": "Interior más cálido"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stoves warm the room": {
+      "en": "Stoves warm the room",
+      "zh": "灶台供暖",
+      "text": "Las cocinas calientan la habitación"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stronger vine shields": {
+      "en": "Stronger vine shields",
+      "zh": "藤蔓护盾增强",
+      "text": "Escudos de enredadera más fuertes"
+    },
+    "ExiledToolkit.EditorTexts.Names.Molotovs burn harder": {
+      "en": "Molotovs burn harder",
+      "zh": "燃烧瓶伤害提升",
+      "text": "Los molotov queman más"
+    },
+    "ExiledToolkit.EditorTexts.Names.Wider Molotov fire": {
+      "en": "Wider Molotov fire",
+      "zh": "燃烧瓶范围扩大",
+      "text": "Fuego de molotov más amplio"
+    },
+    "ExiledToolkit.EditorTexts.Names.Defenses run during outages": {
+      "en": "Defenses run during outages",
+      "zh": "停电备用电池",
+      "text": "Las defensas funcionan en los apagones"
+    },
+    "ExiledToolkit.EditorTexts.Names.Defenses hit harder": {
+      "en": "Defenses hit harder",
+      "zh": "防御装置攻击力",
+      "text": "Las defensas golpean más fuerte"
+    },
+    "ExiledToolkit.EditorTexts.Names.Tougher defenses": {
+      "en": "Tougher defenses",
+      "zh": "防御装置耐久提升",
+      "text": "Defensas más resistentes"
+    },
+    "ExiledToolkit.EditorTexts.Names.Defenses attack faster": {
+      "en": "Defenses attack faster",
+      "zh": "防御装置攻速",
+      "text": "Las defensas atacan más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stronger stun and slow": {
+      "en": "Stronger stun and slow",
+      "zh": "麻痹减速增强",
+      "text": "Aturdir y ralentizar es más eficaz"
+    },
+    "ExiledToolkit.EditorTexts.Names.Morale from kills": {
+      "en": "Morale from kills",
+      "zh": "击杀回复心态",
+      "text": "Moral por matar zombis"
+    },
+    "ExiledToolkit.EditorTexts.Names.Bigger bait bay": {
+      "en": "Bigger bait bay",
+      "zh": "诱饵仓扩容",
+      "text": "Depósito de cebo más grande"
+    },
+    "ExiledToolkit.EditorTexts.Names.Better bait": {
+      "en": "Better bait",
+      "zh": "诱饵增效",
+      "text": "Mejor cebo"
+    },
+    "ExiledToolkit.EditorTexts.Names.Tougher traps": {
+      "en": "Tougher traps",
+      "zh": "陷阱耐久提升",
+      "text": "Trampas más resistentes"
+    },
+    "ExiledToolkit.EditorTexts.Names.Traps catch sooner": {
+      "en": "Traps catch sooner",
+      "zh": "陷阱捕获更快",
+      "text": "Las trampas capturan antes"
+    },
+    "ExiledToolkit.EditorTexts.Names.Better catches at night": {
+      "en": "Better catches at night",
+      "zh": "夜间捕获加成",
+      "text": "Mejores capturas de noche"
+    },
+    "ExiledToolkit.EditorTexts.Names.Seeds from trapped prey": {
+      "en": "Seeds from trapped prey",
+      "zh": "猎物带种子",
+      "text": "Semillas de las presas atrapadas"
+    },
+    "ExiledToolkit.EditorTexts.Names.Catch rats by hand": {
+      "en": "Catch rats by hand",
+      "zh": "徒手抓鼠",
+      "text": "Atrapa ratas con las manos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Traps wear less": {
+      "en": "Traps wear less",
+      "zh": "陷阱损耗降低",
+      "text": "Las trampas se desgastan menos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Weaker early hordes": {
+      "en": "Weaker early hordes",
+      "zh": "早期尸潮削弱",
+      "text": "Primeras hordas más débiles"
+    },
+    "ExiledToolkit.EditorTexts.Names.More drone foraging trips": {
+      "en": "More drone foraging trips",
+      "zh": "无人机拾荒次数",
+      "text": "Más salidas del dron a buscar"
+    },
+    "ExiledToolkit.EditorTexts.Names.Gifts from trades": {
+      "en": "Gifts from trades",
+      "zh": "交易附赠礼物",
+      "text": "Regalos en los intercambios"
+    },
+    "ExiledToolkit.EditorTexts.Names.Morale from trades": {
+      "en": "Morale from trades",
+      "zh": "成交回复心态",
+      "text": "Moral por intercambios"
+    },
+    "ExiledToolkit.EditorTexts.Names.Better Morale to points rate": {
+      "en": "Better Morale to points rate",
+      "zh": "心态生金",
+      "text": "Mejor cambio de moral a puntos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Survival Points from stored food": {
+      "en": "Survival Points from stored food",
+      "zh": "储粮返生存点",
+      "text": "Puntos de supervivencia por comida guardada"
+    },
+    "ExiledToolkit.EditorTexts.Names.Planning Points from crises": {
+      "en": "Planning Points from crises",
+      "zh": "危机获得信念点",
+      "text": "Puntos de convicción por crisis"
+    },
+    "ExiledToolkit.EditorTexts.Names.Points now, fewer later": {
+      "en": "Points now, fewer later",
+      "zh": "短期激励",
+      "text": "Puntos ahora, menos después"
+    },
+    "ExiledToolkit.EditorTexts.Names.Points during a crisis": {
+      "en": "Points during a crisis",
+      "zh": "危机红利",
+      "text": "Puntos durante una crisis"
+    },
+    "ExiledToolkit.EditorTexts.Names.Flat Survival Points each day": {
+      "en": "Flat Survival Points each day",
+      "zh": "每日固定生存点",
+      "text": "Puntos de supervivencia fijos al día"
+    },
+    "ExiledToolkit.EditorTexts.Names.Points for a healthy day": {
+      "en": "Points for a healthy day",
+      "zh": "健康奖励",
+      "text": "Puntos por un día sano"
+    },
+    "ExiledToolkit.EditorTexts.Names.Points for missions": {
+      "en": "Points for missions",
+      "zh": "任务奖金",
+      "text": "Puntos por misiones"
+    },
+    "ExiledToolkit.EditorTexts.Names.A point for each wish": {
+      "en": "A point for each wish",
+      "zh": "愿望奖励生存点",
+      "text": "Un punto por cada deseo"
+    },
+    "ExiledToolkit.EditorTexts.Names.Trade Life for points": {
+      "en": "Trade Life for points",
+      "zh": "生命换生存点",
+      "text": "Cambia vida por puntos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Trade supplies for points": {
+      "en": "Trade supplies for points",
+      "zh": "物资换生存点",
+      "text": "Cambia suministros por puntos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Double crisis rewards": {
+      "en": "Double crisis rewards",
+      "zh": "危机奖励翻倍",
+      "text": "Recompensas de crisis dobles"
+    },
+    "ExiledToolkit.EditorTexts.Names.Ask for aid more often": {
+      "en": "Ask for aid more often",
+      "zh": "求援冷却缩短",
+      "text": "Pide ayuda más a menudo"
+    },
+    "ExiledToolkit.EditorTexts.Names.Aid requests announced early": {
+      "en": "Aid requests announced early",
+      "zh": "求援提前预告",
+      "text": "Peticiones de ayuda anunciadas antes"
+    },
+    "ExiledToolkit.EditorTexts.Names.Reinforcements draw more zombies": {
+      "en": "Reinforcements draw more zombies",
+      "zh": "援军引走更多丧尸",
+      "text": "Los refuerzos desvían más zombis"
+    },
+    "ExiledToolkit.EditorTexts.Names.Camps can call for aid more": {
+      "en": "Camps can call for aid more",
+      "zh": "营地求援次数",
+      "text": "Los campamentos piden ayuda más veces"
+    },
+    "ExiledToolkit.EditorTexts.Names.Higher daily camp rewards": {
+      "en": "Higher daily camp rewards",
+      "zh": "营地回馈上限",
+      "text": "Más recompensa diaria de campamentos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Double camp rewards": {
+      "en": "Double camp rewards",
+      "zh": "营地回馈翻倍",
+      "text": "Recompensas de campamento dobles"
+    },
+    "ExiledToolkit.EditorTexts.Names.More points for camp evacuations": {
+      "en": "More points for camp evacuations",
+      "zh": "协助撤离生存点",
+      "text": "Más puntos por evacuar campamentos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Camps restock more": {
+      "en": "Camps restock more",
+      "zh": "营地补货增加",
+      "text": "Los campamentos reponen más"
+    },
+    "ExiledToolkit.EditorTexts.Names.Points for each crisis": {
+      "en": "Points for each crisis",
+      "zh": "危机生存点",
+      "text": "Puntos por cada crisis"
+    },
+    "ExiledToolkit.EditorTexts.Names.Points in the first 10 days": {
+      "en": "Points in the first 10 days",
+      "zh": "前10天生存点",
+      "text": "Puntos en los primeros 10 días"
+    },
+    "ExiledToolkit.EditorTexts.Names.Sites fall later": {
+      "en": "Sites fall later",
+      "zh": "探索点推迟沦陷",
+      "text": "Los lugares caen más tarde"
+    },
+    "ExiledToolkit.EditorTexts.Names.Smaller swarms from defense pledges": {
+      "en": "Smaller swarms from defense pledges",
+      "zh": "协防尸群缩小",
+      "text": "Hordas menores al prometer defensa"
+    },
+    "ExiledToolkit.EditorTexts.Names.More general wishes": {
+      "en": "More general wishes",
+      "zh": "大类愿望更多",
+      "text": "Más deseos generales"
+    },
+    "ExiledToolkit.EditorTexts.Names.More wishes": {
+      "en": "More wishes",
+      "zh": "许愿更频繁",
+      "text": "Más deseos"
+    },
+    "ExiledToolkit.EditorTexts.Names.More random events": {
+      "en": "More random events",
+      "zh": "随机事件更多",
+      "text": "Más eventos aleatorios"
+    },
+    "ExiledToolkit.EditorTexts.Names.Longer missions": {
+      "en": "Longer missions",
+      "zh": "任务时间延长",
+      "text": "Misiones más largas"
+    },
+    "ExiledToolkit.EditorTexts.Names.More from events": {
+      "en": "More from events",
+      "zh": "事件奖励增加",
+      "text": "Más recompensas de eventos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stats from fulfilled wishes": {
+      "en": "Stats from fulfilled wishes",
+      "zh": "愿望超额回报",
+      "text": "Atributos por deseos cumplidos"
+    },
+    "ExiledToolkit.EditorTexts.Names.A wish every day for 3 days": {
+      "en": "A wish every day for 3 days",
+      "zh": "三天每天许愿",
+      "text": "Un deseo al día durante 3 días"
+    },
+    "ExiledToolkit.EditorTexts.Names.No Appetite Loss for 3 days": {
+      "en": "No Appetite Loss for 3 days",
+      "zh": "三天免疫厌食",
+      "text": "Sin pérdida de apetito durante 3 días"
+    },
+    "ExiledToolkit.EditorTexts.Names.Wish status lasts longer": {
+      "en": "Wish status lasts longer",
+      "zh": "愿望状态延长",
+      "text": "El estado del deseo dura más"
+    },
+    "ExiledToolkit.EditorTexts.Names.Shorter Appetite Loss": {
+      "en": "Shorter Appetite Loss",
+      "zh": "厌食时间缩短",
+      "text": "Pérdida de apetito más corta"
+    },
+    "ExiledToolkit.EditorTexts.Names.Contentment lasts longer": {
+      "en": "Contentment lasts longer",
+      "zh": "心满意足延长",
+      "text": "La plena satisfacción dura más"
+    },
+    "ExiledToolkit.EditorTexts.Names.Shorter penalty for a failed wish": {
+      "en": "Shorter penalty for a failed wish",
+      "zh": "愿望失败惩罚缩短",
+      "text": "Menos penalización por deseo incumplido"
+    },
+    "ExiledToolkit.EditorTexts.Names.Shorter illnesses": {
+      "en": "Shorter illnesses",
+      "zh": "疾病时间缩短",
+      "text": "Enfermedades más cortas"
+    },
+    "ExiledToolkit.EditorTexts.Names.Safer expired food": {
+      "en": "Safer expired food",
+      "zh": "变质食物更安全",
+      "text": "Comida caducada más segura"
+    },
+    "ExiledToolkit.EditorTexts.Names.Less Stamina used in outages": {
+      "en": "Less Stamina used in outages",
+      "zh": "停电时精力消耗降低",
+      "text": "Menos gasto de energía en apagones"
+    },
+    "ExiledToolkit.EditorTexts.Names.Slower hunger": {
+      "en": "Slower hunger",
+      "zh": "饱腹下降减慢",
+      "text": "La saciedad baja más despacio"
+    },
+    "ExiledToolkit.EditorTexts.Names.A boost when a crisis starts": {
+      "en": "A boost when a crisis starts",
+      "zh": "危机开始时获得增益",
+      "text": "Una ayuda al empezar una crisis"
+    },
+    "ExiledToolkit.EditorTexts.Names.No diseases for 3 days": {
+      "en": "No diseases for 3 days",
+      "zh": "三天免疫疾病",
+      "text": "Sin enfermedades durante 3 días"
+    },
+    "ExiledToolkit.EditorTexts.Names.More Stamina from rest": {
+      "en": "More Stamina from rest",
+      "zh": "休息精力增加",
+      "text": "Más energía al descansar"
+    },
+    "ExiledToolkit.EditorTexts.Names.Less Stamina used when chilly": {
+      "en": "Less Stamina used when chilly",
+      "zh": "微寒时精力消耗降低",
+      "text": "Menos gasto de energía con frío leve"
+    },
+    "ExiledToolkit.EditorTexts.Names.More Stamina with no bad statuses": {
+      "en": "More Stamina with no bad statuses",
+      "zh": "无负面状态时精力增加",
+      "text": "Más energía sin estados negativos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Trade Life to cure diseases": {
+      "en": "Trade Life to cure diseases",
+      "zh": "以生命清除疾病",
+      "text": "Cambia vida por curar enfermedades"
+    },
+    "ExiledToolkit.EditorTexts.Names.Faster with a light bag": {
+      "en": "Faster with a light bag",
+      "zh": "轻装简行",
+      "text": "Más rápido con la mochila ligera"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lose less Life while sick": {
+      "en": "Lose less Life while sick",
+      "zh": "生病时生命下降减缓",
+      "text": "Pierde menos vida al enfermar"
+    },
+    "ExiledToolkit.EditorTexts.Names.Starving hurts less": {
+      "en": "Starving hurts less",
+      "zh": "极度饥饿伤害减少",
+      "text": "El hambre extrema daña menos"
+    },
+    "ExiledToolkit.EditorTexts.Names.Slower at night, slower hunger": {
+      "en": "Slower at night, slower hunger",
+      "zh": "夜间蛰伏",
+      "text": "Más lento de noche, menos hambre"
+    },
+    "ExiledToolkit.EditorTexts.Names.Slower hunger while Hungry": {
+      "en": "Slower hunger while Hungry",
+      "zh": "饥饿时饱腹下降减慢",
+      "text": "Con hambre, la saciedad baja más despacio"
+    },
+    "ExiledToolkit.EditorTexts.Names.Faster Health recovery": {
+      "en": "Faster Health recovery",
+      "zh": "健康恢复加快",
+      "text": "La salud se recupera más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Names.Faster Life recovery": {
+      "en": "Faster Life recovery",
+      "zh": "生命恢复加快",
+      "text": "La vida se recupera más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Names.More Stamina from night sleep": {
+      "en": "More Stamina from night sleep",
+      "zh": "夜间睡眠精力增加",
+      "text": "Más energía al dormir de noche"
+    },
+    "ExiledToolkit.EditorTexts.Names.Less Stamina used at low Satiety": {
+      "en": "Less Stamina used at low Satiety",
+      "zh": "低饱腹时精力消耗降低",
+      "text": "Menos gasto de energía con poca saciedad"
+    },
+    "ExiledToolkit.EditorTexts.Names.Hunger hurts Morale less": {
+      "en": "Hunger hurts Morale less",
+      "zh": "饥饿影响心态减少",
+      "text": "El hambre afecta menos a la moral"
+    },
+    "ExiledToolkit.EditorTexts.Names.More Morale in a warm house": {
+      "en": "More Morale in a warm house",
+      "zh": "暖屋心态增加",
+      "text": "Más moral en una casa cálida"
+    },
+    "ExiledToolkit.EditorTexts.Names.Morale from a full pantry": {
+      "en": "Morale from a full pantry",
+      "zh": "家底厚实",
+      "text": "Moral por despensa llena"
+    },
+    "ExiledToolkit.EditorTexts.Names.Morale from steady work": {
+      "en": "Morale from steady work",
+      "zh": "乐在其中",
+      "text": "Moral por trabajo constante"
+    },
+    "ExiledToolkit.EditorTexts.Names.Abundance from a full home": {
+      "en": "Abundance from a full home",
+      "zh": "家有余粮",
+      "text": "Abundancia con la casa llena"
+    },
+    "ExiledToolkit.EditorTexts.Names.Walk slower (Encumbered)": {
+      "en": "Walk slower (Encumbered)",
+      "zh": "移动变慢（超重）",
+      "text": "Caminas más lento (Sobrecarga)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lose Life when the disaster starts (Sold Blood)": {
+      "en": "Lose Life when the disaster starts (Sold Blood)",
+      "zh": "灾后开局扣生命（卖血印记）",
+      "text": "Pierdes vida al empezar el desastre (Marca de venta de sangre)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Slower recovery (Blood Donor Weakness)": {
+      "en": "Slower recovery (Blood Donor Weakness)",
+      "zh": "恢复变慢（献血虚弱）",
+      "text": "Te recuperas más lento (Debilidad tras donar sangre)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stamina doesn't drop (Energy Drink)": {
+      "en": "Stamina doesn't drop (Energy Drink)",
+      "zh": "精力不下降（功能饮料）",
+      "text": "La energía no baja (Bebida energética)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Stamina drops twice as fast (Energy Drink side effects)": {
+      "en": "Stamina drops twice as fast (Energy Drink side effects)",
+      "zh": "精力双倍下降（功能饮料副作用）",
+      "text": "La energía baja el doble de rápido (efecto secundario de Bebida energética)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Work faster, eat more (Well-Fed)": {
+      "en": "Work faster, eat more (Well-Fed)",
+      "zh": "做事更快（饱足）",
+      "text": "Trabajas más rápido, comes más (Saciado)"
+    },
+    "ExiledToolkit.EditorTexts.Names.No losses from the outbreak": {
+      "en": "No losses from the outbreak",
+      "zh": "疫病不再消耗属性",
+      "text": "Sin pérdidas por la epidemia"
+    },
+    "ExiledToolkit.EditorTexts.Names.Gain less (Depressed)": {
+      "en": "Gain less (Depressed)",
+      "zh": "获得减少（沮丧）",
+      "text": "Ganas menos (Desánimo)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Gain less, walk slower (Critical)": {
+      "en": "Gain less, walk slower (Critical)",
+      "zh": "获得减少，移动变慢（垂危）",
+      "text": "Ganas menos, caminas más lento (Estado crítico)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lose Life, walk slower (Exhausted)": {
+      "en": "Lose Life, walk slower (Exhausted)",
+      "zh": "失去生命，移动变慢（极度疲劳）",
+      "text": "Pierdes vida, caminas más lento (Agotamiento)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lose Life, walk slower (Starving)": {
+      "en": "Lose Life, walk slower (Starving)",
+      "zh": "失去生命，移动变慢（极度饥饿）",
+      "text": "Pierdes vida, caminas más lento (Hambre extrema)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Gain less (Fatigued)": {
+      "en": "Gain less (Fatigued)",
+      "zh": "获得减少（疲劳）",
+      "text": "Ganas menos (Fatiga)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Walk slower, get hungry faster (Overweight)": {
+      "en": "Walk slower, get hungry faster (Overweight)",
+      "zh": "移动变慢，更易饿（肥胖）",
+      "text": "Caminas más lento, te da hambre antes (Obesidad)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lower max Life and Stamina (Weakened)": {
+      "en": "Lower max Life and Stamina (Weakened)",
+      "zh": "上限降低（亚健康）",
+      "text": "Menos vida y energía máximas (Malestar)"
+    },
+    "ExiledToolkit.EditorTexts.Names.More Morale gained": {
+      "en": "More Morale gained",
+      "zh": "心态获得增加",
+      "text": "Ganas más moral"
+    },
+    "ExiledToolkit.EditorTexts.Names.Higher Morale target (Excited)": {
+      "en": "Higher Morale target (Excited)",
+      "zh": "心态目标提高（兴奋）",
+      "text": "Objetivo de moral más alto (Excitación)"
+    },
+    "ExiledToolkit.EditorTexts.Names.A food poisoning symptom": {
+      "en": "A food poisoning symptom",
+      "zh": "变质食物症状",
+      "text": "Un síntoma por comida caducada"
+    },
+    "ExiledToolkit.EditorTexts.Names.Less Satiety from some food": {
+      "en": "Less Satiety from some food",
+      "zh": "部分食物饱腹减少",
+      "text": "Menos saciedad con cierta comida"
+    },
+    "ExiledToolkit.EditorTexts.Names.Tougher furniture (Durable)": {
+      "en": "Tougher furniture (Durable)",
+      "zh": "家具更耐用（耐久强化）",
+      "text": "Muebles más resistentes (Durabilidad mejorada)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Vine shield (Vine Transplant)": {
+      "en": "Vine shield (Vine Transplant)",
+      "zh": "藤蔓护盾（藤蔓移植）",
+      "text": "Escudo de enredaderas (Trasplante de enredaderas)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Max Life and more gains (Athlete)": {
+      "en": "Max Life and more gains (Athlete)",
+      "zh": "生命上限与获得提高（生命在于运动）",
+      "text": "Más vida máxima y ganancias (El movimiento es vida)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Appetite Loss": {
+      "en": "Appetite Loss",
+      "zh": "厌食",
+      "text": "Pérdida de apetito"
+    },
+    "ExiledToolkit.EditorTexts.Names.Health lost when you sleep (Sweets)": {
+      "en": "Health lost when you sleep (Sweets)",
+      "zh": "睡觉时失去健康（甜食）",
+      "text": "Pierdes salud al dormir (Dulces)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lose Morale and Stamina at once": {
+      "en": "Lose Morale and Stamina at once",
+      "zh": "立即失去心态和精力",
+      "text": "Pierdes moral y energía al instante"
+    },
+    "ExiledToolkit.EditorTexts.Names.Survival Points each day": {
+      "en": "Survival Points each day",
+      "zh": "每日额外生存点",
+      "text": "Puntos de supervivencia al día"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lose Satiety and Stamina (Vomiting)": {
+      "en": "Lose Satiety and Stamina (Vomiting)",
+      "zh": "失去饱腹和精力（呕吐）",
+      "text": "Pierdes saciedad y energía (Vomitar)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Lose Satiety (Diarrhea)": {
+      "en": "Lose Satiety (Diarrhea)",
+      "zh": "失去饱腹（腹泻）",
+      "text": "Pierdes saciedad (Diarrea)"
+    },
+    "ExiledToolkit.EditorTexts.Names.Overweight at high Satiety": {
+      "en": "Overweight at high Satiety",
+      "zh": "饱腹高时肥胖",
+      "text": "Obesidad con saciedad alta"
+    },
+    "ExiledToolkit.EditorTexts.Names.Well-Fed at high Satiety": {
+      "en": "Well-Fed at high Satiety",
+      "zh": "饱腹高时饱足",
+      "text": "Saciado con saciedad alta"
+    },
+    "ExiledToolkit.EditorTexts.Names.Chance of High Temperature in the cold": {
+      "en": "Chance of High Temperature in the cold",
+      "zh": "受寒发烧概率",
+      "text": "Probabilidad de Fiebre alta con frío"
+    },
+    "ExiledToolkit.EditorTexts.Names.Chance of Wind Chill in the cold": {
+      "en": "Chance of Wind Chill in the cold",
+      "zh": "受寒风寒概率",
+      "text": "Probabilidad de Resfriado con frío"
+    },
+    "ExiledToolkit.EditorTexts.Names.Cold wave statuses from room heat": {
+      "en": "Cold wave statuses from room heat",
+      "zh": "寒潮时按室温切换状态",
+      "text": "Estados de ola de frío según la habitación"
+    },
+    "ExiledToolkit.EditorTexts.Names.Hungry at low Satiety": {
+      "en": "Hungry at low Satiety",
+      "zh": "饱腹低时饥饿",
+      "text": "Hambre con saciedad baja"
+    },
+    "ExiledToolkit.EditorTexts.Names.Depressed at low Morale": {
+      "en": "Depressed at low Morale",
+      "zh": "心态低时沮丧",
+      "text": "Desánimo con moral baja"
+    },
+    "ExiledToolkit.EditorTexts.Names.Fatigued at low Stamina": {
+      "en": "Fatigued at low Stamina",
+      "zh": "精力低时疲劳",
+      "text": "Fatiga con energía baja"
+    },
+    "ExiledToolkit.EditorTexts.Names.Weakened at low Health": {
+      "en": "Weakened at low Health",
+      "zh": "健康低时亚健康",
+      "text": "Malestar con salud baja"
+    },
+    "ExiledToolkit.EditorTexts.Names.Critical at low Life": {
+      "en": "Critical at low Life",
+      "zh": "生命低时垂危",
+      "text": "Estado crítico con vida baja"
+    },
+    "ExiledToolkit.EditorTexts.Names.Starving at 0 Satiety": {
+      "en": "Starving at 0 Satiety",
+      "zh": "饱腹为0时极度饥饿",
+      "text": "Hambre extrema con 0 de saciedad"
+    },
+    "ExiledToolkit.EditorTexts.Names.Exhausted at 0 Stamina": {
+      "en": "Exhausted at 0 Stamina",
+      "zh": "精力为0时极度疲劳",
+      "text": "Agotamiento con 0 de energía"
+    },
+    "ExiledToolkit.EditorTexts.Options.Medium": {
+      "en": "Medium",
+      "zh": "中档",
+      "text": "Media"
+    },
+    "ExiledToolkit.EditorTexts.Options.High": {
+      "en": "High",
+      "zh": "高档",
+      "text": "Alta"
+    },
+    "ExiledToolkit.EditorTexts.Options.Defense turrets (each shot)": {
+      "en": "Defense turrets (each shot)",
+      "zh": "塔防装置（每次开火）",
+      "text": "Torretas de defensa (por disparo)"
+    },
+    "ExiledToolkit.EditorTexts.Options.Fridges and freezers": {
+      "en": "Fridges and freezers",
+      "zh": "冰箱冷柜",
+      "text": "Frigoríficos y congeladores"
+    },
+    "ExiledToolkit.EditorTexts.Options.More time before the disaster": {
+      "en": "More time before the disaster",
+      "zh": "灾难前更多时间",
+      "text": "Más tiempo antes del desastre"
+    },
+    "ExiledToolkit.EditorTexts.Options.Starting money": {
+      "en": "Starting money",
+      "zh": "初始资金",
+      "text": "Dinero inicial"
+    },
+    "ExiledToolkit.EditorTexts.Options.Carry more when shopping": {
+      "en": "Carry more when shopping",
+      "zh": "购物负重",
+      "text": "Lleva más al comprar"
+    },
+    "ExiledToolkit.EditorTexts.Options.Discount on short-life supplies": {
+      "en": "Discount on short-life supplies",
+      "zh": "临期物资折扣",
+      "text": "Descuento en suministros que caducan pronto"
+    },
+    "ExiledToolkit.EditorTexts.Options.Discount on big items": {
+      "en": "Discount on big items",
+      "zh": "大件折扣",
+      "text": "Descuento en objetos grandes"
+    },
+    "ExiledToolkit.EditorTexts.Options.Drive and travel faster": {
+      "en": "Drive and travel faster",
+      "zh": "载具驾驶",
+      "text": "Conduce y viaja más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Options.Food left in the cupboards": {
+      "en": "Food left in the cupboards",
+      "zh": "柜中遗留食物",
+      "text": "Comida en los armarios"
+    },
+    "ExiledToolkit.EditorTexts.Options.Higher loan limit": {
+      "en": "Higher loan limit",
+      "zh": "借款上限",
+      "text": "Límite de préstamo más alto"
+    },
+    "ExiledToolkit.EditorTexts.Options.Furniture discount": {
+      "en": "Furniture discount",
+      "zh": "家具折扣",
+      "text": "Descuento en muebles"
+    },
+    "ExiledToolkit.EditorTexts.Options.More Stamina from sleep": {
+      "en": "More Stamina from sleep",
+      "zh": "睡眠恢复精力",
+      "text": "Más energía al dormir"
+    },
+    "ExiledToolkit.EditorTexts.Options.Stronger medicine": {
+      "en": "Stronger medicine",
+      "zh": "医疗增效",
+      "text": "Medicina más eficaz"
+    },
+    "ExiledToolkit.EditorTexts.Options.More Satiety from food": {
+      "en": "More Satiety from food",
+      "zh": "进食饱腹",
+      "text": "Más saciedad con la comida"
+    },
+    "ExiledToolkit.EditorTexts.Options.More Satiety from staple food": {
+      "en": "More Satiety from staple food",
+      "zh": "主食饱腹",
+      "text": "Más saciedad con alimentos básicos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Less hunger while sleeping": {
+      "en": "Less hunger while sleeping",
+      "zh": "睡眠饱腹下降减少",
+      "text": "Menos hambre al dormir"
+    },
+    "ExiledToolkit.EditorTexts.Options.Restore Life at once": {
+      "en": "Restore Life at once",
+      "zh": "立即恢复生命",
+      "text": "Recupera vida al instante"
+    },
+    "ExiledToolkit.EditorTexts.Options.Raise a stat's maximum": {
+      "en": "Raise a stat's maximum",
+      "zh": "提高属性上限",
+      "text": "Sube el máximo de un atributo"
+    },
+    "ExiledToolkit.EditorTexts.Options.Resist the cold": {
+      "en": "Resist the cold",
+      "zh": "耐寒",
+      "text": "Resiste el frío"
+    },
+    "ExiledToolkit.EditorTexts.Options.Morale drops slower": {
+      "en": "Morale drops slower",
+      "zh": "心态下降减少",
+      "text": "La moral baja más despacio"
+    },
+    "ExiledToolkit.EditorTexts.Options.Airdrop next day": {
+      "en": "Airdrop next day",
+      "zh": "次日空投",
+      "text": "Entrega aérea al día siguiente"
+    },
+    "ExiledToolkit.EditorTexts.Options.Random items each day": {
+      "en": "Random items each day",
+      "zh": "每日随机物品",
+      "text": "Objetos aleatorios cada día"
+    },
+    "ExiledToolkit.EditorTexts.Options.Start with a skill level": {
+      "en": "Start with a skill level",
+      "zh": "开局熟练度",
+      "text": "Empieza con un nivel de habilidad"
+    },
+    "ExiledToolkit.EditorTexts.Options.Learn a skill faster": {
+      "en": "Learn a skill faster",
+      "zh": "熟练度经验加成",
+      "text": "Aprende una habilidad más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Options.Work faster": {
+      "en": "Work faster",
+      "zh": "工作加速",
+      "text": "Trabaja más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Options.Move faster at night": {
+      "en": "Move faster at night",
+      "zh": "夜间移动加速",
+      "text": "Muévete más rápido de noche"
+    },
+    "ExiledToolkit.EditorTexts.Options.Use less power": {
+      "en": "Use less power",
+      "zh": "降低耗电",
+      "text": "Gasta menos electricidad"
+    },
+    "ExiledToolkit.EditorTexts.Options.Better solar panels": {
+      "en": "Better solar panels",
+      "zh": "太阳能增效",
+      "text": "Mejores paneles solares"
+    },
+    "ExiledToolkit.EditorTexts.Options.Fridge keeps food longer": {
+      "en": "Fridge keeps food longer",
+      "zh": "冰箱保鲜",
+      "text": "El frigorífico conserva más la comida"
+    },
+    "ExiledToolkit.EditorTexts.Options.Repair doors and windows better": {
+      "en": "Repair doors and windows better",
+      "zh": "修理门窗增效",
+      "text": "Repara mejor puertas y ventanas"
+    },
+    "ExiledToolkit.EditorTexts.Options.Longer harvest window": {
+      "en": "Longer harvest window",
+      "zh": "延长收获窗口",
+      "text": "Más tiempo para cosechar"
+    },
+    "ExiledToolkit.EditorTexts.Options.No tilling": {
+      "en": "No tilling",
+      "zh": "免耕",
+      "text": "Sin labrar"
+    },
+    "ExiledToolkit.EditorTexts.Options.Defenses take less bite damage": {
+      "en": "Defenses take less bite damage",
+      "zh": "防御设施减伤",
+      "text": "Las defensas sufren menos por mordiscos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Traps catch more": {
+      "en": "Traps catch more",
+      "zh": "陷阱捕获加成",
+      "text": "Las trampas capturan más"
+    },
+    "ExiledToolkit.EditorTexts.Options.Better trades with strangers": {
+      "en": "Better trades with strangers",
+      "zh": "交易估值提升",
+      "text": "Mejores intercambios con desconocidos"
+    },
+    "ExiledToolkit.EditorTexts.Options.More drone trades a day": {
+      "en": "More drone trades a day",
+      "zh": "无人机交易次数",
+      "text": "Más intercambios con dron al día"
+    },
+    "ExiledToolkit.EditorTexts.Options.Faster brewing": {
+      "en": "Faster brewing",
+      "zh": "酿酒加速",
+      "text": "Fermentación más rápida"
+    },
+    "ExiledToolkit.EditorTexts.Options.More bottles per brew": {
+      "en": "More bottles per brew",
+      "zh": "酿酒出瓶更多",
+      "text": "Más botellas por fermentación"
+    },
+    "ExiledToolkit.EditorTexts.Options.Cheaper end-of-day rewards": {
+      "en": "Cheaper end-of-day rewards",
+      "zh": "结算奖励折扣",
+      "text": "Recompensas de fin de día más baratas"
+    },
+    "ExiledToolkit.EditorTexts.Options.More Survival Points each day": {
+      "en": "More Survival Points each day",
+      "zh": "每日生存点加成",
+      "text": "Más puntos de supervivencia al día"
+    },
+    "ExiledToolkit.EditorTexts.Options.Backpack keeps food longer": {
+      "en": "Backpack keeps food longer",
+      "zh": "背包保鲜",
+      "text": "La mochila conserva más la comida"
+    },
+    "ExiledToolkit.EditorTexts.Options.Rest restores Stamina faster": {
+      "en": "Rest restores Stamina faster",
+      "zh": "休息恢复加快",
+      "text": "Descansar recupera energía más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Options.Ration Press keeps more nutrition": {
+      "en": "Ration Press keeps more nutrition",
+      "zh": "压制保留更多营养",
+      "text": "La prensa de raciones conserva más nutrición"
+    },
+    "ExiledToolkit.EditorTexts.Options.Exposure builds slower": {
+      "en": "Exposure builds slower",
+      "zh": "暴露值增长降低",
+      "text": "La exposición sube más despacio"
+    },
+    "ExiledToolkit.EditorTexts.Options.Start with a robot": {
+      "en": "Start with a robot",
+      "zh": "开局机器人",
+      "text": "Empieza con un robot"
+    },
+    "ExiledToolkit.EditorTexts.Options.Food": {
+      "en": "Food",
+      "zh": "食物",
+      "text": "Comida"
+    },
+    "ExiledToolkit.EditorTexts.Options.No tilling in flowerpots": {
+      "en": "No tilling in flowerpots",
+      "zh": "花盆免翻土",
+      "text": "Sin labrar en macetas"
+    },
+    "ExiledToolkit.EditorTexts.Options.Satiety": {
+      "en": "Satiety",
+      "zh": "饱腹",
+      "text": "Saciedad"
+    },
+    "ExiledToolkit.EditorTexts.Options.Morale": {
+      "en": "Morale",
+      "zh": "心态",
+      "text": "Moral"
+    },
+    "ExiledToolkit.EditorTexts.Options.Stamina": {
+      "en": "Stamina",
+      "zh": "精力",
+      "text": "Energía"
+    },
+    "ExiledToolkit.EditorTexts.Options.Health": {
+      "en": "Health",
+      "zh": "健康",
+      "text": "Salud"
+    },
+    "ExiledToolkit.EditorTexts.Options.Life": {
+      "en": "Life",
+      "zh": "生命",
+      "text": "Vida"
+    },
+    "ExiledToolkit.EditorTexts.Options.Calm in Crisis: 50% less Morale used": {
+      "en": "Calm in Crisis: 50% less Morale used",
+      "zh": "临危不乱：心态消耗-50%",
+      "text": "Temple ante la crisis: gastas un 50% menos de moral"
+    },
+    "ExiledToolkit.EditorTexts.Options.Steady Focus: 30% less Stamina used": {
+      "en": "Steady Focus: 30% less Stamina used",
+      "zh": "沉着冷静：精力消耗-30%",
+      "text": "Serenidad: gastas un 30% menos de energía"
+    },
+    "ExiledToolkit.EditorTexts.Options.Rewards": {
+      "en": "Rewards",
+      "zh": "奖励",
+      "text": "Recompensas"
+    },
+    "ExiledToolkit.EditorTexts.Options.Materials": {
+      "en": "Materials",
+      "zh": "材料",
+      "text": "Materiales"
+    },
+    "ExiledToolkit.EditorTexts.Options.Consumables": {
+      "en": "Consumables",
+      "zh": "消耗品",
+      "text": "Consumibles"
+    },
+    "ExiledToolkit.EditorTexts.Options.Furniture": {
+      "en": "Furniture",
+      "zh": "家具",
+      "text": "Muebles"
+    },
+    "ExiledToolkit.EditorTexts.Options.Electrical": {
+      "en": "Electrical",
+      "zh": "电器",
+      "text": "Eléctricos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Structures": {
+      "en": "Structures",
+      "zh": "建筑",
+      "text": "Estructuras"
+    },
+    "ExiledToolkit.EditorTexts.Options.Vehicles": {
+      "en": "Vehicles",
+      "zh": "载具",
+      "text": "Vehículos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Robot modules": {
+      "en": "Robot modules",
+      "zh": "机器人模块",
+      "text": "Módulos de robot"
+    },
+    "ExiledToolkit.EditorTexts.Options.Books": {
+      "en": "Books",
+      "zh": "书籍",
+      "text": "Libros"
+    },
+    "ExiledToolkit.EditorTexts.Options.Renovation": {
+      "en": "Renovation",
+      "zh": "装修",
+      "text": "Decoración"
+    },
+    "ExiledToolkit.EditorTexts.Options.Camp": {
+      "en": "Camp",
+      "zh": "营地",
+      "text": "Campamento"
+    },
+    "ExiledToolkit.EditorTexts.Options.Other": {
+      "en": "Other",
+      "zh": "其他",
+      "text": "Otros"
+    },
+    "ExiledToolkit.EditorTexts.Options.Before the disaster": {
+      "en": "Before the disaster",
+      "zh": "灾前准备",
+      "text": "Antes del desastre"
+    },
+    "ExiledToolkit.EditorTexts.Options.Body and needs": {
+      "en": "Body and needs",
+      "zh": "身体与需求",
+      "text": "Cuerpo y necesidades"
+    },
+    "ExiledToolkit.EditorTexts.Options.Items and supplies": {
+      "en": "Items and supplies",
+      "zh": "物资",
+      "text": "Objetos y suministros"
+    },
+    "ExiledToolkit.EditorTexts.Options.Skills": {
+      "en": "Skills",
+      "zh": "熟练度",
+      "text": "Habilidades"
+    },
+    "ExiledToolkit.EditorTexts.Options.Speed": {
+      "en": "Speed",
+      "zh": "速度",
+      "text": "Velocidad"
+    },
+    "ExiledToolkit.EditorTexts.Options.Exploring": {
+      "en": "Exploring",
+      "zh": "探索",
+      "text": "Exploración"
+    },
+    "ExiledToolkit.EditorTexts.Options.Home and power": {
+      "en": "Home and power",
+      "zh": "居所与电力",
+      "text": "Casa y electricidad"
+    },
+    "ExiledToolkit.EditorTexts.Options.Farming": {
+      "en": "Farming",
+      "zh": "种植",
+      "text": "Cultivo"
+    },
+    "ExiledToolkit.EditorTexts.Options.Traps and defense": {
+      "en": "Traps and defense",
+      "zh": "陷阱与防御",
+      "text": "Trampas y defensa"
+    },
+    "ExiledToolkit.EditorTexts.Options.Money and trade": {
+      "en": "Money and trade",
+      "zh": "金钱与交易",
+      "text": "Dinero e intercambio"
+    },
+    "ExiledToolkit.EditorTexts.Options.Food and cooking": {
+      "en": "Food and cooking",
+      "zh": "食物与烹饪",
+      "text": "Comida y cocina"
+    },
+    "ExiledToolkit.EditorTexts.Options.Wishes and events": {
+      "en": "Wishes and events",
+      "zh": "愿望与事件",
+      "text": "Deseos y eventos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Camps and aid": {
+      "en": "Camps and aid",
+      "zh": "营地与求援",
+      "text": "Campamentos y ayuda"
+    },
+    "ExiledToolkit.EditorTexts.Options.Statuses": {
+      "en": "Statuses",
+      "zh": "状态",
+      "text": "Estados"
+    },
+    "ExiledToolkit.EditorTexts.Options.Loop": {
+      "en": "Loop",
+      "zh": "轮回",
+      "text": "Ciclo"
+    },
+    "ExiledToolkit.EditorTexts.Options.Other game scripts": {
+      "en": "Other game scripts",
+      "zh": "其他游戏脚本",
+      "text": "Otros scripts del juego"
+    },
+    "ExiledToolkit.EditorTexts.Options.Crafting": {
+      "en": "Crafting",
+      "zh": "制造",
+      "text": "Fabricación"
+    },
+    "ExiledToolkit.EditorTexts.Options.Cooking": {
+      "en": "Cooking",
+      "zh": "烹饪",
+      "text": "Cocina"
+    },
+    "ExiledToolkit.EditorTexts.Options.Searching and using things": {
+      "en": "Searching and using things",
+      "zh": "搜索与交互",
+      "text": "Buscar y usar cosas"
+    },
+    "ExiledToolkit.EditorTexts.Options.Chores": {
+      "en": "Chores",
+      "zh": "杂务",
+      "text": "Tareas"
+    },
+    "ExiledToolkit.EditorTexts.Options.HK-1 sorting robot": {
+      "en": "HK-1 sorting robot",
+      "zh": "HK-1 整理机器人",
+      "text": "Robot organizador HK-1"
+    },
+    "ExiledToolkit.EditorTexts.Options.GR-3 farming robot": {
+      "en": "GR-3 farming robot",
+      "zh": "GR-3 种植机器人",
+      "text": "Robot agrícola GR-3"
+    },
+    "ExiledToolkit.EditorTexts.Options.FX-5 repair robot": {
+      "en": "FX-5 repair robot",
+      "zh": "FX-5 维修机器人",
+      "text": "Robot reparador FX-5"
+    },
+    "ExiledToolkit.EditorTexts.Options.Staple food": {
+      "en": "Staple food",
+      "zh": "主食",
+      "text": "Alimentos básicos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Meat": {
+      "en": "Meat",
+      "zh": "肉类",
+      "text": "Carne"
+    },
+    "ExiledToolkit.EditorTexts.Options.Eggs and dairy": {
+      "en": "Eggs and dairy",
+      "zh": "蛋奶",
+      "text": "Huevos y lácteos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Fish": {
+      "en": "Fish",
+      "zh": "鱼类",
+      "text": "Pescado"
+    },
+    "ExiledToolkit.EditorTexts.Options.Vegetables": {
+      "en": "Vegetables",
+      "zh": "蔬菜",
+      "text": "Verduras"
+    },
+    "ExiledToolkit.EditorTexts.Options.Fruit": {
+      "en": "Fruit",
+      "zh": "水果",
+      "text": "Fruta"
+    },
+    "ExiledToolkit.EditorTexts.Options.Snacks": {
+      "en": "Snacks",
+      "zh": "零食",
+      "text": "Aperitivos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Seasoning": {
+      "en": "Seasoning",
+      "zh": "调味品",
+      "text": "Condimentos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Soft drinks": {
+      "en": "Soft drinks",
+      "zh": "软饮料",
+      "text": "Refrescos"
+    },
+    "ExiledToolkit.EditorTexts.Options.Liquor": {
+      "en": "Liquor",
+      "zh": "酒类",
+      "text": "Licor"
+    },
+    "ExiledToolkit.EditorTexts.Options.Mushrooms": {
+      "en": "Mushrooms",
+      "zh": "菌菇",
+      "text": "Setas"
+    },
+    "ExiledToolkit.EditorTexts.Options.Small Flowerpot": {
+      "en": "Small Flowerpot",
+      "zh": "小型花盆",
+      "text": "Maceta pequeña"
+    },
+    "ExiledToolkit.EditorTexts.Options.Medium Flowerpot": {
+      "en": "Medium Flowerpot",
+      "zh": "中型花盆",
+      "text": "Maceta mediana"
+    },
+    "ExiledToolkit.EditorTexts.Options.Large Flowerpot": {
+      "en": "Large Flowerpot",
+      "zh": "大型花盆",
+      "text": "Maceta grande"
+    },
+    "ExiledToolkit.EditorTexts.Options.Recipes {0}": {
+      "en": "Recipes {0}",
+      "zh": "配方 {0}",
+      "text": "Recetas: {0}"
+    },
+    "ExiledToolkit.EditorTexts.Options.Group {0}": {
+      "en": "Group {0}",
+      "zh": "物品组{0}",
+      "text": "Grupo {0}"
+    },
+    "ExiledToolkit.EditorTexts.Options.Wish Reward I": {
+      "en": "Wish Reward I",
+      "zh": "愿望奖励 Lv1",
+      "text": "Recompensa de deseo 1"
+    },
+    "ExiledToolkit.EditorTexts.Options.Wish Reward II": {
+      "en": "Wish Reward II",
+      "zh": "愿望奖励 Lv2",
+      "text": "Recompensa de deseo 2"
+    },
+    "ExiledToolkit.EditorTexts.Options.Wish Reward III": {
+      "en": "Wish Reward III",
+      "zh": "愿望奖励 Lv3",
+      "text": "Recompensa de deseo 3"
+    },
+    "ExiledToolkit.EditorTexts.Options.Status {0}": {
+      "en": "Status {0}",
+      "zh": "状态 {0}",
+      "text": "Estado {0}"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra time": {
+      "en": "Extra time",
+      "zh": "额外时间",
+      "text": "Tiempo extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra money": {
+      "en": "Extra money",
+      "zh": "额外资金",
+      "text": "Dinero extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra weight": {
+      "en": "Extra weight",
+      "zh": "额外负重",
+      "text": "Peso extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Shelf life under": {
+      "en": "Shelf life under",
+      "zh": "保质期小于",
+      "text": "Caduca en menos de"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Discount": {
+      "en": "Discount",
+      "zh": "折扣",
+      "text": "Descuento"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Size at least": {
+      "en": "Size at least",
+      "zh": "体积至少",
+      "text": "Tamaño mínimo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less travel time": {
+      "en": "Less travel time",
+      "zh": "行路时间减少",
+      "text": "Menos tiempo de viaje"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Food items": {
+      "en": "Food items",
+      "zh": "食物数量",
+      "text": "Alimentos"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Loan limit": {
+      "en": "Loan limit",
+      "zh": "借款上限",
+      "text": "Límite de préstamo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Loan limit raise": {
+      "en": "Loan limit raise",
+      "zh": "借款上限提高",
+      "text": "Aumento del límite de préstamo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Stamina from sleep": {
+      "en": "Stamina from sleep",
+      "zh": "睡眠精力",
+      "text": "Energía al dormir"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Medicine effect": {
+      "en": "Medicine effect",
+      "zh": "医疗效果",
+      "text": "Efecto de la medicina"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Satiety from food": {
+      "en": "Satiety from food",
+      "zh": "进食饱腹",
+      "text": "Saciedad de la comida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Satiety from staples": {
+      "en": "Satiety from staples",
+      "zh": "主食饱腹",
+      "text": "Saciedad de alimentos básicos"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Slower Satiety drop": {
+      "en": "Slower Satiety drop",
+      "zh": "饱腹下降减少",
+      "text": "Saciedad baja más lento"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Life restored": {
+      "en": "Life restored",
+      "zh": "恢复生命",
+      "text": "Vida recuperada"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Stat": {
+      "en": "Stat",
+      "zh": "属性",
+      "text": "Atributo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra maximum": {
+      "en": "Extra maximum",
+      "zh": "额外上限",
+      "text": "Máximo extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less cold damage": {
+      "en": "Less cold damage",
+      "zh": "受冻减免",
+      "text": "Menos daño por frío"
+    },
+    "ExiledToolkit.EditorTexts.Labels.How many": {
+      "en": "How many",
+      "zh": "数量",
+      "text": "Cantidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.What drops": {
+      "en": "What drops",
+      "zh": "空投类别",
+      "text": "Qué llega"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Items each day": {
+      "en": "Items each day",
+      "zh": "每天数量",
+      "text": "Objetos al día"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Levels": {
+      "en": "Levels",
+      "zh": "等级",
+      "text": "Niveles"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Skill": {
+      "en": "Skill",
+      "zh": "熟练度",
+      "text": "Habilidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More experience": {
+      "en": "More experience",
+      "zh": "经验加成",
+      "text": "Más experiencia"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Work": {
+      "en": "Work",
+      "zh": "工作",
+      "text": "Trabajo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Faster by": {
+      "en": "Faster by",
+      "zh": "加速",
+      "text": "Más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less power": {
+      "en": "Less power",
+      "zh": "耗电降低",
+      "text": "Menos electricidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More power": {
+      "en": "More power",
+      "zh": "产电提高",
+      "text": "Más electricidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Slower spoiling": {
+      "en": "Slower spoiling",
+      "zh": "变质减慢",
+      "text": "Se pudre más lento"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More per repair": {
+      "en": "More per repair",
+      "zh": "修理加成",
+      "text": "Más por reparación"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Longer by": {
+      "en": "Longer by",
+      "zh": "延长",
+      "text": "Más duración"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less damage": {
+      "en": "Less damage",
+      "zh": "伤害降低",
+      "text": "Menos daño"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Better odds": {
+      "en": "Better odds",
+      "zh": "概率提高",
+      "text": "Más probabilidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Higher value": {
+      "en": "Higher value",
+      "zh": "估值提升",
+      "text": "Más valor"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More trades": {
+      "en": "More trades",
+      "zh": "额外次数",
+      "text": "Más intercambios"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less time": {
+      "en": "Less time",
+      "zh": "时间缩短",
+      "text": "Menos tiempo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less per bottle": {
+      "en": "Less per bottle",
+      "zh": "每瓶降低",
+      "text": "Menos por botella"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More points": {
+      "en": "More points",
+      "zh": "生存点加成",
+      "text": "Más puntos"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Shelf life": {
+      "en": "Shelf life",
+      "zh": "保质期",
+      "text": "Caducidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Longer shelf life": {
+      "en": "Longer shelf life",
+      "zh": "保质期延长",
+      "text": "Caduca más tarde"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More kept": {
+      "en": "More kept",
+      "zh": "多保留",
+      "text": "Conserva más"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Slower by": {
+      "en": "Slower by",
+      "zh": "减慢",
+      "text": "Más lento"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Robot": {
+      "en": "Robot",
+      "zh": "机器人",
+      "text": "Robot"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Lines drop by": {
+      "en": "Lines drop by",
+      "zh": "分界线下移",
+      "text": "Umbrales más bajos"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More recovery": {
+      "en": "More recovery",
+      "zh": "恢复加成",
+      "text": "Más recuperación"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra Morale": {
+      "en": "Extra Morale",
+      "zh": "额外心态",
+      "text": "Moral extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Smaller by": {
+      "en": "Smaller by",
+      "zh": "降低",
+      "text": "Reducción"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More quality": {
+      "en": "More quality",
+      "zh": "品质提升",
+      "text": "Más calidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.At least": {
+      "en": "At least",
+      "zh": "至少",
+      "text": "Como mínimo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less fuel": {
+      "en": "Less fuel",
+      "zh": "燃料减少",
+      "text": "Menos combustible"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra times": {
+      "en": "Extra times",
+      "zh": "额外次数",
+      "text": "Veces extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Shorter by": {
+      "en": "Shorter by",
+      "zh": "缩短",
+      "text": "Más corto"
+    },
+    "ExiledToolkit.EditorTexts.Labels.At most": {
+      "en": "At most",
+      "zh": "至多",
+      "text": "Como máximo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More Satiety": {
+      "en": "More Satiety",
+      "zh": "饱腹加成",
+      "text": "Más saciedad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More": {
+      "en": "More",
+      "zh": "提升",
+      "text": "Más"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Recipe": {
+      "en": "Recipe",
+      "zh": "配方",
+      "text": "Receta"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Recipes": {
+      "en": "Recipes",
+      "zh": "配方",
+      "text": "Recetas"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More weight": {
+      "en": "More weight",
+      "zh": "负重提升",
+      "text": "Más peso"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Smaller slowdown": {
+      "en": "Smaller slowdown",
+      "zh": "惩罚减少",
+      "text": "Menos lentitud"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Stronger by": {
+      "en": "Stronger by",
+      "zh": "增强",
+      "text": "Más fuerza"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Cold resistance": {
+      "en": "Cold resistance",
+      "zh": "抗寒能力",
+      "text": "Resistencia al frío"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less light needed": {
+      "en": "Less light needed",
+      "zh": "光照需求降低",
+      "text": "Menos luz necesaria"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less likely": {
+      "en": "Less likely",
+      "zh": "概率降低",
+      "text": "Menos probable"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Chance": {
+      "en": "Chance",
+      "zh": "概率",
+      "text": "Probabilidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More yield": {
+      "en": "More yield",
+      "zh": "产出增加",
+      "text": "Más producción"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Longer growth": {
+      "en": "Longer growth",
+      "zh": "生长延长",
+      "text": "Crecimiento más largo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Flowerpot": {
+      "en": "Flowerpot",
+      "zh": "花盆",
+      "text": "Maceta"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra fertilizer": {
+      "en": "Extra fertilizer",
+      "zh": "额外肥料",
+      "text": "Abono extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More Morale": {
+      "en": "More Morale",
+      "zh": "心态获得提高",
+      "text": "Más moral"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra warmth": {
+      "en": "Extra warmth",
+      "zh": "额外温度",
+      "text": "Calor extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra slots": {
+      "en": "Extra slots",
+      "zh": "额外格数",
+      "text": "Espacios extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More storage": {
+      "en": "More storage",
+      "zh": "储电提高",
+      "text": "Más capacidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Devices": {
+      "en": "Devices",
+      "zh": "设备",
+      "text": "Aparatos"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More power use": {
+      "en": "More power use",
+      "zh": "耗电增加",
+      "text": "Más consumo eléctrico"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra packages": {
+      "en": "Extra packages",
+      "zh": "额外包裹",
+      "text": "Paquetes extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Steps warmer": {
+      "en": "Steps warmer",
+      "zh": "提升档数",
+      "text": "Niveles de calor extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Warmer by": {
+      "en": "Warmer by",
+      "zh": "升温",
+      "text": "Más calor"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More damage": {
+      "en": "More damage",
+      "zh": "伤害提升",
+      "text": "Más daño"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Wider by": {
+      "en": "Wider by",
+      "zh": "扩大",
+      "text": "Más amplio"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More Durability": {
+      "en": "More Durability",
+      "zh": "耐久提升",
+      "text": "Más durabilidad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Shorter wait": {
+      "en": "Shorter wait",
+      "zh": "间隔缩短",
+      "text": "Menos espera"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Morale per 5 kills": {
+      "en": "Morale per 5 kills",
+      "zh": "每5杀心态",
+      "text": "Moral cada 5 muertes"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Better by": {
+      "en": "Better by",
+      "zh": "提升",
+      "text": "Mejora"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More likely": {
+      "en": "More likely",
+      "zh": "概率提高",
+      "text": "Más probable"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less likely to bolt": {
+      "en": "Less likely to bolt",
+      "zh": "逃跑概率降低",
+      "text": "Menos riesgo de fuga"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less wear": {
+      "en": "Less wear",
+      "zh": "损耗降低",
+      "text": "Menos desgaste"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less health": {
+      "en": "Less health",
+      "zh": "血量降低",
+      "text": "Menos vida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra trips": {
+      "en": "Extra trips",
+      "zh": "额外次数",
+      "text": "Salidas extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Morale per point": {
+      "en": "Less Morale per point",
+      "zh": "每点少用心态",
+      "text": "Menos moral por punto"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Points per 500 Satiety": {
+      "en": "Points per 500 Satiety",
+      "zh": "每500饱腹返点",
+      "text": "Puntos por 500 de saciedad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Planning Points": {
+      "en": "Planning Points",
+      "zh": "信念点",
+      "text": "Puntos de convicción"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra points a day": {
+      "en": "Extra points a day",
+      "zh": "每日多得",
+      "text": "Puntos extra al día"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra points": {
+      "en": "Extra points",
+      "zh": "额外生存点",
+      "text": "Puntos extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Bonus": {
+      "en": "Bonus",
+      "zh": "加成",
+      "text": "Bonificación"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Survival Points": {
+      "en": "Survival Points",
+      "zh": "生存点",
+      "text": "Puntos de supervivencia"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Life lost": {
+      "en": "Life lost",
+      "zh": "失去生命",
+      "text": "Vida perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Items lost": {
+      "en": "Items lost",
+      "zh": "失去物资",
+      "text": "Objetos perdidos"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Days shorter": {
+      "en": "Days shorter",
+      "zh": "缩短天数",
+      "text": "Días menos"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More zombies": {
+      "en": "More zombies",
+      "zh": "引走更多",
+      "text": "Más zombis"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra calls": {
+      "en": "Extra calls",
+      "zh": "额外次数",
+      "text": "Peticiones extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Higher cap": {
+      "en": "Higher cap",
+      "zh": "上限提高",
+      "text": "Límite más alto"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra items": {
+      "en": "Extra items",
+      "zh": "额外件数",
+      "text": "Objetos extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More reward": {
+      "en": "More reward",
+      "zh": "奖励增加",
+      "text": "Más recompensa"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less likely by": {
+      "en": "Less likely by",
+      "zh": "概率降低",
+      "text": "Menos probable"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Stamina used": {
+      "en": "Less Stamina used",
+      "zh": "精力消耗降低",
+      "text": "Menos gasto de energía"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Status": {
+      "en": "Status",
+      "zh": "状态",
+      "text": "Estado"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Satiety drops faster": {
+      "en": "Satiety drops faster",
+      "zh": "饱腹下降加快",
+      "text": "Saciedad baja más rápido"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More Stamina": {
+      "en": "More Stamina",
+      "zh": "精力获得提高",
+      "text": "Más energía"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Bag weighs under": {
+      "en": "Bag weighs under",
+      "zh": "背包总重低于",
+      "text": "Mochila pesa menos de"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Life drops slower": {
+      "en": "Life drops slower",
+      "zh": "生命下降减缓",
+      "text": "Vida baja más lento"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Health drops slower": {
+      "en": "Health drops slower",
+      "zh": "健康下降减缓",
+      "text": "Salud baja más lento"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Life lost": {
+      "en": "Less Life lost",
+      "zh": "生命下降减少",
+      "text": "Menos vida perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Health lost": {
+      "en": "Less Health lost",
+      "zh": "健康下降减少",
+      "text": "Menos salud perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Satiety drops slower": {
+      "en": "Satiety drops slower",
+      "zh": "饱腹下降减慢",
+      "text": "Saciedad baja más lento"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Walk slower at night": {
+      "en": "Walk slower at night",
+      "zh": "夜间移动减慢",
+      "text": "Más lento de noche"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Max Satiety lost": {
+      "en": "Max Satiety lost",
+      "zh": "饱腹上限降低",
+      "text": "Saciedad máx. perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Slower while Hungry": {
+      "en": "Slower while Hungry",
+      "zh": "饥饿时减慢",
+      "text": "Más lento con hambre"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More at night": {
+      "en": "More at night",
+      "zh": "夜间增加",
+      "text": "Más de noche"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less in the day": {
+      "en": "Less in the day",
+      "zh": "白天减少",
+      "text": "Menos de día"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Satiety below": {
+      "en": "Satiety below",
+      "zh": "饱腹低于",
+      "text": "Saciedad por debajo de"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Morale lost": {
+      "en": "Less Morale lost",
+      "zh": "心态下降减少",
+      "text": "Menos moral perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Morale each hour": {
+      "en": "Morale each hour",
+      "zh": "每小时心态",
+      "text": "Moral por hora"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Starts at": {
+      "en": "Starts at",
+      "zh": "达到时获得",
+      "text": "Empieza en"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Ends below": {
+      "en": "Ends below",
+      "zh": "低于时移除",
+      "text": "Termina por debajo de"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Morale recovers faster": {
+      "en": "Morale recovers faster",
+      "zh": "心态恢复加快",
+      "text": "Moral se recupera antes"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Stamina recovers faster": {
+      "en": "Stamina recovers faster",
+      "zh": "精力恢复加快",
+      "text": "Energía se recupera antes"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Satiety gained": {
+      "en": "Less Satiety gained",
+      "zh": "饱腹获得减少",
+      "text": "Menos saciedad ganada"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Stamina gained": {
+      "en": "Less Stamina gained",
+      "zh": "精力获得减少",
+      "text": "Menos energía ganada"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Max Stamina lost": {
+      "en": "Max Stamina lost",
+      "zh": "精力上限降低",
+      "text": "Energía máx. perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Morale gained": {
+      "en": "Less Morale gained",
+      "zh": "心态获得减少",
+      "text": "Menos moral ganada"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Walk slower": {
+      "en": "Walk slower",
+      "zh": "移动减慢",
+      "text": "Caminas más lento"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Life lost each hour": {
+      "en": "Life lost each hour",
+      "zh": "每小时失去生命",
+      "text": "Vida perdida por hora"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Life gained": {
+      "en": "Less Life gained",
+      "zh": "生命获得减少",
+      "text": "Menos vida ganada"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Life lost every 2 hours": {
+      "en": "Life lost every 2 hours",
+      "zh": "每2小时失去生命",
+      "text": "Vida perdida cada 2 horas"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Morale from eating": {
+      "en": "Morale from eating",
+      "zh": "进食心态",
+      "text": "Moral al comer"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Max Life lost": {
+      "en": "Max Life lost",
+      "zh": "生命上限降低",
+      "text": "Vida máx. perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Morale target": {
+      "en": "Morale target",
+      "zh": "心态目标",
+      "text": "Objetivo de moral"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Less Satiety": {
+      "en": "Less Satiety",
+      "zh": "饱腹减少",
+      "text": "Menos saciedad"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Extra durability": {
+      "en": "Extra durability",
+      "zh": "耐久上限提高",
+      "text": "Durabilidad extra"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Shield": {
+      "en": "Shield",
+      "zh": "护盾",
+      "text": "Escudo"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Max Life": {
+      "en": "Max Life",
+      "zh": "生命上限",
+      "text": "Vida máxima"
+    },
+    "ExiledToolkit.EditorTexts.Labels.More Health": {
+      "en": "More Health",
+      "zh": "健康获得增加",
+      "text": "Más salud"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Health lost": {
+      "en": "Health lost",
+      "zh": "失去健康",
+      "text": "Salud perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Morale lost": {
+      "en": "Morale lost",
+      "zh": "失去心态",
+      "text": "Moral perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Stamina lost": {
+      "en": "Stamina lost",
+      "zh": "失去精力",
+      "text": "Energía perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Satiety lost": {
+      "en": "Satiety lost",
+      "zh": "失去饱腹",
+      "text": "Saciedad perdida"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Starts at or below": {
+      "en": "Starts at or below",
+      "zh": "低于等于时添加",
+      "text": "Empieza en o por debajo de"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Ends at or above": {
+      "en": "Ends at or above",
+      "zh": "高于等于时移除",
+      "text": "Termina en o por encima de"
+    },
+    "ExiledToolkit.EditorTexts.Labels.Starts at or above": {
+      "en": "Starts at or above",
+      "zh": "高于等于时添加",
+      "text": "Empieza en o por encima de"
+    },
+    "ExiledToolkit.EditorTexts.Units.h": {
+      "en": "h",
+      "zh": "小时",
+      "text": "h"
+    },
+    "ExiledToolkit.EditorTexts.Units.$": {
+      "en": "$",
+      "zh": "$",
+      "text": "$"
+    },
+    "ExiledToolkit.EditorTexts.Units.kg": {
+      "en": "kg",
+      "zh": "KG",
+      "text": "kg"
+    },
+    "ExiledToolkit.EditorTexts.Units.days": {
+      "en": "days",
+      "zh": "天",
+      "text": "días"
+    },
+    "ExiledToolkit.EditorTexts.Units.items": {
+      "en": "items",
+      "zh": "件",
+      "text": "objetos"
+    },
+    "ExiledToolkit.EditorTexts.Units.Lv": {
+      "en": "Lv",
+      "zh": "级",
+      "text": "Niv."
+    },
+    "ExiledToolkit.EditorTexts.Units.x": {
+      "en": "x",
+      "zh": "倍",
+      "text": "x"
+    },
+    "ExiledToolkit.EditorTexts.Units.g": {
+      "en": "g",
+      "zh": "克",
+      "text": "g"
+    },
+    "ExiledToolkit.EditorTexts.Units.%": {
+      "en": "%",
+      "zh": "%",
+      "text": "%"
+    },
+    "ExiledToolkit.EditorTexts.What.Adds hours to the countdown before the disaster hits.": {
+      "en": "Adds hours to the countdown before the disaster hits.",
+      "zh": "增加灾难来临前的倒计时。",
+      "text": "Añade horas a la cuenta atrás antes del desastre."
+    },
+    "ExiledToolkit.EditorTexts.What.Extra money before the disaster.": {
+      "en": "Extra money before the disaster.",
+      "zh": "灾前额外资金。",
+      "text": "Dinero extra antes del desastre."
+    },
+    "ExiledToolkit.EditorTexts.What.More carry weight on pre-disaster shopping trips.": {
+      "en": "More carry weight on pre-disaster shopping trips.",
+      "zh": "提升灾前购物时的负重。",
+      "text": "Llevas más peso en las compras antes del desastre."
+    },
+    "ExiledToolkit.EditorTexts.What.Cheaper supplies that spoil soon.": {
+      "en": "Cheaper supplies that spoil soon.",
+      "zh": "购买即将过期的物资时打折。",
+      "text": "Los suministros que se pudren pronto son más baratos."
+    },
+    "ExiledToolkit.EditorTexts.What.Cheaper supplies that take a lot of space.": {
+      "en": "Cheaper supplies that take a lot of space.",
+      "zh": "购买大体积物资时打折。",
+      "text": "Los suministros que ocupan mucho espacio son más baratos."
+    },
+    "ExiledToolkit.EditorTexts.What.Unlocks buying a vehicle and cuts travel time.": {
+      "en": "Unlocks buying a vehicle and cuts travel time.",
+      "zh": "解锁购买车辆并减少行路时间。",
+      "text": "Desbloquea la compra de un vehículo y reduce el tiempo de viaje."
+    },
+    "ExiledToolkit.EditorTexts.What.Random food waiting in your home's cupboards.": {
+      "en": "Random food waiting in your home's cupboards.",
+      "zh": "居所柜子里遗留随机食物。",
+      "text": "Hay comida aleatoria en los armarios de tu casa."
+    },
+    "ExiledToolkit.EditorTexts.What.Borrow more before the disaster (the base limit is 500).": {
+      "en": "Borrow more before the disaster (the base limit is 500).",
+      "zh": "提高灾前可借款上限（原500）。",
+      "text": "Pide prestado más dinero antes del desastre (el límite base es 500)."
+    },
+    "ExiledToolkit.EditorTexts.What.Cheaper furniture.": {
+      "en": "Cheaper furniture.",
+      "zh": "购买家具打折。",
+      "text": "Muebles más baratos."
+    },
+    "ExiledToolkit.EditorTexts.What.Sleep restores Stamina faster.": {
+      "en": "Sleep restores Stamina faster.",
+      "zh": "睡眠时精力恢复更快。",
+      "text": "Dormir recupera energía más rápido."
+    },
+    "ExiledToolkit.EditorTexts.What.Medical items work better and treat worse illness.": {
+      "en": "Medical items work better and treat worse illness.",
+      "zh": "医疗物品效果提升，可治疗更严重疾病。",
+      "text": "Los objetos médicos funcionan mejor y tratan enfermedades más graves."
+    },
+    "ExiledToolkit.EditorTexts.What.Every meal fills you more.": {
+      "en": "Every meal fills you more.",
+      "zh": "进食获得更多饱腹。",
+      "text": "Cada comida te sacia más."
+    },
+    "ExiledToolkit.EditorTexts.What.Staple foods fill you more.": {
+      "en": "Staple foods fill you more.",
+      "zh": "食用主食获得更多饱腹。",
+      "text": "Los alimentos básicos te sacian más."
+    },
+    "ExiledToolkit.EditorTexts.What.Satiety drops slower while you sleep.": {
+      "en": "Satiety drops slower while you sleep.",
+      "zh": "睡眠时饱腹下降更慢。",
+      "text": "La saciedad baja más despacio mientras duermes."
+    },
+    "ExiledToolkit.EditorTexts.What.Restores Life the moment the reward is taken.": {
+      "en": "Restores Life the moment the reward is taken.",
+      "zh": "获得奖励时立即恢复生命。",
+      "text": "Recupera vida en cuanto tomas la recompensa."
+    },
+    "ExiledToolkit.EditorTexts.What.Raises the cap of Stamina, Satiety, Morale, Health or Life.": {
+      "en": "Raises the cap of Stamina, Satiety, Morale, Health or Life.",
+      "zh": "提高精力、饱腹、心态、健康或生命的上限。",
+      "text": "Sube el máximo de energía, saciedad, moral, salud o vida."
+    },
+    "ExiledToolkit.EditorTexts.What.Cold snaps take less Satiety, Morale and Vitality.": {
+      "en": "Cold snaps take less Satiety, Morale and Vitality.",
+      "zh": "寒潮受冻时扣减的饱腹、心态、活力减少。",
+      "text": "Las olas de frío quitan menos saciedad, moral y vitalidad."
+    },
+    "ExiledToolkit.EditorTexts.What.Morale falls slower on its own.": {
+      "en": "Morale falls slower on its own.",
+      "zh": "心态值自然下降更慢。",
+      "text": "La moral baja más despacio por sí sola."
+    },
+    "ExiledToolkit.EditorTexts.What.A radio call brings random items of one kind the next day.": {
+      "en": "A radio call brings random items of one kind the next day.",
+      "zh": "无线电呼救，第二天获得一类随机物品。",
+      "text": "Una llamada por radio trae objetos aleatorios de un tipo al día siguiente."
+    },
+    "ExiledToolkit.EditorTexts.What.Random items now, then more every day for a while.": {
+      "en": "Random items now, then more every day for a while.",
+      "zh": "立即获得随机物品，之后每天再获得。",
+      "text": "Objetos aleatorios ahora y más cada día durante un tiempo."
+    },
+    "ExiledToolkit.EditorTexts.What.A skill starts higher. Endless mode only.": {
+      "en": "A skill starts higher. Endless mode only.",
+      "zh": "开局时某项熟练度提升。仅无尽模式。",
+      "text": "Una habilidad empieza con más nivel. Solo en modo sin fin."
+    },
+    "ExiledToolkit.EditorTexts.What.More experience for one skill.": {
+      "en": "More experience for one skill.",
+      "zh": "某项熟练度获得更多经验。",
+      "text": "Más experiencia para una habilidad."
+    },
+    "ExiledToolkit.EditorTexts.What.One kind of work takes less time.": {
+      "en": "One kind of work takes less time.",
+      "zh": "某类工作耗时更短。",
+      "text": "Un tipo de trabajo lleva menos tiempo."
+    },
+    "ExiledToolkit.EditorTexts.What.Faster walking at night.": {
+      "en": "Faster walking at night.",
+      "zh": "夜间移动速度增加。",
+      "text": "Caminas más rápido de noche."
+    },
+    "ExiledToolkit.EditorTexts.What.Every powered device draws less.": {
+      "en": "Every powered device draws less.",
+      "zh": "用电设备总耗电降低。",
+      "text": "Todos los aparatos eléctricos consumen menos."
+    },
+    "ExiledToolkit.EditorTexts.What.Solar panels make more power.": {
+      "en": "Solar panels make more power.",
+      "zh": "太阳能板产电效率提高。",
+      "text": "Los paneles solares producen más electricidad."
+    },
+    "ExiledToolkit.EditorTexts.What.Food in the fridge spoils slower.": {
+      "en": "Food in the fridge spoils slower.",
+      "zh": "冰箱内食物变质更慢。",
+      "text": "La comida del frigorífico se pudre más despacio."
+    },
+    "ExiledToolkit.EditorTexts.What.Each repair restores more.": {
+      "en": "Each repair restores more.",
+      "zh": "每次修理恢复更多。",
+      "text": "Cada reparación recupera más."
+    },
+    "ExiledToolkit.EditorTexts.What.Ripe crops wait longer before they rot.": {
+      "en": "Ripe crops wait longer before they rot.",
+      "zh": "作物成熟后更晚腐烂。",
+      "text": "Los cultivos maduros tardan más en pudrirse."
+    },
+    "ExiledToolkit.EditorTexts.What.Plant without tilling the soil first. No numbers.": {
+      "en": "Plant without tilling the soil first. No numbers.",
+      "zh": "无需翻土即可种植。没有数值。",
+      "text": "Planta sin labrar antes la tierra. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.Bites hurt your defense structures less.": {
+      "en": "Bites hurt your defense structures less.",
+      "zh": "防御设施受到的啃咬伤害降低。",
+      "text": "Los mordiscos dañan menos tus estructuras defensivas."
+    },
+    "ExiledToolkit.EditorTexts.What.Better odds of a catch.": {
+      "en": "Better odds of a catch.",
+      "zh": "陷阱捕获几率提高。",
+      "text": "Más probabilidad de capturar algo."
+    },
+    "ExiledToolkit.EditorTexts.What.Strangers value what you offer higher.": {
+      "en": "Strangers value what you offer higher.",
+      "zh": "与陌生人交易时物品估值提升。",
+      "text": "Los desconocidos valoran más lo que ofreces."
+    },
+    "ExiledToolkit.EditorTexts.What.The trade drone can trade more times each day.": {
+      "en": "The trade drone can trade more times each day.",
+      "zh": "无人机每日可交易次数增加。",
+      "text": "El dron de intercambio puede comerciar más veces al día."
+    },
+    "ExiledToolkit.EditorTexts.What.Brewing takes less time.": {
+      "en": "Brewing takes less time.",
+      "zh": "酿酒所需时间缩短。",
+      "text": "La fermentación lleva menos tiempo."
+    },
+    "ExiledToolkit.EditorTexts.What.Each bottle needs less Satiety, so a brew gives more bottles.": {
+      "en": "Each bottle needs less Satiety, so a brew gives more bottles.",
+      "zh": "酿酒时每瓶所需的饱腹度降低，能酿出更多酒。",
+      "text": "Cada botella necesita menos saciedad, así que cada fermentación da más botellas."
+    },
+    "ExiledToolkit.EditorTexts.What.Rewards bought at settlement cost less.": {
+      "en": "Rewards bought at settlement cost less.",
+      "zh": "结算时购买奖励更便宜。",
+      "text": "Las recompensas que compras en el balance del día cuestan menos."
+    },
+    "ExiledToolkit.EditorTexts.What.Each day pays more Survival Points.": {
+      "en": "Each day pays more Survival Points.",
+      "zh": "每天获得的生存点增加。",
+      "text": "Cada día da más puntos de supervivencia."
+    },
+    "ExiledToolkit.EditorTexts.What.Items in your backpack spoil slower.": {
+      "en": "Items in your backpack spoil slower.",
+      "zh": "随身背包里的物品保质期延长。",
+      "text": "Los objetos de tu mochila se pudren más despacio."
+    },
+    "ExiledToolkit.EditorTexts.What.Resting brings Stamina back faster.": {
+      "en": "Resting brings Stamina back faster.",
+      "zh": "通过休息恢复精力更快。",
+      "text": "Descansar recupera la energía más rápido."
+    },
+    "ExiledToolkit.EditorTexts.What.The Ration Press keeps more of the food's nutrition (normally 60%).": {
+      "en": "The Ration Press keeps more of the food's nutrition (normally 60%).",
+      "zh": "使用口粮压制机时保留更多营养（原本为 60%）。",
+      "text": "La prensa de raciones conserva más nutrición de la comida (normalmente 60%)."
+    },
+    "ExiledToolkit.EditorTexts.What.Exposure builds up slower while exploring.": {
+      "en": "Exposure builds up slower while exploring.",
+      "zh": "探索时暴露值增长更慢。",
+      "text": "La exposición sube más despacio al explorar."
+    },
+    "ExiledToolkit.EditorTexts.What.A robot and all its crafting blueprints from the start of the run. No numbers.": {
+      "en": "A robot and all its crafting blueprints from the start of the run. No numbers.",
+      "zh": "开局获得一台机器人及其全部制造图纸。没有数值。",
+      "text": "Un robot y todos sus planos de fabricación desde el principio de la partida. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.Liquor quality lines drop, so the same ingredients make better liquor.": {
+      "en": "Liquor quality lines drop, so the same ingredients make better liquor.",
+      "zh": "酿酒品质的分界线下移，同样的原料更容易酿出好酒。",
+      "text": "Los umbrales de calidad del licor bajan, así que los mismos ingredientes dan mejor licor."
+    },
+    "ExiledToolkit.EditorTexts.What.Food in cold storage spoils slower.": {
+      "en": "Food in cold storage spoils slower.",
+      "zh": "冷库中存放的食物变质更慢。",
+      "text": "La comida de la cámara frigorífica se pudre más despacio."
+    },
+    "ExiledToolkit.EditorTexts.What.Dishes you cook restore more when you eat them.": {
+      "en": "Dishes you cook restore more when you eat them.",
+      "zh": "你做的菜食用时恢复效果更好。",
+      "text": "Los platos que cocinas recuperan más cuando los comes."
+    },
+    "ExiledToolkit.EditorTexts.What.Eating a Perfect quality dish restores extra Morale.": {
+      "en": "Eating a Perfect quality dish restores extra Morale.",
+      "zh": "吃下完美品质的料理时额外回复心态。",
+      "text": "Comer un plato de calidad perfecta recupera moral extra."
+    },
+    "ExiledToolkit.EditorTexts.What.Cooking with spoiled ingredients costs less dish quality.": {
+      "en": "Cooking with spoiled ingredients costs less dish quality.",
+      "zh": "用变质食材烹饪时，品质惩罚减少。",
+      "text": "Cocinar con ingredientes podridos resta menos calidad al plato."
+    },
+    "ExiledToolkit.EditorTexts.What.Creative dishes (cooked from a mix of ingredients instead of a recipe) come out better.": {
+      "en": "Creative dishes (cooked from a mix of ingredients instead of a recipe) come out better.",
+      "zh": "创意料理（凭食材搭配、非固定菜谱）品质更高。",
+      "text": "Los platos creativos (cocinados con una mezcla de ingredientes en lugar de una receta) salen mejor."
+    },
+    "ExiledToolkit.EditorTexts.What.Creative dishes never come out below the tier you pick.": {
+      "en": "Creative dishes never come out below the tier you pick.",
+      "zh": "创意料理的成品档次有保底。",
+      "text": "Los platos creativos nunca salen por debajo de la calidad que elijas."
+    },
+    "ExiledToolkit.EditorTexts.What.Better odds of cooking a Perfect dish.": {
+      "en": "Better odds of cooking a Perfect dish.",
+      "zh": "做菜时做出完美料理的概率提高。",
+      "text": "Más probabilidad de cocinar un plato perfecto."
+    },
+    "ExiledToolkit.EditorTexts.What.Cooking on a fuel stove burns less fuel.": {
+      "en": "Cooking on a fuel stove burns less fuel.",
+      "zh": "用燃料炉做菜时燃料消耗降低。",
+      "text": "Cocinar en una cocina de combustible gasta menos combustible."
+    },
+    "ExiledToolkit.EditorTexts.What.You can eat the same food more times before you get tired of it.": {
+      "en": "You can eat the same food more times before you get tired of it.",
+      "zh": "同种食物可以多吃几次才会腻。",
+      "text": "Puedes comer lo mismo más veces antes de cansarte."
+    },
+    "ExiledToolkit.EditorTexts.What.Sickness from eating expired food ends sooner.": {
+      "en": "Sickness from eating expired food ends sooner.",
+      "zh": "吃过期食物的生病症状时长缩短。",
+      "text": "La enfermedad por comer comida caducada termina antes."
+    },
+    "ExiledToolkit.EditorTexts.What.All food keeps longer before it goes bad.": {
+      "en": "All food keeps longer before it goes bad.",
+      "zh": "食物保质期延长。",
+      "text": "Toda la comida tarda más en estropearse."
+    },
+    "ExiledToolkit.EditorTexts.What.Eating anything that is not a staple food gives a few points of Stamina.": {
+      "en": "Eating anything that is not a staple food gives a few points of Stamina.",
+      "zh": "食用非主食类食品时获得随机精力。",
+      "text": "Comer algo que no sea un alimento básico da unos puntos de energía."
+    },
+    "ExiledToolkit.EditorTexts.What.Eating food with the Delicacy tag gives a few points of Morale.": {
+      "en": "Eating food with the Delicacy tag gives a few points of Morale.",
+      "zh": "食用「特色风味」食品时获得随机心态。",
+      "text": "Comer comida con la etiqueta «Especialidades» da unos puntos de moral."
+    },
+    "ExiledToolkit.EditorTexts.What.Eating food with the All-Natural tag gives a few points of Health.": {
+      "en": "Eating food with the All-Natural tag gives a few points of Health.",
+      "zh": "食用「绿色食品」时获得随机健康。",
+      "text": "Comer comida con la etiqueta «Alimentos ecológicos» da unos puntos de salud."
+    },
+    "ExiledToolkit.EditorTexts.What.Eating fruit, vegetables or fish gives a few points of Life.": {
+      "en": "Eating fruit, vegetables or fish gives a few points of Life.",
+      "zh": "食用水果、蔬菜、鱼类时恢复随机生命。",
+      "text": "Comer fruta, verdura o pescado da unos puntos de vida."
+    },
+    "ExiledToolkit.EditorTexts.What.Appetite Loss from eating food you dislike wears off sooner.": {
+      "en": "Appetite Loss from eating food you dislike wears off sooner.",
+      "zh": "食用不喜爱食物时产生的「厌食」时间缩短。",
+      "text": "La pérdida de apetito por comer algo que no te gusta se pasa antes."
+    },
+    "ExiledToolkit.EditorTexts.What.For 3 days, food fills you more.": {
+      "en": "For 3 days, food fills you more.",
+      "zh": "持续3天，进食获得的饱腹效果增加。",
+      "text": "Durante 3 días, la comida te sacia más."
+    },
+    "ExiledToolkit.EditorTexts.What.One kind of food gives more Satiety or Morale.": {
+      "en": "One kind of food gives more Satiety or Morale.",
+      "zh": "食用某类食物时获得更多饱腹或心态。",
+      "text": "Un tipo de comida da más saciedad o moral."
+    },
+    "ExiledToolkit.EditorTexts.What.Learn to cook a dish.": {
+      "en": "Learn to cook a dish.",
+      "zh": "解锁一道菜的烹饪配方。",
+      "text": "Aprende a cocinar un plato."
+    },
+    "ExiledToolkit.EditorTexts.What.Learn to craft one or more items.": {
+      "en": "Learn to craft one or more items.",
+      "zh": "解锁一件或几件物品的制作配方。",
+      "text": "Aprende a fabricar uno o más objetos."
+    },
+    "ExiledToolkit.EditorTexts.What.Your backpack holds more weight.": {
+      "en": "Your backpack holds more weight.",
+      "zh": "背包负重上限提升。",
+      "text": "Tu mochila aguanta más peso."
+    },
+    "ExiledToolkit.EditorTexts.What.Your backpack holds more weight, by a percent of what it held.": {
+      "en": "Your backpack holds more weight, by a percent of what it held.",
+      "zh": "背包负重上限按比例提升。",
+      "text": "Tu mochila aguanta más peso, en un porcentaje de lo que aguantaba."
+    },
+    "ExiledToolkit.EditorTexts.What.Carrying too much slows you down less.": {
+      "en": "Carrying too much slows you down less.",
+      "zh": "超重时移动速度惩罚减少。",
+      "text": "Llevar demasiado peso te frena menos."
+    },
+    "ExiledToolkit.EditorTexts.What.Fertilizer works better.": {
+      "en": "Fertilizer works better.",
+      "zh": "肥料效果更好。",
+      "text": "El abono funciona mejor."
+    },
+    "ExiledToolkit.EditorTexts.What.Flowers you plant grow faster.": {
+      "en": "Flowers you plant grow faster.",
+      "zh": "种植的花卉生长更快。",
+      "text": "Las flores que plantas crecen más rápido."
+    },
+    "ExiledToolkit.EditorTexts.What.Better odds of finding flower seeds when you harvest plants.": {
+      "en": "Better odds of finding flower seeds when you harvest plants.",
+      "zh": "收获植物时更容易发现花朵种子。",
+      "text": "Más probabilidad de encontrar semillas de flores al cosechar plantas."
+    },
+    "ExiledToolkit.EditorTexts.What.Better odds of finding Boston ivy seeds when you harvest plants.": {
+      "en": "Better odds of finding Boston ivy seeds when you harvest plants.",
+      "zh": "收获植物时更容易发现爬山虎种子。",
+      "text": "Más probabilidad de encontrar semillas de parra virgen al cosechar plantas."
+    },
+    "ExiledToolkit.EditorTexts.What.Plants hold up better in frost.": {
+      "en": "Plants hold up better in frost.",
+      "zh": "植物更耐霜冻。",
+      "text": "Las plantas aguantan mejor las heladas."
+    },
+    "ExiledToolkit.EditorTexts.What.Plants grow fine with less light.": {
+      "en": "Plants grow fine with less light.",
+      "zh": "植物所需光照降低。",
+      "text": "Las plantas crecen bien con menos luz."
+    },
+    "ExiledToolkit.EditorTexts.What.Crops are less likely to dry out.": {
+      "en": "Crops are less likely to dry out.",
+      "zh": "作物出现干旱的概率降低。",
+      "text": "Es menos probable que los cultivos se sequen."
+    },
+    "ExiledToolkit.EditorTexts.What.Crops are less likely to get pests.": {
+      "en": "Crops are less likely to get pests.",
+      "zh": "作物出现虫害的概率降低。",
+      "text": "Es menos probable que los cultivos tengan plagas."
+    },
+    "ExiledToolkit.EditorTexts.What.Crops are less likely to grow weeds.": {
+      "en": "Crops are less likely to grow weeds.",
+      "zh": "作物长草的概率降低。",
+      "text": "Es menos probable que salga maleza en los cultivos."
+    },
+    "ExiledToolkit.EditorTexts.What.A harvest can give a seed of a random crop you can already plant.": {
+      "en": "A harvest can give a seed of a random crop you can already plant.",
+      "zh": "收获时有概率额外获得一颗随机已解锁作物的种子。",
+      "text": "Una cosecha puede dar una semilla de un cultivo aleatorio que ya puedas plantar."
+    },
+    "ExiledToolkit.EditorTexts.What.Better odds of extra yield when you harvest plants.": {
+      "en": "Better odds of extra yield when you harvest plants.",
+      "zh": "收获植物时更容易获得额外产出。",
+      "text": "Más probabilidad de producción extra al cosechar plantas."
+    },
+    "ExiledToolkit.EditorTexts.What.Better odds of getting seeds.": {
+      "en": "Better odds of getting seeds.",
+      "zh": "获得种子的概率提高。",
+      "text": "Más probabilidad de conseguir semillas."
+    },
+    "ExiledToolkit.EditorTexts.What.Crops take longer to grow, then give more at harvest and more planting experience.": {
+      "en": "Crops take longer to grow, then give more at harvest and more planting experience.",
+      "zh": "作物生长更慢，收获时产出更多、种植经验更多。",
+      "text": "Los cultivos tardan más en crecer, pero dan más al cosecharlos y más experiencia de cultivo."
+    },
+    "ExiledToolkit.EditorTexts.What.One size of flowerpot needs no tilling after a harvest, so you can replant right away. No numbers.": {
+      "en": "One size of flowerpot needs no tilling after a harvest, so you can replant right away. No numbers.",
+      "zh": "某种花盆收获后免翻土，可直接复种。没有数值。",
+      "text": "Un tamaño de maceta no necesita labrarse tras una cosecha, así que puedes replantar enseguida. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.Harvesting a withered plant gives extra fertilizer.": {
+      "en": "Harvesting a withered plant gives extra fertilizer.",
+      "zh": "收获枯萎植物时额外产出肥料。",
+      "text": "Cosechar una planta marchita da abono extra."
+    },
+    "ExiledToolkit.EditorTexts.What.Flowers in vases stay fresh longer.": {
+      "en": "Flowers in vases stay fresh longer.",
+      "zh": "花瓶里的花保鲜更久。",
+      "text": "Las flores de los floreros se mantienen frescas más tiempo."
+    },
+    "ExiledToolkit.EditorTexts.What.Floral Fragrance from flower arranging gives more Morale.": {
+      "en": "Floral Fragrance from flower arranging gives more Morale.",
+      "zh": "插花带来的花香心态加成更高。",
+      "text": "El «Aroma floral» de los arreglos florales da más moral."
+    },
+    "ExiledToolkit.EditorTexts.What.Each running air conditioner or electric heater raises the temperature more.": {
+      "en": "Each running air conditioner or electric heater raises the temperature more.",
+      "zh": "每台运行中的空调或电暖器提升更多温度。",
+      "text": "Cada aire acondicionado o calefactor eléctrico en marcha sube más la temperatura."
+    },
+    "ExiledToolkit.EditorTexts.What.Generators burn less fuel.": {
+      "en": "Generators burn less fuel.",
+      "zh": "发电机燃料消耗降低。",
+      "text": "Los generadores gastan menos combustible."
+    },
+    "ExiledToolkit.EditorTexts.What.Diesel generators hold more fuel.": {
+      "en": "Diesel generators hold more fuel.",
+      "zh": "柴油发电机的燃料槽增加。",
+      "text": "Los generadores diésel admiten más combustible."
+    },
+    "ExiledToolkit.EditorTexts.What.Furniture draws less power while you use it.": {
+      "en": "Furniture draws less power while you use it.",
+      "zh": "使用时家具用电降低。",
+      "text": "Los muebles consumen menos electricidad mientras los usas."
+    },
+    "ExiledToolkit.EditorTexts.What.Diesel generators make more power.": {
+      "en": "Diesel generators make more power.",
+      "zh": "柴油发电机产电效率提高。",
+      "text": "Los generadores diésel producen más electricidad."
+    },
+    "ExiledToolkit.EditorTexts.What.Your batteries hold more power.": {
+      "en": "Your batteries hold more power.",
+      "zh": "储电量上限提高。",
+      "text": "Tus baterías almacenan más electricidad."
+    },
+    "ExiledToolkit.EditorTexts.What.One kind of device uses more power. The game uses this for the Power Hog and Costly Cold statuses.": {
+      "en": "One kind of device uses more power. The game uses this for the Power Hog and Costly Cold statuses.",
+      "zh": "某类设备耗电增加。游戏用于「耗电大户」和「冷藏昂贵」状态。",
+      "text": "Un tipo de aparato gasta más electricidad. El juego lo usa para los estados «Consumo eléctrico elevado» y «Refrigeración cara»."
+    },
+    "ExiledToolkit.EditorTexts.What.The entryway can hold more furniture packages.": {
+      "en": "The entryway can hold more furniture packages.",
+      "zh": "玄关可囤的家具包裹更多。",
+      "text": "En la entrada caben más paquetes de muebles."
+    },
+    "ExiledToolkit.EditorTexts.What.Thermal Comfort moves up a step (Cold, Chilly, Warming, Comfortable), up to Comfortable.": {
+      "en": "Thermal Comfort moves up a step (Cold, Chilly, Warming, Comfortable), up to Comfortable.",
+      "zh": "体感温度提升一档（受冷、微寒、取暖、舒适），最高至舒适。",
+      "text": "La sensación térmica sube un nivel (Frío, Frío leve, Entrando en calor, Comodidad), hasta Comodidad."
+    },
+    "ExiledToolkit.EditorTexts.What.The basement is warmer.": {
+      "en": "The basement is warmer.",
+      "zh": "地下室的温度提高。",
+      "text": "El sótano es más cálido."
+    },
+    "ExiledToolkit.EditorTexts.What.Every indoor area is warmer.": {
+      "en": "Every indoor area is warmer.",
+      "zh": "全部室内区域的温度提高。",
+      "text": "Todas las zonas interiores son más cálidas."
+    },
+    "ExiledToolkit.EditorTexts.What.A stove in use warms the area it stands in.": {
+      "en": "A stove in use warms the area it stands in.",
+      "zh": "烹饪时灶台为所在区域供暖。",
+      "text": "Una cocina en uso calienta la zona donde está."
+    },
+    "ExiledToolkit.EditorTexts.What.Vines give your defense structures a stronger shield.": {
+      "en": "Vines give your defense structures a stronger shield.",
+      "zh": "藤蔓为防御设施提供的护盾更强。",
+      "text": "Las enredaderas dan un escudo más fuerte a tus estructuras defensivas."
+    },
+    "ExiledToolkit.EditorTexts.What.Molotov Cocktails deal more burn damage.": {
+      "en": "Molotov Cocktails deal more burn damage.",
+      "zh": "燃烧瓶的爆燃伤害提高。",
+      "text": "Los cócteles molotov causan más daño por fuego."
+    },
+    "ExiledToolkit.EditorTexts.What.Molotov Cocktails burn a wider area.": {
+      "en": "Molotov Cocktails burn a wider area.",
+      "zh": "燃烧瓶的爆燃范围更大。",
+      "text": "Los cócteles molotov queman una zona más amplia."
+    },
+    "ExiledToolkit.EditorTexts.What.Electric traps and chainsaws keep running at half speed when the power is out. No numbers.": {
+      "en": "Electric traps and chainsaws keep running at half speed when the power is out. No numbers.",
+      "zh": "停电时电网和电锯仍能以半速运转。没有数值。",
+      "text": "Las vallas eléctricas y las sierras circulares siguen funcionando a media velocidad cuando no hay electricidad. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.Spikes, electric traps, chainsaws and other defense structures deal more damage.": {
+      "en": "Spikes, electric traps, chainsaws and other defense structures deal more damage.",
+      "zh": "尖刺、电网、电锯等防御装置攻击力提高。",
+      "text": "Los pinchos, las vallas eléctricas, las sierras circulares y otras estructuras defensivas causan más daño."
+    },
+    "ExiledToolkit.EditorTexts.What.Defense structures have more max Durability.": {
+      "en": "Defense structures have more max Durability.",
+      "zh": "防御装置的耐久上限提高。",
+      "text": "Las estructuras defensivas tienen más durabilidad máxima."
+    },
+    "ExiledToolkit.EditorTexts.What.Defense structures wait less between attacks.": {
+      "en": "Defense structures wait less between attacks.",
+      "zh": "防御装置的攻击间隔缩短。",
+      "text": "Las estructuras defensivas esperan menos entre ataques."
+    },
+    "ExiledToolkit.EditorTexts.What.When a defense hits a zombie, its stun and slow work better.": {
+      "en": "When a defense hits a zombie, its stun and slow work better.",
+      "zh": "装置命中丧尸时的麻痹减速效果更强。",
+      "text": "Cuando una defensa golpea a un zombi, lo aturde y lo ralentiza mejor."
+    },
+    "ExiledToolkit.EditorTexts.What.After each wave of defense, recover Morale for every 5 kills, up to 10 a wave.": {
+      "en": "After each wave of defense, recover Morale for every 5 kills, up to 10 a wave.",
+      "zh": "每波防守结束后按击杀数恢复心态，单波最多10点。",
+      "text": "Tras cada oleada de defensa, recupera moral por cada 5 muertes, hasta 10 por oleada."
+    },
+    "ExiledToolkit.EditorTexts.What.The Auto Trap Cage holds more bait (normally 8 slots).": {
+      "en": "The Auto Trap Cage holds more bait (normally 8 slots).",
+      "zh": "自动诱捕笼的诱饵仓更大（原本8格）。",
+      "text": "La trampa automática admite más cebo (normalmente 8 espacios)."
+    },
+    "ExiledToolkit.EditorTexts.What.Bait works better in every trap.": {
+      "en": "Bait works better in every trap.",
+      "zh": "所有陷阱的诱饵效果更好。",
+      "text": "El cebo funciona mejor en todas las trampas."
+    },
+    "ExiledToolkit.EditorTexts.What.Traps have more max Durability.": {
+      "en": "Traps have more max Durability.",
+      "zh": "陷阱最大耐久提高。",
+      "text": "Las trampas tienen más durabilidad máxima."
+    },
+    "ExiledToolkit.EditorTexts.What.Traps wait less between catches.": {
+      "en": "Traps wait less between catches.",
+      "zh": "陷阱捕获间隔缩短。",
+      "text": "Las trampas esperan menos entre capturas."
+    },
+    "ExiledToolkit.EditorTexts.What.From 7 PM to 7 AM, traps are more likely to catch prey.": {
+      "en": "From 7 PM to 7 AM, traps are more likely to catch prey.",
+      "zh": "夜间（19点至次日7点）陷阱更容易捕获猎物。",
+      "text": "De 19:00 a 7:00, es más probable que las trampas capturen presas."
+    },
+    "ExiledToolkit.EditorTexts.What.Better odds of finding seeds when you collect trapped prey.": {
+      "en": "Better odds of finding seeds when you collect trapped prey.",
+      "zh": "取走陷阱猎物时更容易获得种子。",
+      "text": "Más probabilidad de encontrar semillas al recoger una presa atrapada."
+    },
+    "ExiledToolkit.EditorTexts.What.Rats are less likely to bolt when you grab them, and rats in storage stay longer.": {
+      "en": "Rats are less likely to bolt when you grab them, and rats in storage stay longer.",
+      "zh": "徒手抓鼠更容易得手，储物家具里的老鼠停留更久。",
+      "text": "Es menos probable que las ratas huyan cuando las agarras, y las ratas guardadas aguantan más tiempo."
+    },
+    "ExiledToolkit.EditorTexts.What.Each catch uses less trap Durability.": {
+      "en": "Each catch uses less trap Durability.",
+      "zh": "陷阱每次捕获消耗的耐久降低。",
+      "text": "Cada captura gasta menos durabilidad de la trampa."
+    },
+    "ExiledToolkit.EditorTexts.What.For the first 10 days, zombies in hordes have less health.": {
+      "en": "For the first 10 days, zombies in hordes have less health.",
+      "zh": "前10天的尸潮丧尸血量降低。",
+      "text": "Durante los primeros 10 días, los zombis de las hordas tienen menos vida."
+    },
+    "ExiledToolkit.EditorTexts.What.The drone can go foraging more times each day.": {
+      "en": "The drone can go foraging more times each day.",
+      "zh": "无人机每日可拾荒派遣次数增加。",
+      "text": "El dron puede salir a buscar más veces al día."
+    },
+    "ExiledToolkit.EditorTexts.What.A trade can come with a small free gift.": {
+      "en": "A trade can come with a small free gift.",
+      "zh": "成交时有概率额外获赠小礼物。",
+      "text": "Un intercambio puede traer un pequeño regalo gratis."
+    },
+    "ExiledToolkit.EditorTexts.What.Each trade restores some Morale.": {
+      "en": "Each trade restores some Morale.",
+      "zh": "每次成交额外回复心态。",
+      "text": "Cada intercambio recupera algo de moral."
+    },
+    "ExiledToolkit.EditorTexts.What.At the end of each day, Morale turns into Survival Points at a better rate (normally 5 Morale for 1 point).": {
+      "en": "At the end of each day, Morale turns into Survival Points at a better rate (normally 5 Morale for 1 point).",
+      "zh": "每日结算时，心态转化生存点的效率提升（原本5:1）。",
+      "text": "Al final de cada día, la moral se convierte en puntos de supervivencia a mejor cambio (normalmente 5 de moral por 1 punto)."
+    },
+    "ExiledToolkit.EditorTexts.What.Each day, food stored at home pays Survival Points, up to 3 a day.": {
+      "en": "Each day, food stored at home pays Survival Points, up to 3 a day.",
+      "zh": "每日结算按家中食物储备返还生存点，每日最多3点。",
+      "text": "Cada día, la comida guardada en casa da puntos de supervivencia, hasta 3 al día."
+    },
+    "ExiledToolkit.EditorTexts.What.Each crisis you get through gives Planning Points.": {
+      "en": "Each crisis you get through gives Planning Points.",
+      "zh": "每克服一次危机获得信念点。",
+      "text": "Cada crisis que superas da puntos de convicción."
+    },
+    "ExiledToolkit.EditorTexts.What.Extra Survival Points each day for 5 days, then 1 fewer each day for the next 5.": {
+      "en": "Extra Survival Points each day for 5 days, then 1 fewer each day for the next 5.",
+      "zh": "此后5天每日多得生存点，之后5天每日少得1点。",
+      "text": "Puntos de supervivencia extra cada día durante 5 días y luego 1 menos cada día durante los 5 siguientes."
+    },
+    "ExiledToolkit.EditorTexts.What.During a crisis, each day pays extra Survival Points.": {
+      "en": "During a crisis, each day pays extra Survival Points.",
+      "zh": "危机期间每日结算额外获得生存点。",
+      "text": "Durante una crisis, cada día da puntos de supervivencia extra."
+    },
+    "ExiledToolkit.EditorTexts.What.Each day pays a few more Survival Points.": {
+      "en": "Each day pays a few more Survival Points.",
+      "zh": "每日结算时多得生存点。",
+      "text": "Cada día da unos pocos puntos de supervivencia más."
+    },
+    "ExiledToolkit.EditorTexts.What.A day that ends with no bad statuses pays extra Survival Points.": {
+      "en": "A day that ends with no bad statuses pays extra Survival Points.",
+      "zh": "结算时若没有任何不良状态，额外获得生存点。",
+      "text": "Un día que termina sin estados negativos da puntos de supervivencia extra."
+    },
+    "ExiledToolkit.EditorTexts.What.Each mission you finish pays extra Survival Points.": {
+      "en": "Each mission you finish pays extra Survival Points.",
+      "zh": "每次完成任务额外获得生存点。",
+      "text": "Cada misión que terminas da puntos de supervivencia extra."
+    },
+    "ExiledToolkit.EditorTexts.What.Fulfilling a wish gives 1 extra Survival Point. The game has one of these per level of Wish Reward.": {
+      "en": "Fulfilling a wish gives 1 extra Survival Point. The game has one of these per level of Wish Reward.",
+      "zh": "完成愿望后额外获得1点生存点。游戏中愿望奖励的每一级各有一个。",
+      "text": "Cumplir un deseo da 1 punto de supervivencia extra. El juego tiene uno de estos por cada nivel de Recompensa de deseo."
+    },
+    "ExiledToolkit.EditorTexts.What.Lose some Life right away to get Survival Points.": {
+      "en": "Lose some Life right away to get Survival Points.",
+      "zh": "立即减少生命值，换取生存点。",
+      "text": "Pierde algo de vida al instante para conseguir puntos de supervivencia."
+    },
+    "ExiledToolkit.EditorTexts.What.Lose some random supplies right away to get Survival Points.": {
+      "en": "Lose some random supplies right away to get Survival Points.",
+      "zh": "随机失去物资，换取生存点。",
+      "text": "Pierde algunos suministros aleatorios al instante para conseguir puntos de supervivencia."
+    },
+    "ExiledToolkit.EditorTexts.What.Every reward for getting through a crisis is doubled. No numbers.": {
+      "en": "Every reward for getting through a crisis is doubled. No numbers.",
+      "zh": "成功度过危机后获得的所有奖励翻倍。没有数值。",
+      "text": "Todas las recompensas por superar una crisis se duplican. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.Asking for aid has a shorter cooldown (normally 12 days).": {
+      "en": "Asking for aid has a shorter cooldown (normally 12 days).",
+      "zh": "主动求援的冷却时间缩短（原本12天）。",
+      "text": "Pedir ayuda tiene un tiempo de espera más corto (normalmente 12 días)."
+    },
+    "ExiledToolkit.EditorTexts.What.Camp aid requests show up a day early, with whether they need supplies or defense. No numbers.": {
+      "en": "Camp aid requests show up a day early, with whether they need supplies or defense. No numbers.",
+      "zh": "营地求援提前一天预告，并标明需要物资还是协防。没有数值。",
+      "text": "Las peticiones de ayuda de los campamentos aparecen un día antes e indican si necesitan suministros o defensa. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.Reinforcements you call for draw away more zombies.": {
+      "en": "Reinforcements you call for draw away more zombies.",
+      "zh": "主动求援时，援军能引走更多丧尸。",
+      "text": "Los refuerzos que pides desvían a más zombis."
+    },
+    "ExiledToolkit.EditorTexts.What.The Recycling Yard, East Camp and Rooftop Nursery can each call for aid more times.": {
+      "en": "The Recycling Yard, East Camp and Rooftop Nursery can each call for aid more times.",
+      "zh": "回收站、城东营地、育苗棚的求援次数上限提高。",
+      "text": "El patio de reciclaje, el campamento del este y el vivero de la azotea pueden pedir ayuda más veces cada uno."
+    },
+    "ExiledToolkit.EditorTexts.What.Camps can pay more each day (normally up to 3 points).": {
+      "en": "Camps can pay more each day (normally up to 3 points).",
+      "zh": "每日营地回馈上限提高（原本3点）。",
+      "text": "Los campamentos pueden dar más cada día (normalmente hasta 3 puntos)."
+    },
+    "ExiledToolkit.EditorTexts.What.Daily camp rewards double while 4 or more camps you helped are still standing. No numbers.": {
+      "en": "Daily camp rewards double while 4 or more camps you helped are still standing. No numbers.",
+      "zh": "同时有4个及以上你帮助过的营地存活时，每日营地回馈翻倍。没有数值。",
+      "text": "Las recompensas diarias de los campamentos se duplican mientras sigan en pie 4 o más campamentos que ayudaste. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.Helping a camp evacuate pays more Survival Points (normally 10).": {
+      "en": "Helping a camp evacuate pays more Survival Points (normally 10).",
+      "zh": "协助营地撤离的一次性生存点提高（原本10点）。",
+      "text": "Ayudar a evacuar un campamento da más puntos de supervivencia (normalmente 10)."
+    },
+    "ExiledToolkit.EditorTexts.What.Stable camps restock more items each day.": {
+      "en": "Stable camps restock more items each day.",
+      "zh": "状态稳定的营地每天多补货。",
+      "text": "Los campamentos estables reponen más objetos cada día."
+    },
+    "ExiledToolkit.EditorTexts.What.Each crisis you get through pays extra Survival Points.": {
+      "en": "Each crisis you get through pays extra Survival Points.",
+      "zh": "每度过一次危机额外获得生存点。",
+      "text": "Cada crisis que superas da puntos de supervivencia extra."
+    },
+    "ExiledToolkit.EditorTexts.What.For the first 10 days, each day pays extra Survival Points.": {
+      "en": "For the first 10 days, each day pays extra Survival Points.",
+      "zh": "前10天每日结算额外获得生存点。",
+      "text": "Durante los primeros 10 días, cada día da puntos de supervivencia extra."
+    },
+    "ExiledToolkit.EditorTexts.What.Every exploration site falls 5 days later, and shows a countdown 5 days before it falls. No numbers.": {
+      "en": "Every exploration site falls 5 days later, and shows a countdown 5 days before it falls. No numbers.",
+      "zh": "所有探索点的沦陷推迟5天，并在沦陷前5天显示倒计时。没有数值。",
+      "text": "Todos los lugares de exploración caen 5 días más tarde y muestran una cuenta atrás 5 días antes de caer. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.Zombie swarms drawn in by a defense pledge are smaller.": {
+      "en": "Zombie swarms drawn in by a defense pledge are smaller.",
+      "zh": "因协防承诺引来的尸群规模降低。",
+      "text": "Las hordas de zombis que atrae una promesa de defensa son más pequeñas."
+    },
+    "ExiledToolkit.EditorTexts.What.Wishes more often ask for a general kind of thing, like food or tools.": {
+      "en": "Wishes more often ask for a general kind of thing, like food or tools.",
+      "zh": "许愿时更容易出现大类愿望（如食物、工具）。",
+      "text": "Los deseos piden más a menudo un tipo general de cosa, como comida o herramientas."
+    },
+    "ExiledToolkit.EditorTexts.What.Wish events show up more often.": {
+      "en": "Wish events show up more often.",
+      "zh": "许愿事件更容易触发。",
+      "text": "Los eventos de deseo aparecen más a menudo."
+    },
+    "ExiledToolkit.EditorTexts.What.Random events show up more often.": {
+      "en": "Random events show up more often.",
+      "zh": "随机事件更容易触发。",
+      "text": "Los eventos aleatorios aparecen más a menudo."
+    },
+    "ExiledToolkit.EditorTexts.What.Mission events last longer.": {
+      "en": "Mission events last longer.",
+      "zh": "任务类事件持续更久。",
+      "text": "Los eventos de misión duran más."
+    },
+    "ExiledToolkit.EditorTexts.What.Finishing an event gives bigger stat rewards.": {
+      "en": "Finishing an event gives bigger stat rewards.",
+      "zh": "完成事件获得的属性奖励更多。",
+      "text": "Terminar un evento da mayores recompensas de atributos."
+    },
+    "ExiledToolkit.EditorTexts.What.Fulfilling a wish gives extra Satiety, Morale, Stamina, Health and Life.": {
+      "en": "Fulfilling a wish gives extra Satiety, Morale, Stamina, Health and Life.",
+      "zh": "成功完成愿望后额外获得饱腹、心态、精力、健康和生命。",
+      "text": "Cumplir un deseo da saciedad, moral, energía, salud y vida extra."
+    },
+    "ExiledToolkit.EditorTexts.What.For 3 days, a wish event shows up every day. No numbers.": {
+      "en": "For 3 days, a wish event shows up every day. No numbers.",
+      "zh": "持续3天，每天必定触发一个许愿事件。没有数值。",
+      "text": "Durante 3 días, aparece un evento de deseo cada día. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.For 3 days you can't get Appetite Loss, but no wishes show up. No numbers.": {
+      "en": "For 3 days you can't get Appetite Loss, but no wishes show up. No numbers.",
+      "zh": "持续3天免疫「厌食」，但不会出现许愿。没有数值。",
+      "text": "Durante 3 días no puedes sufrir pérdida de apetito, pero no aparecen deseos. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.The status you get after fulfilling a wish lasts longer.": {
+      "en": "The status you get after fulfilling a wish lasts longer.",
+      "zh": "满足愿望后获得的状态持续更久。",
+      "text": "El estado que obtienes al cumplir un deseo dura más."
+    },
+    "ExiledToolkit.EditorTexts.What.Appetite Loss wears off sooner.": {
+      "en": "Appetite Loss wears off sooner.",
+      "zh": "「厌食」状态时间缩短。",
+      "text": "La pérdida de apetito se pasa antes."
+    },
+    "ExiledToolkit.EditorTexts.What.The Contentment status lasts longer.": {
+      "en": "The Contentment status lasts longer.",
+      "zh": "「心满意足」状态的持续时间延长。",
+      "text": "El estado «Plena satisfacción» dura más."
+    },
+    "ExiledToolkit.EditorTexts.What.The bad status from a failed wish ends sooner.": {
+      "en": "The bad status from a failed wish ends sooner.",
+      "zh": "愿望失败时的惩罚状态时间缩短。",
+      "text": "El estado negativo por un deseo incumplido termina antes."
+    },
+    "ExiledToolkit.EditorTexts.What.Illnesses wear off sooner.": {
+      "en": "Illnesses wear off sooner.",
+      "zh": "各类疾病状态的持续时间缩短。",
+      "text": "Las enfermedades se pasan antes."
+    },
+    "ExiledToolkit.EditorTexts.What.Expired food is less likely to make you sick.": {
+      "en": "Expired food is less likely to make you sick.",
+      "zh": "食用变质食物后罹患疾病的概率降低。",
+      "text": "Es menos probable que la comida caducada te enferme."
+    },
+    "ExiledToolkit.EditorTexts.What.You use less Stamina while the power is out.": {
+      "en": "You use less Stamina while the power is out.",
+      "zh": "停电期间精力消耗降低。",
+      "text": "Gastas menos energía mientras no hay electricidad."
+    },
+    "ExiledToolkit.EditorTexts.What.Satiety drops more slowly.": {
+      "en": "Satiety drops more slowly.",
+      "zh": "饱腹度的下降速度减慢。",
+      "text": "La saciedad baja más despacio."
+    },
+    "ExiledToolkit.EditorTexts.What.When a crisis starts, you get a status for 1 day. Pick which one.": {
+      "en": "When a crisis starts, you get a status for 1 day. Pick which one.",
+      "zh": "进入危机阶段时，获得持续1天的增益状态。可选择哪一种。",
+      "text": "Cuando empieza una crisis, obtienes un estado durante 1 día. Elige cuál."
+    },
+    "ExiledToolkit.EditorTexts.What.For 3 days you can't get sick, but Life doesn't recover. The numbers stay as the game set them.": {
+      "en": "For 3 days you can't get sick, but Life doesn't recover. The numbers stay as the game set them.",
+      "zh": "持续3天免疫所有疾病，但生命停止恢复。数值沿用游戏设定。",
+      "text": "Durante 3 días no puedes enfermar, pero la vida no se recupera. Los números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.For 3 days, resting gives more Stamina. It can also make Satiety drop faster.": {
+      "en": "For 3 days, resting gives more Stamina. It can also make Satiety drop faster.",
+      "zh": "持续3天，休息获得的精力增加。也可以让饱腹下降加快。",
+      "text": "Durante 3 días, descansar da más energía. También puede hacer que la saciedad baje más rápido."
+    },
+    "ExiledToolkit.EditorTexts.What.During a cold wave, you use less Stamina while your room is slightly cold.": {
+      "en": "During a cold wave, you use less Stamina while your room is slightly cold.",
+      "zh": "寒潮中身处微寒环境时，精力消耗降低。",
+      "text": "Durante una ola de frío, gastas menos energía mientras tu habitación esté un poco fría."
+    },
+    "ExiledToolkit.EditorTexts.What.You gain more Stamina while you have no bad statuses.": {
+      "en": "You gain more Stamina while you have no bad statuses.",
+      "zh": "身上没有任何负面状态时，精力获得提高。",
+      "text": "Ganas más energía mientras no tengas estados negativos."
+    },
+    "ExiledToolkit.EditorTexts.What.Lose some Life right away and get rid of every disease.": {
+      "en": "Lose some Life right away and get rid of every disease.",
+      "zh": "立即减少生命值，清除身上所有疾病状态。",
+      "text": "Pierde algo de vida al instante y elimina todas las enfermedades."
+    },
+    "ExiledToolkit.EditorTexts.What.While your bag is light, you walk 15% faster and use less Stamina.": {
+      "en": "While your bag is light, you walk 15% faster and use less Stamina.",
+      "zh": "背包很轻时，移动速度提高15%，精力消耗降低。",
+      "text": "Mientras tu mochila sea ligera, caminas un 15% más rápido y gastas menos energía."
+    },
+    "ExiledToolkit.EditorTexts.What.While you are sick, Life and Health drop more slowly. The reward card only names Life.": {
+      "en": "While you are sick, Life and Health drop more slowly. The reward card only names Life.",
+      "zh": "生病期间，生命值和健康值的下降速度减缓。奖励卡片只提到生命。",
+      "text": "Mientras tengas una enfermedad, la vida y la salud bajan más despacio. La carta de recompensa solo menciona la vida."
+    },
+    "ExiledToolkit.EditorTexts.What.While Starving, you lose less Life and Health.": {
+      "en": "While Starving, you lose less Life and Health.",
+      "zh": "极度饥饿时，生命值和健康值的下降减少。",
+      "text": "Con «Hambre extrema», pierdes menos vida y salud."
+    },
+    "ExiledToolkit.EditorTexts.What.You walk slower at night, but Satiety drops more slowly.": {
+      "en": "You walk slower at night, but Satiety drops more slowly.",
+      "zh": "晚上移动速度变慢，但饱腹度下降速度减慢。",
+      "text": "Caminas más lento de noche, pero la saciedad baja más despacio."
+    },
+    "ExiledToolkit.EditorTexts.What.While Hungry, Satiety drops more slowly, but your max Satiety is lower.": {
+      "en": "While Hungry, Satiety drops more slowly, but your max Satiety is lower.",
+      "zh": "处于饥饿状态时，饱腹度下降速度减慢，但饱腹度上限降低。",
+      "text": "Con «Hambre», la saciedad baja más despacio, pero tu saciedad máxima es menor."
+    },
+    "ExiledToolkit.EditorTexts.What.Health recovers on its own faster.": {
+      "en": "Health recovers on its own faster.",
+      "zh": "健康值的自然恢复速度加快。",
+      "text": "La salud se recupera sola más rápido."
+    },
+    "ExiledToolkit.EditorTexts.What.Life recovers on its own faster.": {
+      "en": "Life recovers on its own faster.",
+      "zh": "生命值的自然恢复速度加快。",
+      "text": "La vida se recupera sola más rápido."
+    },
+    "ExiledToolkit.EditorTexts.What.Sleeping at night gives more Stamina, and sleeping in the day gives less.": {
+      "en": "Sleeping at night gives more Stamina, and sleeping in the day gives less.",
+      "zh": "夜间睡觉恢复的精力增加，白天睡觉恢复的精力减少。",
+      "text": "Dormir de noche da más energía y dormir de día da menos."
+    },
+    "ExiledToolkit.EditorTexts.What.When Satiety is very low, you use less Stamina.": {
+      "en": "When Satiety is very low, you use less Stamina.",
+      "zh": "饱腹很低时，精力消耗降低。",
+      "text": "Cuando la saciedad es muy baja, gastas menos energía."
+    },
+    "ExiledToolkit.EditorTexts.What.Morale drops more slowly.": {
+      "en": "Morale drops more slowly.",
+      "zh": "心态的下降速度减慢。",
+      "text": "La moral baja más despacio."
+    },
+    "ExiledToolkit.EditorTexts.What.Being Hungry costs less Morale.": {
+      "en": "Being Hungry costs less Morale.",
+      "zh": "饥饿导致的心态下降减少。",
+      "text": "Tener «Hambre» quita menos moral."
+    },
+    "ExiledToolkit.EditorTexts.What.During a cold wave, you gain more Morale while your house is heated.": {
+      "en": "During a cold wave, you gain more Morale while your house is heated.",
+      "zh": "寒潮中把屋子烧暖时，心态获得提高。",
+      "text": "Durante una ola de frío, ganas más moral mientras tu casa tenga calefacción."
+    },
+    "ExiledToolkit.EditorTexts.What.Each day, if your stored food adds up to 500 Satiety or more, you get extra Morale.": {
+      "en": "Each day, if your stored food adds up to 500 Satiety or more, you get extra Morale.",
+      "zh": "家中食物储备总饱腹值达500以上时，每日结算额外恢复心态。",
+      "text": "Cada día, si tu comida guardada suma 500 de saciedad o más, obtienes moral extra."
+    },
+    "ExiledToolkit.EditorTexts.What.For 3 days, every full hour spent doing things gives Morale. Stopping only pauses the count.": {
+      "en": "For 3 days, every full hour spent doing things gives Morale. Stopping only pauses the count.",
+      "zh": "持续3天。做任何事都在累计，每满1小时恢复心态；中断只暂停，不清零。",
+      "text": "Durante 3 días, cada hora completa que pasas haciendo cosas da moral. Parar solo pausa la cuenta."
+    },
+    "ExiledToolkit.EditorTexts.What.While your home has lots of supplies, you get the Abundance status, and Morale and Stamina keep recovering.": {
+      "en": "While your home has lots of supplies, you get the Abundance status, and Morale and Stamina keep recovering.",
+      "zh": "物资储备充足时获得「富足」状态，心态和精力持续回复。",
+      "text": "Mientras tu casa tenga muchos suministros, obtienes el estado «Abundancia», y la moral y la energía se recuperan sin parar."
+    },
+    "ExiledToolkit.EditorTexts.What.The Encumbered status: you walk slower.": {
+      "en": "The Encumbered status: you walk slower.",
+      "zh": "「超重」状态：移动速度降低。",
+      "text": "El estado «Sobrecarga»: caminas más lento."
+    },
+    "ExiledToolkit.EditorTexts.What.The Sold Blood status: you lose Life right after the disaster starts. The heavier marks also give Blood Donor Weakness.": {
+      "en": "The Sold Blood status: you lose Life right after the disaster starts. The heavier marks also give Blood Donor Weakness.",
+      "zh": "「卖血印记」状态：灾后开局立即扣除生命。较重的印记还会附加献血虚弱。",
+      "text": "El estado «Marca de venta de sangre»: pierdes vida justo después de que empiece el desastre. Las marcas más graves también dan «Debilidad tras donar sangre»."
+    },
+    "ExiledToolkit.EditorTexts.What.The Blood Donor Weakness status: every stat recovers more slowly.": {
+      "en": "The Blood Donor Weakness status: every stat recovers more slowly.",
+      "zh": "「献血虚弱」状态：所有属性恢复速度降低。",
+      "text": "El estado «Debilidad tras donar sangre»: todos los atributos se recuperan más despacio."
+    },
+    "ExiledToolkit.EditorTexts.What.The Energy Drink rush: Stamina doesn't drop for a while. The numbers stay as the game set them.": {
+      "en": "The Energy Drink rush: Stamina doesn't drop for a while. The numbers stay as the game set them.",
+      "zh": "「功能饮料-兴奋」状态：一段时间内精力不下降。数值沿用游戏设定。",
+      "text": "El estímulo de la bebida energética: la energía no baja durante un rato. Los números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.The Energy Drink side effects: Stamina drops twice as fast for a while. The numbers stay as the game set them.": {
+      "en": "The Energy Drink side effects: Stamina drops twice as fast for a while. The numbers stay as the game set them.",
+      "zh": "「功能饮料-副作用」状态：一段时间内精力双倍下降。数值沿用游戏设定。",
+      "text": "Los efectos secundarios de la bebida energética: la energía baja el doble de rápido durante un rato. Los números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.The Well-Fed status: you work faster and Morale and Stamina recover faster, but Satiety drops faster.": {
+      "en": "The Well-Fed status: you work faster and Morale and Stamina recover faster, but Satiety drops faster.",
+      "zh": "「饱足」状态：做事更快，心态和精力恢复更快，但饱腹下降也更快。",
+      "text": "El estado «Saciado»: trabajas más rápido y la moral y la energía se recuperan antes, pero la saciedad baja más rápido."
+    },
+    "ExiledToolkit.EditorTexts.What.Fever Reducing and Anti-Infection give you this status. While you have it, the disease outbreak costs you no stats. The numbers stay as the game set them.": {
+      "en": "Fever Reducing and Anti-Infection give you this status. While you have it, the disease outbreak costs you no stats. The numbers stay as the game set them.",
+      "zh": "「退烧中」和「抗感染」会给你这个状态。持续期间，疫病不会让你损失属性。数值沿用游戏设定。",
+      "text": "«Fiebre en descenso» y «Control de la infección» te dan este estado. Mientras lo tengas, la epidemia no te quita atributos. Los números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.The Depressed status: you gain less Satiety and Stamina.": {
+      "en": "The Depressed status: you gain less Satiety and Stamina.",
+      "zh": "「沮丧」状态：饱腹和精力的获得减少。",
+      "text": "El estado «Desánimo»: ganas menos saciedad y energía."
+    },
+    "ExiledToolkit.EditorTexts.What.The Critical status: lower max Stamina, less Satiety, Morale and Stamina gained, and slower walking.": {
+      "en": "The Critical status: lower max Stamina, less Satiety, Morale and Stamina gained, and slower walking.",
+      "zh": "「垂危」状态：精力上限降低，饱腹、心态、精力获得减少，移动变慢。",
+      "text": "El efecto «Estado crítico»: menos energía máxima, ganas menos saciedad, moral y energía, y caminas más lento."
+    },
+    "ExiledToolkit.EditorTexts.What.The Exhausted status: less Satiety, Morale and Life gained, Life lost every hour, and slower walking.": {
+      "en": "The Exhausted status: less Satiety, Morale and Life gained, Life lost every hour, and slower walking.",
+      "zh": "「极度疲劳」状态：饱腹、心态、生命获得减少，每小时失去生命，移动变慢。",
+      "text": "El estado «Agotamiento»: ganas menos saciedad, moral y vida, pierdes vida cada hora y caminas más lento."
+    },
+    "ExiledToolkit.EditorTexts.What.The Starving status: you lose Life every 2 hours and walk slower.": {
+      "en": "The Starving status: you lose Life every 2 hours and walk slower.",
+      "zh": "「极度饥饿」状态：每2小时失去生命，移动变慢。",
+      "text": "El estado «Hambre extrema»: pierdes vida cada 2 horas y caminas más lento."
+    },
+    "ExiledToolkit.EditorTexts.What.The Fatigued status: you gain less Satiety, Morale and Life.": {
+      "en": "The Fatigued status: you gain less Satiety, Morale and Life.",
+      "zh": "「疲劳」状态：饱腹、心态、生命的获得减少。",
+      "text": "El estado «Fatiga»: ganas menos saciedad, moral y vida."
+    },
+    "ExiledToolkit.EditorTexts.What.The Overweight status: you walk slower and Satiety drops faster, but eating also gives Morale.": {
+      "en": "The Overweight status: you walk slower and Satiety drops faster, but eating also gives Morale.",
+      "zh": "「肥胖」状态：移动变慢，饱腹下降加快，但进食时额外获得心态。",
+      "text": "El estado «Obesidad»: caminas más lento y la saciedad baja más rápido, pero comer también da moral."
+    },
+    "ExiledToolkit.EditorTexts.What.The Weakened status: max Life and max Stamina are lower.": {
+      "en": "The Weakened status: max Life and max Stamina are lower.",
+      "zh": "「亚健康」状态：生命上限和精力上限降低。",
+      "text": "El estado «Malestar»: la vida y la energía máximas son menores."
+    },
+    "ExiledToolkit.EditorTexts.What.You gain more Morale.": {
+      "en": "You gain more Morale.",
+      "zh": "心态获得增加。",
+      "text": "Ganas más moral."
+    },
+    "ExiledToolkit.EditorTexts.What.The Excited status. It adds this number to a Morale target the game keeps. What that target changes is not known yet.": {
+      "en": "The Excited status. It adds this number to a Morale target the game keeps. What that target changes is not known yet.",
+      "zh": "「兴奋」状态。为游戏中的心态目标值增加该数值，具体影响尚不清楚。",
+      "text": "El estado «Excitación». Suma este número a un objetivo de moral que guarda el juego. Aún no se sabe qué cambia ese objetivo."
+    },
+    "ExiledToolkit.EditorTexts.What.The Food Poisoning status: you get one symptom at random, such as Diarrhea, Stomachache, Vomiting, Fever or Poisoned. The numbers stay as the game set them.": {
+      "en": "The Food Poisoning status: you get one symptom at random, such as Diarrhea, Stomachache, Vomiting, Fever or Poisoned. The numbers stay as the game set them.",
+      "zh": "「过期食品影响」状态：随机获得一种症状，如腹泻、胃痛、呕吐、发热或中毒。数值沿用游戏设定。",
+      "text": "El estado «Efectos de la comida caducada»: tienes un síntoma al azar, como diarrea, dolor de estómago, vómitos, fiebre o intoxicación. Los números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.One kind of food gives less Satiety. Which kind is not known yet.": {
+      "en": "One kind of food gives less Satiety. Which kind is not known yet.",
+      "zh": "某一类食物提供的饱腹减少，具体是哪一类尚不清楚。",
+      "text": "Un tipo de comida da menos saciedad. Aún no se sabe cuál."
+    },
+    "ExiledToolkit.EditorTexts.What.The Durable status: furniture has more max durability.": {
+      "en": "The Durable status: furniture has more max durability.",
+      "zh": "「耐久强化」状态：家具耐久上限提高。",
+      "text": "El estado «Durabilidad mejorada»: los muebles tienen más durabilidad máxima."
+    },
+    "ExiledToolkit.EditorTexts.What.The Vine Transplant status: thorny vines form a shield, and zombies that bite it take damage. Its other two numbers stay as the game set them.": {
+      "en": "The Vine Transplant status: thorny vines form a shield, and zombies that bite it take damage. Its other two numbers stay as the game set them.",
+      "zh": "「藤蔓移植」状态：带刺的藤蔓形成护盾，啃咬它的丧尸会受到反伤。另外两个数值沿用游戏设定。",
+      "text": "El estado «Trasplante de enredaderas»: unas enredaderas espinosas forman un escudo, y los zombis que lo muerden reciben daño. Sus otros dos números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.The Athlete status: higher max Life, and you gain more Health and Stamina.": {
+      "en": "The Athlete status: higher max Life, and you gain more Health and Stamina.",
+      "zh": "「生命在于运动」状态：生命上限提高，健康和精力获得增加。",
+      "text": "El estado «El movimiento es vida»: más vida máxima, y ganas más salud y energía."
+    },
+    "ExiledToolkit.EditorTexts.What.The Appetite Loss status, as the game sets it. No numbers.": {
+      "en": "The Appetite Loss status, as the game sets it. No numbers.",
+      "zh": "「厌食」状态，效果按游戏设定。没有数值。",
+      "text": "El estado «Pérdida de apetito», tal como lo pone el juego. Sin números."
+    },
+    "ExiledToolkit.EditorTexts.What.The Sweets status: if you sleep while you have it, you lose Health.": {
+      "en": "The Sweets status: if you sleep while you have it, you lose Health.",
+      "zh": "「甜食」状态：带着它睡觉会失去健康。",
+      "text": "El estado «Dulces»: si duermes mientras lo tienes, pierdes salud."
+    },
+    "ExiledToolkit.EditorTexts.What.You lose Morale and Stamina right away. The game has no text for it.": {
+      "en": "You lose Morale and Stamina right away. The game has no text for it.",
+      "zh": "立即失去心态和精力。游戏中没有它的说明。",
+      "text": "Pierdes moral y energía al instante. El juego no tiene texto para esto."
+    },
+    "ExiledToolkit.EditorTexts.What.You get extra Survival Points at the end of each day. The Wish Reward statuses give it.": {
+      "en": "You get extra Survival Points at the end of each day. The Wish Reward statuses give it.",
+      "zh": "每日结算时额外获得生存点。「愿望奖励」状态使用它。",
+      "text": "Obtienes puntos de supervivencia extra al final de cada día. Lo dan los estados «Recompensa de deseo»."
+    },
+    "ExiledToolkit.EditorTexts.What.The Vomiting status: you lose Satiety and Stamina every 3 hours and sometimes stop to throw up.": {
+      "en": "The Vomiting status: you lose Satiety and Stamina every 3 hours and sometimes stop to throw up.",
+      "zh": "「呕吐」状态：每3小时失去饱腹和精力，并会被打断去呕吐。",
+      "text": "El estado «Vomitar»: pierdes saciedad y energía cada 3 horas y a veces te paras a vomitar."
+    },
+    "ExiledToolkit.EditorTexts.What.The Diarrhea status: you lose Satiety every 3 hours and sometimes have to run to the toilet.": {
+      "en": "The Diarrhea status: you lose Satiety every 3 hours and sometimes have to run to the toilet.",
+      "zh": "「腹泻」状态：每3小时失去饱腹，并会被打断去上厕所。",
+      "text": "El estado «Diarrea»: pierdes saciedad cada 3 horas y a veces tienes que correr al baño."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Overweight status while Satiety stays high, and takes it off once Satiety stays lower.": {
+      "en": "Adds the Overweight status while Satiety stays high, and takes it off once Satiety stays lower.",
+      "zh": "饱腹持续偏高时添加「肥胖」状态，持续偏低后移除。",
+      "text": "Añade el estado «Obesidad» mientras la saciedad siga alta y lo quita cuando se mantiene más baja."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Well-Fed status when Satiety is high, and takes it off once Satiety drops.": {
+      "en": "Adds the Well-Fed status when Satiety is high, and takes it off once Satiety drops.",
+      "zh": "饱腹偏高时添加「饱足」状态，饱腹下降后移除。",
+      "text": "Añade el estado «Saciado» cuando la saciedad es alta y lo quita cuando baja."
+    },
+    "ExiledToolkit.EditorTexts.What.Staying out in the cold during a cold wave can give you High Temperature.": {
+      "en": "Staying out in the cold during a cold wave can give you High Temperature.",
+      "zh": "寒潮中持续受冻时，可能患上「发烧」。",
+      "text": "Quedarte fuera con frío durante una ola de frío puede darte «Fiebre alta»."
+    },
+    "ExiledToolkit.EditorTexts.What.Going without heat during a cold wave can give you Wind Chill.": {
+      "en": "Going without heat during a cold wave can give you Wind Chill.",
+      "zh": "寒潮中持续没有取暖时，可能患上「风寒」。",
+      "text": "Estar sin calefacción durante una ola de frío puede darte «Resfriado»."
+    },
+    "ExiledToolkit.EditorTexts.What.During a cold wave, sets your cold status from how warm your room is: Warm, Comfortable, Slight Chill or Freezing. Heating takes off Freezing and Wind Chill. The numbers stay as the game set them.": {
+      "en": "During a cold wave, sets your cold status from how warm your room is: Warm, Comfortable, Slight Chill or Freezing. Heating takes off Freezing and Wind Chill. The numbers stay as the game set them.",
+      "zh": "寒潮期间，根据屋内温度切换状态：温暖、舒适、微寒或寒冷。取暖会移除寒冷和风寒。数值沿用游戏设定。",
+      "text": "Durante una ola de frío, elige tu estado de frío según la temperatura de tu habitación: «Calor», «Comodidad», «Frío leve» o «Frío». La calefacción quita «Frío» y «Resfriado». Los números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Hungry status when Satiety falls low, and takes it off once Satiety is back up.": {
+      "en": "Adds the Hungry status when Satiety falls low, and takes it off once Satiety is back up.",
+      "zh": "饱腹降低时添加「饥饿」状态，回升后移除。",
+      "text": "Añade el estado «Hambre» cuando la saciedad baja mucho y lo quita cuando se recupera."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Depressed status when Morale falls low, and takes it off once Morale is back up.": {
+      "en": "Adds the Depressed status when Morale falls low, and takes it off once Morale is back up.",
+      "zh": "心态降低时添加「沮丧」状态，回升后移除。",
+      "text": "Añade el estado «Desánimo» cuando la moral baja mucho y lo quita cuando se recupera."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Fatigued status when Stamina falls low, and takes it off once Stamina is back up.": {
+      "en": "Adds the Fatigued status when Stamina falls low, and takes it off once Stamina is back up.",
+      "zh": "精力降低时添加「疲劳」状态，回升后移除。",
+      "text": "Añade el estado «Fatiga» cuando la energía baja mucho y lo quita cuando se recupera."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Weakened status when Health falls low, and takes it off once Health is back up.": {
+      "en": "Adds the Weakened status when Health falls low, and takes it off once Health is back up.",
+      "zh": "健康降低时添加「亚健康」状态，回升后移除。",
+      "text": "Añade el estado «Malestar» cuando la salud baja mucho y lo quita cuando se recupera."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Critical status when Life falls low, and takes it off once Life is back up.": {
+      "en": "Adds the Critical status when Life falls low, and takes it off once Life is back up.",
+      "zh": "生命降低时添加「垂危」状态，回升后移除。",
+      "text": "Añade el efecto «Estado crítico» cuando la vida baja mucho y lo quita cuando se recupera."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Starving status when Satiety hits 0, and takes it off once it is above 0. The numbers stay as the game set them.": {
+      "en": "Adds the Starving status when Satiety hits 0, and takes it off once it is above 0. The numbers stay as the game set them.",
+      "zh": "饱腹降到0时添加「极度饥饿」状态，高于0后移除。数值沿用游戏设定。",
+      "text": "Añade el estado «Hambre extrema» cuando la saciedad llega a 0 y lo quita cuando supera 0. Los números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.Adds the Exhausted status when Stamina hits 0, and takes it off once it is above 0. The numbers stay as the game set them.": {
+      "en": "Adds the Exhausted status when Stamina hits 0, and takes it off once it is above 0. The numbers stay as the game set them.",
+      "zh": "精力降到0时添加「极度疲劳」状态，高于0后移除。数值沿用游戏设定。",
+      "text": "Añade el estado «Agotamiento» cuando la energía llega a 0 y lo quita cuando supera 0. Los números siguen como los puso el juego."
+    },
+    "ExiledToolkit.EditorTexts.What.A game effect with no name yet. No reward in the game uses it.": {
+      "en": "A game effect with no name yet. No reward in the game uses it.",
+      "zh": "尚未命名的游戏效果，游戏中没有奖励使用它。",
+      "text": "Un efecto del juego que aún no tiene nombre. Ninguna recompensa del juego lo usa."
+    },
+    "ExiledToolkit.EditorTexts.Screen.What the game says": {
+      "en": "What the game says",
+      "zh": "游戏内说明",
+      "text": "Lo que dice el juego"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Search names and descriptions": {
+      "en": "Search names and descriptions",
+      "zh": "搜索名称和描述",
+      "text": "Buscar nombres y descripciones"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Clear the search": {
+      "en": "Clear the search",
+      "zh": "清除搜索",
+      "text": "Borrar la búsqueda"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Search all rewards": {
+      "en": "Search all rewards",
+      "zh": "搜索全部奖励",
+      "text": "Buscar en todas las recompensas"
+    },
+    "ExiledToolkit.EditorTexts.Screen.As the game shows it": {
+      "en": "As the game shows it",
+      "zh": "游戏内显示",
+      "text": "Como lo muestra el juego"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Change this reward": {
+      "en": "Change this reward",
+      "zh": "修改此奖励",
+      "text": "Cambiar esta recompensa"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Copy into a new reward": {
+      "en": "Copy into a new reward",
+      "zh": "复制为新奖励",
+      "text": "Copiar en una recompensa nueva"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Level": {
+      "en": "Level",
+      "zh": "等级",
+      "text": "Nivel"
+    },
+    "ExiledToolkit.EditorTexts.Screen.LEVEL": {
+      "en": "LEVEL",
+      "zh": "等级",
+      "text": "NIVEL"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Cost": {
+      "en": "Cost",
+      "zh": "消耗",
+      "text": "Coste"
+    },
+    "ExiledToolkit.EditorTexts.Screen.COST": {
+      "en": "COST",
+      "zh": "消耗",
+      "text": "COSTE"
+    },
+    "ExiledToolkit.EditorTexts.Screen.In total": {
+      "en": "In total",
+      "zh": "累计",
+      "text": "En total"
+    },
+    "ExiledToolkit.EditorTexts.Screen.IN TOTAL": {
+      "en": "IN TOTAL",
+      "zh": "累计",
+      "text": "EN TOTAL"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Card text": {
+      "en": "Card text",
+      "zh": "卡面描述",
+      "text": "Texto de la carta"
+    },
+    "ExiledToolkit.EditorTexts.Screen.What it does": {
+      "en": "What it does",
+      "zh": "效果",
+      "text": "Qué hace"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Levels": {
+      "en": "Levels",
+      "zh": "等级",
+      "text": "Niveles"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Each level adds to the ones below it. In total is what the player has from that level and every level before it.": {
+      "en": "Each level adds to the ones below it. In total is what the player has from that level and every level before it.",
+      "zh": "每一级都会叠加前面等级的效果。「累计」是该级加上前面所有等级的总效果。",
+      "text": "Cada nivel se suma a los anteriores. «En total» es lo que el jugador tiene con ese nivel y todos los anteriores."
+    },
+    "ExiledToolkit.EditorTexts.Screen.Discounts multiply: two levels of 10% off make 19% off.": {
+      "en": "Discounts multiply: two levels of 10% off make 19% off.",
+      "zh": "折扣相乘：两级各10%的折扣，合计19%。",
+      "text": "Los descuentos se multiplican: dos niveles de 10% de descuento dan un 19%."
+    },
+    "ExiledToolkit.EditorTexts.Screen.Skill levels at the start do not add up: the highest level counts.": {
+      "en": "Skill levels at the start do not add up: the highest level counts.",
+      "zh": "开局熟练度不叠加，以最高一级为准。",
+      "text": "Los niveles de habilidad iniciales no se suman: cuenta el nivel más alto."
+    },
+    "ExiledToolkit.EditorTexts.Screen.Double-click or Enter adds &middot; Esc closes": {
+      "en": "Double-click or Enter adds &middot; Esc closes",
+      "zh": "双击或回车添加 &middot; Esc 关闭",
+      "text": "Doble clic o Intro para añadir &middot; Esc para cerrar"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Kind": {
+      "en": "Kind",
+      "zh": "类别",
+      "text": "Tipo"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Everything": {
+      "en": "Everything",
+      "zh": "全部",
+      "text": "Todo"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Added": {
+      "en": "Added",
+      "zh": "已添加",
+      "text": "Añadido"
+    },
+    "ExiledToolkit.EditorTexts.Screen.No reward uses it yet": {
+      "en": "No reward uses it yet",
+      "zh": "暂无奖励使用",
+      "text": "Ninguna recompensa lo usa aún"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Nothing matches. Try fewer words, or another kind on the left.": {
+      "en": "Nothing matches. Try fewer words, or another kind on the left.",
+      "zh": "没有匹配项。试试更少的词，或左边的其他类别。",
+      "text": "Nada coincide. Prueba con menos palabras o con otro tipo a la izquierda."
+    },
+    "ExiledToolkit.EditorTexts.Screen.Already on this reward": {
+      "en": "Already on this reward",
+      "zh": "已在此奖励上",
+      "text": "Ya está en esta recompensa"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Use this instead": {
+      "en": "Use this instead",
+      "zh": "改用此效果",
+      "text": "Usar este en su lugar"
+    },
+    "ExiledToolkit.EditorTexts.Screen.{0}, {1}": {
+      "en": "{0}, {1}",
+      "zh": "{0}，{1}",
+      "text": "{0}, {1}"
+    },
+    "ExiledToolkit.EditorTexts.Screen., ": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "ExiledToolkit.EditorTexts.Screen.This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game's card text says what they do.": {
+      "en": "This effect has no name yet. Its boxes hold the numbers as the game stores them, and the game's card text says what they do.",
+      "zh": "此效果尚未命名。数值框是游戏存储的原始数值，游戏卡片上的说明会告诉你它们的作用。",
+      "text": "Este efecto aún no tiene nombre. Sus casillas contienen los números tal como los guarda el juego, y el texto de la carta del juego dice qué hacen."
+    },
+    "ExiledToolkit.EditorTexts.Screen.By level: {0}": {
+      "en": "By level: {0}",
+      "zh": "各级：{0}",
+      "text": "Por nivel: {0}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Level {0}: {1}": {
+      "en": "Level {0}: {1}",
+      "zh": "第{0}级：{1}",
+      "text": "Nivel {0}: {1}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Nothing matches \"{0}\".": {
+      "en": "Nothing matches \"{0}\".",
+      "zh": "没有找到「{0}」。",
+      "text": "Nada coincide con «{0}»."
+    },
+    "ExiledToolkit.EditorTexts.Screen.It gives: {0}": {
+      "en": "It gives: {0}",
+      "zh": "效果：{0}",
+      "text": "Da: {0}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Finishes {0}": {
+      "en": "Finishes {0}",
+      "zh": "完成 {0}",
+      "text": "Completa {0}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Used by {0}": {
+      "en": "Used by {0}",
+      "zh": "用于 {0}",
+      "text": "Lo usa {0}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Used by {0} +{1}": {
+      "en": "Used by {0} +{1}",
+      "zh": "用于 {0} +{1}",
+      "text": "Lo usa {0} +{1}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.{0} (one of)": {
+      "en": "{0} (one of)",
+      "zh": "{0}（可选）",
+      "text": "{0} (uno de ellos)"
+    },
+    "ExiledToolkit.EditorTexts.Screen.{0} {1} each level": {
+      "en": "{0} {1} each level",
+      "zh": "{0} {1} 每级",
+      "text": "{0} {1} por nivel"
+    },
+    "ExiledToolkit.EditorTexts.Screen.{0} each level": {
+      "en": "{0} each level",
+      "zh": "{0} 每级",
+      "text": "{0} por nivel"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Each level: {0}. In total: {1}": {
+      "en": "Each level: {0}. In total: {1}",
+      "zh": "每级：{0}。累计：{1}",
+      "text": "Cada nivel: {0}. En total: {1}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Levels: {0}. In total: {1}": {
+      "en": "Levels: {0}. In total: {1}",
+      "zh": "各级：{0}。累计：{1}",
+      "text": "Niveles: {0}. En total: {1}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Add to {0}": {
+      "en": "Add to {0}",
+      "zh": "添加到 {0}",
+      "text": "Añadir a {0}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Now gives {0}": {
+      "en": "Now gives {0}",
+      "zh": "现在的效果：{0}",
+      "text": "Ahora da {0}"
+    },
+    "ExiledToolkit.EditorTexts.Screen.Added {0}": {
+      "en": "Added {0}",
+      "zh": "已添加 {0}",
+      "text": "Añadido: {0}"
+    },
+    "ExiledToolkit.ToolkitTexts.Storage": {
+      "en": "Storage",
+      "zh": "储物",
+      "text": "Almacenamiento"
+    },
+    "ExiledToolkit.JoinTexts.ListSemicolon": {
+      "en": "; ",
+      "zh": "；",
+      "text": "; "
+    },
+    "ExiledToolkit.JoinTexts.LastAnd": {
+      "en": "{0} and {1}",
+      "zh": "{0}和{1}",
+      "text": "{0} y {1}"
+    },
+    "ExiledToolkit.JoinTexts.TwoSentences": {
+      "en": "{0} {1}",
+      "zh": "{0}{1}",
+      "text": "{0} {1}"
+    },
+    "ExiledToolkit.JoinTexts.Labeled": {
+      "en": "{0}: {1}",
+      "zh": "{0}：{1}",
+      "text": "{0}: {1}"
+    },
+    "ExiledToolkit.about.Name": {
+      "en": "Exiled's Toolkit",
+      "zh": "Exiled 工具包",
+      "text": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.about.Description": {
+      "en": "A shared library for my Survival Log mods. Install it when another mod says it needs it. On its own it only changes the look and size of the phone and bag buttons on the HUD. It shows mods' short notices (toasts) next to the HUD, gives them one shared Mods button in the inventory, and applies their settings without a restart. It also keeps their HUD buttons and phone apps tidy, fits their buttons into the pause menu and title screen, lets you make their windows bigger or smaller, and stops the game's hotkeys while you type in their text boxes.",
+      "zh": "我的 Survival Log 模组共用的库。其他模组说需要它时再安装。单独安装时，它只会改变 HUD 上手机和背包按钮的外观和大小。它在 HUD 旁显示模组的简短通知，在背包里给模组一个共用的「Mods」按钮，并让模组的设置无需重启就能生效。它还会让模组的 HUD 按钮和手机应用排列整齐，把模组的按钮放进暂停菜单和标题画面并保证都放得下，让你放大或缩小模组的窗口，并在你往模组的文本框里打字时屏蔽游戏的快捷键。",
+      "text": "Una biblioteca compartida para mis mods de Survival Log. Instálala cuando otro mod diga que la necesita. Por sí sola solo cambia el aspecto y el tamaño de los botones del teléfono y la mochila en el HUD. Muestra los mensajes cortos (avisos) de los mods junto al HUD, les da un botón Mods compartido en el inventario y aplica sus ajustes sin reiniciar. También mantiene ordenados sus botones del HUD y sus aplicaciones del teléfono, encaja sus botones en el menú de pausa y en la pantalla de título, te permite agrandar o reducir sus ventanas y detiene los atajos de teclado del juego mientras escribes en sus cuadros de texto."
+    },
+    "ExiledToolkit.config.Toasts.Position": {
+      "en": "Where toasts appear. Toasts are the short notices mods show for a few seconds. Hud: to the right of the phone and tool buttons, above the action queue. TopRight, TopLeft, BottomRight or BottomLeft: that corner of the screen. Default: Hud.",
+      "zh": "通知出现的位置。通知是模组显示几秒钟的简短提示。Hud：手机和工具按钮的右侧、行动队列的上方。TopRight（右上）、TopLeft（左上）、BottomRight（右下）或 BottomLeft（左下）：屏幕的对应角落。默认 Hud。",
+      "text": "Dónde aparecen los avisos. Los avisos son los mensajes cortos que los mods muestran unos segundos. Hud: a la derecha de los botones del teléfono y las herramientas, encima de la cola de acciones. TopRight, TopLeft, BottomRight o BottomLeft: esa esquina de la pantalla. Predeterminado: Hud."
+    },
+    "ExiledToolkit.config.Toasts.Seconds": {
+      "en": "How many seconds a toast stays on screen, from 1 to 120. A mod can pick a different time for its toasts. While the pointer rests on a toast, its time stops for up to 15 seconds. Default: 7.",
+      "zh": "通知在屏幕上停留的秒数，范围 1 到 120。模组可以为自己的通知设定别的时长。鼠标停在通知上时，它的计时会暂停，最多 15 秒。默认 7。",
+      "text": "Cuántos segundos permanece un aviso en pantalla, de 1 a 120. Un mod puede elegir otro tiempo para sus avisos. Mientras el puntero está sobre un aviso, su tiempo se detiene hasta 15 segundos. Predeterminado: 7."
+    },
+    "ExiledToolkit.config.Toasts.MaxVisible": {
+      "en": "The most toasts on screen at once, from 1 to 4. Extra toasts wait and show up as earlier ones close. If more than 30 are waiting, the oldest ones are skipped and never show, but mods that keep a toast history still get them. Default: 4.",
+      "zh": "屏幕上最多同时显示几条通知，范围 1 到 4。多出的通知会排队，等前面的通知关闭后再出现。排队超过 30 条时，最早排队的通知会被跳过，不再显示，但记录通知历史的模组仍会收到它们。默认 4。",
+      "text": "El máximo de avisos en pantalla a la vez, de 1 a 4. Los avisos de más esperan y aparecen cuando se cierran los anteriores. Si hay más de 30 en espera, los más antiguos se saltan y nunca se muestran, pero los mods que guardan un historial de avisos los reciben igualmente. Predeterminado: 4."
+    },
+    "ExiledToolkit.config.Toasts.Enabled": {
+      "en": "Show toasts on screen. When off, no toasts show, but mods that keep a toast history still get every one. Default: on.",
+      "zh": "在屏幕上显示通知。关闭后不再显示通知，但记录通知历史的模组仍会收到每一条。默认开启。",
+      "text": "Muestra avisos en pantalla. Si está desactivado, no se muestra ningún aviso, pero los mods que guardan un historial de avisos los reciben todos. Predeterminado: activado."
+    },
+    "ExiledToolkit.config.Interface.UiScale": {
+      "en": "How big mod windows, panels and toasts are, in percent, from 75 to 200. Changes show right away in every mod that supports this setting. A window only grows as far as it still fits on the screen, so a big window such as the Mods screen barely gets bigger past about 110. A mod with its own UI size setting uses that setting instead, unless it is set to 0. Default: 100.",
+      "zh": "模组的窗口、面板和通知的大小（百分比），范围 75 到 200。改动会立即在所有支持此设置的模组中生效。窗口只会放大到屏幕还放得下为止，所以像「模组」界面这样的大窗口超过 110 左右后几乎不会再变大。有自己界面大小设置的模组会改用那项设置，除非那项设为 0。默认 100。",
+      "text": "El tamaño de las ventanas, los paneles y los avisos de los mods, en porcentaje, de 75 a 200. Los cambios se ven al momento en todos los mods compatibles con este ajuste. Una ventana solo crece mientras quepa en la pantalla, así que una ventana grande como la pantalla Mods apenas crece a partir de 110. Un mod con su propio ajuste de tamaño de interfaz usa ese ajuste, salvo que esté en 0. Predeterminado: 100."
+    },
+    "ExiledToolkit.config.Interface.HudButtonSize": {
+      "en": "How big the tool buttons on the left of the HUD are, in percent, from 50 to 150. This covers the buttons mods add there and the game's phone and bag buttons. 100 is the normal size. Changes show right away. Default: 80.",
+      "zh": "HUD 左侧工具按钮的大小（百分比），范围 50 到 150。包括模组加在那里的按钮，以及游戏的手机和背包按钮。100 为正常大小。改动会立即生效。默认 80。",
+      "text": "El tamaño de los botones de herramientas a la izquierda del HUD, en porcentaje, de 50 a 150. Incluye los botones que los mods añaden ahí y los botones del teléfono y la mochila del juego. 100 es el tamaño normal. Los cambios se ven al momento. Predeterminado: 80."
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle": {
+      "en": "How the tool buttons on the left of the HUD look, including the buttons mods add there and the game's phone and bag buttons. Lamplight: dark brown buttons with each tool's icon in its own colour. FieldKit: olive canvas buttons with stitching that press down like keys. Signal: dark buttons with each tool's icon lit up in its own colour. Journal: cream paper buttons with ink icons and red marks. ScrapMetal: steel plates with a rivet and worn orange paint. NightRadio: square black buttons with everything in radio green. ColdSnap: round slate buttons with ice blue edges. Classic: the game's normal grey buttons and icons. Turn on ThemeWindows to give the mods' windows the same look. Changes show right away. Default: Lamplight.",
+      "zh": "HUD 左侧工具按钮的样式，包括模组加在那里的按钮，以及游戏的手机和背包按钮。灯火：深棕色按钮，每个工具的图标各有颜色。野外装备：带缝线的橄榄色帆布按钮，按下时像键盘按键一样下沉。信号灯：深色按钮，每个工具的图标以各自的颜色发光。日记本：米色纸质按钮，墨色图标，红色标记。废铁：带铆钉的钢板按钮，配磨损的橙色油漆。夜间电台：方形黑色按钮，全部使用电台绿色。寒潮：圆角石板色按钮，冰蓝色边框。经典：游戏默认的灰色按钮和图标。开启 ThemeWindows 可让模组窗口使用同样的外观。改动会立即生效。默认「灯火」。",
+      "text": "El aspecto de los botones de herramientas a la izquierda del HUD, incluidos los que los mods añaden ahí y los del teléfono y la mochila del juego. Luz de lámpara: botones marrón oscuro con el icono de cada herramienta en su propio color. Equipo de campo: botones de lona verde oliva con costuras que se hunden como teclas. Señal: botones oscuros con el icono de cada herramienta iluminado en su propio color. Diario: botones de papel crema con iconos de tinta y marcas rojas. Chatarra: placas de acero con un remache y pintura naranja gastada. Radio nocturna: botones negros cuadrados con todo en verde de radio. Ola de frío: botones redondos color pizarra con bordes azul hielo. Clásico: los botones e iconos grises normales del juego. Activa ThemeWindows para dar el mismo aspecto a las ventanas de los mods. Los cambios se ven al momento. Predeterminado: Luz de lámpara."
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.Lamplight": {
+      "en": "Lamplight",
+      "zh": "灯火",
+      "text": "Luz de lámpara"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.FieldKit": {
+      "en": "FieldKit",
+      "zh": "野外装备",
+      "text": "Equipo de campo"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.Signal": {
+      "en": "Signal",
+      "zh": "信号灯",
+      "text": "Señal"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.Journal": {
+      "en": "Journal",
+      "zh": "日记本",
+      "text": "Diario"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.ScrapMetal": {
+      "en": "ScrapMetal",
+      "zh": "废铁",
+      "text": "Chatarra"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.NightRadio": {
+      "en": "NightRadio",
+      "zh": "夜间电台",
+      "text": "Radio nocturna"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.ColdSnap": {
+      "en": "ColdSnap",
+      "zh": "寒潮",
+      "text": "Ola de frío"
+    },
+    "ExiledToolkit.config.Interface.HudButtonStyle.Classic": {
+      "en": "Classic",
+      "zh": "经典",
+      "text": "Clásico"
+    },
+    "ExiledToolkit.config.Interface.HudIconColours": {
+      "en": "The colour of the icons on the tool buttons. PerTool: each tool's icon has its own colour, so you can find a tool by its colour. One: every icon has the same colour, amber in Lamplight, bone white in FieldKit and the main colour of the other styles. Signal always gives each tool its own colour, NightRadio is always green, and Classic always shows the game's normal icons. Changes show right away. Default: PerTool.",
+      "zh": "工具按钮上图标的颜色。按工具区分：每个工具的图标各有颜色，可以凭颜色找到工具。统一颜色：所有图标颜色相同，「灯火」中为琥珀色，「野外装备」中为骨白色，其他样式中为该样式的主色。「信号灯」始终按工具区分颜色，「夜间电台」始终为绿色，「经典」始终显示游戏默认的图标。改动会立即生效。默认「按工具区分」。",
+      "text": "El color de los iconos de los botones de herramientas. Por herramienta: el icono de cada herramienta tiene su propio color, para que puedas encontrarla por el color. Único: todos los iconos tienen el mismo color, ámbar en Luz de lámpara, blanco hueso en Equipo de campo y el color principal en los demás estilos. Señal siempre da a cada herramienta su propio color, Radio nocturna siempre es verde y Clásico siempre muestra los iconos normales del juego. Los cambios se ven al momento. Predeterminado: Por herramienta."
+    },
+    "ExiledToolkit.config.Interface.HudIconColours.PerTool": {
+      "en": "PerTool",
+      "zh": "按工具区分",
+      "text": "Por herramienta"
+    },
+    "ExiledToolkit.config.Interface.HudIconColours.One": {
+      "en": "One",
+      "zh": "统一颜色",
+      "text": "Único"
+    },
+    "ExiledToolkit.config.Interface.HudButtonExtras": {
+      "en": "Gives Lamplight and Signal the extra details of the FieldKit style: buttons that press down like keys, a moving striped bar on a button with something new, stamped number badges and tooltips that look like paper tags. FieldKit always has them and the other styles never do. Changes show right away. Default: on.",
+      "zh": "为「灯火」和「信号灯」加上「野外装备」样式的细节：按下时像键盘按键一样下沉的按钮、有新内容的按钮底部会动的条纹、盖章样式的数字角标，以及纸签样式的提示。「野外装备」始终带有这些细节，其他样式从不带有。改动会立即生效。默认开启。",
+      "text": "Da a Luz de lámpara y Señal los detalles extra del estilo Equipo de campo: botones que se hunden como teclas, una barra de rayas en movimiento en un botón con algo nuevo, insignias con números estampados y descripciones emergentes que parecen etiquetas de papel. Equipo de campo siempre los tiene y los demás estilos nunca. Los cambios se ven al momento. Predeterminado: activado."
+    },
+    "ExiledToolkit.config.Interface.ThemeWindows": {
+      "en": "Draws the mods' windows, panels and pop-up messages in the colours of the style picked in HudButtonStyle, so everything matches the buttons. Off, or with Classic picked, every mod keeps its own colours. The game's windows are not changed. Changes show right away. Default: off.",
+      "zh": "用「HudButtonStyle」所选样式的颜色绘制模组的窗口、面板和弹出消息，使其与按钮一致。关闭时，或选择「经典」时，每个模组保持自己的颜色。游戏的窗口不会改变。改动会立即生效。默认关闭。",
+      "text": "Dibuja las ventanas, los paneles y los mensajes emergentes de los mods con los colores del estilo elegido en HudButtonStyle, para que todo combine con los botones. Si está desactivado, o con Clásico elegido, cada mod conserva sus propios colores. Las ventanas del juego no cambian. Los cambios se ven al momento. Predeterminado: desactivado."
+    },
+    "ExiledToolkit.config.Translations.WriteTranslationFiles": {
+      "en": "For translators. Writes _template.json to BepInEx/config/ExiledToolkit/Translations with every line the mods show, ready to translate. For each translation file already there, and each one that comes with the Toolkit or a mod, it also writes a copy starting with _update_ that marks the lines that are new or changed since it was made. Written when you turn this on and each time the game starts while it is on. Default: off.",
+      "zh": "供翻译者使用。在 BepInEx/config/ExiledToolkit/Translations 中写出 _template.json，包含模组显示的每一行文字，可直接翻译。对于该文件夹中已有的每个翻译文件以及 Toolkit 和模组自带的每个翻译，还会写出一个以 _update_ 开头的副本，标出自该文件制作以来新增或改动的行。开启此项时写出，开启期间每次启动游戏也会写出。默认关闭。",
+      "text": "Para traductores. Escribe _template.json en BepInEx/config/ExiledToolkit/Translations con todas las líneas que muestran los mods, listas para traducir. Por cada archivo de traducción que ya esté ahí, y por cada uno que venga con Exiled's Toolkit o con un mod, también escribe una copia que empieza por _update_ y marca las líneas nuevas o cambiadas desde que se hizo. Se escribe al activar esto y cada vez que se inicia el juego mientras esté activado. Predeterminado: desactivado."
+    },
+    "ExiledToolkit.config.Translations.Language": {
+      "en": "Which language the mods show. Auto follows the game: when the game uses a translation pack, the mods show that language too if there is a translation for it. Pick a language to show the mods in it whatever the game shows, such as French, which the game has no pack for. Item names and other text from the game stay in the game's language. Off shows the mods in English, or in Chinese while the game shows Chinese. The list has every language there is a translation for: ko-KR is Korean, ja-JP Japanese, ru-RU Russian, fr-FR French and es-ES Spanish. Changes show right away. Default: Auto.",
+      "zh": "模组显示的语言。「自动」跟随游戏：游戏使用翻译包时，如果有该语言的翻译，模组也会显示该语言。选择一种语言后，无论游戏显示什么，模组都会显示该语言，比如游戏没有翻译包的法语。物品名称等来自游戏的文字仍是游戏的语言。「关闭」让模组显示英文，游戏显示中文时显示中文。列表中是所有有翻译的语言：ko-KR 为韩语，ja-JP 为日语，ru-RU 为俄语，fr-FR 为法语，es-ES 为西班牙语。改动会立即生效。默认「自动」。",
+      "text": "En qué idioma se muestran los mods. Automático sigue al juego: cuando el juego usa un paquete de traducción, los mods también se muestran en ese idioma si hay una traducción. Elige un idioma para ver los mods en él sin importar lo que muestre el juego, como el francés, para el que el juego no tiene paquete. Los nombres de objetos y otros textos del juego siguen en el idioma del juego. Desactivado muestra los mods en inglés, o en chino mientras el juego esté en chino. La lista tiene todos los idiomas para los que hay una traducción: ko-KR es coreano, ja-JP japonés, ru-RU ruso, fr-FR francés y es-ES español. Los cambios se ven al momento. Predeterminado: Automático."
+    },
+    "ExiledToolkit.config.Translations.Language.Auto": {
+      "en": "Auto",
+      "zh": "自动",
+      "text": "Automático"
+    },
+    "ExiledToolkit.config.Translations.Language.Off": {
+      "en": "Off",
+      "zh": "关闭",
+      "text": "Desactivado"
+    },
+    "ExiledToolkit.config.Translations.Language.fr-FR": {
+      "en": "fr-FR",
+      "zh": "法语",
+      "text": "fr-FR"
+    },
+    "ExiledToolkit.config.Translations.Language.ja-JP": {
+      "en": "ja-JP",
+      "zh": "日语",
+      "text": "ja-JP"
+    },
+    "ExiledToolkit.config.Translations.Language.ko-KR": {
+      "en": "ko-KR",
+      "zh": "韩语",
+      "text": "ko-KR"
+    },
+    "ExiledToolkit.config.Translations.Language.ru-RU": {
+      "en": "ru-RU",
+      "zh": "俄语",
+      "text": "ru-RU"
+    },
+    "ExiledToolkit.UpgradeTexts.Button": {
+      "en": "Upgrade",
+      "zh": "升级",
+      "text": "Mejorar",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.ButtonTip": {
+      "en": "Improve it with materials",
+      "zh": "使用材料改进",
+      "text": "Mejóralo con materiales",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Doing": {
+      "en": "Opening upgrades",
+      "zh": "正在打开升级界面",
+      "text": "Abriendo mejoras",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Progress": {
+      "en": "{0} of {1} upgrades",
+      "zh": "已完成 {0} / {1} 项升级",
+      "text": "{0} de {1} mejoras",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "Cerrar",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Max": {
+      "en": "Done",
+      "zh": "已完成",
+      "text": "Listo",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Locked": {
+      "en": "Locked",
+      "zh": "未解锁",
+      "text": "Bloqueado",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Lack": {
+      "en": "Need materials",
+      "zh": "材料不足",
+      "text": "Faltan materiales",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Ready": {
+      "en": "Can upgrade",
+      "zh": "可升级",
+      "text": "Se puede mejorar",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Next": {
+      "en": "Next: {0}",
+      "zh": "下一级：{0}",
+      "text": "Siguiente: {0}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Maxed": {
+      "en": "Fully upgraded",
+      "zh": "已满级",
+      "text": "Mejorado al máximo",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Step": {
+      "en": "{0} of {1}",
+      "zh": "{0} / {1}",
+      "text": "{0} de {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Changes": {
+      "en": "What changes",
+      "zh": "变化",
+      "text": "Qué cambia",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Materials": {
+      "en": "Materials (you have / needed)",
+      "zh": "所需材料（拥有 / 需要）",
+      "text": "Materiales (tienes / necesitas)",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Needs": {
+      "en": "Needs",
+      "zh": "前置条件",
+      "text": "Requisitos",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Paid": {
+      "en": "Uses materials from your backpack and storage.",
+      "zh": "使用背包和仓库中的材料。",
+      "text": "Usa materiales de tu mochila y tu almacenamiento.",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Make": {
+      "en": "Queue what's missing at the workbench",
+      "zh": "把缺少的材料加入工作台队列",
+      "text": "Poner en cola lo que falta en el banco de trabajo",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Making": {
+      "en": "Queued. Craft it at the workbench.",
+      "zh": "已加入队列，请到工作台制作",
+      "text": "En cola. Fabrícalo en el banco de trabajo.",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Queued": {
+      "en": "Queued",
+      "zh": "已加入队列",
+      "text": "En cola",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.NotMade": {
+      "en": "The workbench can't make: {0}",
+      "zh": "工作台做不了：{0}",
+      "text": "El banco de trabajo no puede fabricar: {0}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Preview": {
+      "en": "Preview: {0}",
+      "zh": "预览：{0}",
+      "text": "Vista previa: {0}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "no incluye ningún material",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "«{0}» no está escrito como id de objeto:cantidad",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "«{0}» necesita un id de objeto mayor que 0 y una cantidad de 1 a {1}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "el objeto {0} aparece {1} veces, más de {2}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ItemListTexts.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "incluye {0} materiales distintos, más de los {1} que puede mostrar una receta",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.Unreadable": {
+      "en": "The list cannot be read ({0}), so this upgrade keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），这项升级会改用默认材料。",
+      "text": "No se puede leer la lista ({0}), así que esta mejora conserva sus materiales predeterminados.",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.UpgradeTexts.NoSuchItem": {
+      "en": "The game has no item {0}, so this upgrade keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，这项升级会改用默认材料。",
+      "text": "El juego no tiene el objeto {0}, así que esta mejora conserva sus materiales predeterminados.",
+      "context": "Exiled's Toolkit"
+    }
+  }
+}

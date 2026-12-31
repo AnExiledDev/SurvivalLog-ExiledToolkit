@@ -84,7 +84,7 @@ To make one:
 
 Translations you already have:
 
-- Korean (`ko-KR`), Japanese (`ja-JP`), Russian (`ru-RU`) and French (`fr-FR`), for Exiled's Toolkit, Mod Manager, More Rewards, Stacking, Exposure, Floor Plan, Action Speed, Cooking Hub, Crafting Hub, Defense Manager and Wind Power. Each mod comes with its own. These are machine translations, so some lines may read a little off. Other mods show English in these languages for now.
+- Korean (`ko-KR`), Japanese (`ja-JP`), Russian (`ru-RU`), French (`fr-FR`) and Spanish (`es-ES`), for Exiled's Toolkit and my other mods. Each mod comes with its own. These are machine translations, so some lines may read a little off.
 
 A file with `"machine": true` is a machine translation. A translation without that line wins over it, line by line, so a file with only the lines you fixed is enough. If you fix lines in one of these, send me your file and your name goes in the changelog.
 

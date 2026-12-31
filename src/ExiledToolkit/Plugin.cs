@@ -20,7 +20,7 @@ public sealed class Plugin : BasePlugin
 {
     /// <summary>For <c>[BepInDependency(ExiledToolkit.Plugin.Guid)]</c> in a mod that shows toasts.</summary>
     public const string Guid = "com.dev.survivallog.exiledtoolkit";
-    public const string Version = "0.53.0";
+    public const string Version = "0.53.1";
 
     public override void Load()
     {
@@ -99,8 +99,8 @@ public sealed class Plugin : BasePlugin
         var chineseNames = choices.Where(choice => LanguageChoice.ChineseName(choice) != null).Select(choice => (object)("ModManager.ChoiceZh=" + choice + "=" + LanguageChoice.ChineseName(choice)));
 
         return Config.Bind("Translations", "Language", LanguageChoice.Auto, new ConfigDescription(
-            "Which language the mods show. Auto follows the game: when the game uses a translation pack, the mods show that language too if there is a translation for it. Pick a language to show the mods in it whatever the game shows, such as French, which the game has no pack for. Item names and other text from the game stay in the game's language. Off shows the mods in English, or in Chinese while the game shows Chinese. The list has every language there is a translation for: ko-KR is Korean, ja-JP Japanese, ru-RU Russian and fr-FR French. Changes show right away. Default: Auto.\n" +
-            "模组显示的语言。「自动」跟随游戏：游戏使用翻译包时，如果有该语言的翻译，模组也会显示该语言。选择一种语言后，无论游戏显示什么，模组都会显示该语言，比如游戏没有翻译包的法语。物品名称等来自游戏的文字仍是游戏的语言。「关闭」让模组显示英文，游戏显示中文时显示中文。列表中是所有有翻译的语言：ko-KR 为韩语，ja-JP 为日语，ru-RU 为俄语，fr-FR 为法语。改动会立即生效。默认「自动」。",
+            "Which language the mods show. Auto follows the game: when the game uses a translation pack, the mods show that language too if there is a translation for it. Pick a language to show the mods in it whatever the game shows, such as French, which the game has no pack for. Item names and other text from the game stay in the game's language. Off shows the mods in English, or in Chinese while the game shows Chinese. The list has every language there is a translation for: ko-KR is Korean, ja-JP Japanese, ru-RU Russian, fr-FR French and es-ES Spanish. Changes show right away. Default: Auto.\n" +
+            "模组显示的语言。「自动」跟随游戏：游戏使用翻译包时，如果有该语言的翻译，模组也会显示该语言。选择一种语言后，无论游戏显示什么，模组都会显示该语言，比如游戏没有翻译包的法语。物品名称等来自游戏的文字仍是游戏的语言。「关闭」让模组显示英文，游戏显示中文时显示中文。列表中是所有有翻译的语言：ko-KR 为韩语，ja-JP 为日语，ru-RU 为俄语，fr-FR 为法语，es-ES 为西班牙语。改动会立即生效。默认「自动」。",
             new AcceptableValueList<string>(choices), chineseNames.ToArray()));
     }
 

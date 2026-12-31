@@ -1,12 +1,13 @@
 # Changelog
 
-## 0.53.0
+## 0.53.1
 
 - Four new styles for the tool buttons: Journal (cream paper and ink), ScrapMetal (steel and orange paint), NightRadio (black and radio green) and ColdSnap (slate and ice blue). Pick one in `HudButtonStyle`.
 - New setting `ThemeWindows`: the mods' windows, panels and pop-up messages take the colours of the style you picked for the buttons. It's off until you turn it on, and it changes right away.
 - For mod makers: `BaseFurnitureId` lets you add upgrades to a furniture the game already has. It's in the README.
 - For mod makers: `FurnitureFacts` tells you what a furniture does, in words ready to show. It's in the README.
 - For mod makers: a tool button can name the group it belongs in, and a mod can lay the tool buttons out itself (`arrange` in the README).
+- The Toolkit is now in Spanish too. Pick `es-ES` in the `Language` setting, or leave it on `Auto` if your game is in Spanish. My other mods get Spanish with their next versions. This is a machine translation.
 
 ## 0.52.0
 
