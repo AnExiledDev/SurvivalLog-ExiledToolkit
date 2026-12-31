@@ -313,27 +313,7 @@ internal sealed class UpgradeRunner
         InputGate.Closed(Window);
     }
 
-    /// <summary>
-    /// Ends the player's Upgrade action on this piece. The action is a copy of planting, which has no end of its own
-    /// (During -1), and the planting screen ends it when it closes: Reducer_Web_PlantPanel.RA_Close sends BreakCurAction,
-    /// and LeadingRole.CloseBtBag breaks the current action and stops the walk. This does the same for the player's
-    /// character only, and only while the Upgrade action on this piece is still the one running, so anything the player
-    /// started since is left alone.
-    /// </summary>
-    private void EndButtonAction(long instanceId) => Try("ending the Upgrade action", () =>
-    {
-        var world = GameSingleton.Existing<BattleLogicWorld>();
-
-        if (world?._AgentManager is not { } agents) return;
-
-        var roleId = agents.GetLeadingRoleId();
-        var current = world._ActionManager?.GetActionSource(roleId)?.CurrentAction;
-
-        if (current == null || current.ActionId != FurnitureUpgrades.ButtonId || current.TargetId != instanceId || agents.GetAgent(roleId) is not { } role) return;
-
-        AgentTools.GetAgentComponent<ActionComponent>(role)?.BreakCurrentAction();
-        AgentTools.GetAgentComponent<TransformComponent>(role)?.StopMove();
-    });
+    private void EndButtonAction(long instanceId) => Try("ending the Upgrade action", () => FurnitureButton.EndAction(FurnitureUpgrades.ButtonId, instanceId));
 
     private void Try(string doing, Action run)
     {

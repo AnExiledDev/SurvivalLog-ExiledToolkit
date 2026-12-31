@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using ExiledToolkit.Core;
 using ExiledToolkit.Game;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
-using Il2CppInts = Il2CppSystem.Collections.Generic.List<int>;
 
 namespace ExiledToolkit.Upgrades;
 
@@ -21,13 +19,10 @@ public static class FurnitureUpgrades
     /// <summary>The Upgrade button, for a furniture row's FurnitureFunc list. One button and one action serve every mod.</summary>
     public const int ButtonId = 990001;
 
-    private const int PlantButton = 1610;
-    private const string ButtonIcon = "../../Res/icon/icon_line_upgrade.png";
-    private const string BackingField = "_k__BackingField";
+    private static readonly FurnitureButton Button = new(ButtonId, "ExiledToolkit_Upgrade_", "../../Res/icon/icon_line_upgrade.png", UpgradeTexts.Button, UpgradeTexts.ButtonTip, UpgradeTexts.Doing);
 
     private static readonly Dictionary<string, UpgradeSet> Sets = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, Dictionary<int, UpgradeLevels>> Made = new(StringComparer.Ordinal);
-    private static readonly HashSet<IntPtr> OurButtonRows = new();
 
     /// <summary>
     /// The mod that crafts what an upgrade is short of, or null, which leaves its button off the upgrade screen. The
@@ -127,60 +122,7 @@ public static class FurnitureUpgrades
     /// Writes the button and its action into the game's tables. Call it with the mod's own rows, each time they are
     /// written. False when the game lacks the rows it copies or another mod holds the id, and then leave the button off.
     /// </summary>
-    public static bool WriteButton(ConfigManager config)
-    {
-        var buttons = config?._Config_FurnitureFunc_Dict;
-        var actions = config?._Config_Action_Dict;
-
-        if (config == null || buttons == null || actions == null) return false;
-
-        if (!buttons.ContainsKey(PlantButton) || buttons[PlantButton] is not { } stockButton) return false;
-
-        if (!actions.ContainsKey(PlantButton) || actions[PlantButton] is not { } stockAction) return false;
-
-        var hasButton = buttons.ContainsKey(ButtonId);
-        var hasAction = actions.ContainsKey(ButtonId);
-
-        if (hasButton && !OurButtonRows.Contains(buttons[ButtonId].Pointer) || hasAction && !OurButtonRows.Contains(actions[ButtonId].Pointer)) return false;
-
-        WriteButtonText(config);
-
-        if (hasButton && hasAction) return true;
-
-        var action = new Config_Action();
-
-        // The action is the game's "plant" one, which walks the player over and then runs the step UpgradeButton hooks.
-        CopyAll(stockAction, action);
-        action._ID_k__BackingField = ButtonId;
-        action._Name_k__BackingField = Key("Button");
-        action._Name_Local_k__BackingField = UpgradeTexts.Button.Zh;
-        action._NameDoing_k__BackingField = Key("Doing");
-        action._NameDoing_Local_k__BackingField = UpgradeTexts.Doing.Zh;
-        action._WebIcon_k__BackingField = ButtonIcon;
-        action._FmodPath_k__BackingField = "";
-        actions[ButtonId] = action;
-        OurButtonRows.Add(action.Pointer);
-
-        var button = new Config_FurnitureFunc();
-        var run = new Il2CppInts();
-
-        run.Add(ButtonId);
-        CopyAll(stockButton, button);
-        button._ID_k__BackingField = ButtonId;
-        button._BtnName_k__BackingField = Key("Button");
-        button._BtnName_Local_k__BackingField = UpgradeTexts.Button.Zh;
-        button._BtnTips_k__BackingField = Key("ButtonTip");
-        button._BtnTips_Local_k__BackingField = UpgradeTexts.ButtonTip.Zh;
-        button._BtnIcon_k__BackingField = ButtonIcon;
-        button._ActionIds_k__BackingField = run;
-        buttons[ButtonId] = button;
-        OurButtonRows.Add(button.Pointer);
-
-        Claims.AddedRows(Plugin.Guid, nameof(Config_Action), new[] { ButtonId });
-        Claims.AddedRows(Plugin.Guid, nameof(Config_FurnitureFunc), new[] { ButtonId });
-
-        return true;
-    }
+    public static bool WriteButton(ConfigManager config) => Button.Write(config);
 
     internal static UpgradeSet? SetOf(int furnitureId)
     {
@@ -206,24 +148,5 @@ public static class FurnitureUpgrades
         made[levels.Code] = levels;
 
         return true;
-    }
-
-    private static void WriteButtonText(ConfigManager config)
-    {
-        if (GameText.Of(config) is not { } text) return;
-
-        text.Write(Key("Button"), UpgradeTexts.Button);
-        text.Write(Key("ButtonTip"), UpgradeTexts.ButtonTip);
-        text.Write(Key("Doing"), UpgradeTexts.Doing);
-    }
-
-    private static string Key(string part) => "ExiledToolkit_Upgrade_" + part;
-
-    private static void CopyAll(object from, object to)
-    {
-        foreach (var property in to.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-        {
-            if (property.CanRead && property.CanWrite && property.Name.EndsWith(BackingField, StringComparison.Ordinal)) property.SetValue(to, property.GetValue(from));
-        }
     }
 }

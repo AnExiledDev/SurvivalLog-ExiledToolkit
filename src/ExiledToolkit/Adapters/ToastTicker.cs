@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using ExiledToolkit.Core;
 using ExiledToolkit.Game;
+using ExiledToolkit.Lights;
 using ExiledToolkit.Kit;
 using ExiledToolkit.Upgrades;
 using ExiledToolkit.Web;
@@ -162,6 +163,16 @@ public sealed class ToastTicker : MonoBehaviour
         try
         {
             FurnitureUpgrades.Runner?.Tick(Now);
+        }
+        catch (Exception ex)
+        {
+            ReportOnce(ex);
+        }
+
+        try
+        {
+            ColorPicker.Runner?.Tick(Now);
+            FurnitureColors.Tick(Now);
         }
         catch (Exception ex)
         {

@@ -3903,6 +3903,156 @@
       "zh": "游戏里没有物品 {0}，这项升级会改用默认材料。",
       "text": "ゲームにアイテム{0}がないため、このアップグレードはデフォルトの素材のままです。",
       "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Button": {
+      "en": "Colors",
+      "zh": "颜色",
+      "text": "色",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.ButtonTip": {
+      "en": "Change its colors",
+      "zh": "更改颜色",
+      "text": "色を変えます",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Doing": {
+      "en": "Changing colors",
+      "zh": "正在更改颜色",
+      "text": "色を変更中",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "閉じる",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Parts": {
+      "en": "Parts",
+      "zh": "部件",
+      "text": "パーツ",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Lights": {
+      "en": "Lights",
+      "zh": "灯光",
+      "text": "ライト",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Light": {
+      "en": "Light {0}",
+      "zh": "灯光 {0}",
+      "text": "ライト {0}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Add": {
+      "en": "Add a color",
+      "zh": "添加颜色",
+      "text": "色を追加",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Remove": {
+      "en": "Remove this color",
+      "zh": "移除此颜色",
+      "text": "この色を削除",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Hex": {
+      "en": "Color code",
+      "zh": "颜色代码",
+      "text": "カラーコード",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Sets": {
+      "en": "Color sets",
+      "zh": "配色",
+      "text": "配色",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Pattern": {
+      "en": "Pattern",
+      "zh": "灯光模式",
+      "text": "光り方",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Steady": {
+      "en": "Steady",
+      "zh": "常亮",
+      "text": "常時点灯",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Twinkle": {
+      "en": "Twinkle",
+      "zh": "闪烁",
+      "text": "きらめき",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Fade": {
+      "en": "Fade",
+      "zh": "呼吸",
+      "text": "フェード",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Chase": {
+      "en": "Chase",
+      "zh": "追逐",
+      "text": "チェイス",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Flow": {
+      "en": "Flow",
+      "zh": "流动",
+      "text": "フロー",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Speed": {
+      "en": "Speed",
+      "zh": "速度",
+      "text": "速さ",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Brightness": {
+      "en": "Brightness",
+      "zh": "亮度",
+      "text": "明るさ",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Room": {
+      "en": "Light up the room",
+      "zh": "照亮房间",
+      "text": "部屋を照らす",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Copy": {
+      "en": "Copy",
+      "zh": "复制",
+      "text": "コピー",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Copied": {
+      "en": "Copied",
+      "zh": "已复制",
+      "text": "コピーしました",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Paste": {
+      "en": "Paste",
+      "zh": "粘贴",
+      "text": "貼り付け",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Undo": {
+      "en": "Undo",
+      "zh": "撤销",
+      "text": "元に戻す",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Default": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "デフォルト",
+      "context": "Exiled's Toolkit"
     }
   }
 }

@@ -3905,6 +3905,156 @@
       "zh": "游戏里没有物品 {0}，这项升级会改用默认材料。",
       "text": "Le jeu n'a pas d'objet {0}, donc cette amélioration garde ses matériaux par défaut.",
       "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Button": {
+      "en": "Colors",
+      "zh": "颜色",
+      "text": "Couleurs",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.ButtonTip": {
+      "en": "Change its colors",
+      "zh": "更改颜色",
+      "text": "Changer ses couleurs",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Doing": {
+      "en": "Changing colors",
+      "zh": "正在更改颜色",
+      "text": "Changement des couleurs",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "Fermer",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Parts": {
+      "en": "Parts",
+      "zh": "部件",
+      "text": "Éléments",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Lights": {
+      "en": "Lights",
+      "zh": "灯光",
+      "text": "Lumières",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Light": {
+      "en": "Light {0}",
+      "zh": "灯光 {0}",
+      "text": "Lumière {0}",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Add": {
+      "en": "Add a color",
+      "zh": "添加颜色",
+      "text": "Ajouter une couleur",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Remove": {
+      "en": "Remove this color",
+      "zh": "移除此颜色",
+      "text": "Retirer cette couleur",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Hex": {
+      "en": "Color code",
+      "zh": "颜色代码",
+      "text": "Code couleur",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Sets": {
+      "en": "Color sets",
+      "zh": "配色",
+      "text": "Palettes",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Pattern": {
+      "en": "Pattern",
+      "zh": "灯光模式",
+      "text": "Effet",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Steady": {
+      "en": "Steady",
+      "zh": "常亮",
+      "text": "Fixe",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Twinkle": {
+      "en": "Twinkle",
+      "zh": "闪烁",
+      "text": "Scintillement",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Fade": {
+      "en": "Fade",
+      "zh": "呼吸",
+      "text": "Pulsation",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Chase": {
+      "en": "Chase",
+      "zh": "追逐",
+      "text": "Défilement",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Flow": {
+      "en": "Flow",
+      "zh": "流动",
+      "text": "Flux",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Speed": {
+      "en": "Speed",
+      "zh": "速度",
+      "text": "Vitesse",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Brightness": {
+      "en": "Brightness",
+      "zh": "亮度",
+      "text": "Luminosité",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Room": {
+      "en": "Light up the room",
+      "zh": "照亮房间",
+      "text": "Éclairer la pièce",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Copy": {
+      "en": "Copy",
+      "zh": "复制",
+      "text": "Copier",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Copied": {
+      "en": "Copied",
+      "zh": "已复制",
+      "text": "Copié",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Paste": {
+      "en": "Paste",
+      "zh": "粘贴",
+      "text": "Coller",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Undo": {
+      "en": "Undo",
+      "zh": "撤销",
+      "text": "Annuler",
+      "context": "Exiled's Toolkit"
+    },
+    "ExiledToolkit.ColorTexts.Default": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "Par défaut",
+      "context": "Exiled's Toolkit"
     }
   }
 }

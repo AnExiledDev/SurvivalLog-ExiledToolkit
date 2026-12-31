@@ -9,6 +9,7 @@ using ExiledToolkit.Adapters;
 using ExiledToolkit.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
+using ExiledToolkit.Lights;
 using ExiledToolkit.Upgrades;
 using ExiledToolkit.Web;
 using HarmonyLib;
@@ -20,7 +21,7 @@ public sealed class Plugin : BasePlugin
 {
     /// <summary>For <c>[BepInDependency(ExiledToolkit.Plugin.Guid)]</c> in a mod that shows toasts.</summary>
     public const string Guid = "com.dev.survivallog.exiledtoolkit";
-    public const string Version = "0.53.1";
+    public const string Version = "0.54.0";
 
     public override void Load()
     {
@@ -68,6 +69,8 @@ public sealed class Plugin : BasePlugin
         ToastTicker.GameMenu = new GameMenuRunner(new WebPage(log.Write, "ExiledToolkit.gamemenu.js", GameMenuScript.Probe, "game menu buttons"), log.Write);
         FurnitureUpgrades.Log = log.Write;
         FurnitureUpgrades.Runner = new UpgradeRunner(log.Write);
+        ColorPicker.Runner = new ColorRunner(log.Write);
+        FurnitureColors.Listen();
         ToastTicker.Log = log.Write;
 
         AddComponent<ToastTicker>();

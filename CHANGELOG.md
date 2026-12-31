@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.54.0
+
+- Mods can now let you color their furniture. Click a placed piece, press **Colors**, and pick a color for each part and for its lights, with patterns, speed and brightness. The first mod to use it is Mood Lighting. You won't see it on anything until you have a mod that uses it.
+- For mod makers: `FurnitureColors` adds the Colors button to your furniture, and `ColorPicker` opens the picker for anything else. Both are in the README.
+
 ## 0.53.1
 
 - Four new styles for the tool buttons: Journal (cream paper and ink), ScrapMetal (steel and orange paint), NightRadio (black and radio green) and ColdSnap (slate and ice blue). Pick one in `HudButtonStyle`.

@@ -644,6 +644,30 @@ private static readonly UpgradeModel Placed = new("MyMod.Bench", "MyBench")
 
 For power and moving parts, make a class from `PlacedUpgrade`. `HasPower` says whether the piece runs. `Move(seconds)` runs every frame while it has power and is in view, and `Stop()` while it has none. `Check` runs each time the game puts the piece up. `Part(name)` finds any object on it. A furniture without power or moving parts needs no class, and can leave out `Create`.
 
+### Colors and light patterns
+
+Toolkit 0.54.0 and newer, in `ExiledToolkit.Lights`. `FurnitureColors` gives your furniture a Colors button that opens a color picker. The player picks a color for each part you name, up to six light colors, a pattern (Steady, Twinkle, Fade, Chase or Flow), the speed, the brightness, and whether the lamp lights the room. You draw the result and save it.
+
+```csharp
+var plain = new LightLook(
+    new[] { KeyValuePair.Create("cord", Rgb.Parse("1f3a24")!.Value) },
+    new[] { Rgb.Parse("ffcc88")!.Value });
+var kind = new FurnitureColorKind(new Phrase("Fairy lights", "串灯"), new[] { new ColorPart("cord", new Phrase("Cord", "电线")) }, plain);
+
+FurnitureColors.Register(new FurnitureColorSet(
+    Guid: "com.you.lamps",
+    KindOf: row => row == MyLampRow ? kind : null,
+    LookOf: instanceId => looks.TryGetValue(instanceId, out var look) ? look : null,
+    Changed: (instanceId, look) => { looks[instanceId] = look; Repaint(instanceId); }));
+```
+
+- **The button**: call `FurnitureColors.WriteButton(config)` each time you write your rows. When it returns true, add `FurnitureColors.ButtonId` to the `FurnitureFunc` list of your furniture rows.
+- `Changed` runs many times while the player drags, so keep it cheap. It also runs when a friend changes a piece in a shared game. The Toolkit sends the changes, and the host sends every look to a player who joins.
+- **Saving**: `look.Text` is one line of small letters, digits, dots and hyphens. `LightLook.Parse(text)` reads it back, or gives null when the text is damaged. Call `look.On(plain)` after reading, so a part you added later gets its default color.
+- **Drawing**: for each bulb, `LightMotion.Color(look, spread, bulb, time)` gives its color and `LightMotion.Level(...)` how bright it is. `LightMotion.IsMoving(look)` is false when you only need to draw it once.
+- Set `HasLights = false` on the kind for furniture that only has part colors.
+- For anything that isn't placed furniture, open the picker yourself with `ColorPicker.Open(new ColorRequest(title, parts, look, plain, changed))`. It returns false when the picker can't show right now.
+
 ### Furniture models built while loading
 
 Toolkit 0.50.0 and newer. A mod that builds its own furniture model the first time the game asks for it makes the game stand still while it builds. `ModelBuilds` (in `ExiledToolkit.Game`) builds them while a map loads instead, behind the loading screen.
