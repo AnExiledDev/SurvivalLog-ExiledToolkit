@@ -49,7 +49,7 @@ public readonly record struct Rgb(byte R, byte G, byte B)
 /// <summary>
 /// The colors the player gave one piece: a color for each part that has one (a cord, a frame), and for a lamp its light
 /// colors and how they move. <see cref="Text"/> is what a mod saves; it holds only small letters, digits, dots and
-/// hyphens. Toolkit 0.54.0 and newer.
+/// hyphens. Toolkit 0.55.0 and newer.
 /// </summary>
 public sealed class LightLook : IEquatable<LightLook>
 {

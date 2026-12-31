@@ -7,7 +7,7 @@ namespace ExiledToolkit.Lights;
 /// <summary>A part of a piece the player can color, such as a cord. The id is the one its <see cref="LightLook"/> uses.</summary>
 public sealed record ColorPart(string Id, Phrase Name);
 
-/// <summary>What the color picker shows, for <see cref="ColorPicker.Open"/>. Toolkit 0.54.0 and newer.</summary>
+/// <summary>What the color picker shows, for <see cref="ColorPicker.Open"/>. Toolkit 0.55.0 and newer.</summary>
 /// <param name="Title">The name of the thing being colored.</param>
 /// <param name="Parts">The parts with a color, in the order shown. May be empty for a lamp.</param>
 /// <param name="Look">The colors it has now.</param>

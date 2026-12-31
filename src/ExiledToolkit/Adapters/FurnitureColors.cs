@@ -24,7 +24,7 @@ public sealed record FurnitureColorSet(string Guid, Func<int, FurnitureColorKind
 
 /// <summary>
 /// Furniture the player can color. A mod registers its set once and puts <see cref="ButtonId"/> on its furniture rows,
-/// and gets the Colors button, the picker, and every change sent to the other players. Main thread only. Toolkit 0.54.0
+/// and gets the Colors button, the picker, and every change sent to the other players. Main thread only. Toolkit 0.55.0
 /// and newer.
 /// </summary>
 public static class FurnitureColors

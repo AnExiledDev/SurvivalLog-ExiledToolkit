@@ -12,7 +12,7 @@ namespace ExiledToolkit.Lights;
 /// The color picker every mod shares. It sits at the right of the screen and leaves the rest of the view clear, so the
 /// player sees the piece change while choosing. What the colors do and where they are saved stays with the mod. For
 /// furniture, <see cref="FurnitureColors"/> adds the button and keeps friends' games the same. Main thread only. Toolkit
-/// 0.54.0 and newer.
+/// 0.55.0 and newer.
 /// </summary>
 public static class ColorPicker
 {

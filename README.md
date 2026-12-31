@@ -646,7 +646,7 @@ For power and moving parts, make a class from `PlacedUpgrade`. `HasPower` says w
 
 ### Colors and light patterns
 
-Toolkit 0.54.0 and newer, in `ExiledToolkit.Lights`. `FurnitureColors` gives your furniture a Colors button that opens a color picker. The player picks a color for each part you name, up to six light colors, a pattern (Steady, Twinkle, Fade, Chase or Flow), the speed, the brightness, and whether the lamp lights the room. You draw the result and save it.
+Toolkit 0.55.0 and newer, in `ExiledToolkit.Lights`. `FurnitureColors` gives your furniture a Colors button that opens a color picker. The player picks a color for each part you name, up to six light colors, a pattern (Steady, Twinkle, Fade, Chase or Flow), the speed, the brightness, and whether the lamp lights the room. You draw the result and save it.
 
 ```csharp
 var plain = new LightLook(

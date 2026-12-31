@@ -12,7 +12,7 @@ public readonly record struct LightSpread(bool Blends, float Repeats = 1);
 
 /// <summary>
 /// The color and brightness of a bulb at a moment. Plain math with no game types, so a mod's tests can run it. Time is in
-/// seconds. Toolkit 0.54.0 and newer.
+/// seconds. Toolkit 0.55.0 and newer.
 /// </summary>
 public static class LightMotion
 {
