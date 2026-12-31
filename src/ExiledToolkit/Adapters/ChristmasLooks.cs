@@ -41,6 +41,7 @@ public static class ChristmasLooks
     private static GameObject? _holder;
     private static IntPtr _dlcRows;
     private static IntPtr _furnitureRows;
+    private static int _furnitureCount;
     private static bool _isStale = true;
     private static bool _hasFailed;
 
@@ -55,6 +56,13 @@ public static class ChristmasLooks
         if (file == null) throw new ArgumentNullException(nameof(file));
 
         var entry = new ChristmasEntry(furnitureId, resName ?? throw new ArgumentNullException(nameof(resName)), resName + Ending);
+
+        if (Looks.Any(look => look.Entry.ChristmasResName == entry.ChristmasResName))
+        {
+            Log($"{mod}: {name} has a Christmas look already, the second one is left out");
+
+            return;
+        }
 
         Looks.Add(new Look(entry, Folder + entry.ChristmasResName, Folder + resName, Book.Add(mod, name + " (Christmas)", () => Build(entry, Folder + resName, file))));
         _isStale = true;
@@ -90,10 +98,14 @@ public static class ChristmasLooks
             var furniture = __instance._Config_Furniture_Dict;
 
             if (dlcs == null || furniture == null) return;
-            if (!_isStale && dlcs.Pointer == _dlcRows && furniture.Pointer == _furnitureRows) return;
+            // The count changes when a mod adds its rows later than this.
+            if (!_isStale && dlcs.Pointer == _dlcRows && furniture.Pointer == _furnitureRows && furniture.Count == _furnitureCount) return;
             if (!dlcs.ContainsKey(ChristmasDlc)) return;
 
             var row = dlcs[ChristmasDlc];
+
+            if (row?.SkinBaseFurnitureIds == null || row.SkinResNames == null) return;
+
             var ids = new List<int>();
             var names = new List<string>();
 
@@ -113,11 +125,10 @@ public static class ChristmasLooks
 
             _dlcRows = dlcs.Pointer;
             _furnitureRows = furniture.Pointer;
+            _furnitureCount = furniture.Count;
+            _isStale = false;
 
-            // A mod may still be about to add its rows, so this looks again until every look is on the list.
-            _isStale = Looks.Any(look => !names.Contains(look.Entry.ChristmasResName));
-
-            string? ModelOf(int id) => furniture.ContainsKey(id) ? furniture[id].ResName : null;
+            string? ModelOf(int id) => furniture.ContainsKey(id) ? furniture[id]?.ResName : null;
         }
         catch (Exception ex)
         {

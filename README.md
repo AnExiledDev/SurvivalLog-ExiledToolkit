@@ -702,6 +702,7 @@ ChristmasLooks.Add("My Mod", "Log Sofa", furnitureId, "Mod_LogSofa", () => Resou
 - `"Mod_LogSofa"` is the `ResName` on your furniture row. Your hook on `BattleResource.LoadOfficialPrefab` gives the normal model for it, and the look is made from that. Rows that share a `ResName` need one call.
 - **The file** is a `.glb` with one node for each part of your model, placed at the part's pivot. Its `extras` say which of your meshes to take off (`replaces`) and which to repaint (`repaints`), each with the mesh's name and number of triangles. Meshes are named `Body_0`, `Body_1` or `Body_mesh0`, `Body_mesh1`.
 - Lights, colliders, moving parts and everything else on your model stay as they are.
+- The meshes it adds have `_xmas` in their names (`Body_xmas0`). Skip them if your mod sets the glow or color of every mesh on a placed piece, or the Christmas lights change with it.
 - **It is built** while a map loads if a piece on the map wears it, and otherwise the first time the player picks it. If that fails, the piece keeps its normal model and the log says why.
 - Call `ChristmasLooks.Refresh()` when you change the `ResName` on a row while the game runs.
 

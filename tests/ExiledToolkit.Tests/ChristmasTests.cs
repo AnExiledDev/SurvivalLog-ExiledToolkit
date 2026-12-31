@@ -21,13 +21,29 @@ public class ChristmasTests
     private bool Fit() => ChristmasList.Fit(_ids, _names, new[] { Bed, Station }, id => _rows.TryGetValue(id, out var name) ? name : null);
 
     [Fact]
-    public void Looks_go_after_the_games_own_and_only_once()
+    public void Looks_go_in_front_of_the_games_own_and_only_once()
     {
         Assert.True(Fit());
         Assert.False(Fit());
 
-        Assert.Equal(new[] { 30001, 30002, 9001, 9002 }, _ids);
-        Assert.Equal(new[] { "P_Stove_Xmas", "P_Generator_Xmas", "Mod_Bed_Xmas", "Mod_Station_Xmas" }, _names);
+        Assert.Equal(new[] { 9002, 9001, 30001, 30002 }, _ids);
+        Assert.Equal(new[] { "Mod_Station_Xmas", "Mod_Bed_Xmas", "P_Stove_Xmas", "P_Generator_Xmas" }, _names);
+    }
+
+    [Fact]
+    public void A_mods_look_wins_over_the_one_the_game_has_for_the_same_row_until_the_mods_model_is_turned_off()
+    {
+        _ids.Add(9002);
+        _names.Add("P_WaterTank_Xmas");
+        Fit();
+
+        // The game uses the first pair it finds.
+        Assert.Equal("Mod_Station_Xmas", _names[_ids.IndexOf(9002)]);
+
+        _rows[9002] = "P_WaterTank";
+        Fit();
+
+        Assert.Equal("P_WaterTank_Xmas", _names[_ids.IndexOf(9002)]);
     }
 
     [Fact]
@@ -50,8 +66,8 @@ public class ChristmasTests
         _rows[9001] = "P_StockBed";
 
         Assert.True(Fit());
-        Assert.Equal(new[] { 30001, 30002, 9002 }, _ids);
-        Assert.Equal(new[] { "P_Stove_Xmas", "P_Generator_Xmas", "Mod_Station_Xmas" }, _names);
+        Assert.Equal(new[] { 9002, 30001, 30002 }, _ids);
+        Assert.Equal(new[] { "Mod_Station_Xmas", "P_Stove_Xmas", "P_Generator_Xmas" }, _names);
     }
 
     [Fact]
