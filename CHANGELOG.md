@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.56.1
+
+- The inventory Mods button and the pause menu buttons no longer rebuild their lists four times a second when nothing changed. That adds up when you run a lot of mods.
+- Furniture with moving parts, like the Hydroponics Expanded racks, does less work every frame.
+- Made for Survival Log 1.3.26018.
+
 ## 0.56.0
 
 - For mod makers: `GameSound` plays sound your mod makes itself, and it follows the game's volume sliders. It's in the README. You won't hear anything new until you have a mod that uses it.

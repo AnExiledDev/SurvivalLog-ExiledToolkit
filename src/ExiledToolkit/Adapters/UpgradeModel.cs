@@ -168,24 +168,15 @@ public sealed class UpgradeModel
 
         if (seconds <= 0f) return;
 
-        Try(() =>
+        // A try here, not Try: a lambda would allocate every frame, and C# allocates its closure even before the returns above.
+        try
         {
-            List<IntPtr>? gone = null;
-            var isAnyLit = false;
-
-            foreach (var pair in _pieces)
-            {
-                if (pair.Value.IsGone) (gone ??= new List<IntPtr>()).Add(pair.Key);
-                else isAnyLit |= pair.Value.Step(seconds);
-            }
-
-            if (gone != null)
-            {
-                foreach (var key in gone) _pieces.Remove(key);
-            }
-
-            if (isAnyLit) WhileLit?.Invoke(seconds);
-        });
+            Step(seconds);
+        }
+        catch (Exception ex)
+        {
+            Fail(ex);
+        }
     }
 
     /// <summary>Runs work on the model. The first failure goes to <see cref="Failed"/> and stops the moving parts, and the game goes on.</summary>
@@ -197,15 +188,39 @@ public sealed class UpgradeModel
         }
         catch (Exception ex)
         {
-            if (!_hasFailed) Failed?.Invoke(ex);
-
-            _hasFailed = true;
+            Fail(ex);
         }
+    }
+
+    private void Step(float seconds)
+    {
+        List<IntPtr>? gone = null;
+        var isAnyLit = false;
+
+        foreach (var pair in _pieces)
+        {
+            if (pair.Value.IsGone) (gone ??= new List<IntPtr>()).Add(pair.Key);
+            else isAnyLit |= pair.Value.Step(seconds);
+        }
+
+        if (gone != null)
+        {
+            foreach (var key in gone) _pieces.Remove(key);
+        }
+
+        if (isAnyLit) WhileLit?.Invoke(seconds);
+    }
+
+    private void Fail(Exception ex)
+    {
+        if (!_hasFailed) Failed?.Invoke(ex);
+
+        _hasFailed = true;
     }
 
     /// <summary>
     /// The game calls this near the end of putting up any model, and again whenever its plants change. It uses models
-    /// again for other pieces, so the parts are checked every time.
+    /// again for other pieces, so the parts are checked every time. A try here, not Try, so a model build allocates nothing.
     /// </summary>
     private static void ShowParts(AgentModel __instance)
     {
@@ -213,10 +228,14 @@ public sealed class UpgradeModel
         {
             if (!model._isBuilt) continue;
 
-            model.Try(() =>
+            try
             {
                 if (model.PieceOf(__instance) is { } piece) model.Dress(piece, __instance);
-            });
+            }
+            catch (Exception ex)
+            {
+                model.Fail(ex);
+            }
         }
     }
 

@@ -37,6 +37,8 @@ internal sealed class GameMenuBoard
     private static readonly Regex AccentPattern = new("^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$", RegexOptions.CultureInvariant);
 
     private readonly Dictionary<string, GameMenuItem> _items = new(StringComparer.Ordinal);
+    private readonly BuiltScript<GameMenuItem> _built = new();
+    private GameMenuItem[]? _sorted;
     private string? _shownOnPage;
 
     /// <summary>Empty for the game's colour, or a CSS colour as #rgb or #rrggbb.</summary>
@@ -50,17 +52,27 @@ internal sealed class GameMenuBoard
         if (!IsValidAccent(item.Accent)) throw new ArgumentException($"menu button {item.Id} accent \"{item.Accent}\" must be empty, #rgb or #rrggbb", nameof(item));
 
         _items[item.Id] = item;
+        _sorted = null;
     }
 
-    public bool Remove(string id) => _items.Remove(id);
+    public bool Remove(string id)
+    {
+        _sorted = null;
+
+        return _items.Remove(id);
+    }
 
     /// <summary>A fresh page shows nothing, so the next look sends everything.</summary>
     public void PageReset() => _shownOnPage = null;
 
-    /// <summary>The script that brings the page up to date, or null when it already shows this.</summary>
+    /// <summary>
+    /// The script that brings the page up to date, or null when it already shows this. Every item is still asked whether
+    /// it is wanted, but the script is only made again when an answer, an item, the language or the translation changed.
+    /// </summary>
     public string? Pending(bool isChinese, Func<string, bool> isWanted)
     {
-        var script = GameMenuScript.Set(Rows(isChinese, isWanted));
+        var items = _sorted ??= Sorted(_items.Values);
+        var script = _built.Get(items, item => isWanted(item.Id), isChinese, (sorted, wanted) => GameMenuScript.Set(sorted.Select((item, at) => Row(item, isChinese, wanted[at]))));
 
         return script == _shownOnPage ? null : script;
     }
@@ -69,11 +81,13 @@ internal sealed class GameMenuBoard
     public void Shown(string script) => _shownOnPage = script;
 
     public IReadOnlyList<GameMenuRow> Rows(bool isChinese, Func<string, bool> isWanted) =>
-        _items.Values
-            .OrderBy(item => item.Order)
-            .ThenBy(item => item.Id, StringComparer.Ordinal)
-            .Select(item => new GameMenuRow(item.Id, new Phrase(item.Label, item.ChineseLabel.Length > 0 ? item.ChineseLabel : item.Label).Pick(isChinese), item.Spot, item.Order, item.Accent, isWanted(item.Id)))
-            .ToList();
+        Sorted(_items.Values).Select(item => Row(item, isChinese, isWanted(item.Id))).ToList();
+
+    private static GameMenuItem[] Sorted(IEnumerable<GameMenuItem> items) =>
+        items.OrderBy(item => item.Order).ThenBy(item => item.Id, StringComparer.Ordinal).ToArray();
+
+    private static GameMenuRow Row(GameMenuItem item, bool isChinese, bool isWanted) =>
+        new(item.Id, new Phrase(item.Label, item.ChineseLabel.Length > 0 ? item.ChineseLabel : item.Label).Pick(isChinese), item.Spot, item.Order, item.Accent, isWanted);
 }
 
 /// <summary>The JavaScript the game's web view runs for the menu buttons. Text goes in as string literals built by <see cref="ToastScript.Str"/>.</summary>
